@@ -295,9 +295,9 @@ const getStatusBadge = (word) => {
             </div>
 
             <!-- 4. Pagination Controls (Dual Mode: Mobile Prev/Next & Desktop Numbers) -->
-            <div v-if="words.links && words.links.length > 3">
+            <div v-if="words.links && words.links.length > 3" class="pt-4 pb-8 sm:pb-4">
                 <!-- Mobile Pagination: Compact Prev/Next Bar -->
-                <div class="flex sm:hidden items-center justify-between pt-2 px-1">
+                <div class="flex sm:hidden items-center justify-between px-1">
                     <button
                         v-if="words.prev_page_url"
                         @click="router.visit(words.prev_page_url, { preserveScroll: true })"

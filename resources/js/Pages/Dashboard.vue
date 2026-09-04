@@ -33,7 +33,7 @@ const getCefrColor = (level) => {
     <Head title="Dashboard Belajar" />
 
     <AuthenticatedLayout>
-        <div class="space-y-4 sm:space-y-8">
+        <div class="space-y-4 sm:space-y-8 pb-8 sm:pb-4">
             <!-- 1. Hero Gamification Card -->
             <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-indigo-500/20 p-4 sm:p-7 lg:p-8 shadow-2xl shadow-indigo-950/50">
                 <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-indigo-600/15 blur-3xl pointer-events-none"></div>
@@ -46,7 +46,7 @@ const getCefrColor = (level) => {
                             <span>Level {{ stats.level }} — Word Explorer</span>
                         </div>
                         <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
-                            Halo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-200 to-pink-300">{{ $page.props.auth.user.name }}</span>! 👋
+                            Halo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-200 to-pink-300">{{ $page.props.auth?.user?.name || 'Explorer' }}</span>! 👋
                         </h1>
                         <p class="text-slate-400 text-xs sm:text-sm max-w-xl leading-relaxed">
                             Kuasai 3.000 kata Oxford hari ini. Jaga streak belajarmu dan tingkatkan level kosakata bahasa Inggrismu!

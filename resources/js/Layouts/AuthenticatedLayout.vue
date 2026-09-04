@@ -1,11 +1,12 @@
 <script setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
+const user = computed(() => page.props.auth?.user || {});
 </script>
 
 <template>
@@ -54,19 +55,19 @@ const page = usePage();
                         <!-- Streak Flame -->
                         <div class="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[11px] sm:text-xs font-bold" title="Daily Streak">
                             <span>🔥</span>
-                            <span>{{ page.props.auth.user.streak_count || 0 }}<span class="hidden sm:inline"> Hari</span></span>
+                            <span>{{ user.streak_count || 0 }}<span class="hidden sm:inline"> Hari</span></span>
                         </div>
 
                         <!-- XP Badge -->
                         <div class="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] sm:text-xs font-semibold" title="Total XP">
                             <span>⭐</span>
-                            <span>{{ (page.props.auth.user.xp || 0).toLocaleString() }}<span class="hidden sm:inline"> XP</span></span>
+                            <span>{{ (user.xp || 0).toLocaleString() }}<span class="hidden sm:inline"> XP</span></span>
                         </div>
 
                         <!-- Level Badge (Desktop only) -->
                         <div class="hidden md:flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold" title="Level Pengguna">
                             <span>🛡️</span>
-                            <span>Lv. {{ page.props.auth.user.level || 1 }}</span>
+                            <span>Lv. {{ user.level || 1 }}</span>
                         </div>
 
                         <!-- Desktop Profile Dropdown -->
@@ -77,7 +78,7 @@ const page = usePage();
                                         type="button"
                                         class="inline-flex items-center rounded-lg border border-slate-700/60 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white focus:outline-none"
                                     >
-                                        {{ page.props.auth.user.name }}
+                                        {{ user.name || 'Pengguna' }}
                                         <svg class="-me-0.5 ms-1.5 h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
                                             <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
                                         </svg>
@@ -102,27 +103,27 @@ const page = usePage();
             </div>
         </header>
 
-        <!-- Main Page Content (pb-safe + pb-24 for mobile bottom bar clearance) -->
-        <main class="flex-1 py-3.5 sm:py-8 pb-28 sm:pb-12">
-            <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <!-- Main Page Content with ample bottom padding to clear the bottom navigation bar comfortably -->
+        <main class="flex-1 pt-3.5 sm:pt-6 pb-36 sm:pb-16">
+            <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
                 <slot />
             </div>
         </main>
 
-        <!-- 2. Mobile App Bottom Navigation Bar (App-Like One-Thumb Navigation) -->
-        <div class="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-3 pt-1.5 pb-safe flex items-center justify-around shadow-[0_-8px_20px_rgba(0,0,0,0.45)]">
+        <!-- 2. Mobile App Bottom Navigation Bar (With proper safe area & generous vertical padding) -->
+        <div class="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-4 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.5)]">
             <!-- Dashboard Tab -->
             <Link
                 :href="route('dashboard')"
                 :class="[
                     'flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl transition-all duration-200 active:scale-95',
                     route().current('dashboard')
-                        ? 'bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold'
+                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
                 <span class="text-lg">📊</span>
-                <span class="text-[10px] mt-0.5 tracking-tight">Dashboard</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight">Dashboard</span>
             </Link>
 
             <!-- Pokédex Tab -->
@@ -131,12 +132,12 @@ const page = usePage();
                 :class="[
                     'flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl transition-all duration-200 active:scale-95',
                     route().current('pokedex')
-                        ? 'bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold'
+                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
                 <span class="text-lg">📚</span>
-                <span class="text-[10px] mt-0.5 tracking-tight">Pokédex</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight">Pokédex</span>
             </Link>
 
             <!-- Profile Tab -->
@@ -145,12 +146,12 @@ const page = usePage();
                 :class="[
                     'flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl transition-all duration-200 active:scale-95',
                     route().current('profile.edit')
-                        ? 'bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold'
+                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
                 <span class="text-lg">👤</span>
-                <span class="text-[10px] mt-0.5 tracking-tight">Profil</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight">Profil</span>
             </Link>
         </div>
     </div>
