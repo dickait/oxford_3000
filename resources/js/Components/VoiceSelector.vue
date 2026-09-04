@@ -47,8 +47,8 @@ const onChangeVoice = (e) => {
                 </option>
                 <option
                     v-for="voice in englishVoices"
-                    :key="voice.voiceURI"
-                    :value="voice.voiceURI"
+                    :key="voice.id || voice.voiceURI || voice.name"
+                    :value="voice.id || voice.voiceURI || voice.name"
                     class="bg-slate-900 text-slate-100 py-1"
                 >
                     {{ getCleanVoiceName(voice) }}
