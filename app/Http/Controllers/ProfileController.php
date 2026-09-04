@@ -18,9 +18,48 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
+        $user = $request->user();
+
+        // Level & XP Formula: Level = 100 * (level ^ 1.5)
+        $currentLevel = $user->level ?? 1;
+        $currentXp = $user->xp ?? 0;
+        $xpForNextLevel = (int) (100 * pow($currentLevel + 1, 1.5));
+        $xpForCurrentLevel = (int) (100 * pow($currentLevel, 1.5));
+        $levelProgressPercentage = min(100, max(0, (int) ((($currentXp - $xpForCurrentLevel) / max(1, $xpForNextLevel - $xpForCurrentLevel)) * 100)));
+
+        $masteredCount = \App\Models\UserWordProgress::where('user_id', $user->id)
+            ->mastered()
+            ->count();
+
+        $learningCount = \App\Models\UserWordProgress::where('user_id', $user->id)
+            ->learning()
+            ->count();
+
+        $rankTitle = match (true) {
+            $currentLevel >= 50 => 'Oxford Grandmaster 👑',
+            $currentLevel >= 35 => 'Linguistic Master 🧙‍♂️',
+            $currentLevel >= 20 => 'Oxford Scholar 🎓',
+            $currentLevel >= 10 => 'Vocab Adventurer 🏹',
+            $currentLevel >= 5 => 'Word Explorer 🚀',
+            default => 'Vocab Novice 🌱',
+        };
+
         return Inertia::render('Profile/Edit', [
-            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'mustVerifyEmail' => $user instanceof MustVerifyEmail,
             'status' => session('status'),
+            'stats' => [
+                'level' => $currentLevel,
+                'rankTitle' => $rankTitle,
+                'xp' => $currentXp,
+                'xpForNextLevel' => $xpForNextLevel,
+                'levelProgressPercentage' => $levelProgressPercentage,
+                'streakCount' => $user->streak_count ?? 0,
+                'bestStreak' => $user->best_streak ?? 0,
+                'freezeCount' => $user->streak_freeze_count ?? 0,
+                'masteredCount' => $masteredCount,
+                'learningCount' => $learningCount,
+                'memberSince' => $user->created_at ? $user->created_at->format('d M Y') : 'Baru Bergabung',
+            ],
         ]);
     }
 
