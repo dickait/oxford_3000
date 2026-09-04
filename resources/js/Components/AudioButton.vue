@@ -50,7 +50,7 @@ const speak = (e) => {
         @click="speak"
         title="Dengarkan pengucapan (US)"
         :class="[
-            'inline-flex items-center justify-center rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2',
+            'inline-flex items-center justify-center rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 touch-manipulation select-none shrink-0 active:scale-95',
             isPlaying
                 ? 'bg-indigo-600 text-white scale-110 shadow-lg shadow-indigo-500/50'
                 : 'bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-indigo-400',
