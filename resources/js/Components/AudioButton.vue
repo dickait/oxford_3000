@@ -1,28 +1,71 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useSpeechVoice } from '@/composables/useSpeechVoice';
 
 const props = defineProps({
     word: {
         type: String,
-        required: true,
+        default: '',
+    },
+    sequence: {
+        type: Array,
+        default: null,
+    },
+    active: {
+        type: Boolean,
+        default: undefined,
     },
     size: {
         type: String,
         default: 'md', // sm, md, lg
     },
+    title: {
+        type: String,
+        default: 'Dengarkan pengucapan',
+    },
 });
 
-const isPlaying = ref(false);
-const { playSpeech } = useSpeechVoice();
+const emit = defineEmits(['toggle', 'start', 'end']);
+
+const localIsPlaying = ref(false);
+const isPlaying = computed(() => {
+    return props.active !== undefined ? props.active : localIsPlaying.value;
+});
+
+const { playSpeech, playSequence, stopSpeech } = useSpeechVoice();
 
 const speak = (e) => {
     e.stopPropagation();
-    isPlaying.value = true;
 
-    playSpeech(props.word, () => {
-        isPlaying.value = false;
-    });
+    if (props.active !== undefined) {
+        emit('toggle');
+        return;
+    }
+
+    if (localIsPlaying.value) {
+        stopSpeech();
+        localIsPlaying.value = false;
+        emit('end');
+        return;
+    }
+
+    localIsPlaying.value = true;
+    emit('start');
+
+    if (props.sequence && props.sequence.length > 0) {
+        playSequence(props.sequence, 400, () => {
+            localIsPlaying.value = false;
+            emit('end');
+        });
+    } else if (props.word) {
+        playSpeech(props.word, () => {
+            localIsPlaying.value = false;
+            emit('end');
+        });
+    } else {
+        localIsPlaying.value = false;
+        emit('end');
+    }
 };
 </script>
 
@@ -30,7 +73,7 @@ const speak = (e) => {
     <button
         type="button"
         @click="speak"
-        title="Dengarkan pengucapan (US)"
+        :title="title"
         :class="[
             'inline-flex items-center justify-center rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 touch-manipulation select-none shrink-0 active:scale-95',
             isPlaying

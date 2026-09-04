@@ -24,7 +24,7 @@ const props = defineProps({
     },
 });
 
-const { playSpeech } = useSpeechVoice();
+const { playSpeech, playSequence, stopSpeech } = useSpeechVoice();
 
 // Antrean kartu yang sedang dipelajari
 const queue = ref([...props.words]);
@@ -276,22 +276,80 @@ const resetCardState = () => {
     isSentenceChecking.value = false;
 };
 
-// Pembalikan kartu
+// State pemutaran sekuens audio kartu depan
+const isFrontAudioPlaying = ref(false);
+
+// Penyesuaian singkatan jenis kata (pos) agar diucapkan lengkap dalam bahasa Inggris
+const expandPos = (pos) => {
+    if (!pos) return '';
+    const clean = pos.trim().toLowerCase();
+    const map = {
+        'n.': 'noun',
+        'v.': 'verb',
+        'adj.': 'adjective',
+        'adv.': 'adverb',
+        'prep.': 'preposition',
+        'conj.': 'conjunction',
+        'pron.': 'pronoun',
+    };
+    return map[clean] || pos;
+};
+
+// Urutan audio kartu depan: 1. Kata -> 2. Part of Speech -> 3. Contoh Kalimat
+const getFrontCardAudioSequence = (card) => {
+    if (!card) return [];
+    const seq = [];
+    if (card.headword) seq.push(card.headword);
+    if (card.pos) seq.push(expandPos(card.pos));
+    if (card.example_en) seq.push(card.example_en);
+    return seq;
+};
+
+// Mainkan urutan audio kartu depan secara sekuensial (1 per 1)
+const playFrontCardSequence = (card) => {
+    if (!card) return;
+    const seq = getFrontCardAudioSequence(card);
+    if (!seq.length) return;
+
+    isFrontAudioPlaying.value = true;
+    playSequence(seq, 350, () => {
+        isFrontAudioPlaying.value = false;
+    });
+};
+
+// Hentikan sekuens audio kartu depan
+const stopFrontCardAudio = () => {
+    isFrontAudioPlaying.value = false;
+    stopSpeech();
+};
+
+// Toggle pemutaran audio kartu depan (play / stop)
+const toggleFrontCardAudio = () => {
+    if (isFrontAudioPlaying.value) {
+        stopFrontCardAudio();
+    } else if (currentCard.value) {
+        playFrontCardSequence(currentCard.value);
+    }
+};
+
+// Pemutar suara mandiri untuk satu kalimat saja
+const playSingleSentence = (sentence) => {
+    if (!sentence) return;
+    stopFrontCardAudio();
+    playSpeech(sentence);
+};
+
+// Pembalikan kartu (Otomatis hentikan audio depan saat kartu dibalik)
 const toggleFlip = () => {
     if (isChecking.value || isSentenceChecking.value) return;
     isFlipped.value = !isFlipped.value;
     if (isFlipped.value) {
+        stopFrontCardAudio();
         resetCardState();
         nextTick(() => {
             answerInput.value?.focus();
         });
     }
-};
-
-// Helper format pengucapan audio kartu depan (hanya kata utama)
-const getFrontSpeechText = (card) => {
-    if (!card) return '';
-    return card.headword;
 };
 
 // Selesaikan kartu saat ini dan lanjutkan ke kartu berikutnya
@@ -300,6 +358,7 @@ const advanceToNextCard = () => {
     if (!completedWords.value.some(w => w.id === card.id)) {
         completedWords.value.push(card);
     }
+    stopFrontCardAudio();
     resetCardState();
     isFlipped.value = false;
 
@@ -308,7 +367,7 @@ const advanceToNextCard = () => {
     } else if (autoPlayAudio.value && queue.value[0]) {
         setTimeout(() => {
             if (queue.value[0]) {
-                playSpeech(getFrontSpeechText(queue.value[0]));
+                playFrontCardSequence(queue.value[0]);
             }
         }, 250);
     }
@@ -376,7 +435,7 @@ const checkAnswer = () => {
             if (autoPlayAudio.value && queue.value[0]) {
                 setTimeout(() => {
                     if (queue.value[0]) {
-                        playSpeech(getFrontSpeechText(queue.value[0]));
+                        playFrontCardSequence(queue.value[0]);
                     }
                 }, 250);
             }
@@ -439,13 +498,14 @@ const handleGiveUp = () => {
     setTimeout(() => {
         const card = queue.value.shift();
         queue.value.push(card);
+        stopFrontCardAudio();
         resetCardState();
         isFlipped.value = false;
 
         if (autoPlayAudio.value && queue.value[0]) {
             setTimeout(() => {
                 if (queue.value[0]) {
-                    playSpeech(getFrontSpeechText(queue.value[0]));
+                    playFrontCardSequence(queue.value[0]);
                 }
             }, 250);
         }
@@ -454,6 +514,7 @@ const handleGiveUp = () => {
 
 // Submit hasil sesi belajar ke backend
 const finishSession = async () => {
+    stopFrontCardAudio();
     isSubmitting.value = true;
     try {
         const payload = {
@@ -500,12 +561,13 @@ const handleKeydown = (e) => {
 onMounted(() => {
     window.addEventListener('keydown', handleKeydown);
     if (autoPlayAudio.value && currentCard.value) {
-        playSpeech(getFrontSpeechText(currentCard.value));
+        playFrontCardSequence(currentCard.value);
     }
 });
 
 onUnmounted(() => {
     window.removeEventListener('keydown', handleKeydown);
+    stopFrontCardAudio();
 });
 </script>
 
@@ -622,9 +684,11 @@ onUnmounted(() => {
                                     </span>
                                     <div @click.stop class="inline-flex">
                                         <AudioButton
-                                            :word="getFrontSpeechText(currentCard)"
+                                            :sequence="getFrontCardAudioSequence(currentCard)"
+                                            :active="isFrontAudioPlaying"
                                             size="md"
-                                            title="Dengarkan pelafalan kata"
+                                            title="Dengarkan urutan kata, jenis kata, dan contoh kalimat"
+                                            @toggle="toggleFrontCardAudio"
                                         />
                                     </div>
                                 </div>
@@ -641,7 +705,7 @@ onUnmounted(() => {
                                         </span>
                                         <button
                                             type="button"
-                                            @click.stop="playSpeech(currentCard.example_en)"
+                                            @click.stop="playSingleSentence(currentCard.example_en)"
                                             class="px-2 py-0.5 rounded-md bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-[10px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
                                             title="Dengarkan audio kalimat"
                                         >

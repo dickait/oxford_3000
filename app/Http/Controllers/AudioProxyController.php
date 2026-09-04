@@ -12,16 +12,22 @@ class AudioProxyController extends Controller
     public function pronounce(Request $request): Response
     {
         $validated = $request->validate([
-            'word' => 'required|string|max:100',
+            'word' => 'required|string|max:500',
             'accent' => 'nullable|string|in:us,uk',
         ]);
 
         $word = strtolower(trim($validated['word']));
         $accent = strtolower($validated['accent'] ?? 'us');
 
-        // Sanitasi nama file cache
-        $safeWord = preg_replace('/[^a-z0-9_\-]/', '_', $word);
-        $fileName = "audio/{$accent}_{$safeWord}.mp3";
+        // Sanitasi nama file cache (gunakan hash jika panjang agar aman di filesystem)
+        $cleanWord = preg_replace('/[^a-z0-9_\-]/', '_', $word);
+        if (strlen($cleanWord) > 40) {
+            $prefix = substr($cleanWord, 0, 40);
+            $hash = md5($word);
+            $fileName = "audio/{$accent}_{$prefix}_{$hash}.mp3";
+        } else {
+            $fileName = "audio/{$accent}_{$cleanWord}.mp3";
+        }
 
         // 1. Cek apakah file audio sudah ada di storage lokal
         if (Storage::disk('local')->exists($fileName)) {

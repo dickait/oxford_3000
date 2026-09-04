@@ -19,6 +19,7 @@ const speechRate = ref(
 
 const isTesting = ref(false);
 let currentAudio = null;
+let sequenceToken = 0;
 
 export function useSpeechVoice() {
     const englishVoices = computed(() => ACCENT_OPTIONS);
@@ -56,46 +57,17 @@ export function useSpeechVoice() {
         return voice.label || voice.name || '[US] American English';
     };
 
-    // Pemutar suara melalui Laravel Backend Audio Proxy (Native MP3)
-    const playSpeech = (text, onEnd = null) => {
-        if (!text || typeof window === 'undefined') {
-            if (onEnd) onEnd();
-            return;
-        }
-
-        // Hentikan audio sebelumnya jika ada
+    // Hentikan pemutaran audio aktif dan batalkan urutan sekuensial
+    const stopSpeech = () => {
+        sequenceToken++;
         if (currentAudio) {
             currentAudio.pause();
             currentAudio.currentTime = 0;
             currentAudio = null;
         }
-        if ('speechSynthesis' in window) {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
             window.speechSynthesis.cancel();
         }
-
-        const cleanWord = text.trim();
-        const accent = selectedAccent.value;
-        const audioUrl = `/audio/pronounce?word=${encodeURIComponent(cleanWord)}&accent=${accent}`;
-
-        const audio = new Audio(audioUrl);
-        audio.playbackRate = speechRate.value;
-        currentAudio = audio;
-
-        audio.onended = () => {
-            currentAudio = null;
-            if (onEnd) onEnd();
-        };
-
-        audio.onerror = () => {
-            currentAudio = null;
-            // Fallback halus ke SpeechSynthesis lokal jika server audio tidak merespon
-            fallbackSpeechSynthesis(cleanWord, accent, onEnd);
-        };
-
-        audio.play().catch(() => {
-            currentAudio = null;
-            fallbackSpeechSynthesis(cleanWord, accent, onEnd);
-        });
     };
 
     const fallbackSpeechSynthesis = (text, accent, onEnd = null) => {
@@ -118,6 +90,96 @@ export function useSpeechVoice() {
         window.speechSynthesis.speak(utterance);
     };
 
+    // Pemutar suara internal tanpa mereset sequenceToken
+    const playAudioItem = (text, onEnd = null) => {
+        if (!text || typeof window === 'undefined') {
+            if (onEnd) onEnd();
+            return;
+        }
+
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        const cleanWord = text.trim();
+        const accent = selectedAccent.value;
+        const audioUrl = `/audio/pronounce?word=${encodeURIComponent(cleanWord)}&accent=${accent}`;
+
+        const audio = new Audio(audioUrl);
+        audio.playbackRate = speechRate.value;
+        currentAudio = audio;
+
+        let ended = false;
+        const triggerEnd = () => {
+            if (ended) return;
+            ended = true;
+            currentAudio = null;
+            if (onEnd) onEnd();
+        };
+
+        audio.onended = () => {
+            triggerEnd();
+        };
+
+        audio.onerror = () => {
+            currentAudio = null;
+            fallbackSpeechSynthesis(cleanWord, accent, triggerEnd);
+        };
+
+        audio.play().catch(() => {
+            currentAudio = null;
+            fallbackSpeechSynthesis(cleanWord, accent, triggerEnd);
+        });
+    };
+
+    // Pemutar suara tunggal melalui Laravel Backend Audio Proxy (Native MP3)
+    const playSpeech = (text, onEnd = null) => {
+        stopSpeech();
+        playAudioItem(text, onEnd);
+    };
+
+    // Pemutar sekuensial 1 per 1 dengan jeda waktu antar elemen
+    const playSequence = (items, delayMs = 350, onAllEnd = null) => {
+        stopSpeech();
+        const validItems = (Array.isArray(items) ? items : [items])
+            .filter(t => Boolean(t && String(t).trim()));
+
+        if (validItems.length === 0) {
+            if (onAllEnd) onAllEnd();
+            return;
+        }
+
+        const currentToken = sequenceToken;
+
+        const playNext = (index) => {
+            if (currentToken !== sequenceToken) return;
+            if (index >= validItems.length) {
+                if (onAllEnd) onAllEnd();
+                return;
+            }
+
+            const itemText = String(validItems[index]).trim();
+            playAudioItem(itemText, () => {
+                if (currentToken !== sequenceToken) return;
+                if (index + 1 < validItems.length) {
+                    setTimeout(() => {
+                        if (currentToken !== sequenceToken) return;
+                        playNext(index + 1);
+                    }, delayMs);
+                } else {
+                    if (onAllEnd) onAllEnd();
+                }
+            });
+        };
+
+        playNext(0);
+    };
+
     const testVoice = (sampleText = 'According to the weather report, it will rain tomorrow.') => {
         isTesting.value = true;
         playSpeech(sampleText, () => {
@@ -137,6 +199,8 @@ export function useSpeechVoice() {
         setRate,
         resetAudioSettings,
         playSpeech,
+        playSequence,
+        stopSpeech,
         testVoice,
         getCleanVoiceName,
         loadVoices: () => Promise.resolve(),
