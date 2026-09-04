@@ -34,12 +34,16 @@ const isCompleted = ref(false);
 const isSubmitting = ref(false);
 const autoPlayAudio = ref(true);
 
-// State Input Kata di Flip Card (Active Recall - Langkah 1: Kotak-kotak Ejaan)
-const cardStep = ref('word'); // 'word' (Kuis Kotak Ejaan) | 'sentence' (Praktik Kalimat)
-const typedAnswer = ref('');
+// State Multi Kotak-Kotak Ejaan di Flip Card (Active Recall - Langkah 1)
+const cardStep = ref('word'); // 'word' (Kuis Multi Kotak Ejaan) | 'sentence' (Praktik Kalimat)
+const typedEnglish = ref('');
+const typedIndoMeanings = ref([]);
+const englishInputRef = ref(null);
+const indonesianInputRefs = ref([]);
+const activeField = ref('english'); // 'english' | 'indo_0' | 'indo_1' ...
+const inputFeedbackState = ref({});
 const feedbackState = ref(null); // null | 'correct' | 'wrong'
 const isChecking = ref(false);
-const answerInput = ref(null);
 
 // State Praktik Kalimat (Langkah 2)
 const typedSentence = ref('');
@@ -57,60 +61,41 @@ const progressPercent = computed(() => {
     return Math.round((completedWords.value.length / totalWords.value) * 100);
 });
 
-const letterCount = computed(() => {
-    if (!currentCard.value) return 0;
-    const word = currentCard.value.clean_word || currentCard.value.headword || '';
-    return word.replace(/[\s-]/g, '').length;
+// Padanan arti bahasa Indonesia dipisahkan menjadi array bersih
+const indonesianMeanings = computed(() => {
+    if (!currentCard.value || !currentCard.value.meaning_id) return [];
+    return currentCard.value.meaning_id
+        .split(/[,;/]/)
+        .map(s => s.trim())
+        .filter(Boolean);
 });
 
-const maxInputLength = computed(() => {
-    if (!currentCard.value) return 20;
-    const word = currentCard.value.clean_word || currentCard.value.headword || '';
-    return word.trim().length;
+const englishTargetWord = computed(() => {
+    if (!currentCard.value) return '';
+    return (currentCard.value.clean_word || currentCard.value.headword || '').trim();
 });
 
 // Dynamic sizing kotak huruf agar muat sempurna di layar mobile untuk kata panjang maupun pendek
-const slotSizeClass = computed(() => {
-    const count = letterCount.value;
-    if (count <= 5) {
-        return 'w-9 h-11 sm:w-12 sm:h-14 text-base sm:text-2xl rounded-xl';
-    } else if (count <= 8) {
-        return 'w-7 h-9 sm:w-9 sm:h-12 text-sm sm:text-xl rounded-lg';
-    } else if (count <= 11) {
-        return 'w-6 h-8 sm:w-8 sm:h-10 text-xs sm:text-base rounded-md';
+const getSlotSizeClass = (targetWord) => {
+    if (!targetWord) return 'w-8 h-10 text-sm rounded-lg';
+    const cleanLetters = targetWord.replace(/[\s-]/g, '');
+    const count = cleanLetters.length;
+    if (count <= 4) {
+        return 'w-9 h-11 sm:w-11 sm:h-13 text-sm sm:text-xl rounded-xl';
+    } else if (count <= 7) {
+        return 'w-7 h-9 sm:w-9 sm:h-11 text-xs sm:text-base rounded-lg';
+    } else if (count <= 10) {
+        return 'w-6 h-8 sm:w-7 sm:h-9 text-[11px] sm:text-sm rounded-md';
     } else {
-        return 'w-5 h-7 sm:w-7 sm:h-9 text-[11px] sm:text-xs rounded-md';
+        return 'w-5 h-7 sm:w-6 sm:h-8 text-[10px] sm:text-xs rounded-md';
     }
-});
-
-// Reactive cache untuk posisi indeks huruf petunjuk (clue) acak per kartu
-const cardClueIndices = ref({});
-
-const getClueIndexForCard = (card) => {
-    if (!card) return 0;
-    if (cardClueIndices.value[card.id] !== undefined) {
-        return cardClueIndices.value[card.id];
-    }
-    const word = (card.clean_word || card.headword || '').trim();
-    const cleanLetters = word.replace(/[\s-]/g, '');
-    const totalLetters = cleanLetters.length;
-    if (totalLetters <= 1) {
-        cardClueIndices.value[card.id] = 0;
-        return 0;
-    }
-    // Pilih posisi indeks acak antara 0 sampai totalLetters - 1
-    const randomIdx = Math.floor(Math.random() * totalLetters);
-    cardClueIndices.value[card.id] = randomIdx;
-    return randomIdx;
 };
 
-// Slot huruf interaktif per karakter (Wordle/OTP style)
-const targetSlots = computed(() => {
-    if (!currentCard.value) return [];
-    const card = currentCard.value;
-    const word = (card.clean_word || card.headword || '').trim();
-    const typedClean = typedAnswer.value.replace(/[\s-]/g, '');
-    const clueIdx = getClueIndexForCard(card);
+// Generator barisan slot huruf interaktif
+const generateSlotsForWord = (targetWord, typedValue) => {
+    if (!targetWord) return [];
+    const word = targetWord.trim();
+    const typedClean = (typedValue || '').replace(/[\s-]/g, '');
     let letterIdx = 0;
 
     return word.split('').map((char, index) => {
@@ -129,8 +114,8 @@ const targetSlots = computed(() => {
         const typedChar = typedClean[currentLetterIdx] || '';
         const isFilled = Boolean(typedChar);
         const isCurrent = currentLetterIdx === typedClean.length;
-        // Huruf petunjuk (clue) pada posisi acak jika slot tersebut belum diketik
-        const isClue = currentLetterIdx === clueIdx && !typedChar;
+        // Huruf petunjuk (clue): huruf pertama (index 0) jika belum diketik
+        const isClue = currentLetterIdx === 0 && !typedChar;
 
         return {
             id: `slot-${index}`,
@@ -143,7 +128,22 @@ const targetSlots = computed(() => {
             isClue: isClue,
         };
     });
+};
+
+const englishSlots = computed(() => {
+    return generateSlotsForWord(englishTargetWord.value, typedEnglish.value);
 });
+
+const getIndoSlots = (targetMeaning, idx) => {
+    const typed = typedIndoMeanings.value[idx] || '';
+    return generateSlotsForWord(targetMeaning, typed);
+};
+
+const setIndoInputRef = (el, idx) => {
+    if (el) {
+        indonesianInputRefs.value[idx] = el;
+    }
+};
 
 const handleCardClick = () => {
     if (!isFlipped.value) {
@@ -151,45 +151,96 @@ const handleCardClick = () => {
     }
 };
 
-const focusAnswerInput = () => {
-    if (!isChecking.value && feedbackState.value === null) {
-        answerInput.value?.focus();
-    }
+const focusInitialInput = () => {
+    nextTick(() => {
+        activeField.value = 'english';
+        englishInputRef.value?.focus();
+    });
 };
 
-const onAnswerInput = () => {
+const onEnglishInput = () => {
     if (!currentCard.value) return;
-    const card = currentCard.value;
-    const targetWord = (card.clean_word || card.headword || '').trim();
+    const targetWord = englishTargetWord.value;
     const firstChar = targetWord[0] || '';
-    let val = typedAnswer.value;
+    let val = typedEnglish.value;
 
-    const clueIdx = getClueIndexForCard(card);
-
-    // Jika clue kebetulan berada di huruf pertama (index 0) dan pengguna mengetik mulai dari huruf kedua
-    if (clueIdx === 0 && val.length === 1 && firstChar && val.toLowerCase() !== firstChar.toLowerCase()) {
+    // Jika clue huruf pertama dan pengguna mengetik mulai dari huruf kedua
+    if (val.length === 1 && firstChar && val.toLowerCase() !== firstChar.toLowerCase()) {
         const secondChar = targetWord[1] || '';
         if (secondChar && val.toLowerCase() === secondChar.toLowerCase()) {
             val = firstChar + val;
-            typedAnswer.value = val;
+            typedEnglish.value = val;
         }
     }
 
     const cleanWord = targetWord.replace(/[\s-]/g, '');
-    const typedClean = typedAnswer.value.trim().replace(/[\s-]/g, '');
+    const typedClean = typedEnglish.value.trim().replace(/[\s-]/g, '');
 
-    // Auto-check otomatis saat seluruh kotak huruf terisi lengkap
-    if (typedClean.length >= cleanWord.length && !isChecking.value && feedbackState.value === null) {
-        setTimeout(() => {
-            if (!isChecking.value && feedbackState.value === null) {
-                checkAnswer();
-            }
-        }, 220);
+    // Auto-advance ke input arti bahasa Indonesia pertama
+    if (typedClean.length >= cleanWord.length) {
+        if (indonesianInputRefs.value[0]) {
+            activeField.value = 'indo_0';
+            indonesianInputRefs.value[0].focus();
+        }
     }
 };
 
+const onIndoInput = (idx) => {
+    if (!indonesianMeanings.value[idx]) return;
+    const targetWord = indonesianMeanings.value[idx];
+    const firstChar = targetWord[0] || '';
+    let val = typedIndoMeanings.value[idx] || '';
+
+    // Jika clue huruf pertama dan pengguna mengetik mulai dari huruf kedua
+    if (val.length === 1 && firstChar && val.toLowerCase() !== firstChar.toLowerCase()) {
+        const secondChar = targetWord[1] || '';
+        if (secondChar && val.toLowerCase() === secondChar.toLowerCase()) {
+            val = firstChar + val;
+            typedIndoMeanings.value[idx] = val;
+        }
+    }
+
+    const cleanWord = targetWord.replace(/[\s-]/g, '');
+    const typedClean = val.trim().replace(/[\s-]/g, '');
+
+    // Auto-advance ke input arti berikutnya atau submit jika baris terakhir
+    if (typedClean.length >= cleanWord.length) {
+        const nextIdx = idx + 1;
+        if (indonesianInputRefs.value[nextIdx]) {
+            activeField.value = `indo_${nextIdx}`;
+            indonesianInputRefs.value[nextIdx].focus();
+        } else {
+            // Jika seluruh baris sudah terisi lengkap, auto-check
+            if (isFormComplete.value && !isChecking.value && feedbackState.value === null) {
+                setTimeout(() => {
+                    checkAnswer();
+                }, 220);
+            }
+        }
+    }
+};
+
+const focusNextIndoOrCheck = (idx) => {
+    const nextIdx = idx + 1;
+    if (indonesianInputRefs.value[nextIdx]) {
+        activeField.value = `indo_${nextIdx}`;
+        indonesianInputRefs.value[nextIdx].focus();
+    } else {
+        checkAnswer();
+    }
+};
+
+const isFormComplete = computed(() => {
+    if (!typedEnglish.value.trim()) return false;
+    if (typedIndoMeanings.value.length !== indonesianMeanings.value.length) return false;
+    return typedIndoMeanings.value.every(m => m && m.trim().length > 0);
+});
+
 watch(currentCard, () => {
-    typedAnswer.value = '';
+    typedEnglish.value = '';
+    typedIndoMeanings.value = indonesianMeanings.value.map(() => '');
+    inputFeedbackState.value = {};
+    activeField.value = 'english';
 }, { immediate: true });
 
 // Contoh kalimat dengan kata target disamarkan (masked) agar tidak membocorkan ejaan
@@ -278,10 +329,13 @@ const getCefrTheme = (cefr) => {
 // Reset seluruh state input kartu
 const resetCardState = () => {
     cardStep.value = 'word';
-    typedAnswer.value = '';
+    typedEnglish.value = '';
+    typedIndoMeanings.value = indonesianMeanings.value.map(() => '');
     typedSentence.value = '';
     feedbackState.value = null;
     sentenceFeedback.value = null;
+    inputFeedbackState.value = {};
+    activeField.value = 'english';
     isChecking.value = false;
     isSentenceChecking.value = false;
 };
@@ -356,9 +410,7 @@ const toggleFlip = () => {
     if (isFlipped.value) {
         stopFrontCardAudio();
         resetCardState();
-        nextTick(() => {
-            focusAnswerInput();
-        });
+        focusInitialInput();
     }
 };
 
@@ -401,20 +453,36 @@ const isWordMatch = (typed, target) => {
     return false;
 };
 
-// Verifikasi Jawaban Kotak Ejaan Kata (Langkah 1)
+// Verifikasi Jawaban Kotak Ejaan Kata (Langkah 1: Inggris & Indonesia)
 const checkAnswer = () => {
     if (!currentCard.value || feedbackState.value !== null || isChecking.value) return;
 
     isChecking.value = true;
-    const targetWord = currentCard.value.clean_word || currentCard.value.headword;
-    const isCorrect = isWordMatch(typedAnswer.value, targetWord);
+    const targetEnglish = englishTargetWord.value;
+    const isEnglishCorrect = isWordMatch(typedEnglish.value, targetEnglish);
 
-    if (isCorrect) {
-        // ================= JAWABAN BENAR! =================
+    const indoResults = indonesianMeanings.value.map((targetIndo, idx) => {
+        const typed = typedIndoMeanings.value[idx] || '';
+        return isWordMatch(typed, targetIndo);
+    });
+
+    const isAllIndoCorrect = indoResults.every(Boolean);
+    const isAllCorrect = isEnglishCorrect && isAllIndoCorrect;
+
+    // Set feedback visual per input field
+    const feedbackMap = {
+        english: isEnglishCorrect ? 'correct' : 'wrong',
+    };
+    indoResults.forEach((res, idx) => {
+        feedbackMap[`indo_${idx}`] = res ? 'correct' : 'wrong';
+    });
+    inputFeedbackState.value = feedbackMap;
+
+    if (isAllCorrect) {
+        // ================= JAWABAN SELURUH INPUT BENAR! =================
         feedbackState.value = 'correct';
         playSpeech(currentCard.value.headword); // Putar suara apresiasi pelafalan kata
 
-        // Cek apakah ada kalimat contoh untuk lanjut ke Langkah 2
         const hasSentence = Boolean(currentCard.value.example_en && currentCard.value.example_en.trim());
 
         setTimeout(() => {
@@ -422,9 +490,9 @@ const checkAnswer = () => {
                 // Transisi ke Langkah 2: Praktik Kalimat
                 cardStep.value = 'sentence';
                 feedbackState.value = null;
+                inputFeedbackState.value = {};
                 isChecking.value = false;
 
-                // Mainkan audio kalimat secara otomatis setelah jeda singkat
                 setTimeout(() => {
                     if (currentCard.value?.example_en) {
                         playSpeech(currentCard.value.example_en);
@@ -435,7 +503,6 @@ const checkAnswer = () => {
                     sentenceInput.value?.focus();
                 });
             } else {
-                // Jika tidak ada kalimat contoh, langsung selesaikan kartu ini
                 advanceToNextCard();
             }
         }, 800);
@@ -443,10 +510,9 @@ const checkAnswer = () => {
         // ================= JAWABAN SALAH / BELUM LENGKAP =================
         feedbackState.value = 'wrong';
 
-        // Tampilkan koreksi kata sejenak (1.6 detik), lalu selipkan kembali ke antrean akhir sesi
         setTimeout(() => {
             const card = queue.value.shift();
-            queue.value.push(card); // Selipkan kembali ke antrean akhir sesi!
+            queue.value.push(card); // Selipkan kembali ke antrean akhir sesi
             stopFrontCardAudio();
             resetCardState();
             isFlipped.value = false;
@@ -458,7 +524,7 @@ const checkAnswer = () => {
                     }
                 }, 250);
             }
-        }, 1600);
+        }, 1800);
     }
 };
 
@@ -773,112 +839,166 @@ onUnmounted(() => {
                                     : getCefrTheme(currentCard.cefr).border
                             ]"
                         >
-                            <!-- ================= LANGKAH 1: KUIS KATA (WORD RECALL: KOTAK-KOTAK HURUF) ================= -->
+                            <!-- ================= LANGKAH 1: KUIS KATA & ARTI (DUAL KOTAK-KOTAK HURUF) ================= -->
                             <template v-if="cardStep === 'word'">
-                                <!-- Top: Clue Badges (Kata Asli Dihilangkan) -->
-                                <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                                <!-- Top: Clue Badges & Jumlah Baris -->
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                                     <div class="flex items-center space-x-2">
                                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wide">
-                                            🎯 Langkah 1: Tebak Kata ({{ currentCard.pos }})
+                                            🎯 Langkah 1: Tebak Ejaan & Arti
                                         </span>
                                         <span class="text-xs font-semibold text-slate-400">
-                                            {{ currentCard.cefr }}
+                                            {{ currentCard.cefr }} • {{ currentCard.pos }}
                                         </span>
                                     </div>
 
-                                    <!-- Clue Jumlah Huruf -->
+                                    <!-- Clue Jumlah Baris Kotak -->
                                     <span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700/80 text-[11px] font-mono text-slate-300">
-                                        {{ letterCount }} Huruf
+                                        {{ 1 + indonesianMeanings.length }} Baris
                                     </span>
                                 </div>
 
-                                <!-- Center: Clue Arti & Kotak Huruf Interaktif (Kalimat disembunyikan total) -->
-                                <div class="space-y-4 my-auto py-1" @click.stop="focusAnswerInput">
-                                    <!-- Arti Indonesia & Definisi (Clue Utama) -->
-                                    <div class="space-y-1 text-center">
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                                            🇮🇩 Arti Kosakata
-                                        </span>
-                                        <div class="text-xl sm:text-2xl font-black text-white leading-snug">
-                                            {{ currentCard.meaning_id }}
-                                        </div>
-                                        <p v-if="currentCard.definition_id" class="text-xs text-slate-400 max-w-sm mx-auto italic">
-                                            "{{ currentCard.definition_id }}"
+                                <!-- Center: Multi Kotak Huruf Area -->
+                                <div class="space-y-3.5 my-auto py-1 w-full">
+                                    <!-- Clue Konteks: Definisi Singkat jika ada -->
+                                    <div v-if="currentCard.definition_id" class="px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-center">
+                                        <p class="text-[11px] text-slate-300/90 leading-snug line-clamp-2">
+                                            💡 <span class="italic">{{ currentCard.definition_id }}</span>
                                         </p>
                                     </div>
 
-                                    <!-- Slot Kotak Huruf Interaktif -->
-                                    <div class="relative w-full py-1.5 flex flex-col items-center select-none">
-                                        <!-- Invisible Native Input untuk menangkap ketikan keyboard fisik mau pun virtual mobile -->
-                                        <input
-                                            ref="answerInput"
-                                            v-model="typedAnswer"
-                                            type="text"
-                                            autocapitalize="off"
-                                            autocorrect="off"
-                                            spellcheck="false"
-                                            autocomplete="off"
-                                            :disabled="isChecking || feedbackState !== null"
-                                            :maxlength="maxInputLength"
-                                            class="absolute inset-0 w-full h-full opacity-0 z-20 cursor-pointer"
-                                            @keydown.enter.prevent="checkAnswer"
-                                            @input="onAnswerInput"
-                                        />
-
-                                        <!-- Render Barisan Kotak Slot Huruf -->
-                                        <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 max-w-full z-10 pointer-events-none">
-                                            <template v-for="slot in targetSlots" :key="slot.id">
-                                                <!-- Separator Tanda Hubung / Spasi -->
-                                                <div
-                                                    v-if="slot.isSeparator"
-                                                    class="flex items-center justify-center px-0.5 text-slate-500 font-black text-xs sm:text-sm"
-                                                >
-                                                    <span>{{ slot.char === ' ' ? ' ' : '-' }}</span>
-                                                </div>
-
-                                                <!-- Kotak Huruf Individual -->
-                                                <div
-                                                    v-else
-                                                    :class="[
-                                                        slotSizeClass,
-                                                        'flex items-center justify-center font-mono font-black border transition-all duration-150 relative',
-                                                        feedbackState === 'correct'
-                                                            ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.35)] scale-105'
-                                                            : feedbackState === 'wrong'
-                                                            ? 'bg-rose-500/25 border-rose-500 text-rose-300 animate-shake shadow-[0_0_12px_rgba(244,63,94,0.35)]'
-                                                            : slot.isFilled
-                                                            ? 'bg-indigo-950/70 border-indigo-400 text-white shadow-md ring-1 ring-indigo-500/30'
-                                                            : slot.isCurrent
-                                                            ? 'bg-slate-900 border-indigo-400 text-indigo-200 ring-2 ring-indigo-400/50 scale-105 shadow-md'
-                                                            : slot.isClue
-                                                            ? 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300 ring-1 ring-indigo-500/20'
-                                                            : 'bg-slate-950/80 border-slate-700/80 text-slate-500'
-                                                    ]"
-                                                >
-                                                    <!-- Huruf yang sudah diketik -->
-                                                    <span v-if="slot.isFilled" class="uppercase">
-                                                        {{ slot.typedChar }}
-                                                    </span>
-
-                                                    <!-- Clue huruf pada posisi acak -->
-                                                    <span v-else-if="slot.isClue" class="uppercase text-indigo-400/70 font-extrabold">
-                                                        {{ slot.char }}
-                                                    </span>
-
-                                                    <!-- Slot aktif sedang menunggu ketikan (kursor berkedip) -->
-                                                    <span v-else-if="slot.isCurrent" class="w-1.5 sm:w-2 h-0.5 bg-indigo-400 animate-pulse rounded-full"></span>
-
-                                                    <!-- Placeholder garis bawah untuk slot yang belum terisi -->
-                                                    <span v-else class="text-slate-600 font-normal">_</span>
-                                                </div>
-                                            </template>
+                                    <!-- 1. Baris Kotak Kata Bahasa Inggris -->
+                                    <div class="space-y-1 w-full" @click.stop="englishInputRef?.focus()">
+                                        <div class="flex items-center justify-between text-[11px]">
+                                            <span class="font-bold text-indigo-300 flex items-center gap-1">
+                                                <span>🇬🇧</span>
+                                                <span>Kata Bahasa Inggris</span>
+                                            </span>
+                                            <span class="text-[10px] text-slate-400 font-mono">
+                                                {{ englishTargetWord.length }} Huruf • Clue: <span class="text-indigo-300 font-bold uppercase">{{ englishTargetWord[0] }}...</span>
+                                            </span>
                                         </div>
 
-                                        <!-- Petunjuk Interaksi saat belum ada feedback -->
-                                        <div v-if="feedbackState === null" class="mt-2 text-[10px] sm:text-xs text-slate-400 flex items-center gap-1.5">
-                                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
-                                            <span>Ketik langsung huruf kata di atas</span>
-                                            <span class="hidden sm:inline text-slate-500">• [Enter] untuk cek</span>
+                                        <div class="relative w-full py-1 flex flex-col items-center select-none cursor-pointer">
+                                            <input
+                                                ref="englishInputRef"
+                                                v-model="typedEnglish"
+                                                type="text"
+                                                autocapitalize="off"
+                                                autocorrect="off"
+                                                spellcheck="false"
+                                                autocomplete="off"
+                                                :disabled="isChecking || feedbackState !== null"
+                                                :maxlength="englishTargetWord.length"
+                                                class="absolute inset-0 w-full h-full opacity-0 z-20 cursor-pointer"
+                                                @keydown.enter.prevent="indonesianInputRefs[0]?.focus() || checkAnswer()"
+                                                @input="onEnglishInput"
+                                                @focus="activeField = 'english'"
+                                            />
+
+                                            <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 max-w-full z-10 pointer-events-none">
+                                                <template v-for="slot in englishSlots" :key="slot.id">
+                                                    <div
+                                                        v-if="slot.isSeparator"
+                                                        class="flex items-center justify-center px-0.5 text-slate-500 font-black text-xs sm:text-sm"
+                                                    >
+                                                        <span>{{ slot.char === ' ' ? ' ' : '-' }}</span>
+                                                    </div>
+                                                    <div
+                                                        v-else
+                                                        :class="[
+                                                            getSlotSizeClass(englishTargetWord),
+                                                            'flex items-center justify-center font-mono font-black border transition-all duration-150 relative',
+                                                            inputFeedbackState['english'] === 'correct'
+                                                                ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.35)] scale-105'
+                                                                : inputFeedbackState['english'] === 'wrong'
+                                                                ? 'bg-rose-500/25 border-rose-500 text-rose-300 animate-shake shadow-[0_0_12px_rgba(244,63,94,0.35)]'
+                                                                : slot.isFilled
+                                                                ? 'bg-indigo-950/70 border-indigo-400 text-white shadow-md ring-1 ring-indigo-500/30'
+                                                                : (slot.isCurrent && activeField === 'english')
+                                                                ? 'bg-slate-900 border-indigo-400 text-indigo-200 ring-2 ring-indigo-400/50 scale-105 shadow-md'
+                                                                : slot.isClue
+                                                                ? 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300 ring-1 ring-indigo-500/20'
+                                                                : 'bg-slate-950/80 border-slate-700/80 text-slate-500'
+                                                        ]"
+                                                    >
+                                                        <span v-if="slot.isFilled" class="uppercase">{{ slot.typedChar }}</span>
+                                                        <span v-else-if="slot.isClue" class="uppercase text-indigo-400/70 font-extrabold">{{ slot.char }}</span>
+                                                        <span v-else-if="slot.isCurrent && activeField === 'english'" class="w-1.5 sm:w-2 h-0.5 bg-indigo-400 animate-pulse rounded-full"></span>
+                                                        <span v-else class="text-slate-600 font-normal">_</span>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2+. Baris Kotak Arti Bahasa Indonesia (Dinamis per arti) -->
+                                    <div
+                                        v-for="(targetMeaning, idx) in indonesianMeanings"
+                                        :key="`indo-${idx}`"
+                                        class="space-y-1 w-full"
+                                        @click.stop="indonesianInputRefs[idx]?.focus()"
+                                    >
+                                        <div class="flex items-center justify-between text-[11px]">
+                                            <span class="font-bold text-emerald-400 flex items-center gap-1">
+                                                <span>🇮🇩</span>
+                                                <span>Arti {{ indonesianMeanings.length > 1 ? (idx + 1) : 'Indonesia' }}</span>
+                                            </span>
+                                            <span class="text-[10px] text-slate-400 font-mono">
+                                                {{ targetMeaning.length }} Huruf • Clue: <span class="text-emerald-300 font-bold uppercase">{{ targetMeaning[0] }}...</span>
+                                            </span>
+                                        </div>
+
+                                        <div class="relative w-full py-1 flex flex-col items-center select-none cursor-pointer">
+                                            <input
+                                                :ref="el => setIndoInputRef(el, idx)"
+                                                v-model="typedIndoMeanings[idx]"
+                                                type="text"
+                                                autocapitalize="off"
+                                                autocorrect="off"
+                                                spellcheck="false"
+                                                autocomplete="off"
+                                                :disabled="isChecking || feedbackState !== null"
+                                                :maxlength="targetMeaning.length"
+                                                class="absolute inset-0 w-full h-full opacity-0 z-20 cursor-pointer"
+                                                @keydown.enter.prevent="focusNextIndoOrCheck(idx)"
+                                                @input="onIndoInput(idx)"
+                                                @focus="activeField = `indo_${idx}`"
+                                            />
+
+                                            <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 max-w-full z-10 pointer-events-none">
+                                                <template v-for="slot in getIndoSlots(targetMeaning, idx)" :key="slot.id">
+                                                    <div
+                                                        v-if="slot.isSeparator"
+                                                        class="flex items-center justify-center px-0.5 text-slate-500 font-black text-xs sm:text-sm"
+                                                    >
+                                                        <span>{{ slot.char === ' ' ? ' ' : '-' }}</span>
+                                                    </div>
+                                                    <div
+                                                        v-else
+                                                        :class="[
+                                                            getSlotSizeClass(targetMeaning),
+                                                            'flex items-center justify-center font-mono font-black border transition-all duration-150 relative',
+                                                            inputFeedbackState[`indo_${idx}`] === 'correct'
+                                                                ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.35)] scale-105'
+                                                                : inputFeedbackState[`indo_${idx}`] === 'wrong'
+                                                                ? 'bg-rose-500/25 border-rose-500 text-rose-300 animate-shake shadow-[0_0_12px_rgba(244,63,94,0.35)]'
+                                                                : slot.isFilled
+                                                                ? 'bg-emerald-950/70 border-emerald-400 text-white shadow-md ring-1 ring-emerald-500/30'
+                                                                : (slot.isCurrent && activeField === `indo_${idx}`)
+                                                                ? 'bg-slate-900 border-emerald-400 text-emerald-200 ring-2 ring-emerald-400/50 scale-105 shadow-md'
+                                                                : slot.isClue
+                                                                ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300 ring-1 ring-emerald-500/20'
+                                                                : 'bg-slate-950/80 border-slate-700/80 text-slate-500'
+                                                        ]"
+                                                    >
+                                                        <span v-if="slot.isFilled" class="uppercase">{{ slot.typedChar }}</span>
+                                                        <span v-else-if="slot.isClue" class="uppercase text-emerald-400/70 font-extrabold">{{ slot.char }}</span>
+                                                        <span v-else-if="slot.isCurrent && activeField === `indo_${idx}`" class="w-1.5 sm:w-2 h-0.5 bg-emerald-400 animate-pulse rounded-full"></span>
+                                                        <span v-else class="text-slate-600 font-normal">_</span>
+                                                    </div>
+                                                </template>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -886,10 +1006,16 @@ onUnmounted(() => {
                                     <div v-if="feedbackState === 'correct'" class="text-center text-xs font-bold text-emerald-400 animate-fade-in py-0.5">
                                         🎉 Benar sekali! Membuka kalimat contoh...
                                     </div>
-                                    <div v-else-if="feedbackState === 'wrong'" class="text-center text-xs font-bold text-rose-400 animate-fade-in space-y-0.5 py-0.5">
-                                        <div>Belum tepat! Kata yang benar adalah:</div>
-                                        <div class="text-sm font-black text-white font-mono uppercase tracking-wider text-emerald-400">
-                                            {{ currentCard.headword }}
+                                    <div v-else-if="feedbackState === 'wrong'" class="text-center text-xs font-bold text-rose-400 animate-fade-in space-y-1 py-1">
+                                        <div>Belum tepat! Jawaban yang benar adalah:</div>
+                                        <div class="flex items-center justify-center gap-1.5 flex-wrap text-xs font-black font-mono">
+                                            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-indigo-300 border border-indigo-500/30 uppercase">
+                                                {{ currentCard.headword }}
+                                            </span>
+                                            <span class="text-slate-500">=</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-emerald-300 border border-emerald-500/30 uppercase">
+                                                {{ currentCard.meaning_id }}
+                                            </span>
                                         </div>
                                         <div class="text-[10px] text-slate-400 font-normal">
                                             (Akan diselipkan kembali ke antrean akhir sesi)
