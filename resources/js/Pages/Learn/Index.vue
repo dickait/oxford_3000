@@ -278,6 +278,12 @@ const toggleFlip = () => {
     }
 };
 
+// Helper format pengucapan audio kartu depan (misal: "few, adjective")
+const getFrontSpeechText = (card) => {
+    if (!card) return '';
+    return card.pos ? `${card.headword}, ${card.pos}` : card.headword;
+};
+
 // Selesaikan kartu saat ini dan lanjutkan ke kartu berikutnya
 const advanceToNextCard = () => {
     const card = queue.value.shift();
@@ -292,7 +298,7 @@ const advanceToNextCard = () => {
     } else if (autoPlayAudio.value && queue.value[0]) {
         setTimeout(() => {
             if (queue.value[0]) {
-                playSpeech(queue.value[0].headword);
+                playSpeech(getFrontSpeechText(queue.value[0]));
             }
         }, 250);
     }
@@ -360,7 +366,7 @@ const checkAnswer = () => {
             if (autoPlayAudio.value && queue.value[0]) {
                 setTimeout(() => {
                     if (queue.value[0]) {
-                        playSpeech(queue.value[0].headword);
+                        playSpeech(getFrontSpeechText(queue.value[0]));
                     }
                 }, 250);
             }
@@ -429,7 +435,7 @@ const handleGiveUp = () => {
         if (autoPlayAudio.value && queue.value[0]) {
             setTimeout(() => {
                 if (queue.value[0]) {
-                    playSpeech(queue.value[0].headword);
+                    playSpeech(getFrontSpeechText(queue.value[0]));
                 }
             }, 250);
         }
@@ -484,7 +490,7 @@ const handleKeydown = (e) => {
 onMounted(() => {
     window.addEventListener('keydown', handleKeydown);
     if (autoPlayAudio.value && currentCard.value) {
-        playSpeech(currentCard.value.headword);
+        playSpeech(getFrontSpeechText(currentCard.value));
     }
 });
 
@@ -571,10 +577,13 @@ onUnmounted(() => {
                                 </span>
                             </div>
 
-                            <!-- Center: Headword & Badges CEFR/PoS Tepat di Bawahnya -->
+                            <!-- Center: Headword & Part of Speech (Misal: few - adjective) -->
                             <div class="text-center space-y-3.5 my-auto">
-                                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
-                                    {{ currentCard.headword }}
+                                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1">
+                                    <span>{{ currentCard.headword }}</span>
+                                    <span v-if="currentCard.pos" class="text-lg sm:text-2xl font-bold text-indigo-300/90 lowercase tracking-normal">
+                                        - {{ currentCard.pos }}
+                                    </span>
                                 </h2>
 
                                 <!-- Badges CEFR, PoS, dan Audio Tepat di Bawah Kata -->
@@ -592,9 +601,9 @@ onUnmounted(() => {
                                     </span>
                                     <div @click.stop class="inline-flex">
                                         <AudioButton
-                                            :word="currentCard.headword"
+                                            :word="getFrontSpeechText(currentCard)"
                                             size="md"
-                                            title="Dengarkan pelafalan kata"
+                                            title="Dengarkan pelafalan kata dan jenis kata"
                                         />
                                     </div>
                                 </div>
