@@ -1,8 +1,9 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
 import Modal from '@/Components/Modal.vue';
+import PokedexSkeleton from '@/Components/PokedexSkeleton.vue';
 import { Head, router } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -23,6 +24,7 @@ const props = defineProps({
 const search = ref(props.filters.search || '');
 const selectedCefr = ref(props.filters.cefr || null);
 const selectedStatus = ref(props.filters.status || null);
+const isLoading = ref(false);
 
 // Modal state
 const isModalOpen = ref(false);
@@ -38,8 +40,9 @@ const closeModal = () => {
     activeWord.value = null;
 };
 
-// Filter actions
+// Filter actions with Partial Reload & Instant Loading state
 const applyFilters = () => {
+    isLoading.value = true;
     router.get(
         route('pokedex'),
         {
@@ -51,8 +54,24 @@ const applyFilters = () => {
             preserveState: true,
             preserveScroll: true,
             replace: true,
+            only: ['words', 'filters'],
+            onStart: () => { isLoading.value = true; },
+            onFinish: () => { isLoading.value = false; },
         }
     );
+};
+
+// Pagination helper with loading state
+const goToPage = (url) => {
+    if (!url) return;
+    isLoading.value = true;
+    router.visit(url, {
+        preserveScroll: true,
+        preserveState: true,
+        only: ['words', 'filters'],
+        onStart: () => { isLoading.value = true; },
+        onFinish: () => { isLoading.value = false; },
+    });
 };
 
 let searchTimeout = null;
@@ -60,7 +79,7 @@ watch(search, () => {
     clearTimeout(searchTimeout);
     searchTimeout = setTimeout(() => {
         applyFilters();
-    }, 400);
+    }, 350);
 });
 
 const filterByCefr = (level) => {
@@ -72,6 +91,24 @@ const filterByStatus = (status) => {
     selectedStatus.value = selectedStatus.value === status ? null : status;
     applyFilters();
 };
+
+// Listen to Inertia visit events for instant responsiveness
+let removeStartListener;
+let removeFinishListener;
+
+onMounted(() => {
+    removeStartListener = router.on('start', () => {
+        isLoading.value = true;
+    });
+    removeFinishListener = router.on('finish', () => {
+        isLoading.value = false;
+    });
+});
+
+onUnmounted(() => {
+    if (removeStartListener) removeStartListener();
+    if (removeFinishListener) removeFinishListener();
+});
 
 const getCefrBadgeClass = (level) => {
     switch (level) {
@@ -160,12 +197,13 @@ const getStatusBadge = (word) => {
                     <button
                         @click="filterByCefr(null)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-semibold shrink-0 whitespace-nowrap transition-all',
+                            'px-3 py-1 rounded-full text-xs font-semibold shrink-0 whitespace-nowrap transition-all flex items-center',
                             selectedCefr === null
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                                 : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
                         ]"
                     >
+                        <span v-if="selectedCefr === null && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
                         Semua Level
                     </button>
                     <button
@@ -173,12 +211,13 @@ const getStatusBadge = (word) => {
                         :key="level"
                         @click="filterByCefr(level)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-bold shrink-0 whitespace-nowrap transition-all border',
+                            'px-3 py-1 rounded-full text-xs font-bold shrink-0 whitespace-nowrap transition-all border flex items-center',
                             selectedCefr === level
                                 ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/30'
                                 : [getCefrBadgeClass(level), 'hover:opacity-80']
                         ]"
                     >
+                        <span v-if="selectedCefr === level && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
                         {{ level }}
                     </button>
                 </div>
@@ -189,12 +228,13 @@ const getStatusBadge = (word) => {
                     <button
                         @click="filterByStatus(null)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all',
+                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all flex items-center',
                             selectedStatus === null
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                                 : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
                         ]"
                     >
+                        <span v-if="selectedStatus === null && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
                         Semua
                     </button>
                     <button
@@ -206,12 +246,13 @@ const getStatusBadge = (word) => {
                         :key="st.key"
                         @click="filterByStatus(st.key)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all',
+                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all flex items-center',
                             selectedStatus === st.key
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                                 : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
                         ]"
                     >
+                        <span v-if="selectedStatus === st.key && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
                         {{ st.label }}
                     </button>
 
@@ -226,82 +267,98 @@ const getStatusBadge = (word) => {
                 </div>
             </div>
 
-            <!-- 3. Word Cards Grid -->
-            <div v-if="words.data && words.data.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+            <!-- 3. Word Cards Grid or Loading Skeleton Component -->
+            <transition name="fade" mode="out-in">
+                <!-- Loading Skeleton Section -->
+                <div v-if="isLoading" key="loading">
+                    <PokedexSkeleton :count="12" />
+                </div>
+
+                <!-- Word Cards Grid -->
                 <div
-                    v-for="word in words.data"
-                    :key="word.id"
-                    @click="openDetail(word)"
-                    class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 hover:bg-slate-900/90 active:scale-[0.99] transition-all duration-150 cursor-pointer flex flex-col justify-between group shadow-lg shadow-black/20"
+                    v-else-if="words.data && words.data.length > 0"
+                    key="cards"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"
                 >
-                    <div>
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <div class="flex items-center space-x-2">
-                                    <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
-                                        {{ word.clean_word }}
-                                    </h3>
-                                    <AudioButton :word="word.clean_word" size="sm" />
+                    <div
+                        v-for="word in words.data"
+                        :key="word.id"
+                        @click="openDetail(word)"
+                        class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 hover:bg-slate-900/90 active:scale-[0.99] transition-all duration-150 cursor-pointer flex flex-col justify-between group shadow-lg shadow-black/20"
+                    >
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
+                                            {{ word.clean_word }}
+                                        </h3>
+                                        <AudioButton :word="word.clean_word" size="sm" />
+                                    </div>
+                                    <div v-if="word.clarification" class="text-[11px] text-slate-500 italic">
+                                        ({{ word.clarification }})
+                                    </div>
                                 </div>
-                                <div v-if="word.clarification" class="text-[11px] text-slate-500 italic">
-                                    ({{ word.clarification }})
+                                <span :class="['px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0', getStatusBadge(word).class]">
+                                    {{ getStatusBadge(word).text }}
+                                </span>
+                            </div>
+
+                            <!-- Senses Preview -->
+                            <div class="mt-3 space-y-1.5">
+                                <div
+                                    v-for="sense in word.senses"
+                                    :key="sense.id"
+                                    class="text-xs"
+                                >
+                                    <div class="flex items-center space-x-1.5">
+                                        <span :class="['px-1.5 py-0.2 rounded text-[9px] sm:text-[10px] font-bold border', getCefrBadgeClass(sense.cefr)]">
+                                            {{ sense.cefr }}
+                                        </span>
+                                        <span class="text-slate-400 italic font-medium text-[11px]">{{ sense.pos }}</span>
+                                    </div>
+                                    <p class="text-slate-200 font-medium mt-0.5 line-clamp-1 text-xs">
+                                        {{ sense.meaning_id }}
+                                    </p>
                                 </div>
                             </div>
-                            <span :class="['px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0', getStatusBadge(word).class]">
-                                {{ getStatusBadge(word).text }}
-                            </span>
                         </div>
 
-                        <!-- Senses Preview -->
-                        <div class="mt-3 space-y-1.5">
-                            <div
-                                v-for="sense in word.senses"
-                                :key="sense.id"
-                                class="text-xs"
-                            >
-                                <div class="flex items-center space-x-1.5">
-                                    <span :class="['px-1.5 py-0.2 rounded text-[9px] sm:text-[10px] font-bold border', getCefrBadgeClass(sense.cefr)]">
-                                        {{ sense.cefr }}
-                                    </span>
-                                    <span class="text-slate-400 italic font-medium text-[11px]">{{ sense.pos }}</span>
-                                </div>
-                                <p class="text-slate-200 font-medium mt-0.5 line-clamp-1 text-xs">
-                                    {{ sense.meaning_id }}
-                                </p>
-                            </div>
+                        <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400 group-hover:text-indigo-400 transition-colors">
+                            <span>Lihat detail & contoh</span>
+                            <span>➔</span>
                         </div>
-                    </div>
-
-                    <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400 group-hover:text-indigo-400 transition-colors">
-                        <span>Lihat detail & contoh</span>
-                        <span>➔</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Empty State -->
-            <div v-else class="p-8 sm:p-12 rounded-2xl bg-slate-900/40 border border-slate-800 text-center space-y-3">
-                <div class="text-4xl">🔍</div>
-                <h3 class="text-base font-bold text-white">Tidak ada kata yang cocok</h3>
-                <p class="text-slate-400 text-xs max-w-sm mx-auto">
-                    Coba ubah kata kunci pencarian atau reset filter level CEFR Anda.
-                </p>
-                <button
-                    @click="search = ''; selectedCefr = null; selectedStatus = null; applyFilters();"
-                    class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-xs hover:bg-indigo-500 transition-colors"
+                <!-- Empty State -->
+                <div
+                    v-else
+                    key="empty"
+                    class="p-8 sm:p-12 rounded-2xl bg-slate-900/40 border border-slate-800 text-center space-y-3"
                 >
-                    Reset Pencarian
-                </button>
-            </div>
+                    <div class="text-4xl">🔍</div>
+                    <h3 class="text-base font-bold text-white">Tidak ada kata yang cocok</h3>
+                    <p class="text-slate-400 text-xs max-w-sm mx-auto">
+                        Coba ubah kata kunci pencarian atau reset filter level CEFR Anda.
+                    </p>
+                    <button
+                        @click="search = ''; selectedCefr = null; selectedStatus = null; applyFilters();"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-xs hover:bg-indigo-500 transition-colors"
+                    >
+                        Reset Pencarian
+                    </button>
+                </div>
+            </transition>
 
             <!-- 4. Pagination Controls (Dual Mode: Mobile Prev/Next & Desktop Numbers) -->
-            <div v-if="words.links && words.links.length > 3" class="pt-4 pb-8 sm:pb-4">
+            <div v-if="!isLoading && words.links && words.links.length > 3" class="pt-4 pb-8 sm:pb-4">
                 <!-- Mobile Pagination: Compact Prev/Next Bar -->
                 <div class="flex sm:hidden items-center justify-between px-1">
                     <button
                         v-if="words.prev_page_url"
-                        @click="router.visit(words.prev_page_url, { preserveScroll: true })"
-                        class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-semibold active:bg-slate-800"
+                        @click="goToPage(words.prev_page_url)"
+                        class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-semibold active:bg-slate-800 transition-colors"
                     >
                         ← Sebelumnya
                     </button>
@@ -315,8 +372,8 @@ const getStatusBadge = (word) => {
 
                     <button
                         v-if="words.next_page_url"
-                        @click="router.visit(words.next_page_url, { preserveScroll: true })"
-                        class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-semibold active:bg-slate-800"
+                        @click="goToPage(words.next_page_url)"
+                        class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-semibold active:bg-slate-800 transition-colors"
                     >
                         Berikutnya →
                     </button>
@@ -330,7 +387,7 @@ const getStatusBadge = (word) => {
                     <template v-for="(link, key) in words.links" :key="key">
                         <button
                             v-if="link.url"
-                            @click="router.visit(link.url, { preserveScroll: true })"
+                            @click="goToPage(link.url)"
                             v-html="link.label"
                             :class="[
                                 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors',
@@ -421,3 +478,14 @@ const getStatusBadge = (word) => {
         </Modal>
     </AuthenticatedLayout>
 </template>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.15s ease-out;
+}
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+</style>

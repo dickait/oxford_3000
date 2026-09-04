@@ -57,16 +57,6 @@ class PokedexController extends Controller
 
         $words = $query->orderBy('id')->paginate(24)->withQueryString();
 
-        // Hitung statistik ringkas untuk header Pokédex
-        $totalWords = Word::count();
-        $totalMastered = Word::whereHas('senses.progress', function ($q) use ($user) {
-            $q->where('user_id', $user->id)->where('status', 'mastered');
-        })->count();
-
-        $totalLearning = Word::whereHas('senses.progress', function ($q) use ($user) {
-            $q->where('user_id', $user->id)->where('status', 'learning');
-        })->count();
-
         return Inertia::render('Pokedex/Index', [
             'words' => $words,
             'filters' => [
@@ -74,12 +64,22 @@ class PokedexController extends Controller
                 'cefr' => $cefr,
                 'status' => $status,
             ],
-            'summary' => [
-                'totalWords' => $totalWords,
-                'masteredWords' => $totalMastered,
-                'learningWords' => $totalLearning,
-                'unseenWords' => max(0, $totalWords - $totalMastered - $totalLearning),
-            ],
+            'summary' => fn () => (function () use ($user) {
+                $totalWords = Word::count();
+                $totalMastered = Word::whereHas('senses.progress', function ($q) use ($user) {
+                    $q->where('user_id', $user->id)->where('status', 'mastered');
+                })->count();
+                $totalLearning = Word::whereHas('senses.progress', function ($q) use ($user) {
+                    $q->where('user_id', $user->id)->where('status', 'learning');
+                })->count();
+
+                return [
+                    'totalWords' => $totalWords,
+                    'masteredWords' => $totalMastered,
+                    'learningWords' => $totalLearning,
+                    'unseenWords' => max(0, $totalWords - $totalMastered - $totalLearning),
+                ];
+            })(),
         ]);
     }
 }
