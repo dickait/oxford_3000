@@ -65,31 +65,44 @@ class ImportVocabularyCommand extends Command
 
         try {
             foreach ($entries as $entry) {
+                $headword = $entry['headword'] ?? $entry['clean_word'] ?? null;
+                if (! $headword) {
+                    continue;
+                }
+                $cleanWord = $entry['clean_word'] ?? $headword;
+
                 // Update atau buat Word
                 $word = Word::updateOrCreate(
                     [
-                        'headword' => $entry['headword'],
+                        'headword' => $headword,
                         'clarification' => $entry['clarification'] ?? null,
                     ],
                     [
-                        'clean_word' => $entry['clean_word'],
+                        'clean_word' => $cleanWord,
                         'raw_text' => $entry['raw_text'] ?? null,
                     ]
                 );
 
                 if (! empty($entry['senses']) && is_array($entry['senses'])) {
                     foreach ($entry['senses'] as $senseData) {
+                        $pos = $senseData['pos'] ?? 'unknown';
+                        $cefr = $senseData['cefr'] ?? 'B1';
+                        $exampleId = $senseData['example_id'] ?? '';
+                        if ($exampleId && str_contains(strtolower($exampleId), 'contoh kalimat untuk')) {
+                            $exampleId = '';
+                        }
+
                         WordSense::updateOrCreate(
                             [
                                 'word_id' => $word->id,
-                                'pos' => $senseData['pos'],
-                                'cefr' => $senseData['cefr'],
+                                'pos' => $pos,
+                                'cefr' => $cefr,
                             ],
                             [
                                 'meaning_id' => $senseData['meaning_id'] ?? "arti {$word->clean_word}",
                                 'definition_id' => $senseData['definition_id'] ?? null,
                                 'example_en' => $senseData['example_en'] ?? "Example sentence for {$word->clean_word}.",
-                                'example_id' => $senseData['example_id'] ?? '',
+                                'example_id' => $exampleId,
                             ]
                         );
                         $totalSenses++;
