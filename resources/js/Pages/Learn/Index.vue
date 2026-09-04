@@ -61,10 +61,12 @@ const progressPercent = computed(() => {
     return Math.round((completedWords.value.length / totalWords.value) * 100);
 });
 
-// Padanan arti bahasa Indonesia dipisahkan menjadi array bersih
+// Padanan arti bahasa Indonesia dipisahkan menjadi array bersih (menghilangkan keterangan konteks kurung misal "(posisi)")
 const indonesianMeanings = computed(() => {
     if (!currentCard.value || !currentCard.value.meaning_id) return [];
-    return currentCard.value.meaning_id
+    const raw = String(currentCard.value.meaning_id);
+    const withoutParens = raw.replace(/\([^)]*\)/g, '');
+    return withoutParens
         .split(/[,;/]/)
         .map(s => s.trim())
         .filter(Boolean);
@@ -99,7 +101,7 @@ const generateSlotsForWord = (targetWord, typedValue) => {
     let letterIdx = 0;
 
     return word.split('').map((char, index) => {
-        const isSeparator = char === ' ' || char === '-';
+        const isSeparator = char === ' ' || char === '-' || char === '\'' || char === '.' || char === '/';
         if (isSeparator) {
             return {
                 id: `sep-${index}`,
@@ -733,6 +735,7 @@ onUnmounted(() => {
                                 getCefrTheme(currentCard.cefr).glow,
                                 getCefrTheme(currentCard.cefr).border
                             ]"
+                            @click="handleCardClick"
                         >
                             <!-- Top Header: Brand Tag -->
                             <div class="flex items-center justify-between">
@@ -1165,10 +1168,10 @@ onUnmounted(() => {
                         <button
                             type="button"
                             @click="checkAnswer"
-                            :disabled="isChecking || !typedAnswer.trim()"
+                            :disabled="isChecking || !isFormComplete"
                             class="col-span-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/40 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/30 transition-all disabled:opacity-40 active:scale-[0.99] flex items-center justify-center space-x-2 cursor-pointer"
                         >
-                            <span>Periksa Ejaan</span>
+                            <span>Periksa Jawaban</span>
                             <span>➔</span>
                             <span class="hidden sm:inline text-[10px] text-emerald-200 font-mono">[Enter]</span>
                         </button>
