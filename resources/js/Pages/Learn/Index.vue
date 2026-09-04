@@ -38,6 +38,8 @@ const autoPlayAudio = ref(true);
 const cardStep = ref('word'); // 'word' (Kuis Multi Kotak Ejaan) | 'sentence' (Praktik Kalimat)
 const typedEnglish = ref('');
 const typedIndoMeanings = ref([]);
+const englishClueIndex = ref(0);
+const indoClueIndices = ref([]);
 const englishInputRef = ref(null);
 const indonesianInputRefs = ref([]);
 const activeField = ref('english'); // 'english' | 'indo_0' | 'indo_1' ...
@@ -93,8 +95,21 @@ const getSlotSizeClass = (targetWord) => {
     }
 };
 
-// Generator barisan slot huruf interaktif
-const generateSlotsForWord = (targetWord, typedValue) => {
+// Pilih posisi index huruf acak (random) sebagai clue untuk memperkuat daya ingat
+const getRandomClueIndex = (word) => {
+    if (!word) return 0;
+    const clean = word.replace(/[^a-zA-Z0-9]/g, '');
+    if (clean.length <= 1) return 0;
+    return Math.floor(Math.random() * clean.length);
+};
+
+const initClueIndices = () => {
+    englishClueIndex.value = getRandomClueIndex(englishTargetWord.value);
+    indoClueIndices.value = indonesianMeanings.value.map(m => getRandomClueIndex(m));
+};
+
+// Generator barisan slot huruf interaktif dengan posisi clue acak
+const generateSlotsForWord = (targetWord, typedValue, clueIndex = 0) => {
     if (!targetWord) return [];
     const word = targetWord.trim();
     const typedClean = (typedValue || '').replace(/[\s-]/g, '');
@@ -116,8 +131,8 @@ const generateSlotsForWord = (targetWord, typedValue) => {
         const typedChar = typedClean[currentLetterIdx] || '';
         const isFilled = Boolean(typedChar);
         const isCurrent = currentLetterIdx === typedClean.length;
-        // Huruf petunjuk (clue): huruf pertama (index 0) jika belum diketik
-        const isClue = currentLetterIdx === 0 && !typedChar;
+        // Huruf petunjuk (clue): huruf di posisi clueIndex acak jika belum diketik
+        const isClue = currentLetterIdx === clueIndex && !typedChar;
 
         return {
             id: `slot-${index}`,
@@ -133,12 +148,13 @@ const generateSlotsForWord = (targetWord, typedValue) => {
 };
 
 const englishSlots = computed(() => {
-    return generateSlotsForWord(englishTargetWord.value, typedEnglish.value);
+    return generateSlotsForWord(englishTargetWord.value, typedEnglish.value, englishClueIndex.value);
 });
 
 const getIndoSlots = (targetMeaning, idx) => {
     const typed = typedIndoMeanings.value[idx] || '';
-    return generateSlotsForWord(targetMeaning, typed);
+    const clueIdx = indoClueIndices.value[idx] ?? 0;
+    return generateSlotsForWord(targetMeaning, typed, clueIdx);
 };
 
 const setIndoInputRef = (el, idx) => {
@@ -160,20 +176,39 @@ const focusInitialInput = () => {
     });
 };
 
+// Penanganan pengetikan cerdas jika pengguna melompati huruf clue yang sudah ditampilkan
+const handleSmartClueInput = (val, targetWord, clueIndex) => {
+    if (!targetWord || !val || clueIndex === null || clueIndex === undefined) return val;
+    const cleanWord = targetWord.replace(/[\s-]/g, '');
+    const cleanVal = val.replace(/[\s-]/g, '');
+
+    // Jika clue di index 0 dan pengguna langsung mengetik huruf index 1
+    if (clueIndex === 0 && cleanVal.length === 1) {
+        const firstChar = cleanWord[0] || '';
+        const secondChar = cleanWord[1] || '';
+        if (firstChar && secondChar && cleanVal.toLowerCase() === secondChar.toLowerCase()) {
+            return firstChar + val;
+        }
+    }
+
+    // Jika clue di posisi clueIndex > 0 dan pengguna melompati huruf clue dengan mengetik huruf berikutnya
+    if (clueIndex > 0 && cleanVal.length === clueIndex + 1) {
+        const clueChar = cleanWord[clueIndex];
+        const nextChar = cleanWord[clueIndex + 1];
+        const typedAtCluePos = cleanVal[clueIndex];
+        if (nextChar && clueChar && typedAtCluePos.toLowerCase() === nextChar.toLowerCase()) {
+            const prefix = cleanVal.slice(0, clueIndex);
+            return prefix + clueChar + typedAtCluePos;
+        }
+    }
+
+    return val;
+};
+
 const onEnglishInput = () => {
     if (!currentCard.value) return;
     const targetWord = englishTargetWord.value;
-    const firstChar = targetWord[0] || '';
-    let val = typedEnglish.value;
-
-    // Jika clue huruf pertama dan pengguna mengetik mulai dari huruf kedua
-    if (val.length === 1 && firstChar && val.toLowerCase() !== firstChar.toLowerCase()) {
-        const secondChar = targetWord[1] || '';
-        if (secondChar && val.toLowerCase() === secondChar.toLowerCase()) {
-            val = firstChar + val;
-            typedEnglish.value = val;
-        }
-    }
+    typedEnglish.value = handleSmartClueInput(typedEnglish.value, targetWord, englishClueIndex.value);
 
     const cleanWord = targetWord.replace(/[\s-]/g, '');
     const typedClean = typedEnglish.value.trim().replace(/[\s-]/g, '');
@@ -190,20 +225,14 @@ const onEnglishInput = () => {
 const onIndoInput = (idx) => {
     if (!indonesianMeanings.value[idx]) return;
     const targetWord = indonesianMeanings.value[idx];
-    const firstChar = targetWord[0] || '';
-    let val = typedIndoMeanings.value[idx] || '';
-
-    // Jika clue huruf pertama dan pengguna mengetik mulai dari huruf kedua
-    if (val.length === 1 && firstChar && val.toLowerCase() !== firstChar.toLowerCase()) {
-        const secondChar = targetWord[1] || '';
-        if (secondChar && val.toLowerCase() === secondChar.toLowerCase()) {
-            val = firstChar + val;
-            typedIndoMeanings.value[idx] = val;
-        }
-    }
+    typedIndoMeanings.value[idx] = handleSmartClueInput(
+        typedIndoMeanings.value[idx] || '',
+        targetWord,
+        indoClueIndices.value[idx] ?? 0
+    );
 
     const cleanWord = targetWord.replace(/[\s-]/g, '');
-    const typedClean = val.trim().replace(/[\s-]/g, '');
+    const typedClean = (typedIndoMeanings.value[idx] || '').trim().replace(/[\s-]/g, '');
 
     // Auto-advance ke input arti berikutnya atau submit jika baris terakhir
     if (typedClean.length >= cleanWord.length) {
@@ -239,6 +268,7 @@ const isFormComplete = computed(() => {
 });
 
 watch(currentCard, () => {
+    initClueIndices();
     typedEnglish.value = '';
     typedIndoMeanings.value = indonesianMeanings.value.map(() => '');
     inputFeedbackState.value = {};
@@ -330,6 +360,7 @@ const getCefrTheme = (cefr) => {
 
 // Reset seluruh state input kartu
 const resetCardState = () => {
+    initClueIndices();
     cardStep.value = 'word';
     typedEnglish.value = '';
     typedIndoMeanings.value = indonesianMeanings.value.map(() => '');
@@ -445,13 +476,16 @@ const normalizeWord = (str) => {
         .trim();
 };
 
-const isWordMatch = (typed, target) => {
+const isWordMatch = (typed, target, clueIndex = null) => {
     const t = normalizeWord(typed);
     const exp = normalizeWord(target);
     if (!t || !exp) return false;
     if (t === exp) return true;
-    // Toleransi jika pengguna hanya mengetik setelah clue 1 huruf pertama
-    if (exp.length > 1 && t === exp.substring(1)) return true;
+    // Toleransi jika pengguna melompati huruf clue di posisi clueIndex
+    if (clueIndex !== null && clueIndex >= 0 && clueIndex < exp.length) {
+        const withClue = t.slice(0, clueIndex) + exp[clueIndex] + t.slice(clueIndex);
+        if (withClue === exp) return true;
+    }
     return false;
 };
 
@@ -461,11 +495,11 @@ const checkAnswer = () => {
 
     isChecking.value = true;
     const targetEnglish = englishTargetWord.value;
-    const isEnglishCorrect = isWordMatch(typedEnglish.value, targetEnglish);
+    const isEnglishCorrect = isWordMatch(typedEnglish.value, targetEnglish, englishClueIndex.value);
 
     const indoResults = indonesianMeanings.value.map((targetIndo, idx) => {
         const typed = typedIndoMeanings.value[idx] || '';
-        return isWordMatch(typed, targetIndo);
+        return isWordMatch(typed, targetIndo, indoClueIndices.value[idx] ?? 0);
     });
 
     const isAllIndoCorrect = indoResults.every(Boolean);
