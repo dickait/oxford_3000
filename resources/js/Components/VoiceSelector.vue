@@ -29,9 +29,9 @@ const onChangeVoice = (e) => {
 </script>
 
 <template>
-    <div class="flex items-center space-x-1.5 w-full sm:w-auto">
+    <div class="flex items-center space-x-1.5 sm:space-x-2 w-full sm:w-auto shrink-0">
         <!-- Dropdown Container -->
-        <div class="relative flex-1 sm:flex-initial flex items-center bg-slate-950/90 border border-slate-700/60 hover:border-slate-600 rounded-xl px-2.5 py-1.5 transition-colors focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500">
+        <div class="relative flex-1 sm:flex-initial flex items-center h-10 sm:h-11 bg-slate-950/90 border border-slate-700/60 hover:border-slate-600 rounded-xl px-2.5 sm:px-3 transition-colors focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500">
             <span class="text-xs text-indigo-400 mr-1.5 shrink-0 select-none">🔊</span>
             <span class="text-[11px] font-semibold text-slate-400 mr-1.5 shrink-0 hidden md:inline select-none">
                 Suara:
@@ -40,7 +40,7 @@ const onChangeVoice = (e) => {
             <select
                 :value="selectedVoiceURI"
                 @change="onChangeVoice"
-                class="bg-transparent text-white text-xs font-medium border-0 p-0 pr-6 focus:ring-0 cursor-pointer w-full sm:w-48 md:w-56 truncate"
+                class="bg-transparent text-white text-xs font-medium border-0 p-0 pr-6 focus:ring-0 cursor-pointer w-full sm:w-44 md:w-56 truncate"
             >
                 <option v-if="!isLoaded || englishVoices.length === 0" value="" disabled class="bg-slate-900 text-slate-400">
                     Memuat daftar suara...
@@ -63,7 +63,7 @@ const onChangeVoice = (e) => {
             title="Dengarkan sampel suara yang dipilih"
             :disabled="isTesting"
             :class="[
-                'px-2.5 py-1.5 rounded-xl border text-xs font-semibold shrink-0 transition-all flex items-center space-x-1 active:scale-95 touch-manipulation',
+                'h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl border text-xs font-semibold shrink-0 transition-all flex items-center justify-center space-x-1.5 active:scale-95 touch-manipulation cursor-pointer',
                 isTesting
                     ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/30'
                     : 'bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-700/60'
@@ -83,10 +83,10 @@ const onChangeVoice = (e) => {
             type="button"
             @click="isSettingsOpen = true"
             title="Buka pengaturan audio & pelafalan lanjutan"
-            class="px-2.5 py-1.5 rounded-xl border border-slate-700/60 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold shrink-0 transition-all flex items-center space-x-1 active:scale-95 touch-manipulation"
+            class="h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl border border-slate-700/60 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold shrink-0 transition-all flex items-center justify-center space-x-1 active:scale-95 touch-manipulation cursor-pointer"
         >
             <span class="text-xs">⚙️</span>
-            <span class="text-[10px] text-indigo-400 font-bold hidden sm:inline">{{ speechRate }}x</span>
+            <span class="text-[10px] sm:text-xs text-indigo-400 font-bold hidden sm:inline">{{ speechRate }}x</span>
         </button>
 
         <!-- Modal Pengaturan Audio Lanjutan -->

@@ -173,22 +173,22 @@ const getStatusBadge = (word) => {
             <!-- 2. Search Bar, Voice Selector & Horizontal Filter Controls -->
             <div class="p-3.5 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
                 <!-- Search Input & Voice Selector Row -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
                     <!-- Search Input -->
                     <div class="relative flex-1">
                         <input
                             v-model="search"
                             type="text"
                             placeholder="Cari kata Inggris atau arti Indonesia..."
-                            class="w-full pl-9 sm:pl-10 pr-9 py-2 sm:py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/60 text-white placeholder-slate-500 text-xs sm:text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+                            class="w-full h-10 sm:h-11 pl-9 sm:pl-10 pr-9 rounded-xl bg-slate-950/90 border border-slate-700/60 text-white placeholder-slate-500 text-xs sm:text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                         />
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 absolute left-3 top-2.5 sm:top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                         <button
                             v-if="search"
                             @click="search = ''"
-                            class="absolute right-3 top-2 sm:top-2.5 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800 cursor-pointer"
                         >
                             ✕
                         </button>
