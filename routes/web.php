@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AudioProxyController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LearnController;
 use App\Http\Controllers\PokedexController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
@@ -21,6 +22,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/pokedex', [PokedexController::class, 'index'])->name('pokedex');
     Route::get('/audio/pronounce', [AudioProxyController::class, 'pronounce'])->name('audio.pronounce');
+
+    Route::get('/learn', [LearnController::class, 'index'])->name('learn.index');
+    Route::post('/learn/complete', [LearnController::class, 'complete'])->name('learn.complete');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\GameSession;
+use App\Models\UserWordProgress;
+use App\Models\WordSense;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class LearnController extends Controller
+{
+    /**
+     * Tampilkan halaman Flashcard Harian (Pelajari 5 Kata Baru).
+     */
+    public function index(Request $request): Response
+    {
+        $user = $request->user();
+
+        // Ambil 5 kata yang belum pernah dipelajari pengguna (prioritas A1 -> B2)
+        $wordsQuery = WordSense::with('word')
+            ->whereDoesntHave('progress', function ($q) use ($user) {
+                $q->where('user_id', $user->id);
+            })
+            ->orderByRaw("CASE cefr WHEN 'A1' THEN 1 WHEN 'A2' THEN 2 WHEN 'B1' THEN 3 WHEN 'B2' THEN 4 ELSE 5 END")
+            ->orderBy('id')
+            ->take(5);
+
+        $words = $wordsQuery->get();
+
+        // Fallback jika semua kata di database sudah dipelajari: ambil kata di Box 1
+        if ($words->isEmpty()) {
+            $words = WordSense::with('word')
+                ->whereHas('progress', function ($q) use ($user) {
+                    $q->where('user_id', $user->id)->where('box_level', 1);
+                })
+                ->orderBy('id')
+                ->take(5)
+                ->get();
+        }
+
+        // Jika masih kosong (misal baru seeding minimal): ambil kata apapun yang ada
+        if ($words->isEmpty()) {
+            $words = WordSense::with('word')
+                ->orderBy('id')
+                ->take(5)
+                ->get();
+        }
+
+        $formattedWords = $words->map(function ($sense) {
+            return [
+                'id' => $sense->id,
+                'word_id' => $sense->word_id,
+                'headword' => $sense->word->headword ?? '',
+                'clean_word' => $sense->word->clean_word ?? '',
+                'clarification' => $sense->word->clarification ?? null,
+                'pos' => $sense->pos,
+                'cefr' => $sense->cefr,
+                'meaning_id' => $sense->meaning_id,
+                'definition_id' => $sense->definition_id,
+                'example_en' => $sense->example_en,
+                'example_id' => $sense->example_id,
+            ];
+        });
+
+        return Inertia::render('Learn/Index', [
+            'words' => $formattedWords,
+            'dailyGoal' => 5,
+            'streakCount' => $user->streak_count ?? 0,
+            'hasStudiedToday' => $user->hasStudiedToday(),
+        ]);
+    }
+
+    /**
+     * Simpan hasil penyelesaian sesi belajar 5 kata ke database (Box 1 + XP + Streak).
+     */
+    public function complete(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'sense_ids' => ['required', 'array', 'min:1'],
+            'sense_ids.*' => ['integer', 'exists:word_senses,id'],
+            'duration_seconds' => ['nullable', 'integer', 'min:1'],
+        ]);
+
+        $user = $request->user();
+        $senseIds = $validated['sense_ids'];
+        $duration = $validated['duration_seconds'] ?? 60;
+
+        // 1. Masukkan ke tabel user_word_progress (Box 1, interval 1 hari)
+        foreach ($senseIds as $senseId) {
+            $progress = UserWordProgress::firstOrNew([
+                'user_id' => $user->id,
+                'word_sense_id' => $senseId,
+            ]);
+
+            $progress->box_level = 1;
+            $progress->interval_days = 1;
+            $progress->next_review_at = now()->addDay();
+            $progress->last_reviewed_at = now();
+            $progress->status = 'learning';
+            $progress->review_count = ($progress->review_count ?? 0) + 1;
+            $progress->save();
+        }
+
+        // 2. Berikan Reward XP (+50 XP)
+        $xpEarned = 50;
+        $user->addXp($xpEarned);
+
+        // 3. Perbarui Streak Harian
+        $user->recordStudySession();
+
+        // 4. Catat Sesi ke game_sessions
+        GameSession::create([
+            'user_id' => $user->id,
+            'game_type' => 'learn_new',
+            'score' => 100,
+            'correct_count' => count($senseIds),
+            'total_questions' => count($senseIds),
+            'accuracy' => 100.0,
+            'max_combo' => count($senseIds),
+            'duration_seconds' => $duration,
+            'xp_earned' => $xpEarned,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Hebat! 5 kosakata baru berhasil dipelajari dan masuk ke Leitner Box 1.',
+            'xp_earned' => $xpEarned,
+            'new_xp' => $user->xp,
+            'new_level' => $user->level,
+            'streak_count' => $user->streak_count,
+        ]);
+    }
+}

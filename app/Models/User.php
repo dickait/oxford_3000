@@ -61,4 +61,55 @@ class User extends Authenticatable
         return $this->belongsToMany(Achievement::class, 'user_achievements')
             ->withPivot('unlocked_at');
     }
+
+    public function hasStudiedToday(): bool
+    {
+        return $this->last_study_date && $this->last_study_date->isToday();
+    }
+
+    public function addXp(int $amount): int
+    {
+        $this->xp = max(0, ($this->xp ?? 0) + $amount);
+
+        // Recalculate level based on formula 100 * (level ^ 1.5), capped at 50
+        $level = 1;
+        for ($lvl = 50; $lvl >= 1; $lvl--) {
+            $required = (int) (100 * pow($lvl, 1.5));
+            if ($this->xp >= $required) {
+                $level = $lvl;
+                break;
+            }
+        }
+        $this->level = $level;
+        $this->save();
+
+        return $this->xp;
+    }
+
+    public function recordStudySession(): void
+    {
+        $today = now()->startOfDay();
+        $lastStudy = $this->last_study_date ? $this->last_study_date->startOfDay() : null;
+
+        if ($lastStudy && $lastStudy->equalTo($today)) {
+            // Sudah belajar hari ini, streak tetap aktif
+            return;
+        }
+
+        if ($lastStudy && $lastStudy->equalTo($today->copy()->subDay())) {
+            // Belajar berturut-turut dari kemarin
+            $this->streak_count = ($this->streak_count ?? 0) + 1;
+        } elseif ($lastStudy && $lastStudy->diffInDays($today) === 2 && ($this->streak_freeze_count ?? 0) > 0) {
+            // Terlewat 1 hari tapi terselamatkan Streak Freeze
+            $this->streak_freeze_count -= 1;
+            $this->streak_count = ($this->streak_count ?? 0) + 1;
+        } else {
+            // Hari pertama atau streak terputus
+            $this->streak_count = 1;
+        }
+
+        $this->best_streak = max($this->best_streak ?? 0, $this->streak_count);
+        $this->last_study_date = $today;
+        $this->save();
+    }
 }

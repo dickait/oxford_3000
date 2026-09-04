@@ -175,7 +175,10 @@ const getCefrColor = (level) => {
                     </div>
 
                     <!-- Action 2: Learn New Words -->
-                    <div class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900/40 via-slate-900 to-slate-900 border border-emerald-500/30 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-emerald-950/20">
+                    <Link
+                        :href="route('learn.index')"
+                        class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900/40 via-slate-900 to-slate-900 border border-emerald-500/30 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-emerald-950/20"
+                    >
                         <div class="space-y-1.5 sm:space-y-2">
                             <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
                                 📖 Flashcard Harian
@@ -192,7 +195,7 @@ const getCefrColor = (level) => {
                                 <span>➔</span>
                             </span>
                         </div>
-                    </div>
+                    </Link>
 
                     <!-- Action 3: Vocabulary Pokédex -->
                     <Link
