@@ -577,13 +577,10 @@ onUnmounted(() => {
                                 </span>
                             </div>
 
-                            <!-- Center: Headword & Part of Speech (Misal: few - adjective) -->
+                            <!-- Center: Headword (Kata Utama) -->
                             <div class="text-center space-y-3.5 my-auto">
-                                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1">
-                                    <span>{{ currentCard.headword }}</span>
-                                    <span v-if="currentCard.pos" class="text-lg sm:text-2xl font-bold text-indigo-300/90 lowercase tracking-normal">
-                                        - {{ currentCard.pos }}
-                                    </span>
+                                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
+                                    {{ currentCard.headword }}
                                 </h2>
 
                                 <!-- Badges CEFR, PoS, dan Audio Tepat di Bawah Kata -->
