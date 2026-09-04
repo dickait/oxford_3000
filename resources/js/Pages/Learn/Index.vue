@@ -577,7 +577,6 @@ onUnmounted(() => {
                 <!-- 3D Card Scene Container -->
                 <div
                     class="scene w-full min-h-[430px] sm:min-h-[460px] select-none"
-                    @click="!isFlipped ? toggleFlip() : null"
                 >
                     <div
                         :class="[
@@ -589,9 +588,11 @@ onUnmounted(() => {
                         <div
                             :class="[
                                 'card-face card-front absolute inset-0 rounded-3xl p-5 sm:p-7 flex flex-col justify-between border bg-gradient-to-br',
+                                isFlipped ? 'pointer-events-none z-0' : 'pointer-events-auto z-10 cursor-pointer',
                                 getCefrTheme(currentCard.cefr).glow,
                                 getCefrTheme(currentCard.cefr).border
                             ]"
+                            @click="toggleFlip"
                         >
                             <!-- Top Header: Brand Tag -->
                             <div class="flex items-center justify-between">
@@ -690,6 +691,7 @@ onUnmounted(() => {
                         <div
                             :class="[
                                 'card-face card-back absolute inset-0 rounded-3xl p-5 sm:p-7 flex flex-col justify-between border bg-slate-900/95 overflow-hidden',
+                                isFlipped ? 'pointer-events-auto z-10' : 'pointer-events-none z-0',
                                 (feedbackState === 'correct' || sentenceFeedback === 'correct')
                                     ? 'border-emerald-500 ring-2 ring-emerald-500/50'
                                     : (feedbackState === 'wrong' || sentenceFeedback === 'wrong')
@@ -1135,12 +1137,20 @@ onUnmounted(() => {
     -webkit-backface-visibility: hidden;
 }
 
-.card-front {
-    transform: rotateY(0deg);
+.card-face.card-front {
+    transform: rotateY(0deg) translateZ(1px);
 }
 
-.card-back {
-    transform: rotateY(180deg);
+.card-3d.is-flipped .card-face.card-front {
+    transform: rotateY(0deg) translateZ(0px);
+}
+
+.card-face.card-back {
+    transform: rotateY(180deg) translateZ(0px);
+}
+
+.card-3d.is-flipped .card-face.card-back {
+    transform: rotateY(180deg) translateZ(1px);
 }
 
 @keyframes shake {
