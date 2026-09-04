@@ -82,6 +82,18 @@ const getIndoClue = (meaningStr) => {
     return meaningStr.trim().charAt(0).toLowerCase();
 };
 
+const setIndoInputRef = (el, idx) => {
+    if (el) {
+        indonesianInputRefs.value[idx] = el;
+    }
+};
+
+const handleCardClick = () => {
+    if (!isFlipped.value) {
+        toggleFlip();
+    }
+};
+
 const focusInitialInput = () => {
     nextTick(() => {
         englishInputRef.value?.focus();
@@ -506,8 +518,19 @@ const finishSession = async () => {
 const handleKeydown = (e) => {
     if (isCompleted.value) return;
 
+    // Abaikan shortcut jika pengguna sedang aktif mengetik di input / textarea
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
+        return;
+    }
+
     if (!isFlipped.value) {
-        if (e.code === 'Space' || e.code === 'Enter') {
+        if (e.key === ' ' || e.code === 'Space' || e.key === 'Spacebar' || e.key === 'Enter' || e.code === 'Enter') {
+            e.preventDefault();
+            toggleFlip();
+        }
+    } else {
+        if (e.key === 'Escape') {
             e.preventDefault();
             toggleFlip();
         }
@@ -583,6 +606,7 @@ onUnmounted(() => {
                             'card-3d w-full h-full min-h-[430px] sm:min-h-[460px] relative rounded-3xl shadow-2xl transition-transform duration-500',
                             isFlipped ? 'is-flipped' : 'cursor-pointer'
                         ]"
+                        @click="handleCardClick"
                     >
                         <!-- ================= SISI DEPAN (FRONT CARD) ================= -->
                         <div
@@ -592,7 +616,6 @@ onUnmounted(() => {
                                 getCefrTheme(currentCard.cefr).glow,
                                 getCefrTheme(currentCard.cefr).border
                             ]"
-                            @click="toggleFlip"
                         >
                             <!-- Top Header: Brand Tag -->
                             <div class="flex items-center justify-between">
@@ -690,7 +713,7 @@ onUnmounted(() => {
                         <!-- ================= SISI BELAKANG (BACK CARD: 2-STEP RECALL) ================= -->
                         <div
                             :class="[
-                                'card-face card-back absolute inset-0 rounded-3xl p-5 sm:p-7 flex flex-col justify-between border bg-slate-900/95 overflow-hidden',
+                                'card-face card-back absolute inset-0 rounded-3xl p-5 sm:p-7 flex flex-col justify-between border bg-slate-900/95 overflow-y-auto',
                                 isFlipped ? 'pointer-events-auto z-10' : 'pointer-events-none z-0',
                                 (feedbackState === 'correct' || sentenceFeedback === 'correct')
                                     ? 'border-emerald-500 ring-2 ring-emerald-500/50'
@@ -788,7 +811,7 @@ onUnmounted(() => {
 
                                             <div class="relative w-full">
                                                 <input
-                                                    :ref="el => { if (el) indonesianInputRefs[idx] = el }"
+                                                    :ref="el => setIndoInputRef(el, idx)"
                                                     v-model="typedIndoMeanings[idx]"
                                                     type="text"
                                                     autocapitalize="off"
@@ -986,10 +1009,10 @@ onUnmounted(() => {
                         <button
                             type="button"
                             @click="checkAnswer"
-                            :disabled="isChecking || !typedAnswer.trim()"
+                            :disabled="isChecking"
                             class="col-span-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/40 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/30 transition-all disabled:opacity-40 active:scale-[0.99] flex items-center justify-center space-x-2 cursor-pointer"
                         >
-                            <span>Periksa Ejaan</span>
+                            <span>Periksa Jawaban</span>
                             <span>➔</span>
                             <span class="hidden sm:inline text-[10px] text-emerald-200 font-mono">[Enter]</span>
                         </button>
