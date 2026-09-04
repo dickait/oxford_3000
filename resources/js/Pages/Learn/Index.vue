@@ -1,9 +1,8 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
-import VoiceSelector from '@/Components/VoiceSelector.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { useSpeechVoice } from '@/composables/useSpeechVoice';
 
 const props = defineProps({
@@ -35,6 +34,12 @@ const isCompleted = ref(false);
 const isSubmitting = ref(false);
 const autoPlayAudio = ref(true);
 
+// State Input Kata di Flip Card (Active Recall)
+const typedAnswer = ref('');
+const feedbackState = ref(null); // null | 'correct' | 'wrong'
+const isChecking = ref(false);
+const answerInput = ref(null);
+
 const totalWords = computed(() => props.words.length);
 const currentCard = computed(() => queue.value[0] || null);
 const currentIndex = computed(() => {
@@ -43,6 +48,39 @@ const currentIndex = computed(() => {
 const progressPercent = computed(() => {
     if (totalWords.value === 0) return 100;
     return Math.round((completedWords.value.length / totalWords.value) * 100);
+});
+
+// Clue huruf pertama & jumlah karakter (contoh: "A _ _ _ _ _ _")
+const blankHint = computed(() => {
+    if (!currentCard.value) return '';
+    const word = currentCard.value.clean_word || currentCard.value.headword || '';
+    return word
+        .split('')
+        .map((char, index) => {
+            if (char === ' ' || char === '-') return char;
+            if (index === 0) return char.toUpperCase();
+            return '_';
+        })
+        .join(' ');
+});
+
+const letterCount = computed(() => {
+    if (!currentCard.value) return 0;
+    const word = currentCard.value.clean_word || currentCard.value.headword || '';
+    return word.replace(/[\s-]/g, '').length;
+});
+
+// Contoh kalimat dengan kata target disamarkan (masked) agar tidak membocorkan ejaan
+const maskedExample = computed(() => {
+    if (!currentCard.value || !currentCard.value.example_en) return '';
+    const word = currentCard.value.clean_word || currentCard.value.headword;
+    if (!word) return currentCard.value.example_en;
+    try {
+        const regex = new RegExp(`\\b${word}\\b`, 'gi');
+        return currentCard.value.example_en.replace(regex, '______');
+    } catch (e) {
+        return currentCard.value.example_en;
+    }
 });
 
 // Helper warna CEFR
@@ -88,44 +126,102 @@ const getCefrTheme = (cefr) => {
 
 // Pembalikan kartu
 const toggleFlip = () => {
+    if (isChecking.value) return;
     isFlipped.value = !isFlipped.value;
-    if (isFlipped.value && autoPlayAudio.value && currentCard.value) {
-        playSpeech(currentCard.value.headword);
+    if (isFlipped.value) {
+        typedAnswer.value = '';
+        feedbackState.value = null;
+        nextTick(() => {
+            answerInput.value?.focus();
+        });
     }
 };
 
-// Jawaban: Masih Asing / Belum Paham (masukkan kembali ke antrean akhir)
-const handleNeedReview = () => {
-    if (!currentCard.value) return;
-    const card = queue.value.shift();
-    queue.value.push(card);
-    isFlipped.value = false;
-};
+// Verifikasi Jawaban Inputan Pengguna
+const checkAnswer = () => {
+    if (!currentCard.value || feedbackState.value !== null || isChecking.value) return;
 
-// Jawaban: Paham! (lulus)
-const handleUnderstood = () => {
-    if (!currentCard.value) return;
-    const card = queue.value.shift();
-    if (!completedWords.value.some(w => w.id === card.id)) {
-        completedWords.value.push(card);
-    }
+    const expected = (currentCard.value.clean_word || currentCard.value.headword).trim().toLowerCase();
+    const actual = typedAnswer.value.trim().toLowerCase();
 
-    isFlipped.value = false;
+    if (!actual) return;
 
-    // Jika semua antrean habis, selesaikan sesi
-    if (queue.value.length === 0) {
-        finishSession();
-    } else if (autoPlayAudio.value && queue.value[0]) {
-        // Otomatis putar audio kata berikutnya
+    isChecking.value = true;
+
+    if (actual === expected) {
+        // ================= JAWABAN BENAR! =================
+        feedbackState.value = 'correct';
+        playSpeech(currentCard.value.headword); // Putar suara apresiasi pelafalan kata
+
         setTimeout(() => {
-            if (queue.value[0]) {
-                playSpeech(queue.value[0].headword);
+            const card = queue.value.shift();
+            if (!completedWords.value.some(w => w.id === card.id)) {
+                completedWords.value.push(card);
             }
-        }, 200);
+            typedAnswer.value = '';
+            feedbackState.value = null;
+            isChecking.value = false;
+            isFlipped.value = false;
+
+            if (queue.value.length === 0) {
+                finishSession();
+            } else if (autoPlayAudio.value && queue.value[0]) {
+                setTimeout(() => {
+                    if (queue.value[0]) {
+                        playSpeech(queue.value[0].headword);
+                    }
+                }, 250);
+            }
+        }, 750);
+    } else {
+        // ================= JAWABAN SALAH! =================
+        feedbackState.value = 'wrong';
+
+        // Tampilkan ejaan benar sejenak (1.6 detik), lalu auto belum paham & geser ke kartu berikutnya
+        setTimeout(() => {
+            const card = queue.value.shift();
+            queue.value.push(card); // Selipkan kembali ke antrean akhir sesi!
+            typedAnswer.value = '';
+            feedbackState.value = null;
+            isChecking.value = false;
+            isFlipped.value = false;
+
+            if (autoPlayAudio.value && queue.value[0]) {
+                setTimeout(() => {
+                    if (queue.value[0]) {
+                        playSpeech(queue.value[0].headword);
+                    }
+                }, 250);
+            }
+        }, 1600);
     }
 };
 
-// Submit hasil sesi ke backend
+// Opsi Menyerah / Lupa: Tampilkan jawaban, tandai salah & selipkan kembali ke antrean
+const handleGiveUp = () => {
+    if (!currentCard.value || feedbackState.value !== null || isChecking.value) return;
+    isChecking.value = true;
+    feedbackState.value = 'wrong';
+
+    setTimeout(() => {
+        const card = queue.value.shift();
+        queue.value.push(card);
+        typedAnswer.value = '';
+        feedbackState.value = null;
+        isChecking.value = false;
+        isFlipped.value = false;
+
+        if (autoPlayAudio.value && queue.value[0]) {
+            setTimeout(() => {
+                if (queue.value[0]) {
+                    playSpeech(queue.value[0].headword);
+                }
+            }, 250);
+        }
+    }, 1600);
+};
+
+// Submit hasil sesi belajar ke backend
 const finishSession = async () => {
     isSubmitting.value = true;
     try {
@@ -162,15 +258,11 @@ const finishSession = async () => {
 const handleKeydown = (e) => {
     if (isCompleted.value) return;
 
-    if (e.code === 'Space') {
-        e.preventDefault();
-        toggleFlip();
-    } else if (e.key === '1') {
-        e.preventDefault();
-        handleNeedReview();
-    } else if (e.key === '2' || e.code === 'Enter') {
-        e.preventDefault();
-        handleUnderstood();
+    if (!isFlipped.value) {
+        if (e.code === 'Space' || e.code === 'Enter') {
+            e.preventDefault();
+            toggleFlip();
+        }
     }
 };
 
@@ -235,13 +327,13 @@ onUnmounted(() => {
             <div v-if="!isCompleted && currentCard" class="space-y-4 sm:space-y-5">
                 <!-- 3D Card Scene Container -->
                 <div
-                    class="scene w-full h-[380px] sm:h-[430px] cursor-pointer select-none"
-                    @click="toggleFlip"
+                    class="scene w-full min-h-[410px] sm:min-h-[440px] select-none"
+                    @click="!isFlipped ? toggleFlip() : null"
                 >
                     <div
                         :class="[
-                            'card-3d w-full h-full relative rounded-3xl shadow-2xl transition-transform duration-500',
-                            isFlipped ? 'is-flipped' : ''
+                            'card-3d w-full h-full min-h-[410px] sm:min-h-[440px] relative rounded-3xl shadow-2xl transition-transform duration-500',
+                            isFlipped ? 'is-flipped' : 'cursor-pointer'
                         ]"
                     >
                         <!-- ================= SISI DEPAN (FRONT CARD) ================= -->
@@ -293,104 +385,175 @@ onUnmounted(() => {
                             <!-- Bottom Prompt -->
                             <div class="text-center pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-1.5 text-xs text-slate-400">
                                 <span>👆</span>
-                                <span>Ketuk kartu untuk melihat arti & contoh kalimat</span>
+                                <span>Ketuk kartu untuk menguji ingatan Anda</span>
                                 <span class="hidden sm:inline text-slate-500 font-mono">[Spasi]</span>
                             </div>
                         </div>
 
-                        <!-- ================= SISI BELAKANG (BACK CARD) ================= -->
+                        <!-- ================= SISI BELAKANG (BACK CARD: RECALL TEST) ================= -->
                         <div
                             :class="[
-                                'card-face card-back absolute inset-0 rounded-3xl p-5 sm:p-7 flex flex-col justify-between border bg-slate-900/95',
-                                getCefrTheme(currentCard.cefr).border
+                                'card-face card-back absolute inset-0 rounded-3xl p-5 sm:p-7 flex flex-col justify-between border bg-slate-900/95 overflow-hidden',
+                                feedbackState === 'correct'
+                                    ? 'border-emerald-500 ring-2 ring-emerald-500/50'
+                                    : feedbackState === 'wrong'
+                                    ? 'border-rose-500 ring-2 ring-rose-500/50'
+                                    : getCefrTheme(currentCard.cefr).border
                             ]"
                         >
-                            <!-- Top: Mini Header -->
+                            <!-- Top: Clue Badges (Kata Asli Dihilangkan) -->
                             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                                 <div class="flex items-center space-x-2">
-                                    <span class="text-base sm:text-lg font-black text-white">
-                                        {{ currentCard.headword }}
+                                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wide">
+                                        🎯 Uji Recall ({{ currentCard.pos }})
                                     </span>
-                                    <span class="text-xs text-slate-400 italic">
-                                        ({{ currentCard.pos }})
+                                    <span class="text-xs font-semibold text-slate-400">
+                                        {{ currentCard.cefr }}
                                     </span>
                                 </div>
-                                <div @click.stop>
-                                    <AudioButton
-                                        :word="currentCard.headword"
-                                        size="sm"
-                                    />
-                                </div>
+
+                                <!-- Clue Jumlah Huruf -->
+                                <span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700/80 text-[11px] font-mono text-slate-300">
+                                    {{ letterCount }} Huruf
+                                </span>
                             </div>
 
-                            <!-- Center: Arti & Definisi -->
-                            <div class="space-y-3 sm:space-y-4 my-auto overflow-y-auto max-h-[220px] sm:max-h-[250px] pr-1">
-                                <!-- Arti Utama -->
-                                <div class="space-y-1">
-                                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-400">
-                                        Arti Indonesia
+                            <!-- Center: Clue Arti & Input Ketik Ejaan -->
+                            <div class="space-y-3.5 my-auto py-1">
+                                <!-- Arti Indonesia (Clue Utama) -->
+                                <div class="space-y-0.5 text-center">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                                        🇮🇩 Arti Kosakata
                                     </span>
                                     <div class="text-xl sm:text-2xl font-black text-white leading-snug">
                                         {{ currentCard.meaning_id }}
                                     </div>
                                 </div>
 
-                                <!-- Definisi Konteks -->
-                                <div v-if="currentCard.definition_id" class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-2.5 sm:p-3 rounded-xl border border-slate-800">
-                                    💡 <span class="font-medium">{{ currentCard.definition_id }}</span>
+                                <!-- Clue Huruf Awal & Slot Huruf (Contoh: "A _ _ _ _ _ _") -->
+                                <div class="text-center py-1">
+                                    <div class="text-lg sm:text-xl font-mono font-bold tracking-[0.25em] text-indigo-300">
+                                        {{ blankHint }}
+                                    </div>
                                 </div>
 
-                                <!-- Contoh Kalimat -->
-                                <div v-if="currentCard.example_en" class="space-y-1.5 p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/20">
-                                    <div class="flex items-start justify-between gap-2">
-                                        <p class="text-xs sm:text-sm text-indigo-100 font-medium italic">
-                                            "{{ currentCard.example_en }}"
-                                        </p>
-                                        <div @click.stop class="shrink-0">
-                                            <AudioButton
-                                                :word="currentCard.example_en"
-                                                size="sm"
-                                                title="Dengarkan contoh kalimat"
-                                            />
+                                <!-- Form Input Pengecekan Ejaan Kata -->
+                                <form @submit.prevent="checkAnswer" class="space-y-2 max-w-sm mx-auto w-full" @click.stop>
+                                    <div class="relative">
+                                        <input
+                                            ref="answerInput"
+                                            v-model="typedAnswer"
+                                            type="text"
+                                            autocapitalize="off"
+                                            autocorrect="off"
+                                            spellcheck="false"
+                                            autocomplete="off"
+                                            :disabled="isChecking"
+                                            placeholder="Ketik kata bahasa Inggris..."
+                                            :class="[
+                                                'w-full text-center py-2.5 px-4 rounded-xl font-mono text-sm sm:text-base font-bold transition-all shadow-inner focus:outline-none',
+                                                feedbackState === 'correct'
+                                                    ? 'bg-emerald-500/20 border-2 border-emerald-500 text-emerald-200'
+                                                    : feedbackState === 'wrong'
+                                                    ? 'bg-rose-500/20 border-2 border-rose-500 text-rose-200 animate-shake'
+                                                    : 'bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500'
+                                            ]"
+                                        />
+
+                                        <!-- Feedback Icon Status -->
+                                        <div v-if="feedbackState === 'correct'" class="absolute right-3 top-2.5 text-emerald-400 font-bold text-lg">
+                                            ✓
+                                        </div>
+                                        <div v-else-if="feedbackState === 'wrong'" class="absolute right-3 top-2.5 text-rose-400 font-bold text-lg">
+                                            ✕
                                         </div>
                                     </div>
-                                    <p v-if="currentCard.example_id" class="text-[11px] sm:text-xs text-slate-400">
+
+                                    <!-- Feedback Pesan Jika Benar / Salah -->
+                                    <div v-if="feedbackState === 'correct'" class="text-center text-xs font-bold text-emerald-400 animate-fade-in">
+                                        🎉 Benar sekali! Lanjut ke kata berikutnya...
+                                    </div>
+                                    <div v-else-if="feedbackState === 'wrong'" class="text-center text-xs font-bold text-rose-400 animate-fade-in space-y-0.5">
+                                        <div>Belum tepat! Kata yang benar adalah:</div>
+                                        <div class="text-sm font-black text-white font-mono uppercase tracking-wide">
+                                            {{ currentCard.headword }}
+                                        </div>
+                                        <div class="text-[10px] text-slate-400 font-normal">
+                                            (Akan diselipkan kembali ke antrean akhir sesi)
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <!-- Contoh Kalimat (Dengan kata target disamarkan) -->
+                                <div v-if="currentCard.example_en && feedbackState === null" class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-left space-y-1">
+                                    <p class="text-[11px] sm:text-xs text-indigo-200/90 italic font-medium leading-relaxed">
+                                        "{{ maskedExample }}"
+                                    </p>
+                                    <p v-if="currentCard.example_id" class="text-[10px] text-slate-400">
                                         {{ currentCard.example_id }}
                                     </p>
                                 </div>
                             </div>
 
-                            <!-- Bottom Hint -->
-                            <div class="text-center pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
-                                <span>👆 Ketuk kartu untuk membalik kembali</span>
+                            <!-- Bottom Prompt & Tombol Balik Depan -->
+                            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400" @click.stop>
+                                <button
+                                    type="button"
+                                    @click="toggleFlip"
+                                    class="hover:text-slate-200 text-slate-400 flex items-center space-x-1 cursor-pointer"
+                                >
+                                    <span>←</span>
+                                    <span>Lihat Kata Depan</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    @click="handleGiveUp"
+                                    :disabled="isChecking"
+                                    class="text-rose-400 hover:text-rose-300 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                                >
+                                    Lupa / Lewati ❓
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. Bottom Action Controls (Thumb-Zone Ergonomics) -->
-                <div class="grid grid-cols-2 gap-3 pt-1">
-                    <!-- Tombol 1: Belum Paham (Kaji Ulang) -->
+                <!-- 3. Bottom Action Controls -->
+                <div class="pt-1">
+                    <!-- Jika di SISI DEPAN: Tombol untuk Membalik Kartu -->
                     <button
+                        v-if="!isFlipped"
                         type="button"
-                        @click="handleNeedReview"
-                        class="w-full py-3 sm:py-3.5 px-4 rounded-2xl bg-slate-900/90 hover:bg-rose-950/40 text-rose-300 hover:text-rose-200 border border-rose-500/30 text-xs sm:text-sm font-bold shadow-lg transition-all active:scale-[0.98] flex items-center justify-center space-x-2 cursor-pointer"
+                        @click="toggleFlip"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white border border-indigo-400/40 text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center space-x-2 cursor-pointer"
                     >
-                        <span>🔴</span>
-                        <span>Belum Paham</span>
-                        <span class="hidden sm:inline text-[10px] text-rose-400/80 font-mono">[1]</span>
+                        <span>🔄</span>
+                        <span>Balik Kartu & Uji Ingatan Ejaan</span>
+                        <span class="hidden sm:inline text-xs text-indigo-200 font-mono">[Spasi]</span>
                     </button>
 
-                    <!-- Tombol 2: Paham! (Lulus ke Box 1) -->
-                    <button
-                        type="button"
-                        @click="handleUnderstood"
-                        class="w-full py-3 sm:py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/40 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/30 transition-all active:scale-[0.98] flex items-center justify-center space-x-2 cursor-pointer"
-                    >
-                        <span>🟢</span>
-                        <span>Paham! Lanjut</span>
-                        <span class="hidden sm:inline text-[10px] text-emerald-200 font-mono">[2]</span>
-                    </button>
+                    <!-- Jika di SISI BELAKANG: Tombol Submit Periksa Jawaban -->
+                    <div v-else class="grid grid-cols-3 gap-2">
+                        <button
+                            type="button"
+                            @click="handleGiveUp"
+                            :disabled="isChecking"
+                            class="py-3 px-3 rounded-2xl bg-slate-900 hover:bg-rose-950/40 text-rose-300 hover:text-rose-200 border border-rose-500/30 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer"
+                        >
+                            <span>Lupa ✕</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            @click="checkAnswer"
+                            :disabled="isChecking || !typedAnswer.trim()"
+                            class="col-span-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/40 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/30 transition-all disabled:opacity-40 active:scale-[0.99] flex items-center justify-center space-x-2 cursor-pointer"
+                        >
+                            <span>Periksa Ejaan</span>
+                            <span>➔</span>
+                            <span class="hidden sm:inline text-[10px] text-emerald-200 font-mono">[Enter]</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -412,7 +575,7 @@ onUnmounted(() => {
                         Luar Biasa! Sesi Selesai 🎉
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                        Anda telah berhasil mempelajari <span class="text-emerald-400 font-bold">5 kata Oxford baru</span>. Kata-kata ini sekarang resmi masuk ke antrean <span class="text-indigo-300 font-bold">Leitner Box 1</span> untuk di-review besok!
+                        Anda telah berhasil mengingat dan mengetik dengan benar <span class="text-emerald-400 font-bold">5 kata Oxford baru</span>. Kata-kata ini sekarang resmi masuk ke antrean <span class="text-indigo-300 font-bold">Leitner Box 1</span> untuk di-review besok!
                     </p>
                 </div>
 
@@ -517,5 +680,15 @@ onUnmounted(() => {
 
 .card-back {
     transform: rotateY(180deg);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+    animation: shake 0.4s ease-in-out;
 }
 </style>
