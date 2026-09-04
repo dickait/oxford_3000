@@ -1,0 +1,828 @@
+Kalau fokusnya **Oxford 3000 + English → Indonesia + gamification**, menurutku jangan kebanyakan game di awal. Lebih bagus punya **beberapa core game yang benar-benar seru**, lalu fitur pendukung yang membuat user balik setiap hari.
+
+Aku akan membaginya seperti ini:
+
+# 🎮 CORE GAME MODES
+
+## 1. Translate Blitz ⚡
+
+Game paling sederhana untuk MVP.
+
+User diberi waktu, misalnya **60 detik**.
+
+```text
+⏱ 43
+
+Apa bahasa Inggris dari:
+
+"Mencapai"
+
+[ ACHIEVE ]
+[ RECEIVE ]
+[ BELIEVE ]
+[ ARRIVE ]
+
+🔥 Combo x7
+⭐ Score 1,240
+```
+
+Bisa ada mode:
+
+* English → Indonesia
+* Indonesia → English
+* Easy
+* Hard
+* Daily Challenge
+
+**Kelebihan:** gampang dibuat, cepat, addictive.
+
+---
+
+# 2. Swipe True or False 👈👉
+
+Seperti Tinder-style interaction.
+
+```text
+ACHIEVE
+
+= Mencapai
+
+👈 Salah        Benar 👉
+```
+
+User swipe.
+
+Kadang:
+
+```text
+ACTUALLY
+
+= Saat ini
+```
+
+Jawaban: ❌
+
+Karena *actually* = sebenarnya.
+
+Bisa dibuat super cepat:
+
+```text
+20 words
+↓
+berapa banyak benar?
+↓
+accuracy + score
+```
+
+Ini bagus untuk mobile.
+
+---
+
+# 3. Word Hunter 🎯
+
+Muncul banyak kata di layar.
+
+```text
+Cari kata yang berarti:
+
+"LINGKUNGAN"
+
+ ┌────────────┐
+ │ community  │
+ │ agreement  │
+ │ environment│  ← klik
+ │ development│
+ └────────────┘
+```
+
+Semakin tinggi level:
+
+* lebih banyak pilihan
+* kata makin mirip
+* timer lebih pendek
+
+---
+
+# 4. Type the Word ⌨️
+
+Menurutku ini **wajib**, karena multiple choice bisa membuat user merasa hafal padahal hanya mengenali.
+
+```text
+Apa bahasa Inggris dari:
+
+"Keputusan"
+
+_ _ _ _ _ _ _ _
+```
+
+User:
+
+```text
+decision
+```
+
+Difficulty:
+
+### Easy
+
+```text
+d _ c _ s _ o _
+```
+
+### Normal
+
+```text
+________
+```
+
+### Hard
+
+Tidak ada hint.
+
+---
+
+# 5. Listen & Type 🎧
+
+Audio diputar:
+
+🔊 **achievement**
+
+User harus mengetik:
+
+```text
+____________
+```
+
+Kemudian:
+
+```text
+achievement
+
+✓ Correct!
+
+Arti:
+pencapaian
+```
+
+Ini sekaligus melatih:
+
+* listening
+* spelling
+* vocabulary
+
+---
+
+# 6. Fill the Blank 🧩
+
+Contoh:
+
+```text
+She worked hard to ______ her goal.
+
+A. achieve
+B. affect
+C. avoid
+D. appear
+```
+
+Ini jauh lebih bagus daripada sekadar:
+
+> achieve = mencapai
+
+Karena user belajar **penggunaan kata**.
+
+---
+
+# 7. Sentence Builder 🧱
+
+User menyusun kata.
+
+```text
+every / I / English / study / day
+```
+
+Drag menjadi:
+
+```text
+I study English every day.
+```
+
+Level lanjut:
+
+```text
+achieve / finally / she / her / goal
+```
+
+↓
+
+```text
+She finally achieved her goal.
+```
+
+Bisa memakai Vue drag-and-drop.
+
+---
+
+# 8. Word Match ⚔️
+
+Dua kolom:
+
+```text
+ENGLISH              INDONESIA
+
+achieve              lingkungan
+environment          mencapai
+decision             keputusan
+```
+
+User harus drag pasangan yang benar.
+
+Setelah:
+
+```text
+environment → lingkungan ✓
+```
+
+Semua selesai:
+
+```text
+⏱ 12.4 sec
+🎯 Accuracy 100%
+
+🏆 Perfect Match!
+```
+
+Ini sangat cocok untuk early game.
+
+---
+
+# 9. Memory Cards 🃏
+
+Seperti game memory.
+
+Ada kartu tertutup:
+
+```text
+[ ? ] [ ? ] [ ? ] [ ? ]
+
+[ ? ] [ ? ] [ ? ] [ ? ]
+```
+
+User membuka:
+
+```text
+[ ACHIEVE ]
+
+[ MENCAPAI ]
+```
+
+✓ Match!
+
+Game ini bisa memakai:
+
+* English word
+* Indonesian meaning
+* example
+* synonym
+
+---
+
+# 10. Word Puzzle / Unscramble 🔤
+
+Contoh:
+
+```text
+E V I H C A E
+```
+
+Susun menjadi:
+
+> ACHIEVE
+
+Atau:
+
+```text
+N E M R O N V I E T N
+```
+
+↓
+
+> ENVIRONMENT
+
+Cocok untuk spelling.
+
+---
+
+# 11. Speed Duel ⚔️
+
+Ini multiplayer **tidak harus real-time dulu**.
+
+Misalnya:
+
+```text
+DICKA vs ANDI
+
+Round 1
+━━━━━━━━
+
+"Keputusan"
+
+Dicka: decision ✓ 1.2 sec
+Andi: decision ✓ 2.8 sec
+
++100
+```
+
+Setelah 10 kata:
+
+```text
+🏆 WINNER
+
+DICKA
+
+Score: 920
+Accuracy: 90%
+```
+
+Untuk MVP bisa asynchronous:
+
+> "Saya challenge teman"
+
+Teman mengerjakan soal yang sama nanti.
+
+Tidak perlu WebSocket dulu.
+
+---
+
+# 🧠 GAME KHUSUS VOCABULARY
+
+Menurutku ini yang bisa membuat aplikasimu lebih unik.
+
+## 12. Context Detective 🕵️
+
+User harus menebak arti kata dari konteks.
+
+```text
+He was exhausted after running 20 km.
+
+Apa arti "exhausted"?
+
+A. marah
+B. sangat lelah
+C. bingung
+D. takut
+```
+
+Awalnya arti kata tidak diberikan.
+
+Semakin tinggi level, kalimat makin kompleks.
+
+---
+
+# 13. Confusing Words Battle ⚡
+
+Ini potensial banget.
+
+Contoh:
+
+```text
+AFFECT
+vs
+EFFECT
+```
+
+Game:
+
+```text
+The weather can ______ our mood.
+
+[ affect ]
+[ effect ]
+```
+
+Contoh pair lain:
+
+```text
+borrow vs lend
+say vs tell
+make vs do
+look vs see vs watch
+job vs work
+fun vs funny
+advice vs advise
+lose vs loose
+then vs than
+actually vs currently
+```
+
+Karena Indonesian learner sering bingung pada pasangan seperti ini.
+
+---
+
+# 14. Boss Battle 👹
+
+Setiap beberapa kata, user melawan "boss".
+
+```text
+🔥 B1 BOSS
+
+You need 8 correct answers
+to defeat the boss.
+
+❤️ ❤️ ❤️ ❤️ ❤️
+
+Word:
+"mempertahankan"
+
+___________
+```
+
+Kalau benar:
+
+```text
+⚔️ Damage -20 HP
+```
+
+Kalau salah:
+
+```text
+💥 Boss attacks!
+```
+
+Ini sebenarnya cuma quiz biasa dengan UI game.
+
+Tapi engagement-nya bisa jauh lebih tinggi.
+
+---
+
+# 15. Vocabulary Survival 🏃
+
+User punya:
+
+```text
+❤️ ❤️ ❤️
+```
+
+Setiap salah:
+
+```text
+❤️ ❤️
+```
+
+Kalau semua habis:
+
+> GAME OVER
+
+Target:
+
+```text
+How many words can you survive?
+```
+
+Mode:
+
+* Easy
+* A1
+* A2
+* B1
+* B2
+* Random
+
+---
+
+# 📚 LEARNING FEATURES
+
+Selain game, aplikasi perlu "serious learning mode".
+
+## 16. Learn New Words
+
+Misalnya satu session:
+
+```text
+TODAY'S LESSON
+
+5 NEW WORDS
+
+1/5
+
+ACHIEVE
+Verb · B1
+
+🇮🇩 mencapai
+
+🔊 /əˈtʃiːv/
+
+Example:
+
+She achieved her goal.
+
+Dia mencapai tujuannya.
+
+[ I Know This ]
+[ Next ]
+```
+
+---
+
+# 17. Daily Review 🔁
+
+Ini fitur yang menurutku **paling penting**.
+
+Dashboard:
+
+```text
+Good afternoon 👋
+
+🔥 12 day streak
+
+TODAY
+
+🔴 12 Review
+🟡 5 Difficult Words
+🟢 10 New Words
+
+[ START LEARNING ]
+```
+
+Sistem otomatis menentukan kata mana yang harus muncul lagi.
+
+---
+
+# 18. Weak Words 🧠
+
+Aplikasi mendeteksi:
+
+```text
+You often forget:
+
+❌ achieve
+❌ assume
+❌ environment
+❌ improve
+❌ probably
+```
+
+Lalu:
+
+```text
+[ Practice Weak Words ]
+```
+
+Ketika diklik:
+
+```text
+WEAK WORD CHALLENGE
+
+10 words
+
+Difficulty: 🔥🔥🔥
+```
+
+---
+
+# 19. Vocabulary Collection 📚
+
+Semacam Pokédex.
+
+```text
+YOUR COLLECTION
+
+1,247 / 3,000
+
+A1  ██████████ 100%
+A2  ███████░░░ 72%
+B1  ████░░░░░░ 42%
+B2  ██░░░░░░░░ 18%
+```
+
+Klik level:
+
+```text
+A2 VOCABULARY
+
+✓ accept
+✓ accident
+✓ achieve
+🔵 activity
+🟡 actual
+🔒 advantage
+```
+
+Status:
+
+* 🟢 Mastered
+* 🔵 Learning
+* 🟡 Weak
+* ⚪ Unknown
+
+---
+
+# 20. Daily Challenge 📅
+
+Semua user mendapat challenge yang sama.
+
+```text
+DAILY CHALLENGE
+
+30 Words
+60 Seconds
+
+Today's Rank:
+
+#1 — 9,840
+#2 — 9,620
+#3 — 9,410
+
+Your Best:
+7,280
+```
+
+Ini bisa menjadi alasan user membuka aplikasi setiap hari.
+
+---
+
+# 21. Streak 🔥
+
+Sederhana tapi efektif.
+
+```text
+🔥 7 DAY STREAK
+
+M T W T F S S
+
+✓ ✓ ✓ ✓ ✓ ✓ ●
+```
+
+Tapi jangan membuat user terlalu frustrasi kalau lupa sehari.
+
+Bisa ada:
+
+```text
+🛡️ Streak Freeze
+```
+
+Didapat dari achievement.
+
+---
+
+# 22. Achievement System 🏆
+
+Contoh:
+
+```text
+🏆 First Word
+Learn your first word
+
+🏆 Century
+Master 100 words
+
+🏆 Vocabulary Machine
+Master 1,000 words
+
+🔥 Consistency
+30 day streak
+
+⚡ Speed Demon
+20 correct answers under 30 seconds
+
+🎯 Perfect
+100% accuracy in a challenge
+
+🧠 Memory Master
+Review 500 words
+```
+
+---
+
+# 23. Level & XP System
+
+```text
+LEVEL 12
+
+████████░░░ 820 / 1000 XP
+```
+
+XP:
+
+```text
+Correct answer        +10 XP
+Fast answer           +5 XP
+Daily challenge       +50 XP
+Perfect game          +100 XP
+```
+
+---
+
+# 🤖 AI FEATURES — NANTI, BUKAN MVP
+
+## 24. Ask About This Word
+
+User melihat:
+
+> **actually**
+
+Lalu bertanya:
+
+> "Kenapa actually bukan actual?"
+
+AI menjelaskan.
+
+---
+
+## 25. Personalized Story
+
+Sistem tahu 10 kata yang belum dikuasai.
+
+```text
+Your weak words:
+
+achieve
+environment
+improve
+opportunity
+suggest
+```
+
+Klik:
+
+```text
+[ Generate Story ]
+```
+
+AI membuat cerita pendek yang menggunakan semua kata tersebut.
+
+Kemudian game:
+
+```text
+Yesterday, John had an opportunity
+to ______ his skills.
+```
+
+Jawaban:
+
+> improve
+
+---
+
+# Yang paling saya rekomendasikan untuk MVP
+
+Jangan langsung buat 25 fitur 😅
+
+## 🚀 MVP v1
+
+### Learning
+
+1. **Learn New Words**
+2. **English → Indonesian**
+3. **Indonesian → English**
+4. **Multiple Choice**
+5. **Typing Answer**
+6. **Daily Review**
+
+### Games
+
+7. ⚡ **Translate Blitz**
+8. 🎯 **Word Hunter**
+9. 🧩 **Word Match**
+10. 🕵️ **Context Detective**
+
+### Gamification
+
+11. 🔥 Streak
+12. ⭐ XP & Level
+13. 📚 Vocabulary Collection
+14. 🏆 Achievement
+
+---
+
+## Kalau ingin identitas game yang kuat
+
+Aku akan membuat **Game Center** seperti ini:
+
+```text
+┌─────────────────────────────────────┐
+│             GAME CENTER             │
+│                                     │
+│ ⚡ TRANSLATE BLITZ                   │
+│ 60 seconds. How many can you get?   │
+│                                     │
+│ 🎯 WORD HUNTER                       │
+│ Find the correct word.              │
+│                                     │
+│ 🧩 WORD MATCH                        │
+│ Match English with Indonesian.       │
+│                                     │
+│ 🕵️ CONTEXT DETECTIVE                 │
+│ Guess the meaning from context.     │
+│                                     │
+│ 🔤 SPELL MASTER                      │
+│ Type the correct English word.      │
+│                                     │
+│ 👹 BOSS BATTLE                       │
+│ Test your vocabulary mastery.       │
+└─────────────────────────────────────┘
+```
+
+**Kalau aku yang menentukan prioritas:** mulai dari **Learn Mode + Spaced Review + Translate Blitz + Context Detective + XP/Streak**.
+
+Itu sudah cukup untuk menjadi produk yang terasa lengkap, tanpa membuat development Laravel + Vue kamu terlalu besar di awal.

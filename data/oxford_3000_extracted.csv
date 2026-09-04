@@ -1,0 +1,3001 @@
+ID,Headword,Clean Word,Clarification,Senses (POS:CEFR),Raw Text
+1,"a, an","a, an",,indefinite article (A1),"a, an indefinite article A1"
+2,abandon,abandon,,verb (B2),abandon v. B2
+3,ability,ability,,noun (A2),ability n. A2
+4,able,able,,adjective (A2),able adj. A2
+5,about,about,,preposition (A1); adverb (A1),"about prep., adv. A1"
+6,above,above,,preposition (A1); adverb (A1),"above prep., adv. A1"
+7,abroad,abroad,,adverb (B2),abroad adv. B2
+8,absolute,absolute,,adjective (B2),absolute adj. B2
+9,absolutely,absolutely,,adverb (B1),absolutely adv. B1
+10,academic,academic,,adjective (B1),academic adj.B1
+11,accept,accept,,verb (A2),accept v. A2
+12,acceptable,acceptable,,adjective (B2),acceptable adj. B2
+13,access,access,,noun (B1); verb (B1),"access n., v. B1"
+14,accident,accident,,noun (A2),accident n. A2
+15,accompany,accompany,,verb (B2),accompany v. B2
+16,according to,according to,,preposition (A2),according to prep. A2
+17,account,account,,noun (B1); verb (B2),"account n. B1, v. B2"
+18,accurate,accurate,,adjective (B2),accurate adj. B2
+19,accuse,accuse,,verb (B2),accuse v. B2
+20,achieve,achieve,,verb (A2),achieve v. A2
+21,achievement,achievement,,noun (B1),achievement n. B1
+22,acknowledge,acknowledge,,verb (B2),acknowledge v. B2
+23,acquire,acquire,,verb (B2),acquire v. B2
+24,across,across,,preposition (A1); adverb (A1),"across prep., adv. A1"
+25,act,act,,verb (A2); noun (B1),"act v. A2, n. B1"
+26,action,action,,noun (A1),action n. A1
+27,active,active,,adjective (A2),active adj. A2
+28,activity,activity,,noun (A1),activity n. A1
+29,actor,actor,,noun (A1),actor n. A1
+30,actress,actress,,noun (A1),actress n. A1
+31,actual,actual,,adjective (B2),actual adj. B2
+32,actually,actually,,adverb (A2),actually adv. A2
+33,ad,ad,,noun (B1),ad n. B1
+34,adapt,adapt,,verb (B2),adapt v. B2
+35,add,add,,verb (A1),add v. A1
+36,addition,addition,,noun (B1),addition n. B1
+37,additional,additional,,adjective (B2),additional adj. B2
+38,address,address,,noun (A1); verb (B2),"address n. A1, v. B2"
+39,administration,administration,,noun (B1),administration n. B1
+40,admire,admire,,verb (B1),admire v. B1
+41,admit,admit,,verb (B1),admit v. B1
+42,adopt,adopt,,verb (B2),adopt v. B2
+43,adult,adult,,noun (A1); adjective (A2),"adult n. A1, adj. A2"
+44,advance,advance,,noun (B2); verb (B2); adjective (B2),"advance n., v., adj. B2"
+45,advanced,advanced,,adjective (B1),advanced adj. B1
+46,advantage,advantage,,noun (A2),advantage n. A2
+47,adventure,adventure,,noun (A2),adventure n. A2
+48,advertise,advertise,,verb (A2),advertise v. A2
+49,advertisement,advertisement,,noun (A2),advertisement n. A2
+50,advertising,advertising,,noun (A2),advertising n. A2
+51,advice,advice,,noun (A1),advice n. A1
+52,advise,advise,,verb (B1),advise v. B1
+53,affair,affair,,noun (B2),affair n. B2
+54,affect,affect,,verb (A2),affect v. A2
+55,afford,afford,,verb (B1),afford v. B1
+56,afraid,afraid,,adjective (A1),afraid adj. A1
+57,after,after,,preposition (A1); conjunction (A2); adverb (A2),"after prep. A1, conj., adv. A2"
+58,afternoon,afternoon,,noun (A1),afternoon n. A1
+59,afterward,afterward,,adverb (B2),afterward adv. B2
+60,again,again,,adverb (A1),again adv. A1
+61,against,against,,preposition (A2),against prep. A2
+62,age,age,,noun (A1); verb (B1),"age n. A1, v. B1"
+63,agency,agency,,noun (B2),agency n. B2
+64,agenda,agenda,,noun (B2),agenda n. B2
+65,agent,agent,,noun (B1),agent n. B1
+66,aggressive,aggressive,,adjective (B2),aggressive adj. B2
+67,ago,ago,,adverb (A1),ago adv. A1
+68,agree,agree,,verb (A1),agree v. A1
+69,agreement,agreement,,noun (B1),agreement n. B1
+70,ah,ah,,exclamation (A2),ah exclam. A2
+71,ahead,ahead,,adverb (B1),ahead adv. B1
+72,aid,aid,,noun (B2); verb (B2),"aid n., v. B2"
+73,aim,aim,,verb (B1); noun (B1),"aim v., n. B1"
+74,air,air,,noun (A1),air n. A1
+75,aircraft,aircraft,,noun (B2),aircraft n. B2
+76,airline,airline,,noun (A2),airline n. A2
+77,airport,airport,,noun (A1),airport n. A1
+78,alarm,alarm,,noun (B1); verb (B2),"alarm n. B1, v. B2"
+79,album,album,,noun (B1),album n. B1
+80,alcohol,alcohol,,noun (B1),alcohol n. B1
+81,alcoholic,alcoholic,,adjective (B1),alcoholic adj. B1
+82,alive,alive,,adjective (A2),alive adj. A2
+83,all,all,,determiner (A1); pronoun (A1); adverb (A2),"all det., pron. A1, adv. A2"
+84,all right,all right,,adjective (A2); adverb (A2),all right adj./adv. A2
+85,allow,allow,,verb (A2),allow v. A2
+86,almost,almost,,adverb (A2),almost adv. A2
+87,alone,alone,,adjective (A2); adverb (A2),alone adj./adv. A2
+88,along,along,,preposition (A2); adverb (A2),"along prep., adv. A2"
+89,already,already,,adverb (A2),already adv. A2
+90,also,also,,adverb (A1),also adv. A1
+91,alter,alter,,verb (B2),alter v. B2
+92,alternative,alternative,,noun (A2); adjective (B1),"alternative n. A2, adj. B1"
+93,although,although,,conjunction (A2),although conj. A2
+94,always,always,,adverb (A1),always adv. A1
+95,amazed,amazed,,adjective (B1),amazed adj. B1
+96,amazing,amazing,,adjective (A1),amazing adj. A1
+97,ambition,ambition,,noun (B1),ambition n. B1
+98,among,among,,preposition (A2),among prep. A2
+99,amount,amount,,noun (A2); verb (B2),"amount n. A2, v. B2"
+100,analysis,analysis,,noun (B1),analysis n. B1
+101,analyze,analyze,,verb (A2),analyze v. A2
+102,ancient,ancient,,adjective (A2),ancient adj. A2
+103,and,and,,conjunction (A1),and conj. A1
+104,anger,anger,,noun (B2),anger n. B2
+105,angle,angle,,noun (B2),angle n. B2
+106,angry,angry,,adjective (A1),angry adj. A1
+107,animal,animal,,noun (A1),animal n. A1
+108,ankle,ankle,,noun (A2),ankle n. A2
+109,anniversary,anniversary,,noun (B2),anniversary n. B2
+110,announce,announce,,verb (B1),announce v. B1
+111,announcement,announcement,,noun (B1),announcement n. B1
+112,annoy,annoy,,verb (B1),annoy v. B1
+113,annoyed,annoyed,,adjective (B1),annoyed adj. B1
+114,annoying,annoying,,adjective (B1),annoying adj. B1
+115,annual,annual,,adjective (B2),annual adj. B2
+116,another,another,,determiner (A1); pronoun (A1),another det./pron. A1
+117,answer,answer,,noun (A1); verb (A1),"answer n., v. A1"
+118,anxious,anxious,,adjective (B2),anxious adj. B2
+119,any,any,,determiner (A1); pronoun (A1); adverb (A2),"any det., pron. A1, adv. A2"
+120,anybody,anybody,,pronoun (A2),anybody pron. A2
+121,anymore,anymore,,adverb (A2),anymore adv. A2
+122,anyone,anyone,,pronoun (A1),anyone pron. A1
+123,anything,anything,,pronoun (A1),anything pron. A1
+124,anyway,anyway,,adverb (A2),anyway adv. A2
+125,anywhere,anywhere,,adverb (A2); pronoun (A2),"anywhere adv., pron. A2"
+126,apart,apart,,adverb (B1),apart adv. B1
+127,apartment,apartment,,noun (A1),apartment n. A1
+128,apologize,apologize,,verb (B1),apologize v. B1
+129,app,app,,noun (A2),app n. A2
+130,apparent,apparent,,adjective (B2),apparent adj. B2
+131,apparently,apparently,,adverb (B2),apparently adv. B2
+132,appeal,appeal,,noun (B2); verb (B2),"appeal n., v. B2"
+133,appear,appear,,verb (A2),appear v. A2
+134,appearance,appearance,,noun (A2),appearance n. A2
+135,apple,apple,,noun (A1),apple n. A1
+136,application,application,,noun (B1),application n. B1
+137,apply,apply,,verb (A2),apply v. A2
+138,appointment,appointment,,noun (B1),appointment n. B1
+139,appreciate,appreciate,,verb (B1),appreciate v. B1
+140,approach,approach,,noun (B2); verb (B2),"approach n., v. B2"
+141,appropriate,appropriate,,adjective (B2),appropriate adj. B2
+142,approval,approval,,noun (B2),approval n. B2
+143,approve,approve,,verb (B2),approve v. B2
+144,approximately,approximately,,adverb (B1),approximately adv. B1
+145,April,April,,noun (A1),April n. A1
+146,architect,architect,,noun (A2),architect n. A2
+147,architecture,architecture,,noun (A2),architecture n. A2
+148,area,area,,noun (A1),area n. A1
+149,argue,argue,,verb (A2),argue v. A2
+150,argument,argument,,noun (A2),argument n. A2
+151,arise,arise,,verb (B2),arise v. B2
+152,arm,arm,,noun (A1),arm n. A1
+153,armed,armed,,adjective (B2),armed adj. B2
+154,arms,arms,,noun (B2),arms n. B2
+155,army,army,,noun (A2),army n. A2
+156,around,around,,preposition (A1); adverb (A1),"around prep., adv. A1"
+157,arrange,arrange,,verb (A2),arrange v. A2
+158,arrangement,arrangement,,noun (A2),arrangement n. A2
+159,arrest,arrest,,verb (B1); noun (B1),"arrest v., n. B1"
+160,arrival,arrival,,noun (B1),arrival n. B1
+161,arrive,arrive,,verb (A1),arrive v. A1
+162,art,art,,noun (A1),art n. A1
+163,article,article,,noun (A1),article n. A1
+164,artificial,artificial,,adjective (B2),artificial adj. B2
+165,artist,artist,,noun (A1),artist n. A1
+166,artistic,artistic,,adjective (B2),artistic adj. B2
+167,as,as,,preposition (A1); adverb (A2); conjunction (A2),"as prep. A1, adv., conj.  A2"
+168,ashamed,ashamed,,adjective (B2),ashamed adj. B2
+169,aside,aside,,adverb (B2),aside adv. B2
+170,ask,ask,,verb (A1),ask v. A1
+171,asleep,asleep,,adjective (A2),asleep adj. A2
+172,aspect,aspect,,noun (B2),aspect n. B2
+173,assess,assess,,verb (B2),assess v. B2
+174,assessment,assessment,,noun (B2),assessment n. B2
+175,assignment,assignment,,noun (B1),assignment n. B1
+176,assist,assist,,verb (B1),assist v. B1
+177,assistant,assistant,,noun (A2); adjective (A2),"assistant n., adj. A2"
+178,associate,associate,,verb (B2),associate v. B2
+179,associated,associated,,adjective (B2),associated adj. B2
+180,association,association,,noun (B2),association n. B2
+181,assume,assume,,verb (B2),assume v. B2
+182,at,at,,preposition (A1),at prep. A1
+183,athlete,athlete,,noun (A2),athlete n. A2
+184,atmosphere,atmosphere,,noun (B1),atmosphere n. B1
+185,attach,attach,,verb (B1),attach v. B1
+186,attack,attack,,noun (A2); verb (A2),"attack n., v. A2"
+187,attempt,attempt,,noun (B2); verb (B2),"attempt n., v. B2"
+188,attend,attend,,verb (A2),attend v. A2
+189,attention,attention,,noun (A2),attention n. A2
+190,attitude,attitude,,noun (B1),attitude n. B1
+191,attorney,attorney,,noun (B2),attorney n. B2
+192,attract,attract,,verb (B1),attract v. B1
+193,attraction,attraction,,noun (B1),attraction n. B1
+194,attractive,attractive,,adjective (A2),attractive adj. A2
+195,audience,audience,,noun (A2),audience n. A2
+196,August,August,,noun (A1),August n. A1
+197,aunt,aunt,,noun (A1),aunt n. A1
+198,author,author,,noun (A2),author n. A2
+199,authority,authority,,noun (B1),authority n. B1
+200,automatic,automatic,,adjective (B1),automatic adj. B1
+201,automatically,automatically,,adverb (B1),automatically adv. B1
+202,available,available,,adjective (A2),available adj. A2
+203,average,average,,adjective (A2); noun (A2); verb (B1),"average adj., n. A2, v. B1"
+204,avoid,avoid,,verb (A2),avoid v. A2
+205,award,award,,noun (A2); verb (B1),"award n. A2, v. B1"
+206,aware,aware,,adjective (B1),aware adj. B1
+207,away,away,,adverb (A1),away adv. A1
+208,awesome,awesome,,adjective (A1),awesome adj. A1
+209,awful,awful,,adjective (A2),awful adj. A2
+210,baby,baby,,noun (A1),baby n. A1
+211,back,back,,noun (A1); adverb (A1); adjective (A2); verb (B2),"back n., adv. A1, adj. A2, v. B2"
+212,background,background,,noun (A2),background n. A2
+213,backward,backward,,adverb (B1),backward adv. B1
+214,bacteria,bacteria,,noun (B2),bacteria n. B2
+215,bad,bad,,adjective (A1),bad adj. A1
+216,badly,badly,,adverb (A2),badly adv. A2
+217,bag,bag,,noun (A1),bag n. A1
+218,bake,bake,,verb (B1),bake v. B1
+219,balance,balance,,noun (B1); verb (B1),"balance n., v. B1"
+220,ball,ball,,noun (A1),ball n. A1
+221,ban,ban,,verb (B1); noun (B1),"ban v., n. B1"
+222,banana,banana,,noun (A1),banana n. A1
+223,band,band,,noun (A1),band n. A1
+224,bank,bank,money,noun (A1),bank (money) n. A1
+225,bank,bank,river,noun (B1),bank (river) n. B1
+226,bar,bar,,noun (A1); verb (B2),"bar n. A1, v. B2"
+227,barrier,barrier,,noun (B2),barrier n. B2
+228,base,base,,noun (B1); verb (B1),"base n., v. B1"
+229,baseball,baseball,,noun (A1),baseball n. A1
+230,based,based,,adjective (A2),based adj. A2
+231,basic,basic,,adjective (B1),basic adj. B1
+232,basically,basically,,adverb (B2),basically adv. B2
+233,basis,basis,,noun (B1),basis n. B1
+234,basketball,basketball,,noun (A1),basketball n. A1
+235,bath,bath,,noun (A1),bath n. A1
+236,bathroom,bathroom,,noun (A1),bathroom n. A1
+237,battery,battery,,noun (B1),battery n. B1
+238,battle,battle,,noun (B1); verb (B2),"battle n. B1, v. B2"
+239,be,be,,verb (A1); auxiliary verb (A1),"be v., auxiliary v. A1"
+240,beach,beach,,noun (A1),beach n. A1
+241,bean,bean,,noun (A2),bean n. A2
+242,bear,bear,deal with,verb (B2),bear (deal with) v. B2
+243,bear,bear,animal,noun (A2),bear (animal) n. A2
+244,beat,beat,,verb (A2); noun (B2),"beat v. A2, n. B2"
+245,beautiful,beautiful,,adjective (A1),beautiful adj. A1
+246,beauty,beauty,,noun (B1),beauty n. B1
+247,because,because,,conjunction (A1),because conj. A1
+248,become,become,,verb (A1),become v. A1
+249,bed,bed,,noun (A1),bed n. A1
+250,bedroom,bedroom,,noun (A1),bedroom n. A1
+251,bee,bee,,noun (B1),bee n. B1
+252,beef,beef,,noun (A2),beef n. A2
+253,beer,beer,,noun (A1),beer n. A1
+254,before,before,,preposition (A1); conjunction (A2); adverb (A2),"before prep. A1, conj., adv.A2"
+255,beg,beg,,verb (B2),beg v. B2
+256,begin,begin,,verb (A1),begin v. A1
+257,beginning,beginning,,noun (A1),beginning n. A1
+258,behave,behave,,verb (A2),behave v. A2
+259,behavior,behavior,,noun (A2),behavior n. A2
+260,behind,behind,,preposition (A1); adverb (A1),"behind prep., adv. A1"
+261,being,being,,noun (B2),being n. B2
+262,belief,belief,,noun (B1),belief n. B1
+263,believe,believe,,verb (A1),believe v. A1
+264,bell,bell,,noun (B1),bell n. B1
+265,belong,belong,,verb (A2),belong v. A2
+266,below,below,,adverb (A1); preposition (A1),"below adv., prep. A1"
+267,belt,belt,,noun (A2),belt n. A2
+268,bend,bend,,verb (B1); noun (B1),"bend v., n. B1"
+269,benefit,benefit,,noun (A2); verb (B1),"benefit n. A2, v. B1"
+270,bent,bent,,adjective (B2),bent adj. B2
+271,best,best,,adjective (A1); adverb (A2); noun (A2),"best adj. A1, adv., n. A2"
+272,bet,bet,,verb (B2); noun (B2),"bet v., n. B2"
+273,better,better,,adjective (A1); adverb (A2); noun (B1),"better adj. A1, adv. A2, n. B1"
+274,between,between,,preposition (A1); adverb (A2),"between prep. A1, adv. A2"
+275,beyond,beyond,,preposition (B2); adverb (B2),"beyond prep., adv. B2"
+276,bicycle,bicycle,,noun (A1),bicycle n. A1
+277,big,big,,adjective (A1),big adj. A1
+278,bike,bike,,noun (A1),bike n. A1
+279,bill,bill,,noun (A1); verb (B2),"bill n. A1, v. B2"
+280,billion,billion,,number (A2),billion number A2
+281,biology,biology,,noun (A2),biology n. A2
+282,bird,bird,,noun (A1),bird n. A1
+283,birth,birth,,noun (A2),birth n. A2
+284,birthday,birthday,,noun (A1),birthday n. A1
+285,bit,bit,,noun (A2),bit n. A2
+286,bite,bite,,verb (B1); noun (B1),"bite v., n. B1"
+287,bitter,bitter,,adjective (B2),bitter adj. B2
+288,black,black,,adjective (A1); noun (A1),"black adj., n. A1"
+289,blame,blame,,verb (B2); noun (B2),"blame v., n. B2"
+290,blank,blank,,adjective (A2); noun (A2),"blank adj., n. A2"
+291,blind,blind,,adjective (B2),blind adj. B2
+292,block,block,,noun (A2); verb (B1),"block n. A2, v. B1"
+293,blog,blog,,noun (A1),blog n. A1
+294,blond,blond,,adjective (A1),blond adj. A1
+295,blood,blood,,noun (A2),blood n. A2
+296,blow,blow,,verb (A2),blow v. A2
+297,blue,blue,,adjective (A1); noun (A1),"blue adj., n. A1"
+298,board,board,,noun (A2); verb (B1),"board n. A2, v. B1"
+299,boat,boat,,noun (A1),boat n. A1
+300,body,body,,noun (A1),body n. A1
+301,boil,boil,,verb (A2),boil v. A2
+302,bomb,bomb,,noun (B1); verb (B1),"bomb n., v. B1"
+303,bond,bond,,noun (B2),bond n. B2
+304,bone,bone,,noun (A2),bone n. A2
+305,book,book,,noun (A1); verb (A2),"book n. A1, v. A2"
+306,boot,boot,,noun (A1),boot n. A1
+307,border,border,,noun (B1); verb (B2),"border n. B1, v. B2"
+308,bored,bored,,adjective (A1),bored adj. A1
+309,boring,boring,,adjective (A1),boring adj. A1
+310,born,born,,verb (A1),born v. A1
+311,borrow,borrow,,verb (A2),borrow v. A2
+312,boss,boss,,noun (A2),boss n. A2
+313,both,both,,determiner (A1); pronoun (A1),both det./pron. A1
+314,bother,bother,,verb (B1),bother v. B1
+315,bottle,bottle,,noun (A1),bottle n. A1
+316,bottom,bottom,,noun (A2); adjective (A2),"bottom n., adj. A2"
+317,bowl,bowl,,noun (A2),bowl n. A2
+318,box,box,,noun (A1),box n. A1
+319,boy,boy,,noun (A1),boy n. A1
+320,boyfriend,boyfriend,,noun (A1),boyfriend n. A1
+321,brain,brain,,noun (A2),brain n. A2
+322,branch,branch,,noun (B1),branch n. B1
+323,brand,brand,,noun (B1); verb (B1),"brand n., v. B1"
+324,brave,brave,,adjective (B1),brave adj. B1
+325,bread,bread,,noun (A1),bread n. A1
+326,break,break,,verb (A1); noun (A1),"break v., n. A1"
+327,breakfast,breakfast,,noun (A1),breakfast n. A1
+328,breast,breast,,noun (B2),breast n. B2
+329,breath,breath,,noun (B1),breath n. B1
+330,breathe,breathe,,verb (B1),breathe v. B1
+331,breathing,breathing,,noun (B1),breathing n. B1
+332,bride,bride,,noun (B1),bride n. B1
+333,bridge,bridge,,noun (A2),bridge n. A2
+334,brief,brief,,adjective (B2),brief adj. B2
+335,bright,bright,,adjective (A2),bright adj. A2
+336,brilliant,brilliant,,adjective (A2),brilliant adj. A2
+337,bring,bring,,verb (A1),bring v. A1
+338,broad,broad,,adjective (B2),broad adj. B2
+339,broadcast,broadcast,,verb (B2); noun (B2),"broadcast v., n. B2"
+340,broken,broken,,adjective (A2),broken adj. A2
+341,brother,brother,,noun (A1),brother n. A1
+342,brown,brown,,adjective (A1); noun (A1),"brown adj., n. A1"
+343,brush,brush,,verb (A2); noun (A2),"brush v., n. A2"
+344,bubble,bubble,,noun (B1),bubble n. B1
+345,budget,budget,,noun (B2),budget n. B2
+346,build,build,,verb (A1),build v. A1
+347,building,building,,noun (A1),building n. A1
+348,bullet,bullet,,noun (B2),bullet n. B2
+349,bunch,bunch,,noun (B2),bunch n. B2
+350,burn,burn,,verb (A2); noun (B2),"burn v. A2, n. B2"
+351,bury,bury,,verb (B1),bury v. B1
+352,bus,bus,,noun (A1),bus n. A1
+353,bush,bush,,noun (B2),bush n. B2
+354,business,business,,noun (A1),business n. A1
+355,businessman,businessman,,noun (A2),businessman n. A2
+356,busy,busy,,adjective (A1),busy adj. A1
+357,but,but,,conjunction (A1); preposition (B2),"but conj. A1, prep. B2"
+358,butter,butter,,noun (A1),butter n. A1
+359,button,button,,noun (A2),button n. A2
+360,buy,buy,,verb (A1),buy v. A1
+361,by,by,,preposition (A1); adverb (B1),"by prep. A1, adv. B1"
+362,bye,bye,,exclamation (A1),bye exclam. A1
+363,cable,cable,,noun (B1),cable n. B1
+364,cafe,cafe,,noun (A1),cafe n. A1
+365,cake,cake,,noun (A1),cake n. A1
+366,calculate,calculate,,verb (B2),calculate v. B2
+367,call,call,,verb (A1); noun (A1),"call v., n. A1"
+368,calm,calm,,adjective (B1); verb (B1); noun (B1),"calm adj., v., n. B1"
+369,camera,camera,,noun (A1),camera n. A1
+370,camp,camp,,noun (A2); verb (A2),"camp n., v. A2"
+371,campaign,campaign,,noun (B1); verb (B1),"campaign n., v. B1"
+372,camping,camping,,noun (A2),camping n. A2
+373,campus,campus,,noun (A2),campus n. A2
+374,can1,can,,modal verb (A1),can1 modal v. A1
+375,can2,can,,noun (A2),can2 n. A2
+376,cancel,cancel,,verb (B2),cancel v. B2
+377,cancer,cancer,,noun (B2),cancer n. B2
+378,candidate,candidate,,noun (B1),candidate n. B1
+379,candy,candy,,noun (A2),candy n. A2
+380,cannot,cannot,,verb (A1),cannot v. A1
+381,cap,cap,,noun (B1),cap n. B1
+382,capable,capable,,adjective (B2),capable adj. B2
+383,capacity,capacity,,noun (B2),capacity n. B2
+384,capital,capital,,noun (A1); adjective (A1),"capital n., adj. A1"
+385,captain,captain,,noun (B1),captain n. B1
+386,capture,capture,,verb (B2); noun (B2),"capture v., n. B2"
+387,car,car,,noun (A1),car n. A1
+388,card,card,,noun (A1),card n. A1
+389,care,care,,noun (A2); verb (A2),"care n., v. A2"
+390,career,career,,noun (A1),career n. A1
+391,careful,careful,,adjective (A2),careful adj. A2
+392,carefully,carefully,,adverb (A2),carefully adv. A2
+393,careless,careless,,adjective (B1),careless adj. B1
+394,carpet,carpet,,noun (A2),carpet n. A2
+395,carrot,carrot,,noun (A1),carrot n. A1
+396,carry,carry,,verb (A1),carry v. A1
+397,cartoon,cartoon,,noun (A2),cartoon n. A2
+398,case,case,,noun (A2),case n. A2
+399,cash,cash,,noun (A2),cash n. A2
+400,cast,cast,,noun (B2); verb (B2),"cast n., v. B2"
+401,cat,cat,,noun (A1),cat n. A1
+402,catch,catch,,verb (A2); noun (B2),"catch v. A2, n. B2"
+403,category,category,,noun (B1),category n. B1
+404,cause,cause,,noun (A2); verb (A2),"cause n., v. A2"
+405,CD,CD,,noun (A1),CD n. A1
+406,ceiling,ceiling,,noun (B1),ceiling n. B1
+407,celebrate,celebrate,,verb (A2),celebrate v. A2
+408,celebration,celebration,,noun (B1),celebration n. B1
+409,celebrity,celebrity,,noun (A2),celebrity n. A2
+410,cell,cell,,noun (A2),cell n. A2
+411,cent,cent,,noun (A1),cent n. A1
+412,center,center,,noun (A1); verb (B1),"center n. A1, v. B1"
+413,central,central,,adjective (B1),central adj. B1
+414,century,century,,noun (A2),century n. A2
+415,ceremony,ceremony,,noun (B1),ceremony n. B1
+416,certain,certain,,adjective (A2),certain adj. A2
+417,certainly,certainly,,adverb (A2),certainly adv. A2
+418,chain,chain,,noun (B1); verb (B2),"chain n. B1, v. B2"
+419,chair,chair,,noun (A1); verb (B2),"chair n. A1, v. B2"
+420,chairman,chairman,,noun (B2),chairman n. B2
+421,challenge,challenge,,noun (B1); verb (B2),"challenge n. B1, v. B2"
+422,champion,champion,,noun (B1),champion n. B1
+423,chance,chance,,noun (A2),chance n. A2
+424,change,change,,verb (A1); noun (A1),"change v., n. A1"
+425,channel,channel,,noun (B1),channel n. B1
+426,chapter,chapter,,noun (B1),chapter n. B1
+427,character,character,,noun (A2),character n. A2
+428,characteristic,characteristic,,noun (B2); adjective (B2),"characteristic n., adj. B2"
+429,charge,charge,,noun (B1); verb (B1),"charge n., v. B1"
+430,charity,charity,,noun (A2),charity n. A2
+431,chart,chart,,noun (A1); verb (B2),"chart n. A1, v. B2"
+432,chat,chat,,verb (A2); noun (A2),"chat v., n. A2"
+433,cheap,cheap,,adjective (A1); adverb (B1),"cheap adj. A1, adv. B1"
+434,cheat,cheat,,verb (B1); noun (B1),"cheat v., n. B1"
+435,check,check,,verb (A1); noun (A2),"check v. A1, n. A2"
+436,cheerful,cheerful,,adjective (B1),cheerful adj. B1
+437,cheese,cheese,,noun (A1),cheese n. A1
+438,chef,chef,,noun (A2),chef n. A2
+439,chemical,chemical,,adjective (B1); noun (B1),"chemical adj., n. B1"
+440,chemistry,chemistry,,noun (A2),chemistry n. A2
+441,chest,chest,,noun (B1),chest n. B1
+442,chicken,chicken,,noun (A1),chicken n. A1
+443,chief,chief,,adjective (B2); noun (B2),"chief adj., n. B2"
+444,child,child,,noun (A1),child n. A1
+445,childhood,childhood,,noun (B1),childhood n. B1
+446,chip,chip,,noun (A2),chip n. A2
+447,chocolate,chocolate,,noun (A1),chocolate n. A1
+448,choice,choice,,noun (A2),choice n. A2
+449,choose,choose,,verb (A1),choose v. A1
+450,church,church,,noun (A2),church n. A2
+451,cigarette,cigarette,,noun (A2),cigarette n. A2
+452,circle,circle,,noun (A2); verb (A2),"circle n., v. A2"
+453,circumstance,circumstance,,noun (B2),circumstance n. B2
+454,cite,cite,,verb (B2),cite v. B2
+455,citizen,citizen,,noun (B2),citizen n. B2
+456,city,city,,noun (A1),city n. A1
+457,civil,civil,,adjective (B2),civil adj. B2
+458,claim,claim,,verb (B1); noun (B1),"claim v., n. B1"
+459,class,class,,noun (A1),class n. A1
+460,classic,classic,,adjective (B2); noun (B2),"classic adj., n. B2"
+461,classical,classical,,adjective (A2),classical adj. A2
+462,classroom,classroom,,noun (A1),classroom n. A1
+463,clause,clause,,noun (B1),clause n. B1
+464,clean,clean,,adjective (A1); verb (A1),"clean adj., v. A1"
+465,clear,clear,,adjective (A2); verb (B1),"clear adj. A2, v. B1"
+466,clearly,clearly,,adverb (A2),clearly adv. A2
+467,clerk,clerk,,noun (A2),clerk n. A2
+468,clever,clever,,adjective (B1),clever adj. B1
+469,click,click,,verb (B1); noun (B1),"click v., n. B1"
+470,client,client,,noun (B1),client n. B1
+471,climate,climate,,noun (A2),climate n. A2
+472,climb,climb,,verb (A1); noun (B1),"climb v. A1, n.B1"
+473,clock,clock,,noun (A1),clock n. A1
+474,close1,close,,verb (A1); noun (B2),"close1 v. A1, n. B2"
+475,close2,close,,adjective (A2); adverb (B1),"close2 adj. A2, adv.B1"
+476,closed,closed,,adjective (A2),closed adj. A2
+477,closely,closely,,adverb (B2),closely adv. B2
+478,closet,closet,,noun (A2),closet n. A2
+479,cloth,cloth,,noun (B1),cloth n. B1
+480,clothes,clothes,,noun (A1),clothes n. A1
+481,clothing,clothing,,noun (A2),clothing n. A2
+482,cloud,cloud,,noun (A2),cloud n. A2
+483,club,club,,noun (A1),club n. A1
+484,clue,clue,,noun (B1),clue n. B1
+485,coach,coach,,noun (A2); verb (B1),"coach n. A2, v. B1"
+486,coal,coal,,noun (B1),coal n. B1
+487,coast,coast,,noun (A2),coast n. A2
+488,coat,coat,,noun (A1),coat n. A1
+489,code,code,,noun (A2),code n. A2
+490,coffee,coffee,,noun (A1),coffee n. A1
+491,coin,coin,,noun (B1),coin n. B1
+492,cold,cold,,adjective (A1); noun (A1),"cold adj., n. A1"
+493,collapse,collapse,,verb (B2); noun (B2),"collapse v., n. B2"
+494,colleague,colleague,,noun (A2),colleague n. A2
+495,collect,collect,,verb (A2),collect v. A2
+496,collection,collection,,noun (B1),collection n. B1
+497,college,college,,noun (A1),college n. A1
+498,color,color,,noun (A1),color n. A1
+499,colored,colored,,adjective (B1),colored adj. B1
+500,column,column,,noun (A2),column n. A2
+501,combination,combination,,noun (B2),combination n. B2
+502,combine,combine,,verb (B1),combine v. B1
+503,come,come,,verb (A1),come v. A1
+504,comedy,comedy,,noun (A2),comedy n. A2
+505,comfort,comfort,,noun (B2); verb (B2),"comfort n., v. B2"
+506,comfortable,comfortable,,adjective (A2),comfortable adj. A2
+507,command,command,,noun (B2); verb (B2),"command n., v. B2"
+508,comment,comment,,noun (A2); verb (B1),"comment n. A2, v. B1"
+509,commercial,commercial,,adjective (B1); noun (B1),"commercial adj., n. B1"
+510,commission,commission,,noun (B2); verb (B2),"commission n., v. B2"
+511,commit,commit,,verb (B1),commit v. B1
+512,commitment,commitment,,noun (B2),commitment n. B2
+513,committee,committee,,noun (B2),committee n. B2
+514,common,common,,adjective (A1),common adj. A1
+515,commonly,commonly,,adverb (B2),commonly adv. B2
+516,communicate,communicate,,verb (A2),communicate v. A2
+517,communication,communication,,noun (B1),communication n. B1
+518,community,community,,noun (A2),community n. A2
+519,company,company,,noun (A1),company n. A1
+520,compare,compare,,verb (A1),compare v. A1
+521,comparison,comparison,,noun (B1),comparison n. B1
+522,compete,compete,,verb (A2),compete v. A2
+523,competition,competition,,noun (A2),competition n. A2
+524,competitive,competitive,,adjective (B1),competitive adj. B1
+525,competitor,competitor,,noun (B1),competitor n. B1
+526,complain,complain,,verb (A2),complain v. A2
+527,complaint,complaint,,noun (B1),complaint n. B1
+528,complete,complete,,adjective (A1); verb (A1),"complete adj., v. A1"
+529,completely,completely,,adverb (A2),completely adv. A2
+530,complex,complex,,adjective (B1); noun (B2),"complex adj. B1, n.B2"
+531,complicated,complicated,,adjective (B2),complicated adj. B2
+532,component,component,,noun (B2),component n. B2
+533,computer,computer,,noun (A1),computer n. A1
+534,concentrate,concentrate,,verb (B1),concentrate v. B1
+535,concentration,concentration,,noun (B2),concentration n. B2
+536,concept,concept,,noun (B2),concept n. B2
+537,concern,concern,,noun (B2); verb (B2),"concern n., v. B2"
+538,concerned,concerned,,adjective (B2),concerned adj. B2
+539,concert,concert,,noun (A1),concert n. A1
+540,conclude,conclude,,verb (B1),conclude v. B1
+541,conclusion,conclusion,,noun (B1),conclusion n. B1
+542,condition,condition,,noun (A2),condition n. A2
+543,conduct,conduct,,verb (B2); noun (B2),"conduct v., n. B2"
+544,conference,conference,,noun (A2),conference n. A2
+545,confidence,confidence,,noun (B2),confidence n. B2
+546,confident,confident,,adjective (B1),confident adj. B1
+547,confirm,confirm,,verb (B1),confirm v. B1
+548,conflict,conflict,,noun (B2); verb (B2),"conflict n., v. B2"
+549,confuse,confuse,,verb (B1),confuse v. B1
+550,confused,confused,,adjective (B1),confused adj. B1
+551,confusing,confusing,,adjective (B2),confusing adj. B2
+552,congress,congress,,noun (B2),congress n. B2
+553,connect,connect,,verb (A2),connect v. A2
+554,connected,connected,,adjective (A2),connected adj. A2
+555,connection,connection,,noun (B1),connection n. B1
+556,conscious,conscious,,adjective (B2),conscious adj. B2
+557,consequence,consequence,,noun (B1),consequence n. B1
+558,conservative,conservative,,adjective (B2); noun (B2),"conservative adj., n. B2"
+559,consider,consider,,verb (A2),consider v. A2
+560,consideration,consideration,,noun (B2),consideration n. B2
+561,consist,consist,,verb (B1),consist v. B1
+562,consistent,consistent,,adjective (B2),consistent adj. B2
+563,constant,constant,,adjective (B2),constant adj. B2
+564,constantly,constantly,,adverb (B2),constantly adv. B2
+565,construct,construct,,verb (B2),construct v. B2
+566,construction,construction,,noun (B2),construction n. B2
+567,consume,consume,,verb (B1),consume v. B1
+568,consumer,consumer,,noun (B1),consumer n. B1
+569,contact,contact,,noun (B1); verb (B1),"contact n., v. B1"
+570,contain,contain,,verb (A2),contain v. A2
+571,container,container,,noun (B1),container n. B1
+572,contemporary,contemporary,,adjective (B2),contemporary adj. B2
+573,content1,content,,noun (B1),content1 n. B1
+574,contest,contest,,noun (B2); verb (B2),"contest n., v. B2"
+575,context,context,,noun (A2),context n. A2
+576,continent,continent,,noun (A2),continent n. A2
+577,continue,continue,,verb (A2),continue v. A2
+578,continuous,continuous,,adjective (B1),continuous adj. B1
+579,contract,contract,,noun (B2); verb (B2),"contract n., v. B2"
+580,contrast,contrast,,noun (B1); verb (B1),"contrast n., v. B1"
+581,contribute,contribute,,verb (B2),contribute v. B2
+582,contribution,contribution,,noun (B2),contribution n. B2
+583,control,control,,noun (A2); verb (A2),"control n., v. A2"
+584,convenient,convenient,,adjective (B1),convenient adj. B1
+585,conversation,conversation,,noun (A1),conversation n. A1
+586,convert,convert,,verb (B2),convert v. B2
+587,convince,convince,,verb (B1),convince v. B1
+588,convinced,convinced,,adjective (B2),convinced adj. B2
+589,cook,cook,,verb (A1); noun (A2),"cook v. A1, n. A2"
+590,cookie,cookie,,noun (A2),cookie n. A2
+591,cooking,cooking,,noun (A1),cooking n. A1
+592,cool,cool,,adjective (A1); verb (B1),"cool adj. A1, v. B1"
+593,copy,copy,,noun (A2); verb (A2),"copy n., v. A2"
+594,core,core,,noun (B2); adjective (B2),"core n., adj. B2"
+595,corn,corn,,noun (B1),corn n. B1
+596,corner,corner,,noun (A2),corner n. A2
+597,corporate,corporate,,adjective (B2),corporate adj. B2
+598,correct,correct,,adjective (A1); verb (A1),"correct adj., v. A1"
+599,correctly,correctly,,adverb (A2),correctly adv. A2
+600,cost,cost,,noun (A1); verb (A1),"cost n., v. A1"
+601,costume,costume,,noun (B1),costume n. B1
+602,cotton,cotton,,noun (B1),cotton n. B1
+603,could,could,,modal verb (A1),could modal v. A1
+604,council,council,,noun (B2),council n. B2
+605,count,count,,verb (A2); noun (B1),"count v. A2, n. B1"
+606,country,country,,noun (A1),country n. A1
+607,countryside,countryside,,noun (B1),countryside n. B1
+608,county,county,,noun (B2),county n. B2
+609,couple,couple,,noun (A2),couple n. A2
+610,courage,courage,,noun (B2),courage n. B2
+611,course,course,,noun (A1),course n. A1
+612,court,court,,noun (B1),court n. B1
+613,cousin,cousin,,noun (A1),cousin n. A1
+614,cover,cover,,verb (A2); noun (B1),"cover v. A2, n. B1"
+615,covered,covered,,adjective (B1),covered adj. B1
+616,cow,cow,,noun (A1),cow n. A1
+617,crash,crash,,noun (B2); verb (B2),"crash n., v. B2"
+618,crazy,crazy,,adjective (A2),crazy adj. A2
+619,cream,cream,,noun (A1); adjective (B1),"cream n. A1, adj. B1"
+620,create,create,,verb (A1),create v. A1
+621,creation,creation,,noun (B2),creation n. B2
+622,creative,creative,,adjective (A2),creative adj. A2
+623,creature,creature,,noun (B2),creature n. B2
+624,credit,credit,,noun (A2); verb (B2),"credit n. A2, v. B2"
+625,crew,crew,,noun (B2),crew n. B2
+626,crime,crime,,noun (A2),crime n. A2
+627,criminal,criminal,,noun (A2); adjective (B1),"criminal n. A2, adj. B1"
+628,crisis,crisis,,noun (B2),crisis n. B2
+629,criterion,criterion,,noun (B2),criterion n. B2
+630,critic,critic,,noun (B2),critic n. B2
+631,critical,critical,,adjective (B2),critical adj. B2
+632,criticism,criticism,,noun (B2),criticism n. B2
+633,criticize,criticize,,verb (B2),criticize v. B2
+634,crop,crop,,noun (B2),crop n. B2
+635,cross,cross,,verb (A2); noun (A2),"cross v., n. A2"
+636,crowd,crowd,,noun (A2),crowd n. A2
+637,crowded,crowded,,adjective (A2),crowded adj. A2
+638,crucial,crucial,,adjective (B2),crucial adj. B2
+639,cruel,cruel,,adjective (B1),cruel adj. B1
+640,cry,cry,,verb (A2); noun (B2),"cry v. A2, n. B2"
+641,cultural,cultural,,adjective (B1),cultural adj. B1
+642,culture,culture,,noun (A1),culture n. A1
+643,cup,cup,,noun (A1),cup n. A1
+644,cupboard,cupboard,,noun (B1),cupboard n. B1
+645,cure,cure,,verb (B2); noun (B2),"cure v., n. B2"
+646,curly,curly,,adjective (A2),curly adj. A2
+647,currency,currency,,noun (B1),currency n. B1
+648,current,current,,adjective (B1); noun (B2),"current adj. B1, n. B2"
+649,currently,currently,,adverb (B1),currently adv. B1
+650,curtain,curtain,,noun (B1),curtain n. B1
+651,curve,curve,,noun (B2); verb (B2),"curve n., v. B2"
+652,curved,curved,,adjective (B2),curved adj. B2
+653,custom,custom,,noun (B1),custom n. B1
+654,customer,customer,,noun (A1),customer n. A1
+655,cut,cut,,verb (A1); noun (B1),"cut v. A1, n. B1"
+656,cycle,cycle,,noun (A2); verb (A2),"cycle n., v. A2"
+657,dad,dad,,noun (A1),dad n. A1
+658,daily,daily,,adjective (A2); adverb (B1),"daily adj. A2, adv. B1"
+659,damage,damage,,noun (B1); verb (B1),"damage n., v. B1"
+660,dance,dance,,noun (A1); verb (A1),"dance n., v. A1"
+661,dancer,dancer,,noun (A1),dancer n. A1
+662,dancing,dancing,,noun (A1),dancing n. A1
+663,danger,danger,,noun (A2),danger n. A2
+664,dangerous,dangerous,,adjective (A1),dangerous adj. A1
+665,dark,dark,,adjective (A1); noun (A2),"dark adj. A1, n. A2"
+666,data,data,,noun (A2),data n. A2
+667,date,date,,noun (A1); verb (B2),"date n. A1, v. B2"
+668,daughter,daughter,,noun (A1),daughter n. A1
+669,day,day,,noun (A1),day n. A1
+670,dead,dead,,adjective (A2),dead adj. A2
+671,deal,deal,,verb (A2); noun (B1),"deal v. A2, n. B1"
+672,dear,dear,,adjective (A1),dear adj. A1
+673,death,death,,noun (A2),death n. A2
+674,debate,debate,,noun (B2); verb (B2),"debate n., v. B2"
+675,debt,debt,,noun (B2),debt n. B2
+676,decade,decade,,noun (B1),decade n. B1
+677,December,December,,noun (A1),December n. A1
+678,decent,decent,,adjective (B2),decent adj. B2
+679,decide,decide,,verb (A1),decide v. A1
+680,decision,decision,,noun (A2),decision n. A2
+681,declare,declare,,verb (B2),declare v. B2
+682,decline,decline,,verb (B2); noun (B2),"decline v., n. B2"
+683,decorate,decorate,,verb (B2),decorate v. B2
+684,decoration,decoration,,noun (B2),decoration n. B2
+685,decrease,decrease,,verb (B2); noun (B2),"decrease v., n. B2"
+686,deep,deep,,adjective (A2); adverb (B1),"deep adj. A2, adv. B1"
+687,deeply,deeply,,adverb (B2),deeply adv. B2
+688,defeat,defeat,,verb (B2); noun (B2),"defeat v., n. B2"
+689,defend,defend,,verb (B2),defend v. B2
+690,defense,defense,,noun (B2),defense n. B2
+691,define,define,,verb (B1),define v. B1
+692,definite,definite,,adjective (B1),definite adj. B1
+693,definitely,definitely,,adverb (A2),definitely adv. A2
+694,definition,definition,,noun (B1),definition n. B1
+695,degree,degree,,noun (A2),degree n. A2
+696,delay,delay,,verb (B2); noun (B2),"delay v., n. B2"
+697,deliberate,deliberate,,adjective (B2),deliberate adj. B2
+698,deliberately,deliberately,,adverb (B2),deliberately adv. B2
+699,delicious,delicious,,adjective (A1),delicious adj. A1
+700,deliver,deliver,,verb (B1),deliver v. B1
+701,delivery,delivery,,noun (B2),delivery n. B2
+702,demand,demand,,noun (B2); verb (B2),"demand n., v. B2"
+703,demonstrate,demonstrate,,verb (B2),demonstrate v. B2
+704,dentist,dentist,,noun (A2),dentist n. A2
+705,deny,deny,,verb (B2),deny v. B2
+706,department,department,,noun (A2),department n. A2
+707,departure,departure,,noun (B1),departure n. B1
+708,depend,depend,,verb (A2),depend v. A2
+709,depressed,depressed,,adjective (B2),depressed adj. B2
+710,depressing,depressing,,adjective (B2),depressing adj. B2
+711,depth,depth,,noun (B2),depth n. B2
+712,describe,describe,,verb (A1),describe v. A1
+713,description,description,,noun (A1),description n. A1
+714,desert,desert,,noun (A2); verb (B2),"desert n. A2, v. B2"
+715,deserve,deserve,,verb (B2),deserve v. B2
+716,design,design,,noun (A1); verb (A1),"design n., v. A1"
+717,designer,designer,,noun (A2),designer n. A2
+718,desire,desire,,noun (B2); verb (B2),"desire n., v. B2"
+719,desk,desk,,noun (A1),desk n. A1
+720,desperate,desperate,,adjective (B2),desperate adj. B2
+721,despite,despite,,preposition (B1),despite prep. B1
+722,dessert,dessert,,noun (A2),dessert n. A2
+723,destination,destination,,noun (B1),destination n. B1
+724,destroy,destroy,,verb (A2),destroy v. A2
+725,detail,detail,,noun (A1); verb (B2),"detail n. A1, v. B2"
+726,detailed,detailed,,adjective (B2),detailed adj. B2
+727,detect,detect,,verb (B2),detect v. B2
+728,detective,detective,,noun (A2),detective n. A2
+729,determine,determine,,verb (B1),determine v. B1
+730,determined,determined,,adjective (B1),determined adj. B1
+731,develop,develop,,verb (A2),develop v. A2
+732,development,development,,noun (B1),development n. B1
+733,device,device,,noun (A2),device n. A2
+734,diagram,diagram,,noun (B1),diagram n. B1
+735,dialogue,dialogue,,noun (A1),dialogue n. A1
+736,diamond,diamond,,noun (B1),diamond n. B1
+737,diary,diary,,noun (A2),diary n. A2
+738,dictionary,dictionary,,noun (A1),dictionary n. A1
+739,die,die,,verb (A1),die v. A1
+740,diet,diet,,noun (A1),diet n. A1
+741,difference,difference,,noun (A1),difference n. A1
+742,different,different,,adjective (A1),different adj. A1
+743,differently,differently,,adverb (A2),differently adv. A2
+744,difficult,difficult,,adjective (A1),difficult adj. A1
+745,difficulty,difficulty,,noun (B1),difficulty n. B1
+746,dig,dig,,verb (B2),dig v. B2
+747,digital,digital,,adjective (A2),digital adj. A2
+748,dinner,dinner,,noun (A1),dinner n. A1
+749,direct,direct,,adjective (A2); verb (B1); adverb (B1),"direct adj. A2, v., adv. B1"
+750,direction,direction,,noun (A2),direction n. A2
+751,directly,directly,,adverb (B1),directly adv. B1
+752,director,director,,noun (A2),director n. A2
+753,dirt,dirt,,noun (B1),dirt n. B1
+754,dirty,dirty,,adjective (A1),dirty adj. A1
+755,disadvantage,disadvantage,,noun (B1),disadvantage n. B1
+756,disagree,disagree,,verb (A2),disagree v. A2
+757,disappear,disappear,,verb (A2),disappear v. A2
+758,disappointed,disappointed,,adjective (B1),disappointed adj. B1
+759,disappointing,disappointing,,adjective (B1),disappointing adj. B1
+760,disaster,disaster,,noun (A2),disaster n. A2
+761,discipline,discipline,,noun (B2),discipline n. B2
+762,discount,discount,,noun (B1); verb (B2),"discount n. B1, v. B2"
+763,discover,discover,,verb (A2),discover v. A2
+764,discovery,discovery,,noun (A2),discovery n. A2
+765,discuss,discuss,,verb (A1),discuss v. A1
+766,discussion,discussion,,noun (A2),discussion n. A2
+767,disease,disease,,noun (A2),disease n. A2
+768,dish,dish,,noun (A1),dish n. A1
+769,dishonest,dishonest,,adjective (B2),dishonest adj. B2
+770,disk,disk,,noun (B2),disk n. B2
+771,dislike,dislike,,verb (B1); noun (B1),"dislike v., n. B1"
+772,dismiss,dismiss,,verb (B2),dismiss v. B2
+773,display,display,,verb (B2); noun (B2),"display v., n. B2"
+774,distance,distance,,noun (A2),distance n. A2
+775,distribute,distribute,,verb (B2),distribute v. B2
+776,distribution,distribution,,noun (B2),distribution n. B2
+777,district,district,,noun (B1),district n. B1
+778,divide,divide,,verb (B1); noun (B2),"divide v. B1, n. B2"
+779,division,division,,noun (B2),division n. B2
+780,divorced,divorced,,adjective (A2),divorced adj. A2
+781,do1,do,,verb (A1); auxiliary verb (A1),"do1 v., auxiliary v. A1"
+782,doctor,doctor,,noun (A1),doctor n. A1
+783,document,document,,noun (A2); verb (B2),"document n. A2, v. B2"
+784,documentary,documentary,,noun (B1),documentary n. B1
+785,dog,dog,,noun (A1),dog n. A1
+786,dollar,dollar,,noun (A1),dollar n. A1
+787,domestic,domestic,,adjective (B2),domestic adj. B2
+788,dominate,dominate,,verb (B2),dominate v. B2
+789,donate,donate,,verb (B1),donate v. B1
+790,door,door,,noun (A1),door n. A1
+791,double,double,,adjective (A2); determiner (A2); pronoun (A2); verb (A2); adverb (B1),"double adj., det., pron., v. A2, adv. B1"
+792,doubt,doubt,,noun (B1); verb (B1),"doubt n., v. B1"
+793,down,down,,adverb (A1); preposition (A1),"down adv., prep. A1"
+794,download,download,,verb (A2); noun (A2),"download v., n. A2"
+795,downstairs,downstairs,,adverb (A1); adjective (A2),"downstairs adv. A1, adj. A2"
+796,downtown,downtown,,adverb (A2); noun (A2); adjective (A2),"downtown adv., n., adj. A2"
+797,downward,downward,,adjective (B2); adverb (B2),"downward adj., adv. B2"
+798,dozen,dozen,,noun (B2); determiner (B2),"dozen n., det. B2"
+799,draft,draft,,noun (B2); verb (B2),"draft n., v. B2"
+800,drag,drag,,verb (B2),drag v. B2
+801,drama,drama,,noun (A2),drama n. A2
+802,dramatic,dramatic,,adjective (B2),dramatic adj. B2
+803,draw,draw,,verb (A1),draw v. A1
+804,drawing,drawing,,noun (A2),drawing n. A2
+805,dream,dream,,noun (A2); verb (A2),"dream n., v. A2"
+806,dress,dress,,noun (A1); verb (A1),"dress n., v. A1"
+807,dressed,dressed,,adjective (B1),dressed adj. B1
+808,drink,drink,,noun (A1); verb (A1),"drink n., v. A1"
+809,drive,drive,,verb (A1); noun (A2),"drive v. A1, n. A2"
+810,driver,driver,,noun (A1),driver n. A1
+811,driving,driving,,noun (A2),driving n. A2
+812,drop,drop,,verb (A2); noun (B1),"drop v. A2, n. B1"
+813,drug,drug,,noun (A2),drug n. A2
+814,drum,drum,,noun (B1),drum n. B1
+815,drunk,drunk,,adjective (B1),drunk adj. B1
+816,dry,dry,,adjective (A2); verb (A2),"dry adj., v. A2"
+817,due,due,,adjective (B1),due adj. B1
+818,during,during,,preposition (A1),during prep. A1
+819,dust,dust,,noun (B1),dust n. B1
+820,duty,duty,,noun (B1),duty n. B1
+821,DVD,DVD,,noun (A1),DVD n. A1
+822,each,each,,determiner (A1); pronoun (A1); adverb (A1),each det./pron./adv. A1
+823,ear,ear,,noun (A1),ear n. A1
+824,early,early,,adjective (A1); adverb (A1),"early adj., adv. A1"
+825,earn,earn,,verb (A2),earn v. A2
+826,earth,earth,,noun (A2),earth n. A2
+827,earthquake,earthquake,,noun (B1),earthquake n. B1
+828,easily,easily,,adverb (A2),easily adv. A2
+829,east,east,,noun (A1); adjective (A1); adverb (A1),"east n., adj., adv. A1"
+830,eastern,eastern,,adjective (B1),eastern adj. B1
+831,easy,easy,,adjective (A1),easy adj. A1
+832,eat,eat,,verb (A1),eat v. A1
+833,economic,economic,,adjective (B1),economic adj. B1
+834,economy,economy,,noun (B1),economy n. B1
+835,edge,edge,,noun (B1),edge n. B1
+836,edit,edit,,verb (B2),edit v. B2
+837,edition,edition,,noun (B2),edition n. B2
+838,editor,editor,,noun (B1),editor n. B1
+839,educate,educate,,verb (B1),educate v. B1
+840,educated,educated,,adjective (B1),educated adj. B1
+841,education,education,,noun (A2),education n. A2
+842,educational,educational,,adjective (B1),educational adj. B1
+843,effect,effect,,noun (A2),effect n. A2
+844,effective,effective,,adjective (B1),effective adj. B1
+845,effectively,effectively,,adverb (B1),effectively adv. B1
+846,efficient,efficient,,adjective (B2),efficient adj. B2
+847,effort,effort,,noun (B1),effort n. B1
+848,egg,egg,,noun (A1),egg n. A1
+849,eight,eight,,number (A1),eight number A1
+850,eighteen,eighteen,,number (A1),eighteen number A1
+851,eighty,eighty,,number (A1),eighty number A1
+852,either,either,,determiner (A2); pronoun (A2); adverb (A2),"either det./pron., adv. A2"
+853,elderly,elderly,,adjective (B2),elderly adj. B2
+854,elect,elect,,verb (B2),elect v. B2
+855,election,election,,noun (B1),election n. B1
+856,electric,electric,,adjective (A2),electric adj. A2
+857,electrical,electrical,,adjective (A2),electrical adj. A2
+858,electricity,electricity,,noun (A2),electricity n. A2
+859,electronic,electronic,,adjective (A2),electronic adj. A2
+860,element,element,,noun (B1),element n. B1
+861,elephant,elephant,,noun (A1),elephant n. A1
+862,elevator,elevator,,noun (A2),elevator n. A2
+863,eleven,eleven,,number (A1),eleven number A1
+864,else,else,,adverb (A1),else adv. A1
+865,elsewhere,elsewhere,,adverb (B2),elsewhere adv. B2
+866,email,email,,noun (A1); verb (A1),"email n., v. A1"
+867,embarrassed,embarrassed,,adjective (B1),embarrassed adj. B1
+868,embarrassing,embarrassing,,adjective (B1),embarrassing adj. B1
+869,emerge,emerge,,verb (B2),emerge v. B2
+870,emergency,emergency,,noun (B1),emergency n. B1
+871,emotion,emotion,,noun (B1),emotion n. B1
+872,emotional,emotional,,adjective (B2),emotional adj. B2
+873,emphasis,emphasis,,noun (B2),emphasis n. B2
+874,emphasize,emphasize,,verb (B2),emphasize v. B2
+875,employ,employ,,verb (A2),employ v. A2
+876,employee,employee,,noun (A2),employee n. A2
+877,employer,employer,,noun (A2),employer n. A2
+878,employment,employment,,noun (B1),employment n. B1
+879,empty,empty,,adjective (A2); verb (B1),"empty adj. A2, v. B1"
+880,enable,enable,,verb (B2),enable v. B2
+881,encounter,encounter,,verb (B2); noun (B2),"encounter v., n. B2"
+882,encourage,encourage,,verb (B1),encourage v. B1
+883,end,end,,noun (A1); verb (A1),"end n., v. A1"
+884,ending,ending,,noun (A2),ending n. A2
+885,enemy,enemy,,noun (B1),enemy n. B1
+886,energy,energy,,noun (A2),energy n. A2
+887,engage,engage,,verb (B2),engage v. B2
+888,engaged,engaged,,adjective (B1),engaged adj. B1
+889,engine,engine,,noun (A2),engine n. A2
+890,engineer,engineer,,noun (A2),engineer n. A2
+891,engineering,engineering,,noun (B1),engineering n. B1
+892,enhance,enhance,,verb (B2),enhance v. B2
+893,enjoy,enjoy,,verb (A1),enjoy v. A1
+894,enormous,enormous,,adjective (A2),enormous adj. A2
+895,enough,enough,,determiner (A1); pronoun (A1); adverb (A1),"enough det., pron., adv. A1"
+896,ensure,ensure,,verb (B2),ensure v. B2
+897,enter,enter,,verb (A2),enter v. A2
+898,entertain,entertain,,verb (B1),entertain v. B1
+899,entertainment,entertainment,,noun (B1),entertainment n. B1
+900,enthusiasm,enthusiasm,,noun (B2),enthusiasm n. B2
+901,enthusiastic,enthusiastic,,adjective (B2),enthusiastic adj. B2
+902,entire,entire,,adjective (B2),entire adj. B2
+903,entirely,entirely,,adverb (B2),entirely adv. B2
+904,entrance,entrance,,noun (B1),entrance n. B1
+905,entry,entry,,noun (B1),entry n. B1
+906,environment,environment,,noun (A2),environment n. A2
+907,environmental,environmental,,adjective (B1),environmental adj. B1
+908,episode,episode,,noun (B1),episode n. B1
+909,equal,equal,,adjective (B1); verb (B1); noun (B2),"equal adj., v. B1, n. B2"
+910,equally,equally,,adverb (B1),equally adv. B1
+911,equipment,equipment,,noun (A2),equipment n. A2
+912,error,error,,noun (A2),error n. A2
+913,escape,escape,,verb (B1); noun (B1),"escape v., n. B1"
+914,especially,especially,,adverb (A2),especially adv. A2
+915,essay,essay,,noun (A2),essay n. A2
+916,essential,essential,,adjective (B1),essential adj. B1
+917,establish,establish,,verb (B2),establish v. B2
+918,estate,estate,,noun (B2),estate n. B2
+919,estimate,estimate,,verb (B2); noun (B2),"estimate v., n. B2"
+920,ethical,ethical,,adjective (B2),ethical adj. B2
+921,euro,euro,,noun (A1),euro n. A1
+922,evaluate,evaluate,,verb (B2),evaluate v. B2
+923,even,even,,adverb (A1); adjective (B2),"even adv. A1, adj. B2"
+924,evening,evening,,noun (A1),evening n. A1
+925,event,event,,noun (A1),event n. A1
+926,eventually,eventually,,adverb (B1),eventually adv. B1
+927,ever,ever,,adverb (A1),ever adv. A1
+928,every,every,,determiner (A1),every det. A1
+929,everybody,everybody,,pronoun (A1),everybody pron. A1
+930,everyday,everyday,,adjective (A2),everyday adj. A2
+931,everyone,everyone,,pronoun (A1),everyone pron. A1
+932,everything,everything,,pronoun (A1),everything pron. A1
+933,everywhere,everywhere,,adverb (A2),everywhere adv. A2
+934,evidence,evidence,,noun (A2),evidence n. A2
+935,evil,evil,,adjective (B2); noun (B2),"evil adj., n. B2"
+936,exact,exact,,adjective (A2),exact adj. A2
+937,exactly,exactly,,adverb (A2),exactly adv. A2
+938,exam,exam,,noun (A1),exam n. A1
+939,examination,examination,,noun (B2),examination n. B2
+940,examine,examine,,verb (B1),examine v. B1
+941,example,example,,noun (A1),example n. A1
+942,excellent,excellent,,adjective (A2),excellent adj. A2
+943,except,except,,preposition (A2); conjunction (B1),"except prep. A2, conj. B1"
+944,exchange,exchange,,noun (B1); verb (B1),"exchange n., v. B1"
+945,excited,excited,,adjective (A1),excited adj. A1
+946,excitement,excitement,,noun (B1),excitement n. B1
+947,exciting,exciting,,adjective (A1),exciting adj. A1
+948,excuse,excuse,,noun (B2); verb (B2),"excuse n., v. B2"
+949,executive,executive,,noun (B2); adjective (B2),"executive n., adj. B2"
+950,exercise,exercise,,noun (A1); verb (A1),"exercise n., v. A1"
+951,exhibit,exhibit,,verb (B2); noun (B2),"exhibit v., n. B2"
+952,exhibition,exhibition,,noun (B1),exhibition n. B1
+953,exist,exist,,verb (A2),exist v. A2
+954,existence,existence,,noun (B2),existence n. B2
+955,exit,exit,,noun (B1); verb (B2),"exit n. B1, v. B2"
+956,expand,expand,,verb (B1),expand v. B1
+957,expect,expect,,verb (A2),expect v. A2
+958,expectation,expectation,,noun (B2),expectation n. B2
+959,expected,expected,,adjective (B1),expected adj. B1
+960,expense,expense,,noun (B2),expense n. B2
+961,expensive,expensive,,adjective (A1),expensive adj. A1
+962,experience,experience,,noun (A2); verb (B1),"experience n. A2, v. B1"
+963,experienced,experienced,,adjective (B1),experienced adj. B1
+964,experiment,experiment,,noun (A2); verb (B1),"experiment n. A2, v. B1"
+965,expert,expert,,noun (A2); adjective (A2),"expert n., adj. A2"
+966,explain,explain,,verb (A1),explain v. A1
+967,explanation,explanation,,noun (A2),explanation n. A2
+968,explode,explode,,verb (B1),explode v. B1
+969,exploration,exploration,,noun (B2),exploration n. B2
+970,explore,explore,,verb (B1),explore v. B1
+971,explosion,explosion,,noun (B1),explosion n. B1
+972,export,export,,noun (B1); verb (B1),"export n., v. B1"
+973,expose,expose,,verb (B2),expose v. B2
+974,express,express,,verb (A2),express v. A2
+975,expression,expression,,noun (A2),expression n. A2
+976,extend,extend,,verb (B2),extend v. B2
+977,extent,extent,,noun (B2),extent n. B2
+978,external,external,,adjective (B2),external adj. B2
+979,extra,extra,,adjective (A1); noun (B1); adverb (B1),"extra adj. A1, n., adv. B1"
+980,extraordinary,extraordinary,,adjective (B2),extraordinary adj. B2
+981,extreme,extreme,,adjective (A2); noun (B2),"extreme adj. A2, n. B2"
+982,extremely,extremely,,adverb (A2),extremely adv. A2
+983,eye,eye,,noun (A1),eye n. A1
+984,face,face,,noun (A1); verb (B1),"face n. A1, v. B1"
+985,facility,facility,,noun (B2),facility n. B2
+986,fact,fact,,noun (A1),fact n. A1
+987,factor,factor,,noun (A2),factor n. A2
+988,factory,factory,,noun (A2),factory n. A2
+989,fail,fail,,verb (A2),fail v. A2
+990,failure,failure,,noun (B2),failure n. B2
+991,fair,fair,,adjective (A2),fair adj. A2
+992,fairly,fairly,,adverb (B1),fairly adv. B1
+993,faith,faith,,noun (B2),faith n. B2
+994,fall,fall,,verb (A1); noun (A1),"fall v., n. A1"
+995,false,false,,adjective (A1),false adj. A1
+996,familiar,familiar,,adjective (B1),familiar adj. B1
+997,family,family,,noun (A1); adjective (A1),"family n., adj. A1"
+998,famous,famous,,adjective (A1),famous adj. A1
+999,fan,fan,,noun (A2),fan n. A2
+1000,fancy,fancy,,adjective (B1),fancy adj. B1
+1001,fantastic,fantastic,,adjective (A1),fantastic adj. A1
+1002,far,far,,adverb (A1); adjective (B1),"far adv. A1, adj. B1"
+1003,farm,farm,,noun (A1); verb (A2),"farm n. A1, v.A2"
+1004,farmer,farmer,,noun (A1),farmer n. A1
+1005,farming,farming,,noun (A2),farming n. A2
+1006,fascinating,fascinating,,adjective (B1),fascinating adj. B1
+1007,fashion,fashion,,noun (A2),fashion n. A2
+1008,fashionable,fashionable,,adjective (B1),fashionable adj. B1
+1009,fast,fast,,adjective (A1); adverb (A1),"fast adj., adv. A1"
+1010,fasten,fasten,,verb (B1),fasten v. B1
+1011,fat,fat,,adjective (A1); noun (A2),"fat adj. A1, n.A2"
+1012,father,father,,noun (A1),father n. A1
+1013,fault,fault,,noun (B2),fault n. B2
+1014,favor,favor,,noun (B1); verb (B2),"favor n. B1, v. B2"
+1015,favorite,favorite,,adjective (A1); noun (A1),"favorite adj., n. A1"
+1016,fear,fear,,noun (A2); verb (B1),"fear n. A2, v. B1"
+1017,feather,feather,,noun (B2),feather n. B2
+1018,feature,feature,,noun (A2); verb (B1),"feature n. A2, v. B1"
+1019,February,February,,noun (A1),February n. A1
+1020,federal,federal,,adjective (B1),federal adj. B1
+1021,fee,fee,,noun (B2),fee n. B2
+1022,feed,feed,,verb (A2); noun (B2),"feed v. A2, n. B2"
+1023,feedback,feedback,,noun (B2),feedback n. B2
+1024,feel,feel,,verb (A1); noun (B2),"feel v. A1, n. B2"
+1025,feeling,feeling,,noun (A1),feeling n. A1
+1026,fellow,fellow,,adjective (B2),fellow adj. B2
+1027,female,female,,adjective (A2); noun (A2),"female adj., n. A2"
+1028,fence,fence,,noun (B1),fence n. B1
+1029,festival,festival,,noun (A1),festival n. A1
+1030,fever,fever,,noun (A2),fever n. A2
+1031,few,few,,determiner (A1); adjective (A1); pronoun (A1),"few det./adj., pron. A1"
+1032,fiction,fiction,,noun (A2),fiction n. A2
+1033,field,field,,noun (A2),field n. A2
+1034,fifteen,fifteen,,number (A1),fifteen number A1
+1035,fifth,fifth,,number (A1),fifth number A1
+1036,fifty,fifty,,number (A1),fifty number A1
+1037,fight,fight,,verb (A2); noun (A2),"fight v., n. A2"
+1038,fighting,fighting,,noun (B1),fighting n. B1
+1039,figure,figure,,noun (A2); verb (B2),"figure n. A2, v. B2"
+1040,file,file,,noun (B1); verb (B2),"file n. B1, v. B2"
+1041,fill,fill,,verb (A1),fill v. A1
+1042,film,film,,noun (A2); verb (A2),"film n., v. A2"
+1043,final,final,,adjective (A1); noun (A2),"final adj. A1, n. A2"
+1044,finally,finally,,adverb (A2),finally adv. A2
+1045,finance,finance,,noun (B2); verb (B2),"finance n., v. B2"
+1046,financial,financial,,adjective (B1),financial adj. B1
+1047,find,find,,verb (A1),find v. A1
+1048,finding,finding,,noun (B2),finding n. B2
+1049,fine,fine,,adjective (A1),fine adj. A1
+1050,finger,finger,,noun (A2),finger n. A2
+1051,finish,finish,,verb (A1); noun (A2),"finish v. A1, n. A2"
+1052,fire,fire,,noun (A1); verb (A2),"fire n. A1, v. A2"
+1053,firm,firm,,noun (B2),firm n. B2
+1054,first,first,,determiner (A1); number (A1); adverb (A1); noun (A2),"first det./number, adv. A1, n. A2"
+1055,fish,fish,,noun (A1); verb (A2),"fish n. A1, v.A2"
+1056,fishing,fishing,,noun (A2),fishing n. A2
+1057,fit,fit,,verb (A2); adjective (A2),"fit v., adj. A2"
+1058,fitness,fitness,,noun (B1),fitness n. B1
+1059,five,five,,number (A1),five number A1
+1060,fix,fix,,verb (A2); noun (B2),"fix v. A2, n. B2"
+1061,fixed,fixed,,adjective (B1),fixed adj. B1
+1062,flag,flag,,noun (B1),flag n. B1
+1063,flame,flame,,noun (B2),flame n. B2
+1064,flash,flash,,noun (B2); verb (B2),"flash n., v. B2"
+1065,flat,flat,,adjective (A2),flat adj. A2
+1066,flexible,flexible,,adjective (B2),flexible adj. B2
+1067,flight,flight,,noun (A1),flight n. A1
+1068,float,float,,verb (B2),float v. B2
+1069,flood,flood,,noun (B1); verb (B1),"flood n., v. B1"
+1070,floor,floor,,noun (A1),floor n. A1
+1071,flour,flour,,noun (B1),flour n. B1
+1072,flow,flow,,verb (B1); noun (B1),"flow v., n. B1"
+1073,flower,flower,,noun (A1),flower n. A1
+1074,flu,flu,,noun (A2),flu n. A2
+1075,fly,fly,,verb (A1); noun (A2),"fly v. A1, n. A2"
+1076,flying,flying,,noun (A2); adjective (A2),"flying n., adj. A2"
+1077,focus,focus,,verb (A2); noun (A2),"focus v., n. A2"
+1078,fold,fold,,verb (B1); noun (B2),"fold v. B1, n. B2"
+1079,folding,folding,,adjective (B2),folding adj. B2
+1080,folk,folk,,noun (B1); adjective (B1),"folk n., adj. B1"
+1081,follow,follow,,verb (A1),follow v. A1
+1082,following,following,,adjective (A2); noun (B1); preposition (B2),"following adj. A2, n. B1, prep. B2"
+1083,food,food,,noun (A1),food n. A1
+1084,foot,foot,,noun (A1),foot n. A1
+1085,football,football,,noun (A1),football n. A1
+1086,for,for,,preposition (A1),for prep. A1
+1087,force,force,,noun (B1); verb (B1),"force n., v. B1"
+1088,foreign,foreign,,adjective (A2),foreign adj. A2
+1089,forest,forest,,noun (A2),forest n. A2
+1090,forever,forever,,adverb (B1),forever adv. B1
+1091,forget,forget,,verb (A1),forget v. A1
+1092,forgive,forgive,,verb (B2),forgive v. B2
+1093,fork,fork,,noun (A2),fork n. A2
+1094,form,form,,noun (A1); verb (A1),"form n., v. A1"
+1095,formal,formal,,adjective (A2),formal adj. A2
+1096,former,former,,adjective (B2),former adj. B2
+1097,fortunately,fortunately,,adverb (A2),fortunately adv. A2
+1098,fortune,fortune,,noun (B2),fortune n. B2
+1099,forty,forty,,number (A1),forty number A1
+1100,forward,forward,,adverb (A2); adjective (B2),"forward adv. A2, adj. B2"
+1101,found,found,,verb (B2),found v. B2
+1102,four,four,,number (A1),four number A1
+1103,fourteen,fourteen,,number (A1),fourteen number A1
+1104,fourth,fourth,,number (A1),fourth number A1
+1105,frame,frame,,noun (B1); verb (B1),"frame n., v. B1"
+1106,free,free,,adjective (A1); adverb (A2); verb (B2),"free adj. A1, adv. A2, v. B2"
+1107,freedom,freedom,,noun (B2),freedom n. B2
+1108,freeze,freeze,,verb (B1),freeze v. B1
+1109,frequency,frequency,,noun (B2),frequency n. B2
+1110,frequently,frequently,,adverb (B1),frequently adv. B1
+1111,fresh,fresh,,adjective (A2),fresh adj. A2
+1112,Friday,Friday,,noun (A1),Friday n. A1
+1113,friend,friend,,noun (A1),friend n. A1
+1114,friendly,friendly,,adjective (A1),friendly adj. A1
+1115,friendship,friendship,,noun (B1),friendship n. B1
+1116,frighten,frighten,,verb (B1),frighten v. B1
+1117,frightened,frightened,,adjective (B1),frightened adj. B1
+1118,frightening,frightening,,adjective (B1),frightening adj. B1
+1119,frog,frog,,noun (A2),frog n. A2
+1120,from,from,,preposition (A1),from prep. A1
+1121,front,front,,noun (A1); adjective (A1),"front n., adj. A1"
+1122,frozen,frozen,,adjective (B1),frozen adj. B1
+1123,fruit,fruit,,noun (A1),fruit n. A1
+1124,fry,fry,,verb (B1),fry v. B1
+1125,fuel,fuel,,noun (B1); verb (B2),"fuel n. B1, v. B2"
+1126,full,full,,adjective (A1),full adj. A1
+1127,fully,fully,,adverb (B2),fully adv. B2
+1128,fun,fun,,noun (A1); adjective (A2),"fun n. A1, adj. A2"
+1129,function,function,,noun (B1); verb (B2),"function n. B1, v. B2"
+1130,fund,fund,,noun (B2); verb (B2),"fund n., v. B2"
+1131,fundamental,fundamental,,adjective (B2),fundamental adj. B2
+1132,funding,funding,,noun (B2),funding n. B2
+1133,funny,funny,,adjective (A1),funny adj. A1
+1134,fur,fur,,noun (B1),fur n. B1
+1135,furniture,furniture,,noun (A2),furniture n. A2
+1136,further,further,,adjective (A2); adverb (B1),"further adj. A2, adv. B1"
+1137,furthermore,furthermore,,adverb (B2),furthermore adv. B2
+1138,future,future,,noun (A1); adjective (A2),"future n. A1, adj. A2"
+1139,gain,gain,,verb (B2); noun (B2),"gain v., n. B2"
+1140,gallery,gallery,,noun (A2),gallery n. A2
+1141,game,game,,noun (A1),game n. A1
+1142,gang,gang,,noun (B2),gang n. B2
+1143,gap,gap,,noun (A2),gap n. A2
+1144,garage,garage,,noun (B1),garage n. B1
+1145,garbage,garbage,,noun (A2),garbage n. A2
+1146,garden,garden,,noun (A1),garden n. A1
+1147,gas,gas,,noun (A2),gas n. A2
+1148,gate,gate,,noun (A2),gate n. A2
+1149,gather,gather,,verb (B1),gather v. B1
+1150,general,general,,adjective (A2),general adj. A2
+1151,generally,generally,,adverb (B1),generally adv. B1
+1152,generate,generate,,verb (B2),generate v. B2
+1153,generation,generation,,noun (B1),generation n. B1
+1154,generous,generous,,adjective (B1),generous adj. B1
+1155,genre,genre,,noun (B2),genre n. B2
+1156,gentle,gentle,,adjective (B1),gentle adj. B1
+1157,gentleman,gentleman,,noun (B1),gentleman n. B1
+1158,geography,geography,,noun (A1),geography n. A1
+1159,get,get,,verb (A1),get v. A1
+1160,ghost,ghost,,noun (B1),ghost n. B1
+1161,giant,giant,,adjective (B1); noun (B1),"giant adj., n. B1"
+1162,gift,gift,,noun (A2),gift n. A2
+1163,girl,girl,,noun (A1),girl n. A1
+1164,girlfriend,girlfriend,,noun (A1),girlfriend n. A1
+1165,give,give,,verb (A1),give v. A1
+1166,glad,glad,,adjective (B1),glad adj. B1
+1167,glass,glass,,noun (A1),glass n. A1
+1168,global,global,,adjective (B1),global adj. B1
+1169,glove,glove,,noun (B1),glove n. B1
+1170,go,go,,verb (A1); noun (B1),"go v. A1, n. B1"
+1171,goal,goal,,noun (A2),goal n. A2
+1172,god,god,,noun (A2),god n. A2
+1173,gold,gold,,noun (A2); adjective (A2),"gold n., adj. A2"
+1174,golf,golf,,noun (A2),golf n. A2
+1175,good,good,,adjective (A1); noun (A2),"good adj. A1, n. A2"
+1176,goodbye,goodbye,,exclamation (A1); noun (A1),goodbye exclam./n. A1
+1177,goods,goods,,noun (B2),goods n. B2
+1178,govern,govern,,verb (B2),govern v. B2
+1179,government,government,,noun (A2),government n. A2
+1180,governor,governor,,noun (B2),governor n. B2
+1181,grab,grab,,verb (B2),grab v. B2
+1182,grade,grade,,noun (B1); verb (B2),"grade n. B1, v. B2"
+1183,gradually,gradually,,adverb (B2),gradually adv. B2
+1184,graduate,graduate,,noun (B1); verb (B1),"graduate n., v. B1"
+1185,grain,grain,,noun (B1),grain n. B1
+1186,grand,grand,,adjective (B2),grand adj. B2
+1187,grandfather,grandfather,,noun (A1),grandfather n. A1
+1188,grandmother,grandmother,,noun (A1),grandmother n. A1
+1189,grandparent,grandparent,,noun (A1),grandparent n. A1
+1190,grant,grant,,verb (B2); noun (B2),"grant v., n. B2"
+1191,grass,grass,,noun (A2),grass n. A2
+1192,grateful,grateful,,adjective (B1),grateful adj. B1
+1193,gray,gray,,adjective (A1); noun (A1),"gray adj., n. A1"
+1194,great,great,,adjective (A1),great adj. A1
+1195,green,green,,adjective (A1); noun (A1),"green adj., n. A1"
+1196,greet,greet,,verb (A2),greet v. A2
+1197,grocery,grocery,,noun (A2),grocery n. A2
+1198,ground,ground,,noun (A2),ground n. A2
+1199,group,group,,noun (A1),group n. A1
+1200,grow,grow,,verb (A1),grow v. A1
+1201,growth,growth,,noun (B1),growth n. B1
+1202,guarantee,guarantee,,verb (B2); noun (B2),"guarantee v., n. B2"
+1203,guard,guard,,noun (B1); verb (B1),"guard n., v. B1"
+1204,guess,guess,,verb (A1); noun (A1),"guess v., n. A1"
+1205,guest,guest,,noun (A2),guest n. A2
+1206,guide,guide,,noun (A2); verb (A2),"guide n., v. A2"
+1207,guilty,guilty,,adjective (B1),guilty adj. B1
+1208,guitar,guitar,,noun (A1),guitar n. A1
+1209,gun,gun,,noun (A2),gun n. A2
+1210,guy,guy,,noun (A2),guy n. A2
+1211,gym,gym,,noun (A1),gym n. A1
+1212,habit,habit,,noun (A2),habit n. A2
+1213,hair,hair,,noun (A1),hair n. A1
+1214,half,half,,noun (A1); determiner (A1); pronoun (A1); adverb (A2),"half n., det./pron. A1, adv. A2"
+1215,hall,hall,,noun (A2),hall n. A2
+1216,hand,hand,,noun (A1); verb (B1),"hand n. A1, v. B1"
+1217,handle,handle,,verb (B2); noun (B2),"handle v., n. B2"
+1218,hang,hang,,verb (B1),hang v. B1
+1219,happen,happen,,verb (A1),happen v. A1
+1220,happily,happily,,adverb (A2),happily adv. A2
+1221,happiness,happiness,,noun (B1),happiness n. B1
+1222,happy,happy,,adjective (A1),happy adj. A1
+1223,hard,hard,,adjective (A1); adverb (A1),"hard adj., adv. A1"
+1224,hardly,hardly,,adverb (B1),hardly adv. B1
+1225,harm,harm,,noun (B2); verb (B2),"harm n., v. B2"
+1226,harmful,harmful,,adjective (B2),harmful adj. B2
+1227,hat,hat,,noun (A1),hat n. A1
+1228,hate,hate,,verb (A1); noun (B1),"hate v. A1, n. B1"
+1229,have,have,,verb (A1); auxiliary verb (A2),"have v. A1, auxiliary v. A2"
+1230,have to,have to,,modal verb (A1),have to modal v. A1
+1231,he,he,,pronoun (A1),he pron. A1
+1232,head,head,,noun (A1); verb (B1),"head n. A1, v. B1"
+1233,headache,headache,,noun (A2),headache n. A2
+1234,headline,headline,,noun (B1),headline n. B1
+1235,health,health,,noun (A1),health n. A1
+1236,healthy,healthy,,adjective (A1),healthy adj. A1
+1237,hear,hear,,verb (A1),hear v. A1
+1238,hearing,hearing,,noun (B2),hearing n. B2
+1239,heart,heart,,noun (A2),heart n. A2
+1240,heat,heat,,noun (A2); verb (A2),"heat n., v. A2"
+1241,heating,heating,,noun (B1),heating n. B1
+1242,heaven,heaven,,noun (B2),heaven n. B2
+1243,heavily,heavily,,adverb (B1),heavily adv. B1
+1244,heavy,heavy,,adjective (A2),heavy adj. A2
+1245,heel,heel,,noun (B2),heel n. B2
+1246,height,height,,noun (A2),height n. A2
+1247,helicopter,helicopter,,noun (B1),helicopter n. B1
+1248,hell,hell,,noun (B2),hell n. B2
+1249,hello,hello,,exclamation (A1); noun (A1),hello exclam./n. A1
+1250,help,help,,verb (A1); noun (A1),"help v., n. A1"
+1251,helpful,helpful,,adjective (A2),helpful adj. A2
+1252,her,her,,pronoun (A1); determiner (A1),"her pron., det. A1"
+1253,here,here,,adverb (A1),here adv. A1
+1254,hero,hero,,noun (A2),hero n. A2
+1255,hers,hers,,pronoun (A2),hers pron. A2
+1256,herself,herself,,pronoun (A2),herself pron. A2
+1257,hesitate,hesitate,,verb (B2),hesitate v. B2
+1258,hey,hey,,exclamation (A1),hey exclam. A1
+1259,hi,hi,,exclamation (A1),hi exclam. A1
+1260,hide,hide,,verb (A2),hide v. A2
+1261,high,high,,adjective (A1); adverb (A2); noun (B2),"high adj. A1, adv. A2, n. B2"
+1262,highlight,highlight,,verb (B1); noun (B1),"highlight v., n. B1"
+1263,highly,highly,,adverb (B1),highly adv. B1
+1264,highway,highway,,noun (B1),highway n. B1
+1265,hill,hill,,noun (A2),hill n. A2
+1266,him,him,,pronoun (A1),him pron. A1
+1267,himself,himself,,pronoun (A2),himself pron. A2
+1268,hire,hire,,verb (B1); noun (B2),"hire v. B1, n. B2"
+1269,his,his,,determiner (A1); pronoun (A2),"his det. A1, pron. A2"
+1270,historic,historic,,adjective (B1),historic adj. B1
+1271,historical,historical,,adjective (B1),historical adj. B1
+1272,history,history,,noun (A1),history n. A1
+1273,hit,hit,,verb (A2); noun (A2),"hit v., n. A2"
+1274,hobby,hobby,,noun (A1),hobby n. A1
+1275,hockey,hockey,,noun (A2),hockey n. A2
+1276,hold,hold,,verb (A2); noun (B2),"hold v. A2, n. B2"
+1277,hole,hole,,noun (A2),hole n. A2
+1278,holiday,holiday,,noun (A2),holiday n. A2
+1279,hollow,hollow,,adjective (B2),hollow adj. B2
+1280,holy,holy,,adjective (B2),holy adj. B2
+1281,home,home,,noun (A1); adverb (A1); adjective (A2),"home n., adv. A1, adj. A2"
+1282,homework,homework,,noun (A1),homework n. A1
+1283,honest,honest,,adjective (B1),honest adj. B1
+1284,honor,honor,,noun (B2); verb (B2),"honor n., v. B2"
+1285,hope,hope,,verb (A1); noun (A2),"hope v. A1, n. A2"
+1286,horrible,horrible,,adjective (B1),horrible adj. B1
+1287,horror,horror,,noun (B1),horror n. B1
+1288,horse,horse,,noun (A1),horse n. A1
+1289,hospital,hospital,,noun (A1),hospital n. A1
+1290,host,host,,noun (B1); verb (B2),"host n. B1, v. B2"
+1291,hot,hot,,adjective (A1),hot adj. A1
+1292,hotel,hotel,,noun (A1),hotel n. A1
+1293,hour,hour,,noun (A1),hour n. A1
+1294,house,house,,noun (A1); verb (A1),"house n., v. A1"
+1295,household,household,,noun (B2),household n. B2
+1296,housing,housing,,noun (B2),housing n. B2
+1297,how,how,,adverb (A1),how adv. A1
+1298,however,however,,adverb (A1),however adv. A1
+1299,huge,huge,,adjective (A2),huge adj. A2
+1300,human,human,,adjective (A2); noun (A2),"human adj., n. A2"
+1301,humor,humor,,noun (B2),humor n. B2
+1302,humorous,humorous,,adjective (B2),humorous adj. B2
+1303,hundred,hundred,,number (A1),hundred number A1
+1304,hungry,hungry,,adjective (A1),hungry adj. A1
+1305,hunt,hunt,,verb (B1); noun (B2),"hunt v. B1, n. B2"
+1306,hunting,hunting,,noun (B2),hunting n. B2
+1307,hurricane,hurricane,,noun (B1),hurricane n. B1
+1308,hurry,hurry,,noun (B1); verb (B1),"hurry n., v. B1"
+1309,hurt,hurt,,verb (A2); adjective (A2); noun (B2),"hurt v., adj. A2, n. B2"
+1310,husband,husband,,noun (A1),husband n. A1
+1311,I,I,,pronoun (A1),I pron. A1
+1312,ice,ice,,noun (A1),ice n. A1
+1313,ice cream,ice cream,,noun (A1),ice cream n. A1
+1314,idea,idea,,noun (A1),idea n. A1
+1315,ideal,ideal,,adjective (A2); noun (B2),"ideal adj. A2, n. B2"
+1316,identify,identify,,verb (A2),identify v. A2
+1317,identity,identity,,noun (B1),identity n. B1
+1318,if,if,,conjunction (A1),if conj. A1
+1319,ignore,ignore,,verb (B1),ignore v. B1
+1320,ill,ill,,adjective (A2),ill adj. A2
+1321,illegal,illegal,,adjective (B1),illegal adj. B1
+1322,illness,illness,,noun (A2),illness n. A2
+1323,illustrate,illustrate,,verb (B2),illustrate v. B2
+1324,illustration,illustration,,noun (B2),illustration n. B2
+1325,image,image,,noun (A2),image n. A2
+1326,imaginary,imaginary,,adjective (B1),imaginary adj. B1
+1327,imagination,imagination,,noun (B2),imagination n. B2
+1328,imagine,imagine,,verb (A1),imagine v. A1
+1329,immediate,immediate,,adjective (B1),immediate adj. B1
+1330,immediately,immediately,,adverb (A2),immediately adv. A2
+1331,immigrant,immigrant,,noun (B1),immigrant n. B1
+1332,impact,impact,,noun (B1); verb (B1),"impact n., v. B1"
+1333,impatient,impatient,,adjective (B2),impatient adj. B2
+1334,imply,imply,,verb (B2),imply v. B2
+1335,import,import,,noun (B1); verb (B1),"import n., v. B1"
+1336,importance,importance,,noun (B1),importance n. B1
+1337,important,important,,adjective (A1),important adj. A1
+1338,impose,impose,,verb (B2),impose v. B2
+1339,impossible,impossible,,adjective (A2),impossible adj. A2
+1340,impress,impress,,verb (B2),impress v. B2
+1341,impressed,impressed,,adjective (B2),impressed adj. B2
+1342,impression,impression,,noun (B1),impression n. B1
+1343,impressive,impressive,,adjective (B1),impressive adj. B1
+1344,improve,improve,,verb (A1),improve v. A1
+1345,improvement,improvement,,noun (B1),improvement n. B1
+1346,in,in,,preposition (A1); adverb (A1),"in prep., adv. A1"
+1347,inch,inch,,noun (B2),inch n. B2
+1348,incident,incident,,noun (B2),incident n. B2
+1349,include,include,,verb (A1),include v. A1
+1350,included,included,,adjective (A2),included adj. A2
+1351,including,including,,preposition (A2),including prep. A2
+1352,income,income,,noun (B2),income n. B2
+1353,increase,increase,,verb (A2); noun (A2),"increase v., n. A2"
+1354,increasingly,increasingly,,adverb (B2),increasingly adv. B2
+1355,incredible,incredible,,adjective (A2),incredible adj. A2
+1356,incredibly,incredibly,,adverb (B1),incredibly adv. B1
+1357,indeed,indeed,,adverb (B1),indeed adv. B1
+1358,independent,independent,,adjective (A2),independent adj. A2
+1359,indicate,indicate,,verb (B1),indicate v. B1
+1360,indirect,indirect,,adjective (B1),indirect adj. B1
+1361,individual,individual,,noun (A2); adjective (A2),"individual n., adj. A2"
+1362,indoor,indoor,,adjective (B1),indoor adj. B1
+1363,indoors,indoors,,adverb (B1),indoors adv. B1
+1364,industrial,industrial,,adjective (B2),industrial adj. B2
+1365,industry,industry,,noun (A2),industry n. A2
+1366,infection,infection,,noun (B2),infection n. B2
+1367,influence,influence,,noun (B1); verb (B1),"influence n., v. B1"
+1368,inform,inform,,verb (B2),inform v. B2
+1369,informal,informal,,adjective (A2),informal adj. A2
+1370,information,information,,noun (A1),information n. A1
+1371,ingredient,ingredient,,noun (B1),ingredient n. B1
+1372,initial,initial,,adjective (B2),initial adj. B2
+1373,initially,initially,,adverb (B2),initially adv. B2
+1374,initiative,initiative,,noun (B2),initiative n. B2
+1375,injure,injure,,verb (B1),injure v. B1
+1376,injured,injured,,adjective (B1),injured adj. B1
+1377,injury,injury,,noun (A2),injury n. A2
+1378,inner,inner,,adjective (B2),inner adj. B2
+1379,innocent,innocent,,adjective (B1),innocent adj. B1
+1380,inquiry,inquiry,,noun (B2),inquiry n. B2
+1381,insect,insect,,noun (A2),insect n. A2
+1382,inside,inside,,preposition (A2); adverb (A2); noun (A2); adjective (A2),"inside prep., adv., n., adj. A2"
+1383,insight,insight,,noun (B2),insight n. B2
+1384,insist,insist,,verb (B2),insist v. B2
+1385,inspire,inspire,,verb (B2),inspire v. B2
+1386,install,install,,verb (B2),install v. B2
+1387,instance,instance,,noun (B2),instance n. B2
+1388,instead,instead,,adverb (A2),instead adv. A2
+1389,institute,institute,,noun (B2),institute n. B2
+1390,institution,institution,,noun (B2),institution n. B2
+1391,instruction,instruction,,noun (A2),instruction n. A2
+1392,instructor,instructor,,noun (A2),instructor n. A2
+1393,instrument,instrument,,noun (A2),instrument n. A2
+1394,insurance,insurance,,noun (B2),insurance n. B2
+1395,intelligence,intelligence,,noun (B1),intelligence n. B1
+1396,intelligent,intelligent,,adjective (A2),intelligent adj. A2
+1397,intend,intend,,verb (B1),intend v. B1
+1398,intended,intended,,adjective (B2),intended adj. B2
+1399,intense,intense,,adjective (B2),intense adj. B2
+1400,intention,intention,,noun (B1),intention n. B1
+1401,interest,interest,,noun (A1); verb (A1),"interest n., v. A1"
+1402,interested,interested,,adjective (A1),interested adj. A1
+1403,interesting,interesting,,adjective (A1),interesting adj. A1
+1404,internal,internal,,adjective (B2),internal adj. B2
+1405,international,international,,adjective (A2),international adj. A2
+1406,internet,internet,,noun (A1),internet n. A1
+1407,interpret,interpret,,verb (B2),interpret v. B2
+1408,interrupt,interrupt,,verb (B2),interrupt v. B2
+1409,interview,interview,,noun (A1); verb (A1),"interview n., v. A1"
+1410,into,into,,preposition (A1),into prep. A1
+1411,introduce,introduce,,verb (A1),introduce v. A1
+1412,introduction,introduction,,noun (A2),introduction n. A2
+1413,invent,invent,,verb (A2),invent v. A2
+1414,invention,invention,,noun (A2),invention n. A2
+1415,invest,invest,,verb (B1),invest v. B1
+1416,investigate,investigate,,verb (B1),investigate v. B1
+1417,investigation,investigation,,noun (B2),investigation n. B2
+1418,investment,investment,,noun (B2),investment n. B2
+1419,invitation,invitation,,noun (A2),invitation n. A2
+1420,invite,invite,,verb (A2),invite v. A2
+1421,involve,involve,,verb (A2),involve v. A2
+1422,involved,involved,,adjective (B1),involved adj. B1
+1423,iron,iron,,noun (B1); verb (B1),"iron n., v. B1"
+1424,island,island,,noun (A1),island n. A1
+1425,issue,issue,,noun (B1); verb (B2),"issue n. B1, v. B2"
+1426,IT,IT,,noun (B1),IT n. B1
+1427,it,it,,pronoun (A1),it pron. A1
+1428,item,item,,noun (A2),item n. A2
+1429,its,its,,determiner (A1),its det. A1
+1430,itself,itself,,pronoun (A2),itself pron. A2
+1431,jacket,jacket,,noun (A1),jacket n. A1
+1432,jam,jam,,noun (A2),jam n. A2
+1433,January,January,,noun (A1),January n. A1
+1434,jazz,jazz,,noun (A2),jazz n. A2
+1435,jeans,jeans,,noun (A1),jeans n. A1
+1436,jewelry,jewelry,,noun (A2),jewelry n. A2
+1437,job,job,,noun (A1),job n. A1
+1438,join,join,,verb (A1),join v. A1
+1439,joke,joke,,noun (A2); verb (A2),"joke n., v. A2"
+1440,journal,journal,,noun (B1),journal n. B1
+1441,journalist,journalist,,noun (A2),journalist n. A2
+1442,journey,journey,,noun (B1),journey n. B1
+1443,joy,joy,,noun (B2),joy n. B2
+1444,judge,judge,,noun (B1); verb (B1),"judge n., v. B1"
+1445,judgment,judgment,,noun (B2),judgment n. B2
+1446,juice,juice,,noun (A1),juice n. A1
+1447,July,July,,noun (A1),July n. A1
+1448,jump,jump,,verb (A2); noun (A2),"jump v., n. A2"
+1449,June,June,,noun (A1),June n. A1
+1450,junior,junior,,adjective (B2),junior adj. B2
+1451,just,just,,adverb (A1),just adv. A1
+1452,justice,justice,,noun (B2),justice n. B2
+1453,justify,justify,,verb (B2),justify v. B2
+1454,keep,keep,,verb (A1),keep v. A1
+1455,key,key,,noun (A1); adjective (A1); verb (B1),"key n., adj. A1, v. B1"
+1456,keyboard,keyboard,,noun (B1),keyboard n. B1
+1457,kick,kick,,verb (B1); noun (B1),"kick v., n. B1"
+1458,kid,kid,,noun (A2),kid n. A2
+1459,kill,kill,,verb (A2),kill v. A2
+1460,killing,killing,,noun (B1),killing n. B1
+1461,kilometer,kilometer,,noun (A2),kilometer n. A2
+1462,kind,kind,type,noun (A1),kind (type) n. A1
+1463,kind,kind,caring,adjective (B1),kind (caring) adj. B1
+1464,king,king,,noun (A2),king n. A2
+1465,kiss,kiss,,verb (B1); noun (B1),"kiss v., n. B1"
+1466,kitchen,kitchen,,noun (A1),kitchen n. A1
+1467,knee,knee,,noun (A2),knee n. A2
+1468,knife,knife,,noun (A2),knife n. A2
+1469,knock,knock,,verb (A2); noun (B1),"knock v. A2, n. B1"
+1470,know,know,,verb (A1),know v. A1
+1471,knowledge,knowledge,,noun (A2),knowledge n. A2
+1472,lab,lab,,noun (A2),lab n. A2
+1473,label,label,,noun (B1); verb (B1),"label n., v. B1"
+1474,labor,labor,,noun (B2),labor n. B2
+1475,laboratory,laboratory,,noun (B1),laboratory n. B1
+1476,lack,lack,,noun (B1); verb (B1),"lack n., v. B1"
+1477,lady,lady,,noun (A2),lady n. A2
+1478,lake,lake,,noun (A2),lake n. A2
+1479,lamp,lamp,,noun (A2),lamp n. A2
+1480,land,land,,noun (A1); verb (A2),"land n. A1, v. A2"
+1481,landscape,landscape,,noun (B2),landscape n. B2
+1482,language,language,,noun (A1),language n. A1
+1483,laptop,laptop,,noun (A2),laptop n. A2
+1484,large,large,,adjective (A1),large adj. A1
+1485,largely,largely,,adverb (B2),largely adv. B2
+1486,last1,last,final,determiner (A1); adverb (A2); noun (A2),"last1 (final) det. A1, adv., n. A2"
+1487,last1,last,taking time,verb (A2),last1 (taking time) v. A2
+1488,late,late,,adjective (A1); adverb (A1),"late adj., adv. A1"
+1489,later,later,,adverb (A1); adjective (A2),"later adv. A1, adj. A2"
+1490,latest,latest,,adjective (B1); noun (B2),"latest adj. B1, n. B2"
+1491,laugh,laugh,,verb (A1); noun (A1),"laugh v., n. A1"
+1492,laughter,laughter,,noun (A2),laughter n. A2
+1493,launch,launch,,verb (B2); noun (B2),"launch v., n. B2"
+1494,law,law,,noun (A2),law n. A2
+1495,lawyer,lawyer,,noun (A2),lawyer n. A2
+1496,lay,lay,,verb (B1),lay v. B1
+1497,layer,layer,,noun (B1),layer n. B1
+1498,lazy,lazy,,adjective (A2),lazy adj. A2
+1499,lead1,lead,,verb (A2); noun (B1),"lead1 v. A2, n. B1"
+1500,leader,leader,,noun (A2),leader n. A2
+1501,leadership,leadership,,noun (B2),leadership n. B2
+1502,leading,leading,,adjective (B1),leading adj. B1
+1503,leaf,leaf,,noun (B1),leaf n. B1
+1504,league,league,,noun (B2),league n. B2
+1505,lean,lean,,verb (B2),lean v. B2
+1506,learn,learn,,verb (A1),learn v. A1
+1507,learning,learning,,noun (A2),learning n. A2
+1508,least,least,,determiner (A2); pronoun (A2); adverb (A2),"least det./pron., adv. A2"
+1509,leather,leather,,noun (B1),leather n. B1
+1510,leave,leave,,verb (A1); noun (B2),"leave v. A1, n. B2"
+1511,lecture,lecture,,noun (A2); verb (A2),"lecture n., v. A2"
+1512,left,left,,adjective (A1); adverb (A1); noun (A1),"left adj., adv., n. A1"
+1513,leg,leg,,noun (A1),leg n. A1
+1514,legal,legal,,adjective (B1),legal adj. B1
+1515,leisure,leisure,,noun (B1),leisure n. B1
+1516,lemon,lemon,,noun (A2),lemon n. A2
+1517,lend,lend,,verb (A2),lend v. A2
+1518,length,length,,noun (B1),length n. B1
+1519,less,less,,determiner (A2); pronoun (A2); adverb (A2),"less det./pron., adv. A2"
+1520,lesson,lesson,,noun (A1),lesson n. A1
+1521,let,let,,verb (A1),let v. A1
+1522,letter,letter,,noun (A1),letter n. A1
+1523,level,level,,noun (A2); adjective (B1); verb (B2),"level n. A2, adj. B1, v. B2"
+1524,library,library,,noun (A1),library n. A1
+1525,license,license,,noun (B2),license n. B2
+1526,lie1,lie,,verb (A1),lie1 v. A1
+1527,lie2,lie,tell a lie,verb (B1); noun (B1),"lie2 (tell a lie) v., n. B1"
+1528,life,life,,noun (A1),life n. A1
+1529,lifestyle,lifestyle,,noun (A2),lifestyle n. A2
+1530,lift,lift,,verb (A2),lift v. A2
+1531,light,light,from the sun/a lamp,noun (A1); adjective (A1); verb (A2),"light (from the sun/a lamp) n., adj. A1, v. A2"
+1532,light,light,not heavy,adjective (A2),light (not heavy) adj. A2
+1533,like,like,similar,preposition (A1),like (similar) prep. A1
+1534,like,like,find sb/sth pleasant,verb (A1); noun (B1),"like (find sb/sth pleasant) v. A1, n. B1"
+1535,likely,likely,,adjective (A2),likely adj. A2
+1536,limit,limit,,noun (B1); verb (B1),"limit n., v. B1"
+1537,limited,limited,,adjective (B2),limited adj. B2
+1538,line,line,,noun (A1); verb (B2),"line n. A1, v. B2"
+1539,link,link,,noun (A2); verb (A2),"link n., v. A2"
+1540,lion,lion,,noun (A1),lion n. A1
+1541,lip,lip,,noun (B1),lip n. B1
+1542,liquid,liquid,,noun (B1); adjective (B1),"liquid n., adj. B1"
+1543,list,list,,noun (A1); verb (A1),"list n., v. A1"
+1544,listen,listen,,verb (A1),listen v. A1
+1545,listener,listener,,noun (A2),listener n. A2
+1546,literature,literature,,noun (B1),literature n. B1
+1547,little,little,,adjective (A1); determiner (A1); pronoun (A1); adverb (A2),"little adj., det./pron. A1, adv. A2"
+1548,live1,live,,verb (A1),live1 v. A1
+1549,live2,live,,adjective (B1); adverb (B1),"live2 adj., adv. B1"
+1550,lively,lively,,adjective (B2),lively adj. B2
+1551,living,living,,adjective (B1); noun (B1),"living adj., n. B1"
+1552,load,load,,noun (B2); verb (B2),"load n., v. B2"
+1553,loan,loan,,noun (B2),loan n. B2
+1554,local,local,,adjective (A1); noun (B1),"local adj. A1, n. B1"
+1555,locate,locate,,verb (B1),locate v. B1
+1556,located,located,,adjective (B1),located adj. B1
+1557,location,location,,noun (B1),location n. B1
+1558,lock,lock,,verb (A2); noun (A2),"lock v., n. A2"
+1559,logical,logical,,adjective (B2),logical adj. B2
+1560,lonely,lonely,,adjective (B1),lonely adj. B1
+1561,long1,long,,adjective (A1); adverb (A1),"long1 adj., adv. A1"
+1562,long-term,long-term,,adjective (B2); adverb (B2),"long-term adj., adv. B2"
+1563,look,look,,verb (A1); noun (A2),"look v. A1, n. A2"
+1564,loose,loose,,adjective (B2),loose adj. B2
+1565,lord,lord,,noun (B2),lord n. B2
+1566,lose,lose,,verb (A1),lose v. A1
+1567,loss,loss,,noun (B1),loss n. B1
+1568,lost,lost,,adjective (A2),lost adj. A2
+1569,lot,lot,,pronoun (A1); determiner (A1); adverb (A1),"lot pron., det., adv. A1"
+1570,loud,loud,,adjective (A2); adverb (A2),"loud adj., adv. A2"
+1571,loudly,loudly,,adverb (A2),loudly adv. A2
+1572,love,love,,noun (A1); verb (A1),"love n., v. A1"
+1573,low,low,,adjective (A2); adverb (A2); noun (B2),"low adj., adv. A2, n. B2"
+1574,lower,lower,,verb (B2),lower v. B2
+1575,luck,luck,,noun (A2),luck n. A2
+1576,lucky,lucky,,adjective (A2),lucky adj. A2
+1577,lunch,lunch,,noun (A1),lunch n. A1
+1578,lung,lung,,noun (B2),lung n. B2
+1579,luxury,luxury,,noun (B1),luxury n. B1
+1580,machine,machine,,noun (A1),machine n. A1
+1581,mad,mad,,adjective (B1),mad adj. B1
+1582,magazine,magazine,,noun (A1),magazine n. A1
+1583,magic,magic,,noun (B1); adjective (B1),"magic n., adj. B1"
+1584,mail,mail,,noun (A2); verb (A2),"mail n., v. A2"
+1585,main,main,,adjective (A1),main adj. A1
+1586,mainly,mainly,,adverb (B1),mainly adv. B1
+1587,maintain,maintain,,verb (B2),maintain v. B2
+1588,major,major,,adjective (A2); noun (B2),"major adj. A2, n. B2"
+1589,majority,majority,,noun (B2),majority n. B2
+1590,make,make,,verb (A1); noun (B2),"make v. A1, n. B2"
+1591,male,male,,adjective (A2); noun (A2),"male adj., n. A2"
+1592,mall,mall,,noun (A1),mall n. A1
+1593,man,man,,noun (A1),man n. A1
+1594,manage,manage,,verb (A2),manage v. A2
+1595,management,management,,noun (B1),management n. B1
+1596,manager,manager,,noun (A2),manager n. A2
+1597,manner,manner,,noun (A2),manner n. A2
+1598,many,many,,determiner (A1); pronoun (A1),many det./pron. A1
+1599,map,map,,noun (A1); verb (B2),"map n. A1, v. B2"
+1600,March,March,,noun (A1),March n. A1
+1601,mark,mark,,verb (A2); noun (A2),"mark v., n. A2"
+1602,market,market,,noun (A1); verb (B1),"market n. A1, v. B1"
+1603,marketing,marketing,,noun (B1),marketing n. B1
+1604,marriage,marriage,,noun (B1),marriage n. B1
+1605,married,married,,adjective (A1),married adj. A1
+1606,marry,marry,,verb (A2),marry v. A2
+1607,mass,mass,,noun (B2); adjective (B2),"mass n., adj. B2"
+1608,massive,massive,,adjective (B2),massive adj. B2
+1609,master,master,,noun (B2); verb (B2),"master n., v. B2"
+1610,match,match,contest/correspond,noun (A1); verb (A1),"match (contest/correspond) n., v. A1"
+1611,matching,matching,,adjective (B2),matching adj. B2
+1612,material,material,,noun (A2); adjective (B2),"material n. A2, adj. B2"
+1613,math,math,,noun (A2),math n. A2
+1614,mathematics,mathematics,,noun (A2),mathematics n. A2
+1615,matter,matter,,noun (A2); verb (A2),"matter n., v. A2"
+1616,maximum,maximum,,adjective (B2); noun (B2),"maximum adj., n. B2"
+1617,May,May,,noun (A1),May n. A1
+1618,may,may,,modal verb (A2),may modal v. A2
+1619,maybe,maybe,,adverb (A1),maybe adv. A1
+1620,mayor,mayor,,noun (A2),mayor n. A2
+1621,me,me,,pronoun (A1),me pron. A1
+1622,meal,meal,,noun (A1),meal n. A1
+1623,mean,mean,,verb (A1),mean v. A1
+1624,meaning,meaning,,noun (A1),meaning n. A1
+1625,means,means,,noun (B2),means n. B2
+1626,meanwhile,meanwhile,,adverb (B1),meanwhile adv. B1
+1627,measure,measure,,verb (B1); noun (B1),"measure v., n. B1"
+1628,measurement,measurement,,noun (B2),measurement n. B2
+1629,meat,meat,,noun (A1),meat n. A1
+1630,media,media,,noun (A2),media n. A2
+1631,medical,medical,,adjective (A2),medical adj. A2
+1632,medicine,medicine,,noun (A2),medicine n. A2
+1633,medium,medium,,adjective (B1); noun (B2),"medium adj. B1, n. B2"
+1634,meet,meet,,verb (A1),meet v. A1
+1635,meeting,meeting,,noun (A1),meeting n. A1
+1636,melt,melt,,verb (B2),melt v. B2
+1637,member,member,,noun (A1),member n. A1
+1638,memory,memory,,noun (A2),memory n. A2
+1639,mental,mental,,adjective (B1),mental adj. B1
+1640,mention,mention,,verb (A2); noun (B1),"mention v. A2, n. B1"
+1641,menu,menu,,noun (A1),menu n. A1
+1642,mess,mess,,noun (B1); verb (B1),"mess n., v. B1"
+1643,message,message,,noun (A1),message n. A1
+1644,metal,metal,,noun (A2),metal n. A2
+1645,meter,meter,,noun (A1),meter n. A1
+1646,method,method,,noun (A2),method n. A2
+1647,middle,middle,,noun (A2); adjective (A2),"middle n., adj. A2"
+1648,midnight,midnight,,noun (A1),midnight n. A1
+1649,might,might,,modal verb (A2),might modal v. A2
+1650,mild,mild,,adjective (B1),mild adj. B1
+1651,mile,mile,,noun (A1),mile n. A1
+1652,military,military,,adjective (B2); noun (B2),"military adj., n. B2"
+1653,milk,milk,,noun (A1),milk n. A1
+1654,million,million,,number (A1),million number A1
+1655,mind,mind,,noun (A2); verb (A2),"mind n., v. A2"
+1656,mine,mine,belongs to me,pronoun (A2),mine (belongs to me) pron. A2
+1657,mine,mine,hole in the ground,noun (B1),mine (hole in the ground) n. B1
+1658,mineral,mineral,,noun (B2),mineral n. B2
+1659,minimum,minimum,,adjective (B2); noun (B2),"minimum adj., n. B2"
+1660,minister,minister,,noun (B2),minister n. B2
+1661,minor,minor,,adjective (B2),minor adj. B2
+1662,minority,minority,,noun (B2),minority n. B2
+1663,minute1,minute,,noun (A1),minute1 n. A1
+1664,mirror,mirror,,noun (A2),mirror n. A2
+1665,miss,miss,,verb (A1),miss v. A1
+1666,missing,missing,,adjective (A2),missing adj. A2
+1667,mission,mission,,noun (B2),mission n. B2
+1668,mistake,mistake,,noun (A1); verb (B2),"mistake n. A1, v. B2"
+1669,mix,mix,,verb (B1); noun (B1),"mix v., n. B1"
+1670,mixed,mixed,,adjective (B2),mixed adj. B2
+1671,mixture,mixture,,noun (B1),mixture n. B1
+1672,model,model,,noun (A1); verb (B2),"model n. A1, v. B2"
+1673,modern,modern,,adjective (A1),modern adj. A1
+1674,modify,modify,,verb (B2),modify v. B2
+1675,mom,mom,,noun (A1),mom n. A1
+1676,moment,moment,,noun (A1),moment n. A1
+1677,Monday,Monday,,noun (A1),Monday n. A1
+1678,money,money,,noun (A1),money n. A1
+1679,monitor,monitor,,noun (B2); verb (B2),"monitor n., v. B2"
+1680,monkey,monkey,,noun (A2),monkey n. A2
+1681,month,month,,noun (A1),month n. A1
+1682,mood,mood,,noun (B1),mood n. B1
+1683,moon,moon,,noun (A2),moon n. A2
+1684,moral,moral,,adjective (B2); noun (B2),"moral adj., n. B2"
+1685,more,more,,determiner (A1); pronoun (A1); adverb (A1),"more det./pron., adv. A1"
+1686,morning,morning,,noun (A1),morning n. A1
+1687,most,most,,determiner (A1); pronoun (A1); adverb (A1),"most det./pron., adv. A1"
+1688,mostly,mostly,,adverb (A2),mostly adv. A2
+1689,mother,mother,,noun (A1),mother n. A1
+1690,motor,motor,,noun (B2); adjective (B2),"motor n., adj. B2"
+1691,motorcycle,motorcycle,,noun (A2),motorcycle n. A2
+1692,mount,mount,,verb (B2),mount v. B2
+1693,mountain,mountain,,noun (A1),mountain n. A1
+1694,mouse,mouse,,noun (A1),mouse n. A1
+1695,mouth,mouth,,noun (A1),mouth n. A1
+1696,move,move,,verb (A1); noun (B1),"move v. A1, n. B1"
+1697,movement,movement,,noun (A2),movement n. A2
+1698,movie,movie,,noun (A1),movie n. A1
+1699,much,much,,determiner (A1); pronoun (A1); adverb (A1),"much det./pron., adv. A1"
+1700,mud,mud,,noun (B1),mud n. B1
+1701,multiple,multiple,,adjective (B2),multiple adj. B2
+1702,multiply,multiply,,verb (B2),multiply v. B2
+1703,murder,murder,,noun (B1); verb (B1),"murder n., v. B1"
+1704,muscle,muscle,,noun (B1),muscle n. B1
+1705,museum,museum,,noun (A1),museum n. A1
+1706,music,music,,noun (A1),music n. A1
+1707,musical,musical,,adjective (A2); noun (B1),"musical adj. A2, n. B1"
+1708,musician,musician,,noun (A2),musician n. A2
+1709,must,must,,modal verb (A1),must modal v. A1
+1710,my,my,,determiner (A1),my det. A1
+1711,myself,myself,,pronoun (A2),myself pron. A2
+1712,mysterious,mysterious,,adjective (B2),mysterious adj. B2
+1713,mystery,mystery,,noun (B1),mystery n. B1
+1714,nail,nail,,noun (B1),nail n. B1
+1715,name,name,,noun (A1); verb (A1),"name n., v. A1"
+1716,narrative,narrative,,noun (B1); adjective (B1),"narrative n., adj. B1"
+1717,narrow,narrow,,adjective (A2); verb (B2),"narrow adj. A2, v. B2"
+1718,nation,nation,,noun (B1),nation n. B1
+1719,national,national,,adjective (A2); noun (B2),"national adj. A2, n. B2"
+1720,native,native,,adjective (B1); noun (B1),"native adj., n. B1"
+1721,natural,natural,,adjective (A1),natural adj. A1
+1722,naturally,naturally,,adverb (B1),naturally adv. B1
+1723,nature,nature,,noun (A2),nature n. A2
+1724,near,near,,preposition (A1); adjective (A1); adverb (A1),"near prep., adj., adv. A1"
+1725,nearly,nearly,,adverb (A2),nearly adv. A2
+1726,neat,neat,,adjective (B1),neat adj. B1
+1727,necessarily,necessarily,,adverb (B1),necessarily adv. B1
+1728,necessary,necessary,,adjective (A2),necessary adj. A2
+1729,neck,neck,,noun (A2),neck n. A2
+1730,need,need,,verb (A1); noun (A2); modal verb (B1),"need v. A1, n. A2, modal v. B1"
+1731,needle,needle,,noun (B1),needle n. B1
+1732,negative,negative,,adjective (A1); noun (B2),"negative adj. A1, n. B2"
+1733,neighbor,neighbor,,noun (A1),neighbor n. A1
+1734,neighborhood,neighborhood,,noun (A1),neighborhood n. A1
+1735,neither,neither,,determiner (A2); pronoun (A2); adverb (B1),"neither det./pron. A2, adv. B1"
+1736,nerve,nerve,,noun (B2),nerve n. B2
+1737,nervous,nervous,,adjective (A2),nervous adj. A2
+1738,net,net,,noun (B1),net n. B1
+1739,network,network,,noun (A2),network n. A2
+1740,never,never,,adverb (A1),never adv. A1
+1741,nevertheless,nevertheless,,adverb (B2),nevertheless adv. B2
+1742,new,new,,adjective (A1),new adj. A1
+1743,news,news,,noun (A1),news n. A1
+1744,newspaper,newspaper,,noun (A1),newspaper n. A1
+1745,next,next,,adjective (A1); adverb (A1); noun (B1),"next adj., adv. A1, n. B1"
+1746,next to,next to,,preposition (A1),next to prep. A1
+1747,nice,nice,,adjective (A1),nice adj. A1
+1748,night,night,,noun (A1),night n. A1
+1749,nightmare,nightmare,,noun (B2),nightmare n. B2
+1750,nine,nine,,number (A1),nine number A1
+1751,nineteen,nineteen,,number (A1),nineteen number A1
+1752,ninety,ninety,,number (A1),ninety number A1
+1753,no,no,,exclamation (A1); determiner (A1),"no exclam., det. A1"
+1754,no one,no one,,pronoun (A1),no one pron. A1
+1755,nobody,nobody,,pronoun (A1),nobody pron. A1
+1756,noise,noise,,noun (A2),noise n. A2
+1757,noisy,noisy,,adjective (A2),noisy adj. A2
+1758,none,none,,pronoun (A2),none pron. A2
+1759,nor,nor,,conjunction (B1); adverb (B1),nor conj./adv. B1
+1760,normal,normal,,adjective (A2); noun (B1),"normal adj. A2, n. B1"
+1761,normally,normally,,adverb (A2),normally adv. A2
+1762,north,north,,noun (A1); adjective (A1); adverb (A1),"north n., adj., adv. A1"
+1763,northern,northern,,adjective (B1),northern adj. B1
+1764,nose,nose,,noun (A1),nose n. A1
+1765,not,not,,adverb (A1),not adv. A1
+1766,note,note,,noun (A1); verb (B1),"note n. A1, v. B1"
+1767,nothing,nothing,,pronoun (A1),nothing pron. A1
+1768,notice,notice,,verb (A2); noun (A2),"notice v., n. A2"
+1769,notion,notion,,noun (B2),notion n. B2
+1770,novel,novel,,noun (A2),novel n. A2
+1771,November,November,,noun (A1),November n. A1
+1772,now,now,,adverb (A1); conjunction (B1),"now adv. A1, conj. B1"
+1773,nowhere,nowhere,,adverb (A2),nowhere adv. A2
+1774,nuclear,nuclear,,adjective (B1),nuclear adj. B1
+1775,number,number,,noun (A1); verb (A2),"number n. A1, v. A2"
+1776,numerous,numerous,,adjective (B2),numerous adj. B2
+1777,nurse,nurse,,noun (A1),nurse n. A1
+1778,nut,nut,,noun (A2),nut n. A2
+1779,obey,obey,,verb (B2),obey v. B2
+1780,object,object,,noun (A1); verb (B2),"object n. A1, v. B2"
+1781,objective,objective,,noun (B2); adjective (B2),"objective n., adj. B2"
+1782,obligation,obligation,,noun (B2),obligation n. B2
+1783,observation,observation,,noun (B2),observation n. B2
+1784,observe,observe,,verb (B2),observe v. B2
+1785,obtain,obtain,,verb (B2),obtain v. B2
+1786,obvious,obvious,,adjective (B1),obvious adj. B1
+1787,obviously,obviously,,adverb (B1),obviously adv. B1
+1788,occasion,occasion,,noun (B1),occasion n. B1
+1789,occasionally,occasionally,,adverb (B2),occasionally adv. B2
+1790,occur,occur,,verb (B1),occur v. B1
+1791,ocean,ocean,,noun (A1),ocean n. A1
+1792,o’clock,o’clock,,adverb (A1),o’clock adv. A1
+1793,October,October,,noun (A1),October n. A1
+1794,odd,odd,,adjective (B1),odd adj. B1
+1795,of,of,,preposition (A1),of prep. A1
+1796,off,off,,adverb (A1); preposition (A1),"off adv., prep. A1"
+1797,offend,offend,,verb (B2),offend v. B2
+1798,offense,offense,,noun (B2),offense n. B2
+1799,offensive,offensive,,adjective (B2),offensive adj. B2
+1800,offer,offer,,verb (A2); noun (A2),"offer v., n. A2"
+1801,office,office,,noun (A1),office n. A1
+1802,officer,officer,,noun (A2),officer n. A2
+1803,official,official,,adjective (B1); noun (B2),"official adj. B1, n. B2"
+1804,often,often,,adverb (A1),often adv. A1
+1805,oh,oh,,exclamation (A1),oh exclam. A1
+1806,oil,oil,,noun (A2),oil n. A2
+1807,OK,OK,,exclamation (A1); adjective (A1); adverb (A1),"OK exclam., adj./adv. A1"
+1808,old,old,,adjective (A1),old adj. A1
+1809,old-fashioned,old-fashioned,,adjective (B1),old-fashioned adj. B1
+1810,on,on,,preposition (A1); adverb (A1),"on prep., adv. A1"
+1811,once,once,,adverb (A1); conjunction (B1),"once adv. A1, conj. B1"
+1812,one,one,,number (A1); determiner (A1); pronoun (A1),"one number/det., pron. A1"
+1813,onion,onion,,noun (A1),onion n. A1
+1814,online,online,,adjective (A1); adverb (A1),"online adj., adv. A1"
+1815,only,only,,adjective (A1); adverb (A1),"only adj., adv. A1"
+1816,onto,onto,,preposition (A2),onto prep. A2
+1817,open,open,,adjective (A1); verb (A1),"open adj., v. A1"
+1818,opening,opening,,noun (B2),opening n. B2
+1819,operate,operate,,verb (B2),operate v. B2
+1820,operation,operation,,noun (B1),operation n. B1
+1821,opinion,opinion,,noun (A1),opinion n. A1
+1822,opponent,opponent,,noun (B2),opponent n. B2
+1823,opportunity,opportunity,,noun (A2),opportunity n. A2
+1824,oppose,oppose,,verb (B2),oppose v. B2
+1825,opposed,opposed,,adjective (B2),opposed adj. B2
+1826,opposite,opposite,,adjective (A1); adverb (A1); preposition (A1); noun (A1),"opposite adj., adv., prep., n. A1"
+1827,opposition,opposition,,noun (B2),opposition n. B2
+1828,option,option,,noun (A2),option n. A2
+1829,or,or,,conjunction (A1),or conj. A1
+1830,orange,orange,,noun (A1); adjective (A1),"orange n., adj. A1"
+1831,order,order,,noun (A1); verb (A1),"order n., v. A1"
+1832,ordinary,ordinary,,adjective (A2),ordinary adj. A2
+1833,organ,organ,,noun (B2),organ n. B2
+1834,organization,organization,,noun (A2),organization n. A2
+1835,organize,organize,,verb (A2),organize v. A2
+1836,organized,organized,,adjective (B1),organized adj. B1
+1837,organizer,organizer,,noun (B1),organizer n. B1
+1838,origin,origin,,noun (B2),origin n. B2
+1839,original,original,,adjective (A2); noun (B1),"original adj. A2, n.B1"
+1840,originally,originally,,adverb (B1),originally adv. B1
+1841,other,other,,adjective (A1); pronoun (A1),other adj./pron. A1
+1842,otherwise,otherwise,,adverb (B2),otherwise adv. B2
+1843,ought,ought,,modal verb (B1),ought modal v. B1
+1844,our,our,,determiner (A1),our det. A1
+1845,ours,ours,,pronoun (B1),ours pron. B1
+1846,ourselves,ourselves,,pronoun (A2),ourselves pron. A2
+1847,out,out,,adverb (A1); preposition (A1),out adv./prep. A1
+1848,outcome,outcome,,noun (B2),outcome n. B2
+1849,outdoor,outdoor,,adjective (B1),outdoor adj. B1
+1850,outdoors,outdoors,,adverb (B1),outdoors adv. B1
+1851,outer,outer,,adjective (B2),outer adj. B2
+1852,outline,outline,,noun (B2); verb (B2),"outline n., v. B2"
+1853,outside,outside,,adverb (A1); preposition (A2); noun (A2); adjective (A2),"outside adv. A1, prep., noun., adj. A2"
+1854,oven,oven,,noun (A2),oven n. A2
+1855,over,over,,preposition (A1); adverb (A1),"over prep., adv. A1"
+1856,overall,overall,,adjective (B2); adverb (B2),"overall adj., adv. B2"
+1857,overseas,overseas,,adverb (A2); adjective (B1),"overseas adv. A2, adj. B1"
+1858,owe,owe,,verb (B2),owe v. B2
+1859,own,own,,adjective (A1); pronoun (A1); verb (A2),"own adj./pron. A1, v. A2"
+1860,owner,owner,,noun (A2),owner n. A2
+1861,pace,pace,,noun (B2); verb (B2),"pace n., v. B2"
+1862,pack,pack,,verb (A2); noun (B1),"pack v. A2, n. B1"
+1863,package,package,,noun (B1); verb (B2),"package n. B1, v. B2"
+1864,page,page,,noun (A1),page n. A1
+1865,pain,pain,,noun (A2),pain n. A2
+1866,painful,painful,,adjective (B1),painful adj. B1
+1867,paint,paint,,verb (A1); noun (A1),"paint v., n. A1"
+1868,painter,painter,,noun (A2),painter n. A2
+1869,painting,painting,,noun (A1),painting n. A1
+1870,pair,pair,,noun (A1),pair n. A1
+1871,palace,palace,,noun (A2),palace n. A2
+1872,pale,pale,,adjective (B1),pale adj. B1
+1873,pan,pan,,noun (B1),pan n. B1
+1874,panel,panel,,noun (B2),panel n. B2
+1875,pants,pants,,noun (A1),pants n. A1
+1876,paper,paper,,noun (A1),paper n. A1
+1877,paragraph,paragraph,,noun (A1),paragraph n. A1
+1878,parent,parent,,noun (A1),parent n. A1
+1879,park,park,,noun (A1); verb (A1),"park n., v. A1"
+1880,parking,parking,,noun (A2),parking n. A2
+1881,part,part,,noun (A1),part n. A1
+1882,participant,participant,,noun (B2),participant n. B2
+1883,participate,participate,,verb (B1),participate v. B1
+1884,particular,particular,,adjective (A2),particular adj. A2
+1885,particularly,particularly,,adverb (B1),particularly adv. B1
+1886,partly,partly,,adverb (B2),partly adv. B2
+1887,partner,partner,,noun (A1),partner n. A1
+1888,party,party,,noun (A1),party n. A1
+1889,pass,pass,,verb (A2); noun (B1),"pass v. A2, n. B1"
+1890,passage,passage,,noun (B2),passage n. B2
+1891,passenger,passenger,,noun (A2),passenger n. A2
+1892,passion,passion,,noun (B1),passion n. B1
+1893,passport,passport,,noun (A1),passport n. A1
+1894,past,past,,adjective (A1); noun (A1); preposition (A1); adverb (A2),"past adj., n., prep. A1, adv. A2"
+1895,path,path,,noun (B1),path n. B1
+1896,patient,patient,,noun (A2); adjective (B2),"patient n. A2, adj. B2"
+1897,pattern,pattern,,noun (A2),pattern n. A2
+1898,pay,pay,,verb (A1); noun (A2),"pay v. A1, n. A2"
+1899,payment,payment,,noun (B1),payment n. B1
+1900,peace,peace,,noun (A2),peace n. A2
+1901,peaceful,peaceful,,adjective (B1),peaceful adj. B1
+1902,pen,pen,,noun (A1),pen n. A1
+1903,pencil,pencil,,noun (A1),pencil n. A1
+1904,penny,penny,,noun (A2),penny n. A2
+1905,people,people,,noun (A1),people n. A1
+1906,pepper,pepper,,noun (A1),pepper n. A1
+1907,per,per,,preposition (A2),per prep. A2
+1908,percent,percent,,noun (A2); adjective (A2); adverb (A2),"percent noun., adj./adv. A2"
+1909,percentage,percentage,,noun (B1),percentage n. B1
+1910,perfect,perfect,,adjective (A1),perfect adj. A1
+1911,perfectly,perfectly,,adverb (B1),perfectly adv. B1
+1912,perform,perform,,verb (A2),perform v. A2
+1913,performance,performance,,noun (B1),performance n. B1
+1914,perhaps,perhaps,,adverb (A2),perhaps adv. A2
+1915,period,period,,noun (A1),period n. A1
+1916,permanent,permanent,,adjective (B2),permanent adj. B2
+1917,permission,permission,,noun (A2),permission n. A2
+1918,permit,permit,,verb (B2); noun (B2),"permit v., n. B2"
+1919,person,person,,noun (A1),person n. A1
+1920,personal,personal,,adjective (A1),personal adj. A1
+1921,personality,personality,,noun (A2),personality n. A2
+1922,personally,personally,,adverb (B1),personally adv. B1
+1923,perspective,perspective,,noun (B2),perspective n. B2
+1924,persuade,persuade,,verb (B1),persuade v. B1
+1925,pet,pet,,noun (A2),pet n. A2
+1926,phase,phase,,noun (B2),phase n. B2
+1927,phenomenon,phenomenon,,noun (B2),phenomenon n. B2
+1928,philosophy,philosophy,,noun (B2),philosophy n. B2
+1929,phone,phone,,noun (A1); verb (A1),"phone n., v. A1"
+1930,photo,photo,,noun (A1),photo n. A1
+1931,photograph,photograph,,noun (A1); verb (A2),"photograph n. A1, v. A2"
+1932,photographer,photographer,,noun (B1),photographer n. B1
+1933,photography,photography,,noun (B1),photography n. B1
+1934,phrase,phrase,,noun (A1),phrase n. A1
+1935,physical,physical,,adjective (A2),physical adj. A2
+1936,physics,physics,,noun (A2),physics n. A2
+1937,piano,piano,,noun (A1),piano n. A1
+1938,pick,pick,,verb (A2); noun (B2),"pick v. A2, n. B2"
+1939,picture,picture,,noun (A1); verb (B2),"picture n. A1, v. B2"
+1940,piece,piece,,noun (A1),piece n. A1
+1941,pig,pig,,noun (A1),pig n. A1
+1942,pile,pile,,noun (B2); verb (B2),"pile n., v. B2"
+1943,pilot,pilot,,noun (A2),pilot n. A2
+1944,pin,pin,,noun (B1); verb (B1),"pin n., v. B1"
+1945,pink,pink,,adjective (A1); noun (A1),"pink adj., n. A1"
+1946,pipe,pipe,,noun (B1),pipe n. B1
+1947,pitch,pitch,,noun (B2),pitch n. B2
+1948,place,place,,noun (A1); verb (B1),"place n. A1, v. B1"
+1949,plain,plain,,adjective (B2),plain adj. B2
+1950,plan,plan,,noun (A1); verb (A1),"plan n., v. A1"
+1951,plane,plane,,noun (A1),plane n. A1
+1952,planet,planet,,noun (A2),planet n. A2
+1953,planning,planning,,noun (B1),planning n. B1
+1954,plant,plant,,noun (A1); verb (A2),"plant n. A1, v. A2"
+1955,plastic,plastic,,noun (A2); adjective (A2),"plastic n., adj. A2"
+1956,plate,plate,,noun (A2),plate n. A2
+1957,platform,platform,,noun (A2),platform n. A2
+1958,play,play,,verb (A1); noun (A1),"play v., n. A1"
+1959,player,player,,noun (A1),player n. A1
+1960,pleasant,pleasant,,adjective (B1),pleasant adj. B1
+1961,please,please,,exclamation (A1); verb (A2),"please exclam. A1, v. A2"
+1962,pleased,pleased,,adjective (A2),pleased adj. A2
+1963,pleasure,pleasure,,noun (B1),pleasure n. B1
+1964,plenty,plenty,,pronoun (B1),plenty pron. B1
+1965,plot,plot,,noun (B1); verb (B2),"plot n. B1, v. B2"
+1966,plus1,plus,,preposition (B1); adjective (B2); conjunction (B2); noun (B2),"plus1 prep. B1,  adj., conj., n. B2"
+1967,pocket,pocket,,noun (A2),pocket n. A2
+1968,poem,poem,,noun (B1),poem n. B1
+1969,poet,poet,,noun (B1),poet n. B1
+1970,poetry,poetry,,noun (B1),poetry n. B1
+1971,point,point,,noun (A1); verb (B1),"point n. A1, v. B1"
+1972,pointed,pointed,,adjective (B2),pointed adj. B2
+1973,poison,poison,,noun (B1); verb (B1),"poison n., v. B1"
+1974,poisonous,poisonous,,adjective (B1),poisonous adj. B1
+1975,police,police,,noun (A1),police n. A1
+1976,policeman,policeman,,noun (A1),policeman n. A1
+1977,policy,policy,,noun (B1),policy n. B1
+1978,polite,polite,,adjective (A2),polite adj. A2
+1979,political,political,,adjective (B1),political adj. B1
+1980,politician,politician,,noun (B1),politician n. B1
+1981,politics,politics,,noun (B1),politics n. B1
+1982,pollution,pollution,,noun (A2),pollution n. A2
+1983,pool,pool,,noun (A1),pool n. A1
+1984,poor,poor,,adjective (A1),poor adj. A1
+1985,pop,pop,,noun (A2); adjective (A2),"pop n., adj. A2"
+1986,popular,popular,,adjective (A1),popular adj. A1
+1987,popularity,popularity,,noun (B2),popularity n. B2
+1988,population,population,,noun (A2),population n. A2
+1989,port,port,,noun (B1),port n. B1
+1990,portrait,portrait,,noun (B1),portrait n. B1
+1991,pose,pose,,verb (B2),pose v. B2
+1992,position,position,,noun (A2); verb (B2),"position n. A2, v. B2"
+1993,positive,positive,,adjective (A1); noun (B2),"positive adj. A1, n. B2"
+1994,possess,possess,,verb (B2),possess v. B2
+1995,possession,possession,,noun (A2),possession n. A2
+1996,possibility,possibility,,noun (A2),possibility n. A2
+1997,possible,possible,,adjective (A1),possible adj. A1
+1998,possibly,possibly,,adverb (B1),possibly adv. B1
+1999,post,post,,noun (A1); verb (A1),"post n., v. A1"
+2000,poster,poster,,noun (A2),poster n. A2
+2001,pot,pot,,noun (B1),pot n. B1
+2002,potato,potato,,noun (A1),potato n. A1
+2003,potential,potential,,adjective (B2); noun (B2),"potential adj., n. B2"
+2004,pound,pound,,noun (A1),pound n. A1
+2005,pour,pour,,verb (B1),pour v. B1
+2006,poverty,poverty,,noun (B1),poverty n. B1
+2007,powder,powder,,noun (B1),powder n. B1
+2008,power,power,,noun (A2); verb (B2),"power n. A2, v. B2"
+2009,powerful,powerful,,adjective (B1),powerful adj. B1
+2010,practical,practical,,adjective (B1),practical adj. B1
+2011,practice,practice,,noun (A1); verb (A1),"practice n., v. A1"
+2012,praise,praise,,noun (B2); verb (B2),"praise n., v. B2"
+2013,pray,pray,,verb (B1),pray v. B1
+2014,prayer,prayer,,noun (B1),prayer n. B1
+2015,predict,predict,,verb (A2),predict v. A2
+2016,prediction,prediction,,noun (B1),prediction n. B1
+2017,prefer,prefer,,verb (A1),prefer v. A1
+2018,pregnant,pregnant,,adjective (B2),pregnant adj. B2
+2019,preparation,preparation,,noun (B2),preparation n. B2
+2020,prepare,prepare,,verb (A1),prepare v. A1
+2021,prepared,prepared,,adjective (B1),prepared adj. B1
+2022,presence,presence,,noun (B2),presence n. B2
+2023,present,present,,adjective (A1); noun (A1); verb (A2),"present adj., n. A1, v. A2"
+2024,presentation,presentation,,noun (B1),presentation n. B1
+2025,preserve,preserve,,verb (B2),preserve v. B2
+2026,president,president,,noun (A2),president n. A2
+2027,press,press,,verb (B1); noun (B1),"press v., n. B1"
+2028,pressure,pressure,,noun (B1),pressure n. B1
+2029,pretend,pretend,,verb (B1),pretend v. B1
+2030,pretty,pretty,,adjective (A1); adverb (A1),"pretty adj., adv. A1"
+2031,prevent,prevent,,verb (A2),prevent v. A2
+2032,previous,previous,,adjective (B1),previous adj. B1
+2033,previously,previously,,adverb (B1),previously adv. B1
+2034,price,price,,noun (A1); verb (B2),"price n. A1, v. B2"
+2035,priest,priest,,noun (B1),priest n. B1
+2036,primary,primary,,adjective (B1),primary adj. B1
+2037,prime,prime,,adjective (B2),prime adj. B2
+2038,prince,prince,,noun (B1),prince n. B1
+2039,princess,princess,,noun (B1),princess n. B1
+2040,principal,principal,,noun (B1); adjective (B2),"principal n. B1, adj. B2"
+2041,principle,principle,,noun (B2),principle n. B2
+2042,print,print,,verb (A2); noun (B2),"print v. A2, n. B2"
+2043,printer,printer,,noun (A2),printer n. A2
+2044,printing,printing,,noun (B1),printing n. B1
+2045,priority,priority,,noun (B2),priority n. B2
+2046,prison,prison,,noun (A2),prison n. A2
+2047,prisoner,prisoner,,noun (B1),prisoner n. B1
+2048,privacy,privacy,,noun (B2),privacy n. B2
+2049,private,private,,adjective (B1),private adj. B1
+2050,prize,prize,,noun (A2),prize n. A2
+2051,probably,probably,,adverb (A1),probably adv. A1
+2052,problem,problem,,noun (A1),problem n. A1
+2053,procedure,procedure,,noun (B2),procedure n. B2
+2054,process,process,,noun (A2); verb (B2),"process n. A2, v. B2"
+2055,produce,produce,,verb (A2); verb (B2),"produce v. A2, v. B2"
+2056,producer,producer,,noun (B1),producer n. B1
+2057,product,product,,noun (A1),product n. A1
+2058,production,production,,noun (B1),production n. B1
+2059,profession,profession,,noun (B1),profession n. B1
+2060,professional,professional,,adjective (A2); noun (B2),"professional adj. A2, n. B2"
+2061,professor,professor,,noun (A2),professor n. A2
+2062,profile,profile,,noun (A2),profile n. A2
+2063,profit,profit,,noun (B1),profit n. B1
+2064,program,program,,noun (A1); verb (B1),"program n. A1, v. B1"
+2065,progress,progress,,noun (A2); verb (A2),"progress n., v. A2"
+2066,project,project,,noun (A1); verb (B2),"project n. A1, v. B2"
+2067,promise,promise,,verb (A2); noun (A2),"promise v., n. A2"
+2068,promote,promote,,verb (B1),promote v. B1
+2069,pronounce,pronounce,,verb (A2),pronounce v. A2
+2070,proof,proof,,noun (B2),proof n. B2
+2071,proper,proper,,adjective (B1),proper adj. B1
+2072,properly,properly,,adverb (B1),properly adv. B1
+2073,property,property,,noun (B1),property n. B1
+2074,proposal,proposal,,noun (B2),proposal n. B2
+2075,propose,propose,,verb (B2),propose v. B2
+2076,prospect,prospect,,noun (B2),prospect n. B2
+2077,protect,protect,,verb (A2),protect v. A2
+2078,protection,protection,,noun (B2),protection n. B2
+2079,protest,protest,,noun (B1); verb (B1),"protest n., v. B1"
+2080,proud,proud,,adjective (B1),proud adj. B1
+2081,prove,prove,,verb (B1),prove v. B1
+2082,provide,provide,,verb (A2),provide v. A2
+2083,psychologist,psychologist,,noun (B2),psychologist n. B2
+2084,psychology,psychology,,noun (B2),psychology n. B2
+2085,public,public,,adjective (A2); noun (A2),"public adj., n. A2"
+2086,publication,publication,,noun (B2),publication n. B2
+2087,publish,publish,,verb (A2),publish v. A2
+2088,pull,pull,,verb (A2); noun (B1),"pull v. A2, n. B1"
+2089,punish,punish,,verb (B1),punish v. B1
+2090,punishment,punishment,,noun (B1),punishment n. B1
+2091,purchase,purchase,,noun (B2); verb (B2),"purchase n., v. B2"
+2092,pure,pure,,adjective (B2),pure adj. B2
+2093,purple,purple,,adjective (A1); noun (A1),"purple adj., n. A1"
+2094,purpose,purpose,,noun (A2),purpose n. A2
+2095,pursue,pursue,,verb (B2),pursue v. B2
+2096,push,push,,verb (A2); noun (B1),"push v. A2, n. B1"
+2097,put,put,,verb (A1),put v. A1
+2098,qualification,qualification,,noun (B1),qualification n. B1
+2099,qualified,qualified,,adjective (B1),qualified adj. B1
+2100,qualify,qualify,,verb (B1),qualify v. B1
+2101,quality,quality,,noun (A2),quality n. A2
+2102,quantity,quantity,,noun (A2),quantity n. A2
+2103,quarter,quarter,,noun (A1),quarter n. A1
+2104,queen,queen,,noun (A2),queen n. A2
+2105,question,question,,noun (A1); verb (A2),"question n. A1, v. A2"
+2106,quick,quick,,adjective (A1),quick adj. A1
+2107,quickly,quickly,,adverb (A1),quickly adv. A1
+2108,quiet,quiet,,adjective (A1),quiet adj. A1
+2109,quietly,quietly,,adverb (A2),quietly adv. A2
+2110,quit,quit,,verb (B1),quit v. B1
+2111,quite,quite,,adverb (A1),quite adv. A1
+2112,quotation,quotation,,noun (B1),quotation n. B1
+2113,quote,quote,,verb (B1); noun (B1),"quote v., n. B1"
+2114,race,race,competition,noun (A2); verb (A2),"race (competition) n., v. A2"
+2115,race,race,of people,noun (B1),race (of people) n. B1
+2116,racing,racing,,noun (B1),racing n. B1
+2117,radio,radio,,noun (A1),radio n. A1
+2118,railroad,railroad,,noun (A2),railroad n. A2
+2119,rain,rain,,noun (A1); verb (A1),"rain n., v. A1"
+2120,raise,raise,,verb (A2); noun (B1),"raise v. A2, n.B1"
+2121,range,range,,noun (B1); verb (B2),"range n. B1, v. B2"
+2122,rank,rank,,noun (B2); verb (B2),"rank n., v. B2"
+2123,rapid,rapid,,adjective (B2),rapid adj. B2
+2124,rapidly,rapidly,,adverb (B2),rapidly adv. B2
+2125,rare,rare,,adjective (B1),rare adj. B1
+2126,rarely,rarely,,adverb (B1),rarely adv. B1
+2127,rate,rate,,noun (A2); verb (B2),"rate n. A2, v.B2"
+2128,rather,rather,,adverb (A2),rather adv. A2
+2129,raw,raw,,adjective (B2),raw adj. B2
+2130,reach,reach,,verb (A2); noun (B2),"reach v. A2, n. B2"
+2131,react,react,,verb (A2),react v. A2
+2132,reaction,reaction,,noun (B1),reaction n. B1
+2133,read,read,,verb (A1),read v. A1
+2134,reader,reader,,noun (A1),reader n. A1
+2135,reading,reading,,noun (A1),reading n. A1
+2136,ready,ready,,adjective (A1),ready adj. A1
+2137,real,real,,adjective (A1),real adj. A1
+2138,realistic,realistic,,adjective (B2),realistic adj. B2
+2139,reality,reality,,noun (B1),reality n. B1
+2140,realize,realize,,verb (A2),realize v. A2
+2141,really,really,,adverb (A1),really adv. A1
+2142,reason,reason,,noun (A1),reason n. A1
+2143,reasonable,reasonable,,adjective (B2),reasonable adj. B2
+2144,recall,recall,,verb (B2),recall v. B2
+2145,receipt,receipt,,noun (B1),receipt n. B1
+2146,receive,receive,,verb (A2),receive v. A2
+2147,recent,recent,,adjective (A2),recent adj. A2
+2148,recently,recently,,adverb (A2),recently adv. A2
+2149,reception,reception,,noun (A2),reception n. A2
+2150,recipe,recipe,,noun (A2),recipe n. A2
+2151,recognize,recognize,,verb (A2),recognize v. A2
+2152,recommend,recommend,,verb (A2),recommend v. A2
+2153,recommendation,recommendation,,noun (B1),recommendation n. B1
+2154,record,record,,noun (A2); verb (A2),"record n., v. A2"
+2155,recording,recording,,noun (A2),recording n. A2
+2156,recover,recover,,verb (B2),recover v. B2
+2157,recycle,recycle,,verb (A2),recycle v. A2
+2158,red,red,,adjective (A1); noun (A1),"red adj., n. A1"
+2159,reduce,reduce,,verb (A2),reduce v. A2
+2160,reduction,reduction,,noun (B2),reduction n. B2
+2161,refer,refer,,verb (A2),refer v. A2
+2162,reference,reference,,noun (B1),reference n. B1
+2163,reflect,reflect,,verb (B1),reflect v. B1
+2164,refrigerator,refrigerator,,noun (A2),refrigerator n. A2
+2165,refuse1,refuse,,verb (A2),refuse1 v. A2
+2166,regard,regard,,verb (B2); noun (B2),"regard v., n. B2"
+2167,region,region,,noun (A2),region n. A2
+2168,regional,regional,,adjective (B2),regional adj. B2
+2169,register,register,,verb (B2); noun (B2),"register v., n. B2"
+2170,regret,regret,,verb (B2); noun (B2),"regret v., n. B2"
+2171,regular,regular,,adjective (A2),regular adj. A2
+2172,regularly,regularly,,adverb (B1),regularly adv. B1
+2173,regulation,regulation,,noun (B2),regulation n. B2
+2174,reject,reject,,verb (B1),reject v. B1
+2175,relate,relate,,verb (B1),relate v. B1
+2176,related,related,,adjective (B1),related adj. B1
+2177,relation,relation,,noun (B1),relation n. B1
+2178,relationship,relationship,,noun (A2),relationship n. A2
+2179,relative,relative,,adjective (B1); noun (B1),"relative adj., n. B1"
+2180,relatively,relatively,,adverb (B2),relatively adv. B2
+2181,relax,relax,,verb (A1),relax v. A1
+2182,relaxed,relaxed,,adjective (B1),relaxed adj. B1
+2183,relaxing,relaxing,,adjective (B1),relaxing adj. B1
+2184,release,release,,verb (B1); noun (B1),"release v., n. B1"
+2185,relevant,relevant,,adjective (B2),relevant adj. B2
+2186,reliable,reliable,,adjective (B1),reliable adj. B1
+2187,relief,relief,,noun (B2),relief n. B2
+2188,religion,religion,,noun (B1),religion n. B1
+2189,religious,religious,,adjective (B1),religious adj. B1
+2190,rely,rely,,verb (B2),rely v. B2
+2191,remain,remain,,verb (B1),remain v. B1
+2192,remark,remark,,noun (B2); verb (B2),"remark n., v. B2"
+2193,remember,remember,,verb (A1),remember v. A1
+2194,remind,remind,,verb (B1),remind v. B1
+2195,remote,remote,,adjective (B1),remote adj. B1
+2196,remove,remove,,verb (A2),remove v. A2
+2197,rent,rent,,noun (B1); verb (B1),"rent n., v. B1"
+2198,repair,repair,,verb (A2); noun (B1),"repair v. A2, n. B1"
+2199,repeat,repeat,,verb (A1); noun (B1),"repeat v. A1, n. B1"
+2200,repeated,repeated,,adjective (B1),repeated adj. B1
+2201,replace,replace,,verb (A2),replace v. A2
+2202,reply,reply,,verb (A2); noun (A2),"reply v., n. A2"
+2203,report,report,,noun (A1); verb (A2),"report n. A1, v. A2"
+2204,reporter,reporter,,noun (A2),reporter n. A2
+2205,represent,represent,,verb (B1),represent v. B1
+2206,representative,representative,,noun (B2); adjective (B2),"representative n., adj. B2"
+2207,reputation,reputation,,noun (B2),reputation n. B2
+2208,request,request,,noun (A2); verb (B1),"request n. A2, v. B1"
+2209,require,require,,verb (B1),require v. B1
+2210,requirement,requirement,,noun (B2),requirement n. B2
+2211,rescue,rescue,,verb (B2); noun (B2),"rescue v., n. B2"
+2212,research,research,,noun (A2); verb (A2),"research n., v. A2"
+2213,researcher,researcher,,noun (A2),researcher n. A2
+2214,reservation,reservation,,noun (B1),reservation n. B1
+2215,reserve,reserve,,noun (B2); verb (B2),"reserve n., v. B2"
+2216,resident,resident,,noun (B2); adjective (B2),"resident n., adj. B2"
+2217,resist,resist,,verb (B2),resist v. B2
+2218,resolve,resolve,,verb (B2),resolve v. B2
+2219,resort,resort,,noun (B2),resort n. B2
+2220,resource,resource,,noun (B1),resource n. B1
+2221,respect,respect,,noun (B1); verb (B1),"respect n., v. B1"
+2222,respond,respond,,verb (A2),respond v. A2
+2223,response,response,,noun (A2),response n. A2
+2224,responsibility,responsibility,,noun (B1),responsibility n. B1
+2225,responsible,responsible,,adjective (B1),responsible adj. B1
+2226,rest,rest,remaining part,noun (A2),rest (remaining part) n. A2
+2227,rest,rest,sleep/relax,noun (A2); verb (A2),"rest (sleep/relax) n., v. A2"
+2228,restaurant,restaurant,,noun (A1),restaurant n. A1
+2229,result,result,,noun (A1); verb (B1),"result n. A1, v. B1"
+2230,retain,retain,,verb (B2),retain v. B2
+2231,retire,retire,,verb (B1),retire v. B1
+2232,retired,retired,,adjective (B1),retired adj. B1
+2233,return,return,,verb (A1); noun (A1),"return v., n. A1"
+2234,reveal,reveal,,verb (B2),reveal v. B2
+2235,review,review,,noun (A2); verb (A2),"review n., v. A2"
+2236,revise,revise,,verb (B1),revise v. B1
+2237,revolution,revolution,,noun (B2),revolution n. B2
+2238,reward,reward,,noun (B2); verb (B2),"reward n., v. B2"
+2239,rhythm,rhythm,,noun (B2),rhythm n. B2
+2240,rice,rice,,noun (A1),rice n. A1
+2241,rich,rich,,adjective (A1),rich adj. A1
+2242,rid,rid,,verb (B2),rid v. B2
+2243,ride,ride,,verb (A1); noun (A2),"ride v. A1, n. A2"
+2244,right,right,,adjective (A1); adverb (A1); noun (A1),"right adj., adv., n. A1"
+2245,ring1,ring,,noun (A2),ring1 n. A2
+2246,ring2,ring,,verb (A2); noun (B1),"ring2 v. A2, n.B1"
+2247,rise,rise,,verb (A2); noun (B2),"rise v. A2, n. B2"
+2248,risk,risk,,noun (B1); verb (B1),"risk n., v. B1"
+2249,river,river,,noun (A1),river n. A1
+2250,road,road,,noun (A1),road n. A1
+2251,robot,robot,,noun (B1),robot n. B1
+2252,rock,rock,stone,noun (A2),rock (stone) n. A2
+2253,rock,rock,music,noun (A2),rock (music) n. A2
+2254,role,role,,noun (A2),role n. A2
+2255,roll,roll,,verb (B1); noun (B1),"roll v., n. B1"
+2256,romantic,romantic,,adjective (B1),romantic adj. B1
+2257,roof,roof,,noun (A2),roof n. A2
+2258,room,room,,noun (A1),room n. A1
+2259,root,root,,noun (B2),root n. B2
+2260,rope,rope,,noun (B1),rope n. B1
+2261,rough,rough,,adjective (B1),rough adj. B1
+2262,round,round,,adjective (A2); adverb (A2); preposition (A2); noun (B2),"round adj., adv., prep. A2, n. B2"
+2263,route,route,,noun (A2),route n. A2
+2264,routine,routine,,noun (A1); adjective (B2),"routine n. A1, adj. B2"
+2265,row1,row,,noun (B1),row1 n. B1
+2266,royal,royal,,adjective (B1),royal adj. B1
+2267,rub,rub,,verb (B2),rub v. B2
+2268,rubber,rubber,,noun (B2); adjective (B2),"rubber n., adj. B2"
+2269,rude,rude,,adjective (A2),rude adj. A2
+2270,rule,rule,,noun (A1); verb (B1),"rule n. A1, v. B1"
+2271,run,run,,verb (A1); noun (A2),"run v. A1, n. A2"
+2272,runner,runner,,noun (A2),runner n. A2
+2273,running,running,,noun (A2),running n. A2
+2274,rural,rural,,adjective (B2),rural adj. B2
+2275,rush,rush,,verb (B2); noun (B2),"rush v., n. B2"
+2276,sad,sad,,adjective (A1),sad adj. A1
+2277,sadly,sadly,,adverb (A2),sadly adv. A2
+2278,safe,safe,,adjective (A2),safe adj. A2
+2279,safety,safety,,noun (B1),safety n. B1
+2280,sail,sail,,verb (A2); noun (B1),"sail v. A2, n. B1"
+2281,sailing,sailing,,noun (A2),sailing n. A2
+2282,sailor,sailor,,noun (B1),sailor n. B1
+2283,salad,salad,,noun (A1),salad n. A1
+2284,salary,salary,,noun (A2),salary n. A2
+2285,sale,sale,,noun (A2),sale n. A2
+2286,salt,salt,,noun (A1),salt n. A1
+2287,same,same,,adjective (A1); pronoun (A1); adverb (A1),"same adj., pron., adv. A1"
+2288,sample,sample,,noun (B1); verb (B2),"sample n. B1, v. B2"
+2289,sand,sand,,noun (B1),sand n. B1
+2290,sandwich,sandwich,,noun (A1),sandwich n. A1
+2291,satellite,satellite,,noun (B2),satellite n. B2
+2292,satisfied,satisfied,,adjective (B2),satisfied adj. B2
+2293,satisfy,satisfy,,verb (B2),satisfy v. B2
+2294,Saturday,Saturday,,noun (A1),Saturday n. A1
+2295,sauce,sauce,,noun (A2),sauce n. A2
+2296,save,save,,verb (A2),save v. A2
+2297,saving,saving,,noun (B2),saving n. B2
+2298,say,say,,verb (A1),say v. A1
+2299,scale,scale,,noun (B2),scale n. B2
+2300,scan,scan,,verb (B1),scan v. B1
+2301,scared,scared,,adjective (A2),scared adj. A2
+2302,scary,scary,,adjective (A2),scary adj. A2
+2303,scene,scene,,noun (A2),scene n. A2
+2304,schedule,schedule,,noun (A2); verb (B2),"schedule n. A2, v. B2"
+2305,school,school,,noun (A1),school n. A1
+2306,science,science,,noun (A1),science n. A1
+2307,scientific,scientific,,adjective (B1),scientific adj. B1
+2308,scientist,scientist,,noun (A1),scientist n. A1
+2309,score,score,,verb (A2); noun (A2),"score v., n. A2"
+2310,scream,scream,,verb (B2); noun (B2),"scream v., n. B2"
+2311,screen,screen,,noun (A2); verb (B2),"screen n. A2, v. B2"
+2312,script,script,,noun (B1),script n. B1
+2313,sculpture,sculpture,,noun (B1),sculpture n. B1
+2314,sea,sea,,noun (A2),sea n. A2
+2315,search,search,,noun (A2); verb (A2),"search n., v. A2"
+2316,season,season,,noun (A2),season n. A2
+2317,seat,seat,,noun (A2); verb (B2),"seat n. A2, v. B2"
+2318,second1,second,next after the first,determiner (A1); number (A1); adverb (A2),"second1 (next after the first) det./ number A1, adv. A2"
+2319,second1,second,unit of time,noun (A1),second1 (unit of time) n. A1
+2320,secondary,secondary,,adjective (B1),secondary adj. B1
+2321,secret,secret,,adjective (A2); noun (A2),"secret adj., n. A2"
+2322,secretary,secretary,,noun (A2),secretary n. A2
+2323,section,section,,noun (A1),section n. A1
+2324,sector,sector,,noun (B2),sector n. B2
+2325,secure,secure,,verb (B2); adjective (B2),"secure v., adj. B2"
+2326,security,security,,noun (B1),security n. B1
+2327,see,see,,verb (A1),see v. A1
+2328,seed,seed,,noun (B1),seed n. B1
+2329,seek,seek,,verb (B2),seek v. B2
+2330,seem,seem,,verb (A2),seem v. A2
+2331,select,select,,verb (B2),select v. B2
+2332,selection,selection,,noun (B2),selection n. B2
+2333,self,self,,noun (B2),self n. B2
+2334,sell,sell,,verb (A1),sell v. A1
+2335,senate,senate,,noun (B2),senate n. B2
+2336,senator,senator,,noun (B2),senator n. B2
+2337,send,send,,verb (A1),send v. A1
+2338,senior,senior,,adjective (B2),senior adj. B2
+2339,sense,sense,,noun (A2); verb (B2),"sense n. A2, v. B2"
+2340,sensible,sensible,,adjective (B1),sensible adj. B1
+2341,sensitive,sensitive,,adjective (B2),sensitive adj. B2
+2342,sentence,sentence,,noun (A1); verb (B2),"sentence n. A1, v. B2"
+2343,separate,separate,,adjective (A2); verb (B1),"separate adj. A2, v. B1"
+2344,September,September,,noun (A1),September n. A1
+2345,sequence,sequence,,noun (B2),sequence n. B2
+2346,series,series,,noun (A2),series n. A2
+2347,serious,serious,,adjective (A2),serious adj. A2
+2348,seriously,seriously,,adverb (B1),seriously adv. B1
+2349,servant,servant,,noun (B1),servant n. B1
+2350,serve,serve,,verb (A2),serve v. A2
+2351,service,service,,noun (A2),service n. A2
+2352,session,session,,noun (B2),session n. B2
+2353,set,set,put,verb (B1),set (put) v. B1
+2354,set,set,group,noun (B1),set (group) n. B1
+2355,setting,setting,,noun (B1),setting n. B1
+2356,settle,settle,,verb (B2),settle v. B2
+2357,seven,seven,,number (A1),seven number A1
+2358,seventeen,seventeen,,number (A1),seventeen number A1
+2359,seventy,seventy,,number (A1),seventy number A1
+2360,several,several,,determiner (A2); pronoun (A2),several det./pron. A2
+2361,severe,severe,,adjective (B2),severe adj. B2
+2362,sex,sex,,noun (B1),sex n. B1
+2363,sexual,sexual,,adjective (B1),sexual adj. B1
+2364,shade,shade,,noun (B2),shade n. B2
+2365,shadow,shadow,,noun (B2),shadow n. B2
+2366,shake,shake,,verb (A2); noun (B1),"shake v. A2, n. B1"
+2367,shall,shall,,modal verb (B2),shall modal v. B2
+2368,shallow,shallow,,adjective (B2),shallow adj. B2
+2369,shame,shame,,noun (B2),shame n. B2
+2370,shape,shape,,noun (A2); verb (B2),"shape n. A2, v. B2"
+2371,share,share,,verb (A1); noun (B1),"share v. A1, n. B1"
+2372,sharp,sharp,,adjective (B1),sharp adj. B1
+2373,she,she,,pronoun (A1),she pron. A1
+2374,sheep,sheep,,noun (A1),sheep n. A1
+2375,sheet,sheet,,noun (A2),sheet n. A2
+2376,shelf,shelf,,noun (B1),shelf n. B1
+2377,shell,shell,,noun (B1),shell n. B1
+2378,shelter,shelter,,noun (B2); verb (B2),"shelter n., v. B2"
+2379,shift,shift,,noun (B1); verb (B2),"shift n. B1, v. B2"
+2380,shine,shine,,verb (B1),shine v. B1
+2381,shiny,shiny,,adjective (B1),shiny adj. B1
+2382,ship,ship,,noun (A2); verb (B2),"ship n. A2, v. B2"
+2383,shirt,shirt,,noun (A1),shirt n. A1
+2384,shock,shock,,noun (B2); verb (B2),"shock n., v. B2"
+2385,shocked,shocked,,adjective (B2),shocked adj. B2
+2386,shoe,shoe,,noun (A1),shoe n. A1
+2387,shoot,shoot,,verb (B1),shoot v. B1
+2388,shooting,shooting,,noun (B2),shooting n. B2
+2389,shop,shop,,noun (A1); verb (A1),"shop n., v. A1"
+2390,shopping,shopping,,noun (A1),shopping n. A1
+2391,short,short,,adjective (A1),short adj. A1
+2392,shot,shot,,noun (B2),shot n. B2
+2393,should,should,,modal verb (A1),should modal v. A1
+2394,shoulder,shoulder,,noun (A2),shoulder n. A2
+2395,shout,shout,,verb (A2); noun (A2),"shout v., n. A2"
+2396,show,show,,verb (A1); noun (A1),"show v., n. A1"
+2397,shower,shower,,noun (A1),shower n. A1
+2398,shut,shut,,verb (A2); adjective (A2),"shut v., adj. A2"
+2399,shy,shy,,adjective (B1),shy adj. B1
+2400,sick,sick,,adjective (A1),sick adj. A1
+2401,side,side,,noun (A2),side n. A2
+2402,sight,sight,,noun (B1),sight n. B1
+2403,sign,sign,,noun (A2); verb (A2),"sign n., v. A2"
+2404,signal,signal,,noun (B1); verb (B1),"signal n., v. B1"
+2405,significant,significant,,adjective (B2),significant adj. B2
+2406,significantly,significantly,,adverb (B2),significantly adv. B2
+2407,silence,silence,,noun (B2),silence n. B2
+2408,silent,silent,,adjective (B1),silent adj. B1
+2409,silk,silk,,noun (B2),silk n. B2
+2410,silly,silly,,adjective (B1),silly adj. B1
+2411,silver,silver,,noun (A2); adjective (A2),"silver n., adj. A2"
+2412,similar,similar,,adjective (A1),similar adj. A1
+2413,similarity,similarity,,noun (B1),similarity n. B1
+2414,similarly,similarly,,adverb (B1),similarly adv. B1
+2415,simple,simple,,adjective (A2),simple adj. A2
+2416,simply,simply,,adverb (B1),simply adv. B1
+2417,since,since,,preposition (A2); conjunction (A2); adverb (B1),"since prep., conj. A2, adv. B1"
+2418,sincere,sincere,,adjective (B2),sincere adj. B2
+2419,sing,sing,,verb (A1),sing v. A1
+2420,singer,singer,,noun (A1),singer n. A1
+2421,singing,singing,,noun (A2),singing n. A2
+2422,single,single,,adjective (A2); noun (A2),"single adj., n. A2"
+2423,sink,sink,,verb (B1),sink v. B1
+2424,sir,sir,,noun (A2),sir n. A2
+2425,sister,sister,,noun (A1),sister n. A1
+2426,sit,sit,,verb (A1),sit v. A1
+2427,site,site,,noun (A2),site n. A2
+2428,situation,situation,,noun (A1),situation n. A1
+2429,six,six,,number (A1),six number A1
+2430,sixteen,sixteen,,number (A1),sixteen number A1
+2431,sixty,sixty,,number (A1),sixty number A1
+2432,size,size,,noun (A2),size n. A2
+2433,ski,ski,,verb (A2); noun (A2),"ski v., n. A2"
+2434,skiing,skiing,,noun (A2),skiing n. A2
+2435,skill,skill,,noun (A1),skill n. A1
+2436,skin,skin,,noun (A2),skin n. A2
+2437,skirt,skirt,,noun (A1),skirt n. A1
+2438,sky,sky,,noun (A2),sky n. A2
+2439,slave,slave,,noun (B1),slave n. B1
+2440,sleep,sleep,,verb (A1); noun (A2),"sleep v. A1, n. A2"
+2441,slice,slice,,noun (B1); verb (B1),"slice n., v. B1"
+2442,slide,slide,,verb (B2); noun (B2),"slide v., n. B2"
+2443,slight,slight,,adjective (B2),slight adj. B2
+2444,slightly,slightly,,adverb (B1),slightly adv. B1
+2445,slip,slip,,verb (B2),slip v. B2
+2446,slope,slope,,noun (B2); verb (B2),"slope n., v. B2"
+2447,slow,slow,,adjective (A1); verb (B1),"slow adj. A1, v. B1"
+2448,slowly,slowly,,adverb (A2),slowly adv. A2
+2449,small,small,,adjective (A1),small adj. A1
+2450,smart,smart,,adjective (A1),smart adj. A1
+2451,smartphone,smartphone,,noun (A2),smartphone n. A2
+2452,smell,smell,,verb (A2); noun (A2),"smell v., n. A2"
+2453,smile,smile,,verb (A2); noun (A2),"smile v., n. A2"
+2454,smoke,smoke,,noun (A2); verb (A2),"smoke n., v. A2"
+2455,smoking,smoking,,noun (A2),smoking n. A2
+2456,smooth,smooth,,adjective (B1),smooth adj. B1
+2457,snake,snake,,noun (A1),snake n. A1
+2458,sneaker,sneaker,,noun (A2),sneaker n. A2
+2459,snow,snow,,noun (A1); verb (A1),"snow n., v. A1"
+2460,so,so,,adverb (A1); conjunction (A1),"so adv., conj. A1"
+2461,soap,soap,,noun (A2),soap n. A2
+2462,soccer,soccer,,noun (A2),soccer n. A2
+2463,social,social,,adjective (A2),social adj. A2
+2464,society,society,,noun (A2),society n. A2
+2465,sock,sock,,noun (A2),sock n. A2
+2466,soft,soft,,adjective (A2),soft adj. A2
+2467,software,software,,noun (B1),software n. B1
+2468,soil,soil,,noun (B1),soil n. B1
+2469,solar,solar,,adjective (B2),solar adj. B2
+2470,soldier,soldier,,noun (A2),soldier n. A2
+2471,solid,solid,,adjective (B1); noun (B1),"solid adj., n. B1"
+2472,solution,solution,,noun (A2),solution n. A2
+2473,solve,solve,,verb (A2),solve v. A2
+2474,some,some,,determiner (A1); pronoun (A1),"some det., pron. A1"
+2475,somebody,somebody,,pronoun (A1),somebody pron. A1
+2476,someone,someone,,pronoun (A1),someone pron. A1
+2477,something,something,,pronoun (A1),something pron. A1
+2478,sometimes,sometimes,,adverb (A1),sometimes adv. A1
+2479,somewhat,somewhat,,adverb (B2),somewhat adv. B2
+2480,somewhere,somewhere,,adverb (A2); pronoun (A2),"somewhere adv., pron. A2"
+2481,son,son,,noun (A1),son n. A1
+2482,song,song,,noun (A1),song n. A1
+2483,soon,soon,,adverb (A1),soon adv. A1
+2484,sorry,sorry,,adjective (A1); exclamation (A1),"sorry adj., exclam. A1"
+2485,sort,sort,,noun (A2); verb (B1),"sort n. A2, v. B1"
+2486,soul,soul,,noun (B2),soul n. B2
+2487,sound,sound,,noun (A1); verb (A1),"sound n., v. A1"
+2488,soup,soup,,noun (A1),soup n. A1
+2489,source,source,,noun (A2),source n. A2
+2490,south,south,,noun (A1); adjective (A1); adverb (A1),"south n., adj., adv. A1"
+2491,southern,southern,,adjective (B1),southern adj. B1
+2492,space,space,,noun (A1),space n. A1
+2493,speak,speak,,verb (A1),speak v. A1
+2494,speaker,speaker,,noun (A2),speaker n. A2
+2495,special,special,,adjective (A1),special adj. A1
+2496,specialist,specialist,,noun (B2); adjective (B2),"specialist n., adj. B2"
+2497,species,species,,noun (B2),species n. B2
+2498,specific,specific,,adjective (A2),specific adj. A2
+2499,specifically,specifically,,adverb (B1),specifically adv. B1
+2500,speech,speech,,noun (A2),speech n. A2
+2501,speed,speed,,noun (A2); verb (B2),"speed n. A2, v. B2"
+2502,spell,spell,,verb (A1),spell v. A1
+2503,spelling,spelling,,noun (A1),spelling n. A1
+2504,spend,spend,,verb (A1),spend v. A1
+2505,spending,spending,,noun (B1),spending n. B1
+2506,spicy,spicy,,adjective (B1),spicy adj. B1
+2507,spider,spider,,noun (A2),spider n. A2
+2508,spirit,spirit,,noun (B1),spirit n. B1
+2509,spiritual,spiritual,,adjective (B2),spiritual adj. B2
+2510,split,split,,verb (B2); noun (B2),"split v., n. B2"
+2511,spoken,spoken,,adjective (B1),spoken adj. B1
+2512,sponsor,sponsor,,verb (B2); noun (B2),"sponsor v., n. B2"
+2513,spoon,spoon,,noun (A2),spoon n. A2
+2514,sport,sport,,noun (A1),sport n. A1
+2515,spot,spot,,noun (B1); verb (B2),"spot n. B1, v. B2"
+2516,spread,spread,,verb (B1); noun (B2),"spread v. B1, n. B2"
+2517,spring,spring,,noun (A1); verb (B1),"spring n. A1, v. B1"
+2518,square,square,,adjective (A2); noun (A2),"square adj., n. A2"
+2519,stable,stable,,adjective (B2),stable adj. B2
+2520,stadium,stadium,,noun (B1),stadium n. B1
+2521,staff,staff,,noun (B1),staff n. B1
+2522,stage,stage,,noun (A2); verb (B2),"stage n. A2, v. B2"
+2523,stair,stair,,noun (A2),stair n. A2
+2524,stamp,stamp,,noun (A2),stamp n. A2
+2525,stand,stand,,verb (A1); noun (B2),"stand v. A1, n. B2"
+2526,standard,standard,,noun (B1); adjective (B1),"standard n., adj. B1"
+2527,star,star,,noun (A1); verb (A2),"star n. A1, v. A2"
+2528,stare,stare,,verb (B2),stare v. B2
+2529,start,start,,verb (A1); noun (A2),"start v. A1, n. A2"
+2530,state,state,,noun (A2); adjective (B1); verb (B1),"state n. A2, adj., v. B1"
+2531,statement,statement,,noun (A1),statement n. A1
+2532,station,station,,noun (A1),station n. A1
+2533,statistic,statistic,,noun (B1),statistic n. B1
+2534,statue,statue,,noun (B1),statue n. B1
+2535,status,status,,noun (B2),status n. B2
+2536,stay,stay,,verb (A1); noun (A2),"stay v. A1, n. A2"
+2537,steady,steady,,adjective (B2),steady adj. B2
+2538,steal,steal,,verb (A2),steal v. A2
+2539,steel,steel,,noun (B2),steel n. B2
+2540,steep,steep,,adjective (B2),steep adj. B2
+2541,step,step,,noun (A2); verb (B2),"step n. A2, v. B2"
+2542,stick,stick,push into/attach,verb (B1),stick (push into/attach) v. B1
+2543,stick,stick,piece of wood,noun (B1),stick (piece of wood) n. B1
+2544,sticky,sticky,,adjective (B2),sticky adj. B2
+2545,stiff,stiff,,adjective (B2),stiff adj. B2
+2546,still,still,,adverb (A1); adjective (B1),"still adv. A1, adj. B1"
+2547,stock,stock,,noun (B2),stock n. B2
+2548,stomach,stomach,,noun (A2),stomach n. A2
+2549,stone,stone,,noun (A2),stone n. A2
+2550,stop,stop,,verb (A1); noun (A1),"stop v., n. A1"
+2551,store,store,,noun (A1); verb (B1),"store n. A1, v. B1"
+2552,storm,storm,,noun (A2),storm n. A2
+2553,story,story,,noun (A1),story n. A1
+2554,stove,stove,,noun (A2),stove n. A2
+2555,straight,straight,,adverb (A2); adjective (A2),"straight adv., adj. A2"
+2556,strange,strange,,adjective (A2),strange adj. A2
+2557,stranger,stranger,,noun (B1),stranger n. B1
+2558,strategy,strategy,,noun (A2),strategy n. A2
+2559,stream,stream,,noun (B2),stream n. B2
+2560,street,street,,noun (A1),street n. A1
+2561,strength,strength,,noun (B1),strength n. B1
+2562,stress,stress,,noun (A2); verb (A2),"stress n., v. A2"
+2563,stretch,stretch,,verb (B2); noun (B2),"stretch v., n. B2"
+2564,strict,strict,,adjective (B2),strict adj. B2
+2565,strike,strike,,verb (B2); noun (B2),"strike v., n. B2"
+2566,string,string,,noun (B1),string n. B1
+2567,strong,strong,,adjective (A1),strong adj. A1
+2568,strongly,strongly,,adverb (B1),strongly adv. B1
+2569,structure,structure,,noun (A2); verb (B2),"structure n. A2, v. B2"
+2570,struggle,struggle,,verb (B2); noun (B2),"struggle v., n. B2"
+2571,student,student,,noun (A1),student n. A1
+2572,studio,studio,,noun (B1),studio n. B1
+2573,study,study,,noun (A1); verb (A1),"study n., v. A1"
+2574,stuff,stuff,,noun (B1); verb (B2),"stuff n. B1, v. B2"
+2575,stupid,stupid,,adjective (A2),stupid adj. A2
+2576,style,style,,noun (A1),style n. A1
+2577,subject,subject,,noun (A1); adjective (B2),"subject n. A1, adj. B2"
+2578,submit,submit,,verb (B2),submit v. B2
+2579,substance,substance,,noun (B1),substance n. B1
+2580,subway,subway,,noun (A2),subway n. A2
+2581,succeed,succeed,,verb (A2),succeed v. A2
+2582,success,success,,noun (A1),success n. A1
+2583,successful,successful,,adjective (A2),successful adj. A2
+2584,successfully,successfully,,adverb (B1),successfully adv. B1
+2585,such,such,,determiner (A2); pronoun (A2),such det./pron. A2
+2586,sudden,sudden,,adjective (B1),sudden adj. B1
+2587,suddenly,suddenly,,adverb (A2),suddenly adv. A2
+2588,suffer,suffer,,verb (B1),suffer v. B1
+2589,sugar,sugar,,noun (A1),sugar n. A1
+2590,suggest,suggest,,verb (A2),suggest v. A2
+2591,suggestion,suggestion,,noun (A2),suggestion n. A2
+2592,suit,suit,,noun (A2); verb (B1),"suit n. A2, v. B1"
+2593,suitable,suitable,,adjective (B1),suitable adj. B1
+2594,sum,sum,,noun (B2); verb (B2),"sum n., v. B2"
+2595,summarize,summarize,,verb (B1),summarize v. B1
+2596,summary,summary,,noun (B1),summary n. B1
+2597,summer,summer,,noun (A1),summer n. A1
+2598,sun,sun,,noun (A1),sun n. A1
+2599,Sunday,Sunday,,noun (A1),Sunday n. A1
+2600,supermarket,supermarket,,noun (A1),supermarket n. A1
+2601,supply,supply,,noun (B1); verb (B1),"supply n., v. B1"
+2602,support,support,,verb (A2); noun (A2),"support v., n. A2"
+2603,supporter,supporter,,noun (B1),supporter n. B1
+2604,suppose,suppose,,verb (A2),suppose v. A2
+2605,sure,sure,,adjective (A1); adverb (A2),"sure adj. A1, adv. A2"
+2606,surely,surely,,adverb (B1),surely adv. B1
+2607,surface,surface,,noun (B1),surface n. B1
+2608,surgery,surgery,,noun (B2),surgery n. B2
+2609,surprise,surprise,,noun (A2); verb (A2),"surprise n., v. A2"
+2610,surprised,surprised,,adjective (A2),surprised adj. A2
+2611,surprising,surprising,,adjective (A2),surprising adj. A2
+2612,surround,surround,,verb (B2),surround v. B2
+2613,surrounding,surrounding,,adjective (B2),surrounding adj. B2
+2614,survey,survey,,noun (A2); verb (B2),"survey n. A2, v. B2"
+2615,survive,survive,,verb (B1),survive v. B1
+2616,suspect,suspect,,verb (B2); noun (B2),"suspect v., n. B2"
+2617,swear,swear,,verb (B2),swear v. B2
+2618,sweater,sweater,,noun (A1),sweater n. A1
+2619,sweep,sweep,,verb (B2),sweep v. B2
+2620,sweet,sweet,,adjective (A2),sweet adj. A2
+2621,swim,swim,,verb (A1); noun (B1),"swim v. A1, n. B1"
+2622,swimming,swimming,,noun (A1),swimming n. A1
+2623,switch,switch,,verb (B1); noun (B2),"switch v. B1, n. B2"
+2624,symbol,symbol,,noun (A2),symbol n. A2
+2625,sympathy,sympathy,,noun (B2),sympathy n. B2
+2626,symptom,symptom,,noun (B1),symptom n. B1
+2627,system,system,,noun (A2),system n. A2
+2628,table,table,,noun (A1),table n. A1
+2629,tablet,tablet,,noun (A2),tablet n. A2
+2630,tail,tail,,noun (B1),tail n. B1
+2631,take,take,,verb (A1),take v. A1
+2632,tale,tale,,noun (B2),tale n. B2
+2633,talent,talent,,noun (B1),talent n. B1
+2634,talented,talented,,adjective (B1),talented adj. B1
+2635,talk,talk,,verb (A1); noun (A2),"talk v. A1, n. A2"
+2636,tall,tall,,adjective (A1),tall adj. A1
+2637,tank,tank,,noun (B2),tank n. B2
+2638,tape,tape,,noun (B1),tape n. B1
+2639,target,target,,noun (A2); verb (B2),"target n. A2, v. B2"
+2640,task,task,,noun (A2),task n. A2
+2641,taste,taste,,noun (A2); verb (A2),"taste n., v. A2"
+2642,tax,tax,,noun (B1); verb (B1),"tax n., v. B1"
+2643,taxi,taxi,,noun (A1),taxi n. A1
+2644,tea,tea,,noun (A1),tea n. A1
+2645,teach,teach,,verb (A1),teach v. A1
+2646,teacher,teacher,,noun (A1),teacher n. A1
+2647,teaching,teaching,,noun (A2),teaching n. A2
+2648,team,team,,noun (A1),team n. A1
+2649,tear1,tear,,verb (B2); noun (B2),"tear1 v., n. B2"
+2650,tear2,tear,,noun (B2),tear2 n. B2
+2651,technical,technical,,adjective (B1),technical adj. B1
+2652,technique,technique,,noun (B1),technique n. B1
+2653,technology,technology,,noun (A2),technology n. A2
+2654,teenage,teenage,,adjective (A2),teenage adj. A2
+2655,teenager,teenager,,noun (A1),teenager n. A1
+2656,telephone,telephone,,noun (A1); verb (A1),"telephone n., v. A1"
+2657,television,television,,noun (A1),television n. A1
+2658,tell,tell,,verb (A1),tell v. A1
+2659,temperature,temperature,,noun (A2),temperature n. A2
+2660,temporary,temporary,,adjective (B2),temporary adj. B2
+2661,ten,ten,,number (A1),ten number A1
+2662,tend,tend,,verb (B1),tend v. B1
+2663,tennis,tennis,,noun (A1),tennis n. A1
+2664,tent,tent,,noun (B1),tent n. B1
+2665,term,term,,noun (A2); verb (B2),"term n. A2, v. B2"
+2666,terrible,terrible,,adjective (A1),terrible adj. A1
+2667,test,test,,noun (A1); verb (A1),"test n., v. A1"
+2668,text,text,,noun (A1); verb (A2),"text n. A1, v. A2"
+2669,than,than,,conjunction (A1),than conj. A1
+2670,thank,thank,,verb (A1),thank v. A1
+2671,thanks,thanks,,exclamation (A1); noun (A1),"thanks exclam., n. A1"
+2672,that,that,,determiner (A1); pronoun (A1); conjunction (A1); adverb (B1),"that det., pron., conj. A1, adv. B1"
+2673,the,the,,definite article (A1),the definite article A1
+2674,theater,theater,,noun (A1),theater n. A1
+2675,their,their,,determiner (A1),their det. A1
+2676,theirs,theirs,,pronoun (B1),theirs pron. B1
+2677,them,them,,pronoun (A1),them pron. A1
+2678,theme,theme,,noun (B1),theme n. B1
+2679,themselves,themselves,,pronoun (A2),themselves pron. A2
+2680,then,then,,adverb (A1),then adv. A1
+2681,theory,theory,,noun (B1),theory n. B1
+2682,therapy,therapy,,noun (B2),therapy n. B2
+2683,there,there,,adverb (A1),there adv. A1
+2684,therefore,therefore,,adverb (B1),therefore adv. B1
+2685,they,they,,pronoun (A1),they pron. A1
+2686,thick,thick,,adjective (A2),thick adj. A2
+2687,thief,thief,,noun (A2),thief n. A2
+2688,thin,thin,,adjective (A2),thin adj. A2
+2689,thing,thing,,noun (A1),thing n. A1
+2690,think,think,,verb (A1),think v. A1
+2691,thinking,thinking,,noun (A2),thinking n. A2
+2692,third,third,,number (A1); noun (A2),"third number A1, n. A2"
+2693,thirsty,thirsty,,adjective (A1),thirsty adj. A1
+2694,thirteen,thirteen,,number (A1),thirteen number A1
+2695,thirty,thirty,,number (A1),thirty number A1
+2696,this,this,,determiner (A1); pronoun (A1); adverb (B1),"this det./pron. A1, adv. B1"
+2697,though,though,,conjunction (B1); adverb (B1),"though conj., adv. B1"
+2698,thought,thought,,noun (A2),thought n. A2
+2699,thousand,thousand,,number (A1),thousand number A1
+2700,threat,threat,,noun (B2),threat n. B2
+2701,threaten,threaten,,verb (B2),threaten v. B2
+2702,three,three,,number (A1),three number A1
+2703,throat,throat,,noun (B1),throat n. B1
+2704,through,through,,preposition (A1); adverb (A1),"through prep., adv. A1"
+2705,throughout,throughout,,preposition (B1); adverb (B1),throughout prep./adv. B1
+2706,throw,throw,,verb (A2),throw v. A2
+2707,Thursday,Thursday,,noun (A1),Thursday n. A1
+2708,thus,thus,,adverb (B2),thus adv. B2
+2709,ticket,ticket,,noun (A1),ticket n. A1
+2710,tie,tie,,verb (A2); noun (A2),"tie v., n. A2"
+2711,tight,tight,,adjective (B1),tight adj. B1
+2712,till,till,,conjunction (B1); preposition (B1),till conj./prep. B1
+2713,time,time,,noun (A1); verb (B2),"time n. A1, v. B2"
+2714,tiny,tiny,,adjective (B1),tiny adj. B1
+2715,tip,tip,,noun (A2); verb (B1),"tip n. A2, v. B1"
+2716,tire,tire,,noun (B1),tire n. B1
+2717,tired,tired,,adjective (A1),tired adj. A1
+2718,title,title,,noun (A1); verb (B2),"title n. A1, v. B2"
+2719,to,to,,preposition (A1); infinitive marker (A1),"to prep., infinitive marker A1"
+2720,today,today,,adverb (A1); noun (A1),"today adv., n. A1"
+2721,toe,toe,,noun (B1),toe n. B1
+2722,together,together,,adverb (A1),together adv. A1
+2723,toilet,toilet,,noun (A1),toilet n. A1
+2724,tomato,tomato,,noun (A1),tomato n. A1
+2725,tomorrow,tomorrow,,adverb (A1); noun (A1),"tomorrow adv., n. A1"
+2726,ton,ton,,noun (B1),ton n. B1
+2727,tone,tone,,noun (B2),tone n. B2
+2728,tongue,tongue,,noun (B1),tongue n. B1
+2729,tonight,tonight,,adverb (A1); noun (A1),"tonight adv., n. A1"
+2730,too,too,,adverb (A1),too adv. A1
+2731,tool,tool,,noun (A2),tool n. A2
+2732,tooth,tooth,,noun (A1),tooth n. A1
+2733,top,top,,noun (A2); adjective (A2),"top n., adj. A2"
+2734,topic,topic,,noun (A1),topic n. A1
+2735,total,total,,adjective (B1); noun (B1),"total adj., n. B1"
+2736,totally,totally,,adverb (B1),totally adv. B1
+2737,touch,touch,,verb (A2); noun (B1),"touch v. A2, n. B1"
+2738,tough,tough,,adjective (B2),tough adj. B2
+2739,tour,tour,,noun (A2); verb (B1),"tour n. A2, v. B1"
+2740,tourism,tourism,,noun (A2),tourism n. A2
+2741,tourist,tourist,,noun (A1),tourist n. A1
+2742,toward,toward,,preposition (A2),toward prep. A2
+2743,towel,towel,,noun (A2),towel n. A2
+2744,tower,tower,,noun (A2),tower n. A2
+2745,town,town,,noun (A1),town n. A1
+2746,toy,toy,,noun (A2); adjective (A2),"toy n., adj. A2"
+2747,track,track,,noun (A2); verb (B2),"track n. A2, v. B2"
+2748,trade,trade,,noun (B1); verb (B1),"trade n., v. B1"
+2749,tradition,tradition,,noun (A2),tradition n. A2
+2750,traditional,traditional,,adjective (A2),traditional adj. A2
+2751,traffic,traffic,,noun (A1),traffic n. A1
+2752,train,train,,noun (A1); verb (A2),"train n. A1, v. A2"
+2753,trainer,trainer,,noun (B1),trainer n. B1
+2754,training,training,,noun (A2),training n. A2
+2755,transfer,transfer,,verb (B2); noun (B2),"transfer v., n. B2"
+2756,transform,transform,,verb (B2),transform v. B2
+2757,transition,transition,,noun (B2),transition n. B2
+2758,translate,translate,,verb (B1),translate v. B1
+2759,translation,translation,,noun (B1),translation n. B1
+2760,transport,transport,,verb (B1),transport v. B1
+2761,transportation,transportation,,noun (A2),transportation n. A2
+2762,trash,trash,,noun (A2),trash n. A2
+2763,travel,travel,,verb (A1); noun (A1),"travel v., n. A1"
+2764,traveler,traveler,,noun (A2),traveler n. A2
+2765,treat,treat,,verb (B1),treat v. B1
+2766,treatment,treatment,,noun (B1),treatment n. B1
+2767,tree,tree,,noun (A1),tree n. A1
+2768,trend,trend,,noun (B1),trend n. B1
+2769,trial,trial,,noun (B2),trial n. B2
+2770,trick,trick,,noun (B1); verb (B1),"trick n., v. B1"
+2771,trip,trip,,noun (A1); verb (B2),"trip n. A1, v. B2"
+2772,tropical,tropical,,adjective (B2),tropical adj. B2
+2773,trouble,trouble,,noun (A2); verb (B2),"trouble n. A2, v. B2"
+2774,truck,truck,,noun (A1),truck n. A1
+2775,true,true,,adjective (A1),true adj. A1
+2776,truly,truly,,adverb (B2),truly adv. B2
+2777,trust,trust,,noun (B2); verb (B2),"trust n., v. B2"
+2778,truth,truth,,noun (B1),truth n. B1
+2779,try,try,,verb (A1); noun (B2),"try v. A1, n. B2"
+2780,T-shirt,T-shirt,,noun (A1),T-shirt n. A1
+2781,tube,tube,,noun (B1),tube n. B1
+2782,Tuesday,Tuesday,,noun (A1),Tuesday n. A1
+2783,tune,tune,,noun (B2),tune n. B2
+2784,tunnel,tunnel,,noun (B2),tunnel n. B2
+2785,turn,turn,,verb (A1); noun (A1),"turn v., n. A1"
+2786,TV,TV,,noun (A1),TV n. A1
+2787,twelve,twelve,,number (A1),twelve number A1
+2788,twenty,twenty,,number (A1),twenty number A1
+2789,twice,twice,,adverb (A1),twice adv. A1
+2790,twin,twin,,noun (A2); adjective (A2),"twin n., adj. A2"
+2791,two,two,,number (A1),two number A1
+2792,type,type,,noun (A1); verb (B1),"type n. A1, v. B1"
+2793,typical,typical,,adjective (A2),typical adj. A2
+2794,typically,typically,,adverb (B1),typically adv. B1
+2795,ugly,ugly,,adjective (B1),ugly adj. B1
+2796,ultimately,ultimately,,adverb (B2),ultimately adv. B2
+2797,umbrella,umbrella,,noun (A1),umbrella n. A1
+2798,unable,unable,,adjective (B1),unable adj. B1
+2799,uncle,uncle,,noun (A1),uncle n. A1
+2800,uncomfortable,uncomfortable,,adjective (B1),uncomfortable adj. B1
+2801,unconscious,unconscious,,adjective (B2),unconscious adj. B2
+2802,under,under,,preposition (A1); adverb (A1),"under prep., adv. A1"
+2803,underground,underground,,adjective (A2); adverb (A2),"underground adj., adv. A2"
+2804,understand,understand,,verb (A1),understand v. A1
+2805,understanding,understanding,,noun (A2),understanding n. A2
+2806,underwear,underwear,,noun (B1),underwear n. B1
+2807,unemployed,unemployed,,adjective (B1),unemployed adj. B1
+2808,unemployment,unemployment,,noun (B1),unemployment n. B1
+2809,unexpected,unexpected,,adjective (B2),unexpected adj. B2
+2810,unfair,unfair,,adjective (B1),unfair adj. B1
+2811,unfortunately,unfortunately,,adverb (A2),unfortunately adv. A2
+2812,unhappy,unhappy,,adjective (A2),unhappy adj. A2
+2813,uniform,uniform,,noun (A2),uniform n. A2
+2814,union,union,,noun (B1),union n. B1
+2815,unique,unique,,adjective (B2),unique adj. B2
+2816,unit,unit,,noun (A2),unit n. A2
+2817,united,united,,adjective (A2),united adj. A2
+2818,universe,universe,,noun (B2),universe n. B2
+2819,university,university,,noun (A1),university n. A1
+2820,unknown,unknown,,adjective (B2),unknown adj. B2
+2821,unless,unless,,conjunction (B1),unless conj. B1
+2822,unlike,unlike,,preposition (B1),unlike prep. B1
+2823,unlikely,unlikely,,adjective (B1),unlikely adj. B1
+2824,unnecessary,unnecessary,,adjective (B1),unnecessary adj. B1
+2825,unpleasant,unpleasant,,adjective (B1),unpleasant adj. B1
+2826,until,until,,conjunction (A1); preposition (A1),until conj./prep. A1
+2827,unusual,unusual,,adjective (A2),unusual adj. A2
+2828,up,up,,adverb (A1); preposition (A1),"up adv., prep. A1"
+2829,update,update,,verb (B1); noun (B1),"update v., n. B1"
+2830,upon,upon,,preposition (B1),upon prep. B1
+2831,upper,upper,,adjective (B2),upper adj. B2
+2832,upset,upset,,adjective (B1); verb (B1),"upset adj., v. B1"
+2833,upstairs,upstairs,,adverb (A1); adjective (A2),"upstairs adv. A1, adj. A2"
+2834,upward,upward,,adverb (B2),upward adv. B2
+2835,urban,urban,,adjective (B2),urban adj. B2
+2836,urge,urge,,verb (B2),urge v. B2
+2837,us,us,,pronoun (A1),us pron. A1
+2838,use,use,,verb (A1); noun (A2),"use v. A1, n. A2"
+2839,used1,used,,adjective (B1),used1 adj. B1
+2840,used2,used,,adjective (B1),used2 adj. B1
+2841,used to,used to,,modal verb (A2),used to modal v. A2
+2842,useful,useful,,adjective (A1),useful adj. A1
+2843,user,user,,noun (A2),user n. A2
+2844,usual,usual,,adjective (A2),usual adj. A2
+2845,usually,usually,,adverb (A1),usually adv. A1
+2846,vacation,vacation,,noun (A1),vacation n. A1
+2847,valley,valley,,noun (A2),valley n. A2
+2848,valuable,valuable,,adjective (B1),valuable adj. B1
+2849,value,value,,noun (B1); verb (B2),"value n. B1, v. B2"
+2850,van,van,,noun (B2),van n. B2
+2851,variety,variety,,noun (A2),variety n. A2
+2852,various,various,,adjective (B1),various adj. B1
+2853,vary,vary,,verb (B2),vary v. B2
+2854,vast,vast,,adjective (B2),vast adj. B2
+2855,vegetable,vegetable,,noun (A1),vegetable n. A1
+2856,vehicle,vehicle,,noun (A2),vehicle n. A2
+2857,venue,venue,,noun (B2),venue n. B2
+2858,version,version,,noun (B1),version n. B1
+2859,very,very,,adverb (A1); adjective (B2),"very adv. A1, adj. B2"
+2860,via,via,,preposition (B2),via prep. B2
+2861,victim,victim,,noun (B1),victim n. B1
+2862,victory,victory,,noun (B2),victory n. B2
+2863,video,video,,noun (A1),video n. A1
+2864,view,view,,noun (A2); verb (B1),"view n. A2, v. B1"
+2865,viewer,viewer,,noun (B1),viewer n. B1
+2866,village,village,,noun (A2),village n. A2
+2867,violence,violence,,noun (B2),violence n. B2
+2868,violent,violent,,adjective (B1),violent adj. B1
+2869,virtual,virtual,,adjective (B2),virtual adj. B2
+2870,virus,virus,,noun (A2),virus n. A2
+2871,vision,vision,,noun (B2),vision n. B2
+2872,visit,visit,,verb (A1); noun (A1),"visit v., n. A1"
+2873,visitor,visitor,,noun (A1),visitor n. A1
+2874,visual,visual,,adjective (B2),visual adj. B2
+2875,vital,vital,,adjective (B2),vital adj. B2
+2876,vitamin,vitamin,,noun (B2),vitamin n. B2
+2877,voice,voice,,noun (A2),voice n. A2
+2878,volume,volume,,noun (B2),volume n. B2
+2879,volunteer,volunteer,,noun (B1); verb (B1),"volunteer n., v. B1"
+2880,vote,vote,,noun (B1); verb (B1),"vote n., v. B1"
+2881,wage,wage,,noun (B2),wage n. B2
+2882,wait,wait,,verb (A1); noun (A2),"wait v. A1, n. A2"
+2883,waiter,waiter,,noun (A1),waiter n. A1
+2884,wake,wake,,verb (A1),wake v. A1
+2885,walk,walk,,verb (A1); noun (A1),"walk v., n. A1"
+2886,wall,wall,,noun (A1),wall n. A1
+2887,want,want,,verb (A1),want v. A1
+2888,war,war,,noun (A2),war n. A2
+2889,warm,warm,,adjective (A1); verb (B1),"warm adj. A1, v. B1"
+2890,warn,warn,,verb (B1),warn v. B1
+2891,warning,warning,,noun (B1),warning n. B1
+2892,wash,wash,,verb (A1); noun (A2),"wash v. A1, n. A2"
+2893,washing,washing,,noun (A2),washing n. A2
+2894,waste,waste,,noun (B1); verb (B1); adjective (B1),"waste n., v., adj. B1"
+2895,watch,watch,,verb (A1); noun (A1),"watch v., n. A1"
+2896,water,water,,noun (A1); verb (B1),"water n. A1, v. B1"
+2897,wave,wave,,noun (A2); verb (B1),"wave n. A2, v. B1"
+2898,way,way,,noun (A1); adverb (B2),"way n. A1, adv. B2"
+2899,we,we,,pronoun (A1),we pron. A1
+2900,weak,weak,,adjective (A2),weak adj. A2
+2901,weakness,weakness,,noun (B2),weakness n. B2
+2902,wealth,wealth,,noun (B2),wealth n. B2
+2903,wealthy,wealthy,,adjective (B2),wealthy adj. B2
+2904,weapon,weapon,,noun (B1),weapon n. B1
+2905,wear,wear,,verb (A1),wear v. A1
+2906,weather,weather,,noun (A1),weather n. A1
+2907,web,web,,noun (A2),web n. A2
+2908,website,website,,noun (A1),website n. A1
+2909,wedding,wedding,,noun (A2),wedding n. A2
+2910,Wednesday,Wednesday,,noun (A1),Wednesday n. A1
+2911,week,week,,noun (A1),week n. A1
+2912,weekend,weekend,,noun (A1),weekend n. A1
+2913,weigh,weigh,,verb (B1),weigh v. B1
+2914,weight,weight,,noun (A2),weight n. A2
+2915,welcome,welcome,,exclamation (A1); verb (A1); adjective (A1); noun (A2),"welcome exclam., v., adj. A1, n. A2"
+2916,well,well,,adverb (A1); adjective (A1); exclamation (A1),"well adv., adj., exclam. A1"
+2917,west,west,,noun (A1); adjective (A1); adverb (A1),"west n., adj., adv. A1"
+2918,western,western,,adjective (B1),western adj. B1
+2919,wet,wet,,adjective (A2),wet adj. A2
+2920,what,what,,pronoun (A1); determiner (A1),what pron./det. A1
+2921,whatever,whatever,,determiner (B1); pronoun (B1),whatever det./pron. B1
+2922,wheel,wheel,,noun (A2),wheel n. A2
+2923,when,when,,adverb (A1); pronoun (A1); conjunction (A1),"when adv., pron., conj. A1"
+2924,whenever,whenever,,conjunction (B1),whenever conj. B1
+2925,where,where,,adverb (A1); conjunction (A1),"where adv., conj. A1"
+2926,whereas,whereas,,conjunction (B2),whereas conj. B2
+2927,wherever,wherever,,conjunction (B2),wherever conj. B2
+2928,whether,whether,,conjunction (B1),whether conj. B1
+2929,which,which,,pronoun (A1); determiner (A1),which pron./det. A1
+2930,while,while,,conjunction (A2); noun (B1),"while conj. A2, n. B1"
+2931,whisper,whisper,,verb (B2); noun (B2),"whisper v., n. B2"
+2932,white,white,,adjective (A1); noun (A1),"white adj., n. A1"
+2933,who,who,,pronoun (A1),who pron. A1
+2934,whole,whole,,adjective (A2); noun (B1),"whole adj. A2, n. B1"
+2935,whom,whom,,pronoun (B2),whom pron. B2
+2936,whose,whose,,determiner (A2); pronoun (A2),whose det./pron. A2
+2937,why,why,,adverb (A1),why adv. A1
+2938,wide,wide,,adjective (A2),wide adj. A2
+2939,widely,widely,,adverb (B2),widely adv. B2
+2940,wife,wife,,noun (A1),wife n. A1
+2941,wild,wild,,adjective (A2),wild adj. A2
+2942,wildlife,wildlife,,noun (B2),wildlife n. B2
+2943,will,will,,modal verb (A1); noun (B1),"will modal v. A1, n. B1"
+2944,willing,willing,,adjective (B2),willing adj. B2
+2945,win,win,,verb (A1); noun (B1),"win v. A1, n. B1"
+2946,wind1,wind,,noun (A2),wind1 n. A2
+2947,wind2,wind,,verb (B2),wind2 v. B2
+2948,window,window,,noun (A1),window n. A1
+2949,wine,wine,,noun (A1),wine n. A1
+2950,wing,wing,,noun (B1),wing n. B1
+2951,winner,winner,,noun (A2),winner n. A2
+2952,winter,winter,,noun (A1),winter n. A1
+2953,wire,wire,,noun (B2),wire n. B2
+2954,wise,wise,,adjective (B2),wise adj. B2
+2955,wish,wish,,verb (A2); noun (A2),"wish v., n. A2"
+2956,with,with,,preposition (A1),with prep. A1
+2957,within,within,,preposition (B1),within prep. B1
+2958,without,without,,preposition (A1),without prep. A1
+2959,witness,witness,,noun (B2); verb (B2),"witness n., v. B2"
+2960,woman,woman,,noun (A1),woman n. A1
+2961,wonder,wonder,,verb (B1); noun (B1),"wonder v., n. B1"
+2962,wonderful,wonderful,,adjective (A1),wonderful adj. A1
+2963,wood,wood,,noun (A2),wood n. A2
+2964,wooden,wooden,,adjective (A2),wooden adj. A2
+2965,wool,wool,,noun (B1),wool n. B1
+2966,word,word,,noun (A1),word n. A1
+2967,work,work,,verb (A1); noun (A1),"work v., n. A1"
+2968,worker,worker,,noun (A1),worker n. A1
+2969,working,working,,adjective (A2),working adj. A2
+2970,world,world,,noun (A1),world n. A1
+2971,worldwide,worldwide,,adjective (B1); adverb (B1),"worldwide adj., adv. B1"
+2972,worried,worried,,adjective (A2),worried adj. A2
+2973,worry,worry,,verb (A2); noun (B1),"worry v. A2, n. B1"
+2974,worse,worse,,adjective (A2); adverb (B1); noun (B2),"worse adj. A2, adv. B1, n. B2"
+2975,worst,worst,,adjective (A2); adverb (B1); noun (B2),"worst adj. A2, adv. B1, n. B2"
+2976,worth,worth,,adjective (B1); noun (B2),"worth adj. B1, n. B2"
+2977,would,would,,modal verb (A1),would modal v. A1
+2978,wound,wound,,noun (B2); verb (B2),"wound n., v. B2"
+2979,wow,wow,,exclamation (A2),wow exclam. A2
+2980,wrap,wrap,,verb (B2),wrap v. B2
+2981,write,write,,verb (A1),write v. A1
+2982,writer,writer,,noun (A1),writer n. A1
+2983,writing,writing,,noun (A1),writing n. A1
+2984,written,written,,adjective (B1),written adj. B1
+2985,wrong,wrong,,adjective (A1); adverb (B1); noun (B2),"wrong adj. A1, adv. B1, n. B2"
+2986,yard,yard,,noun (A1),yard n. A1
+2987,yeah,yeah,,exclamation (A1),yeah exclam. A1
+2988,year,year,,noun (A1),year n. A1
+2989,yellow,yellow,,adjective (A1); noun (A1),"yellow adj., n. A1"
+2990,yes,yes,,exclamation (A1),yes exclam. A1
+2991,yesterday,yesterday,,adverb (A1); noun (A1),"yesterday adv., n. A1"
+2992,yet,yet,,adverb (A2); conjunction (B2),"yet adv. A2, conj. B2"
+2993,you,you,,pronoun (A1),you pron. A1
+2994,young,young,,adjective (A1); noun (B1),"young adj. A1, n. B1"
+2995,your,your,,determiner (A1),your det. A1
+2996,yours,yours,,pronoun (A2),yours pron. A2
+2997,yourself,yourself,,pronoun (A1),yourself pron. A1
+2998,youth,youth,,noun (B1),youth n. B1
+2999,zero,zero,,number (A2),zero number A2
+3000,zone,zone,,noun (B2),zone n. B2

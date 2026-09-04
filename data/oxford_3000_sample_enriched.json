@@ -1,0 +1,163 @@
+[
+  {
+    "id": 16,
+    "headword": "according to",
+    "clean_word": "according to",
+    "clarification": null,
+    "raw_text": "according to prep. A2",
+    "senses": [
+      {
+        "pos": "preposition",
+        "cefr": "A2",
+        "meaning_id": "menurut, berdasarkan",
+        "definition_id": "seperti yang dikatakan atau dinyatakan oleh seseorang atau sumber tertentu",
+        "example_en": "According to the weather report, it will rain tomorrow.",
+        "example_id": "Menurut laporan cuaca, besok akan turun hujan."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "headword": "account",
+    "clean_word": "account",
+    "clarification": null,
+    "raw_text": "account n. B1, v. B2",
+    "senses": [
+      {
+        "pos": "noun",
+        "cefr": "B1",
+        "meaning_id": "rekening, akun, laporan",
+        "definition_id": "catatan transaksi keuangan di bank atau akun di platform digital",
+        "example_en": "She opened a new savings account at the bank.",
+        "example_id": "Dia membuka rekening tabungan baru di bank."
+      },
+      {
+        "pos": "verb",
+        "cefr": "B2",
+        "meaning_id": "menjelaskan, memperhitungkan",
+        "definition_id": "menjadi penyebab atau memberikan penjelasan tentang suatu hal",
+        "example_en": "How do you account for your absence yesterday?",
+        "example_id": "Bagaimana Anda menjelaskan ketidakhadiran Anda kemarin?"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "headword": "achieve",
+    "clean_word": "achieve",
+    "clarification": null,
+    "raw_text": "achieve v. A2",
+    "senses": [
+      {
+        "pos": "verb",
+        "cefr": "A2",
+        "meaning_id": "mencapai, meraih",
+        "definition_id": "berhasil memperoleh sesuatu setelah berusaha dengan keras",
+        "example_en": "She achieved her goal after years of hard work.",
+        "example_id": "Dia mencapai tujuannya setelah bertahun-tahun bekerja keras."
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "headword": "actually",
+    "clean_word": "actually",
+    "clarification": null,
+    "raw_text": "actually adv. A1",
+    "senses": [
+      {
+        "pos": "adverb",
+        "cefr": "A1",
+        "meaning_id": "sebenarnya, sesungguhnya",
+        "definition_id": "menegaskan kenyataan yang sebenarnya atau mengoreksi anggapan yang keliru",
+        "example_en": "Actually, I have never been to London.",
+        "example_id": "Sebenarnya, saya belum pernah ke London."
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "headword": "affect",
+    "clean_word": "affect",
+    "clarification": null,
+    "raw_text": "affect v. A2",
+    "senses": [
+      {
+        "pos": "verb",
+        "cefr": "A2",
+        "meaning_id": "mempengaruhi, berdampak pada",
+        "definition_id": "menghasilkan perubahan atau efek terhadap seseorang atau sesuatu",
+        "example_en": "The bad weather will affect our travel plans.",
+        "example_id": "Cuaca buruk akan mempengaruhi rencana perjalanan kita."
+      }
+    ]
+  },
+  {
+    "id": 218,
+    "headword": "bank",
+    "clean_word": "bank",
+    "clarification": "money",
+    "raw_text": "bank (money) n. A1",
+    "senses": [
+      {
+        "pos": "noun",
+        "cefr": "A1",
+        "meaning_id": "bank",
+        "definition_id": "lembaga keuangan tempat menyimpan, meminjam, atau menukar uang",
+        "example_en": "I need to go to the bank to deposit some money.",
+        "example_id": "Saya harus pergi ke bank untuk menyetor sejumlah uang."
+      }
+    ]
+  },
+  {
+    "id": 219,
+    "headword": "bank",
+    "clean_word": "bank",
+    "clarification": "river",
+    "raw_text": "bank (river) n. B1",
+    "senses": [
+      {
+        "pos": "noun",
+        "cefr": "B1",
+        "meaning_id": "tepi sungai, bantaran sungai",
+        "definition_id": "daratan miring di sepanjang sisi sungai atau aliran air",
+        "example_en": "We sat on the grassy river bank and had lunch.",
+        "example_id": "Kami duduk di tepi sungai yang berumput dan makan siang."
+      }
+    ]
+  },
+  {
+    "id": 691,
+    "headword": "decision",
+    "clean_word": "decision",
+    "clarification": null,
+    "raw_text": "decision n. A2",
+    "senses": [
+      {
+        "pos": "noun",
+        "cefr": "A2",
+        "meaning_id": "keputusan",
+        "definition_id": "pilihan atau kesimpulan yang diambil setelah memikirkannya",
+        "example_en": "Making the final decision was not easy for the team.",
+        "example_id": "Membuat keputusan akhir bukanlah hal yang mudah bagi tim."
+      }
+    ]
+  },
+  {
+    "id": 930,
+    "headword": "environment",
+    "clean_word": "environment",
+    "clarification": null,
+    "raw_text": "environment n. A2",
+    "senses": [
+      {
+        "pos": "noun",
+        "cefr": "A2",
+        "meaning_id": "lingkungan, alam sekitar",
+        "definition_id": "kondisi alam atau lingkungan tempat tinggal makhluk hidup",
+        "example_en": "We must protect the environment from pollution.",
+        "example_id": "Kita harus menjaga lingkungan dari pencemaran."
+      }
+    ]
+  }
+]

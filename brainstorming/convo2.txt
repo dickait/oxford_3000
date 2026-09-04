@@ -1,0 +1,410 @@
+Aman banget. Malah kalau kamu **sudah familiar dengan Laravel**, menurutku **Laravel + Vue + VPS 2 core / 2 GB RAM** adalah pilihan yang cukup masuk akal untuk MVP aplikasi vocabulary ini.
+
+Saya justru lebih menyarankan kamu pakai teknologi yang kamu kuasai daripada pindah ke Next.js hanya karena stack-nya sedang populer.
+
+## Arsitektur yang saya sarankan
+
+```text
+                    USER
+                      │
+                      ▼
+              Nginx / Caddy
+                      │
+             ┌────────┴────────┐
+             ▼                 ▼
+        Laravel             Vue.js
+        Backend             Frontend
+             │
+             ▼
+         PostgreSQL
+             │
+             ▼
+        Vocabulary Data
+        User Progress
+        Review System
+```
+
+Kalau memakai Laravel + Vue, saya paling suka opsi:
+
+> **Laravel + Inertia.js + Vue 3**
+
+Jadi bukan SPA yang frontend/backend-nya benar-benar terpisah.
+
+Strukturnya kira-kira:
+
+```text
+Laravel
+├── Authentication
+├── API / Business Logic
+├── Vocabulary Engine
+├── Spaced Repetition
+├── Game Result
+│
+└── Inertia
+      │
+      ▼
+     Vue 3
+      ├── Learning UI
+      ├── Quiz
+      ├── Games
+      └── Dashboard
+```
+
+## Kenapa cocok untuk aplikasi kamu?
+
+Aplikasi ini mayoritas hanya melakukan:
+
+```text
+Ambil kata
+↓
+Tampilkan pertanyaan
+↓
+User menjawab
+↓
+Update progress
+```
+
+Contoh request:
+
+```text
+GET /learn/session
+```
+
+Laravel mengambil:
+
+```text
+User ID
++
+Words yang harus direview
++
+Words baru
+```
+
+Lalu Vue menangani:
+
+* animasi
+* timer
+* drag & drop
+* multiple choice
+* transition
+* game interaction
+
+Kemudian:
+
+```text
+POST /answer
+```
+
+Laravel menghitung:
+
+```text
+correct?
+response_time
+mastery_score
+next_review_at
+```
+
+Ini workload yang **ringan**.
+
+---
+
+# VPS 2 Core 2 GB cukup?
+
+## Untuk MVP: **cukup**
+
+Dengan asumsi:
+
+* belum ribuan concurrent users
+* tidak menjalankan AI model di VPS
+* tidak memakai Elasticsearch
+* tidak menjalankan banyak container berat
+* database masih ukuran normal
+
+Stack:
+
+```text
+VPS 2C / 2GB
+│
+├── Nginx
+├── PHP-FPM
+├── Laravel
+├── PostgreSQL
+└── Redis
+```
+
+Masih bisa jalan.
+
+Tapi 2 GB RAM itu sudah termasuk kategori **minimal**, jadi harus cukup disiplin.
+
+## Yang mungkin saya lakukan
+
+```text
+Nginx
+PHP 8.4
+Laravel
+PostgreSQL
+Redis
+Supervisor
+```
+
+Dan tambahkan:
+
+```text
+Swap 1–2 GB
+```
+
+Supaya kalau ada spike kecil tidak langsung OOM.
+
+---
+
+# Yang saya tidak sarankan di VPS 2 GB
+
+Jangan langsung begini:
+
+```text
+Docker
+├── Laravel container
+├── Nginx container
+├── PostgreSQL container
+├── Redis container
+├── Meilisearch
+├── Queue worker
+├── AI service
+├── Monitoring
+└── Grafana
+```
+
+😅 Untuk 2 GB ini bisa cepat ngos-ngosan.
+
+Untuk awal, lebih sederhana:
+
+```text
+Ubuntu
+├── Nginx
+├── PHP-FPM
+├── PostgreSQL
+├── Redis
+└── Supervisor
+```
+
+Atau bahkan kalau masih MVP kecil:
+
+```text
+Ubuntu
+├── Nginx
+├── PHP-FPM
+└── PostgreSQL
+```
+
+Redis bisa ditambahkan nanti.
+
+---
+
+# Estimasi penggunaan resource
+
+Secara kasar:
+
+| Service           |                          RAM |
+| ----------------- | ---------------------------: |
+| Ubuntu + system   |                   200–400 MB |
+| Nginx             |                        kecil |
+| PHP-FPM           | 200–600 MB tergantung worker |
+| PostgreSQL        |                   150–400 MB |
+| Redis             |     kecil untuk dataset awal |
+| Supervisor/worker |                    50–150 MB |
+
+Jadi 2 GB **masih feasible**, tetapi jangan membiarkan PHP-FPM membuat terlalu banyak worker.
+
+Misalnya kita perlu membatasi worker berdasarkan RAM.
+
+---
+
+# Database vocabulary-nya juga tidak berat
+
+Oxford 3000 cuma sekitar 3.000 kata.
+
+Bahkan kalau setiap kata punya:
+
+```text
+1 word
+3 meanings
+3 examples
+translation
+CEFR
+part of speech
+```
+
+Misalnya menjadi:
+
+```text
+3,000 words
+↓
+8,000–15,000 senses/examples
+```
+
+Itu sangat kecil untuk PostgreSQL.
+
+Yang nanti lebih besar justru:
+
+```text
+user_word_progress
+```
+
+Contoh:
+
+```text
+10.000 users
+×
+3.000 words
+=
+30 juta possible progress records
+```
+
+Nah, **jangan langsung membuat 3.000 row untuk setiap user saat registrasi**.
+
+❌ Jangan:
+
+```text
+User register
+↓
+INSERT 3,000 progress records
+```
+
+Lebih baik lazy creation:
+
+```text
+User belajar "achieve"
+↓
+baru buat progress row
+```
+
+Atau buat progress hanya untuk kata yang sudah diperkenalkan ke user.
+
+Ini jauh lebih hemat database.
+
+---
+
+# Arsitektur yang menurutku paling pas untukmu
+
+```text
+┌────────────────────────────┐
+│          INTERNET          │
+└──────────────┬─────────────┘
+               │
+               ▼
+┌────────────────────────────┐
+│         VPS 2C / 2GB       │
+│                            │
+│  NGINX                     │
+│     │                      │
+│     ▼                      │
+│  LARAVEL                   │
+│  ├── Auth                  │
+│  ├── Vocabulary API        │
+│  ├── Learning Engine       │
+│  ├── SRS                   │
+│  └── Game Logic            │
+│                            │
+│  INERTIA                   │
+│     │                      │
+│     ▼                      │
+│  VUE 3                     │
+│                            │
+│  POSTGRESQL                │
+│  ├── words                 │
+│  ├── word_senses           │
+│  ├── user_progress         │
+│  └── game_results          │
+│                            │
+└────────────────────────────┘
+```
+
+## Untuk AI batch generation
+
+Ini **tidak perlu dijalankan di VPS**.
+
+Saya justru sarankan:
+
+```text
+Laptop kamu
+    │
+    ▼
+Python / Laravel Command
+    │
+    ▼
+AI API
+    │
+    ▼
+JSON hasil translation
+    │
+    ▼
+Import ke PostgreSQL VPS
+```
+
+Jadi VPS tidak terbebani proses generate dataset.
+
+Misalnya:
+
+```bash
+php artisan vocabulary:generate
+```
+
+Atau:
+
+```bash
+python generate_vocabulary.py
+```
+
+Prosesnya:
+
+```text
+Oxford PDF
+↓
+Extract
+↓
+Clean
+↓
+Batch 50–100 words
+↓
+AI API
+↓
+JSON
+↓
+Validation
+↓
+PostgreSQL
+```
+
+Setelah selesai, AI tidak perlu dipanggil lagi untuk fitur vocabulary normal.
+
+---
+
+# Rekomendasi final saya
+
+Untuk kondisi kamu, saya akan pilih:
+
+| Komponen   | Pilihan                           |
+| ---------- | --------------------------------- |
+| Backend    | Laravel                           |
+| Frontend   | Vue 3                             |
+| Integrasi  | Inertia.js                        |
+| Database   | PostgreSQL                        |
+| Web server | Nginx                             |
+| Server     | VPS 2 Core / 2 GB                 |
+| Queue      | Laravel Queue                     |
+| Cache      | Redis nanti jika perlu            |
+| AI         | API hanya untuk batch generation  |
+| Deploy     | GitHub Actions atau manual deploy |
+
+### Kesimpulannya
+
+**Laravel + Vue sangat aman untuk project ini. VPS 2C/2GB juga cukup untuk MVP dan early users.**
+
+Bahkan menurutku, untuk aplikasi vocabulary ini bottleneck awal kemungkinan **bukan server**, melainkan:
+
+1. kualitas dataset dan terjemahan,
+2. desain sistem spaced repetition,
+3. UX game supaya tidak membosankan,
+4. retention—apakah user mau kembali belajar besok.
+
+Kalau fondasinya mau dibuat serius, langkah berikutnya paling bagus adalah kita desain **database schema PostgreSQL untuk aplikasi ini**, karena dari situ kita bisa langsung melihat apakah Laravel + Vue + VPS 2GB sudah cukup dan bagaimana query-nya nanti.

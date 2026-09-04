@@ -1,0 +1,562 @@
+Menurutku justru **translation adalah salah satu keputusan arsitektur paling penting** di aplikasi ini. Dan saya **tidak menyarankan menerjemahkan setiap kata secara real-time menggunakan AI**.
+
+Untuk kasus Oxford 3000, solusi paling efisien adalah **hybrid: data terjemahan disiapkan sekali, disimpan di database, lalu AI hanya dipakai untuk fitur dinamis**.
+
+
+## Strength dan weakness tiap pendekatan
+
+### 1. AI untuk translate real-time
+
+Contoh user membuka:
+
+> **achieve**
+
+Backend memanggil AI:
+
+> Translate "achieve" into Indonesian and explain its meaning for an English learner.
+
+### Strength
+
+* Bisa memahami **konteks**.
+* Bisa membedakan banyak arti.
+* Bisa membuat penjelasan natural dalam Bahasa Indonesia.
+* Bisa sekaligus membuat:
+
+  * arti
+  * contoh kalimat
+  * sinonim
+  * penjelasan perbedaan kata
+* Cocok untuk fitur premium/adaptif.
+
+### Weakness
+
+* Ada **API cost setiap request**.
+* Ada latency.
+* Jawaban bisa sedikit berbeda antar-request.
+* Untuk 3.000 kata dasar, ini sebenarnya **overkill**.
+
+Walaupun model murah sekarang cukup ekonomis—misalnya GPT-5.6 Luna tercantum sekitar **$0.20 / 1 juta input token dan $1.20 / 1 juta output token**—kalau setiap interaksi pengguna memanggil AI, biaya akan terus bertambah seiring traffic. ([OpenAI][1])
+
+---
+
+# 2. Machine Translation API
+
+Misalnya pakai Google Cloud Translation.
+
+```text
+achieve
+   ↓
+Google Translate API
+   ↓
+mencapai
+```
+
+### Strength
+
+* Cepat.
+* Konsisten.
+* Sangat cocok untuk translation massal.
+* Lebih murah dan predictable daripada LLM untuk sekadar translate.
+* Bisa batch ribuan kata sekaligus.
+
+Google Cloud Translation saat ini memberikan kuota gratis hingga 500.000 karakter per bulan untuk NMT, lalu penggunaan berikutnya dihitung berdasarkan volume karakter. ([Google Cloud][2])
+
+### Weakness
+
+Masalah utamanya:
+
+> **Word ≠ translation tunggal.**
+
+Contoh:
+
+```text
+run
+```
+
+Bisa berarti:
+
+* berlari
+* menjalankan
+* mengoperasikan
+* berlangsung
+* mengalir
+
+Kalau hanya:
+
+```text
+run → berlari
+```
+
+Untuk aplikasi vocabulary, itu kurang bagus.
+
+---
+
+# 3. Database translation statis — menurutku terbaik untuk core app
+
+Ini pendekatan yang paling saya rekomendasikan.
+
+Kamu **generate data sekali**, lalu simpan:
+
+```text
+words
+
+id
+word
+part_of_speech
+cefr_level
+```
+
+Kemudian:
+
+```text
+word_senses
+
+word_id
+part_of_speech
+meaning_id
+definition_en
+example
+example_id
+```
+
+Contoh:
+
+| Word | POS  | Indonesian  |
+| ---- | ---- | ----------- |
+| run  | verb | berlari     |
+| run  | verb | menjalankan |
+| run  | verb | berlangsung |
+| run  | noun | lari        |
+| run  | noun | rangkaian   |
+
+Saat user bermain:
+
+```text
+User membuka "run"
+        ↓
+PostgreSQL
+        ↓
+Tampilkan data
+```
+
+**Tidak ada API call.**
+
+Jadi kalau 1 juta user membuka kata `run`, server hanya membaca database.
+
+Cost translation:
+
+> **Rp0 per request.**
+
+Yang ada hanya biaya:
+
+* server
+* database
+* storage
+
+---
+
+# Arsitektur yang paling saya sarankan: HYBRID
+
+```text
+                 OXFORD 3000
+                      │
+                      ▼
+              WORD DATABASE
+                      │
+          ┌───────────┴───────────┐
+          │                       │
+          ▼                       ▼
+    STATIC CONTENT            AI CONTENT
+          │                       │
+          │                       │
+     arti Indonesia         personalized
+     part of speech         explanation
+     examples               story
+     exercises              feedback
+          │                       │
+          └───────────┬───────────┘
+                      ▼
+                    USER
+```
+
+## Core learning: GRATIS dari database
+
+Contoh:
+
+```text
+ACHIEVE
+
+Verb · B1
+
+Arti:
+mencapai
+
+Example:
+She achieved her goal.
+
+Terjemahan:
+Dia mencapai tujuannya.
+```
+
+Semua data sudah tersedia di database.
+
+Tidak perlu AI.
+
+---
+
+## AI hanya dipanggil ketika benar-benar bernilai
+
+Misalnya user bertanya:
+
+> "Apa bedanya achieve, accomplish, dan reach?"
+
+Nah:
+
+```text
+User question
+      ↓
+AI API
+      ↓
+Personalized explanation
+```
+
+Atau:
+
+> "Buatkan cerita menggunakan 10 kata yang saya belum kuasai."
+
+AI baru dipanggil.
+
+Ini jauh lebih masuk akal.
+
+---
+
+# Cara mendapatkan 3.000 translation pertama
+
+Menurutku ada beberapa opsi.
+
+## Opsi A — AI batch sekali saja ⭐ rekomendasi
+
+Kita ambil semua word dari Oxford list.
+
+Misalnya:
+
+```text
+achieve
+act
+action
+active
+activity
+actual
+actually
+add
+address
+administration
+```
+
+Kemudian kirim **batch**, bukan satu per satu request.
+
+Prompt:
+
+```text
+For each English word, generate:
+
+1. Indonesian translation
+2. Part of speech
+3. Short Indonesian explanation
+4. One simple English example
+5. Indonesian translation of the example
+
+Return JSON.
+```
+
+Output:
+
+```json
+{
+  "word": "achieve",
+  "part_of_speech": "verb",
+  "meanings": [
+    {
+      "id": "mencapai",
+      "definition_id": "berhasil memperoleh atau mencapai sesuatu"
+    }
+  ],
+  "example": {
+    "en": "She achieved her goal.",
+    "id": "Dia mencapai tujuannya."
+  }
+}
+```
+
+Setelah itu:
+
+```text
+AI
+ ↓
+Generate sekali
+ ↓
+Review
+ ↓
+Save PostgreSQL
+ ↓
+SELESAI
+```
+
+Tidak perlu panggil AI lagi untuk kata tersebut.
+
+Bahkan kalau total seluruh dataset membutuhkan, misalnya, puluhan hingga ratusan ribu token output, dengan model cost-sensitive biaya batch awal masih bisa relatif kecil dibanding biaya menjalankan AI terus-menerus untuk setiap user. Harga model API saat ini memang berbasis token dan GPT-5.6 Luna ditujukan untuk workload volume tinggi yang sensitif terhadap biaya. ([OpenAI Developers][3])
+
+---
+
+# Opsi B — Google Translate batch
+
+Kita kirim:
+
+```text
+[
+ "achieve",
+ "action",
+ "active",
+ "activity"
+]
+```
+
+Hasil:
+
+```text
+[
+ "mencapai",
+ "tindakan",
+ "aktif",
+ "aktivitas"
+]
+```
+
+Lalu simpan.
+
+Untuk sekadar terjemahan kata, ini sangat efisien. Google mengenakan biaya berdasarkan karakter yang diproses dan menyediakan kredit gratis bulanan untuk penggunaan NMT. ([Google Cloud][2])
+
+Tetapi kelemahannya:
+
+```text
+address → alamat
+```
+
+Padahal:
+
+> address = alamat / menangani / menyampaikan pidato
+
+Jadi perlu proses tambahan untuk multiple meanings.
+
+---
+
+# Opsi C — AI + Google Translate + human review
+
+Ini menurutku **opsi terbaik jika ingin kualitas bagus**.
+
+Pipeline:
+
+```text
+Oxford 3000
+     │
+     ▼
+Extract words + POS + CEFR
+     │
+     ▼
+Machine Translation
+     │
+     ▼
+AI enrichment
+     │
+     ├── Multiple meanings
+     ├── Indonesian explanation
+     ├── Example
+     └── Context
+     │
+     ▼
+Validation
+     │
+     ▼
+PostgreSQL
+```
+
+Contoh:
+
+### Input
+
+```text
+address
+noun / verb
+```
+
+### Google
+
+```text
+alamat
+```
+
+### AI enrichment
+
+```text
+NOUN
+alamat
+
+VERB
+menangani suatu masalah
+
+VERB
+berbicara kepada seseorang atau kelompok
+```
+
+Nah, hasil AI ini yang kita simpan permanen.
+
+---
+
+# Yang paling penting: jangan translate berdasarkan WORD saja
+
+Saya rasa ini salah satu hal teknis yang perlu diperhatikan sejak awal.
+
+Misalnya:
+
+```text
+right
+```
+
+Kalau database:
+
+```text
+word: right
+translation: benar
+```
+
+❌ Salah untuk banyak konteks.
+
+Lebih baik:
+
+```text
+WORD
+====
+right
+
+SENSE 1
+part_of_speech: adjective
+translation: benar
+
+SENSE 2
+part_of_speech: adjective
+translation: sebelah kanan
+
+SENSE 3
+part_of_speech: noun
+translation: hak
+
+SENSE 4
+part_of_speech: adverb
+translation: tepat / langsung
+```
+
+Jadi struktur sebenarnya:
+
+```text
+WORD
+ ├── SENSE 1
+ ├── SENSE 2
+ ├── SENSE 3
+ └── SENSE 4
+```
+
+Bukan:
+
+```text
+WORD → TRANSLATION
+```
+
+Tetapi:
+
+```text
+WORD
+   ↓
+PART OF SPEECH
+   ↓
+MEANING / SENSE
+   ↓
+INDONESIAN TRANSLATION
+   ↓
+EXAMPLE
+```
+
+---
+
+# Perbandingan sederhana
+
+| Pendekatan             | Cost awal | Cost per user | Context | Cocok untuk       |
+| ---------------------- | --------: | ------------: | ------- | ----------------- |
+| AI real-time           |    Rendah |  Tinggi terus | ⭐⭐⭐⭐⭐   | AI tutor          |
+| Google Translate API   |    Rendah |     Ada terus | ⭐⭐⭐     | Translate         |
+| Pre-generated database |    Sedang |    Hampir Rp0 | ⭐⭐⭐⭐    | Core vocabulary   |
+| Hybrid                 |    Sedang |        Rendah | ⭐⭐⭐⭐⭐   | **Aplikasi kamu** |
+
+## Rekomendasi saya
+
+### Jangan begini:
+
+```text
+User buka kata
+      ↓
+Call AI
+      ↓
+Translate
+```
+
+Karena 10.000 user × 100 kata/hari = **1 juta AI request/interaksi potensial per hari**.
+
+Lebih baik:
+
+```text
+                    ONE-TIME PIPELINE
+
+Oxford 3000
+     ↓
+Translation API / AI
+     ↓
+Generate meanings + examples
+     ↓
+Human / automated validation
+     ↓
+PostgreSQL
+     ↓
+─────────────────────────────────
+              │
+              ▼
+
+          USER 1 ─────┐
+          USER 2 ─────┤
+          USER 3 ─────┼──► SAME DATABASE
+          USER 4 ─────┤
+          USER 1M ────┘
+```
+
+Lalu AI menjadi **fitur khusus**, misalnya:
+
+🤖 **Ask about this word**
+
+> "Kenapa di kalimat ini pakai `make`, bukan `do`?"
+
+atau:
+
+> "Buatkan latihan khusus dari 20 kata yang paling sering saya salah."
+
+Nah, di situ AI benar-benar memberikan value.
+
+### Kalau saya yang membangun aplikasi ini:
+
+**80–90% konten = pre-generated database**
+**10–20% interaction = AI on demand**
+
+Dengan begitu aplikasi tetap murah bahkan kalau jumlah user besar.
+
+Menurutku langkah selanjutnya yang paling tepat adalah kita desain **pipeline konkret untuk mengubah PDF Oxford 3000 → database PostgreSQL**, termasuk cara extract kata, POS, CEFR, menangani kata dengan banyak arti, lalu generate terjemahan secara batch. Ini justru fondasi teknis paling penting sebelum mulai UI/game-nya.
+
+[1]: https://openai.com/id-ID/api/?utm_source=chatgpt.com "Platform API | OpenAI"
+[2]: https://cloud.google.com/products/translate/pricing?utm_source=chatgpt.com "Cloud Translation pricing | Google Cloud"
+[3]: https://developers.openai.com/api/docs/models/gpt-5.6-luna?utm_source=chatgpt.com "GPT-5.6 Luna Model | OpenAI API"
