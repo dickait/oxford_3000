@@ -844,21 +844,24 @@ onUnmounted(() => {
                         >
                             <!-- ================= LANGKAH 1: KUIS KATA & ARTI (DUAL KOTAK-KOTAK HURUF) ================= -->
                             <template v-if="cardStep === 'word'">
-                                <!-- Top: Clue Badges & Jumlah Baris -->
+                                <!-- Top: Langkah 1 & Badges CEFR/PoS -->
                                 <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                                     <div class="flex items-center space-x-2">
                                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wide">
-                                            🎯 Langkah 1: Tebak Ejaan & Arti
+                                            🎯 Langkah 1
                                         </span>
-                                        <span class="text-xs font-semibold text-slate-400">
-                                            {{ currentCard.cefr }} • {{ currentCard.pos }}
+                                        <span
+                                            :class="[
+                                                'px-2.5 py-0.5 rounded-full text-xs font-extrabold border uppercase tracking-wider shadow-sm',
+                                                getCefrTheme(currentCard.cefr).badge
+                                            ]"
+                                        >
+                                            {{ currentCard.cefr }}
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold capitalize shadow-sm">
+                                            {{ currentCard.pos }}
                                         </span>
                                     </div>
-
-                                    <!-- Clue Jumlah Baris Kotak -->
-                                    <span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700/80 text-[11px] font-mono text-slate-300">
-                                        {{ 1 + indonesianMeanings.length }} Baris
-                                    </span>
                                 </div>
 
                                 <!-- Center: Multi Kotak Huruf Area -->
@@ -876,9 +879,6 @@ onUnmounted(() => {
                                             <span class="font-bold text-indigo-300 flex items-center gap-1">
                                                 <span>🇬🇧</span>
                                                 <span>Kata Bahasa Inggris</span>
-                                            </span>
-                                            <span class="text-[10px] text-slate-400 font-mono">
-                                                {{ englishTargetWord.length }} Huruf • Clue: <span class="text-indigo-300 font-bold uppercase">{{ englishTargetWord[0] }}...</span>
                                             </span>
                                         </div>
 
@@ -946,9 +946,6 @@ onUnmounted(() => {
                                             <span class="font-bold text-emerald-400 flex items-center gap-1">
                                                 <span>🇮🇩</span>
                                                 <span>Arti {{ indonesianMeanings.length > 1 ? (idx + 1) : 'Indonesia' }}</span>
-                                            </span>
-                                            <span class="text-[10px] text-slate-400 font-mono">
-                                                {{ targetMeaning.length }} Huruf • Clue: <span class="text-emerald-300 font-bold uppercase">{{ targetMeaning[0] }}...</span>
                                             </span>
                                         </div>
 
@@ -1056,8 +1053,16 @@ onUnmounted(() => {
                                             <span>✓</span>
                                             <span>{{ currentCard.headword }}</span>
                                         </span>
-                                        <span class="text-xs text-slate-400">
-                                            {{ currentCard.cefr }} • {{ currentCard.pos }}
+                                        <span
+                                            :class="[
+                                                'px-2.5 py-0.5 rounded-full text-xs font-extrabold border uppercase tracking-wider shadow-sm',
+                                                getCefrTheme(currentCard.cefr).badge
+                                            ]"
+                                        >
+                                            {{ currentCard.cefr }}
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold capitalize shadow-sm">
+                                            {{ currentCard.pos }}
                                         </span>
                                     </div>
 
