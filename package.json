@@ -16,8 +16,5 @@
         "tailwindcss": "^3.4.17",
         "vite": "^6.2.0",
         "vue": "^3.5.13"
-    },
-    "dependencies": {
-        "vue-text-to-speech": "^2.0.6"
     }
 }

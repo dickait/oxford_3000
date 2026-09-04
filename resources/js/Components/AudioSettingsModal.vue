@@ -13,24 +13,18 @@ defineProps({
 const emit = defineEmits(['close']);
 
 const {
-    englishVoices,
     selectedVoiceURI,
     speechRate,
-    speechPitch,
-    onlyAmericanAccent,
     isTesting,
     selectVoice,
     setRate,
-    setPitch,
-    setOnlyAmerican,
     resetAudioSettings,
     testVoice,
-    getCleanVoiceName,
 } = useSpeechVoice();
 
 const sampleTextMode = ref('word'); // 'word' or 'sentence'
-const customSampleWord = 'According to';
-const customSampleSentence = 'According to the weather report, it will rain tomorrow.';
+const customSampleWord = 'achieve';
+const customSampleSentence = 'according to';
 
 const handlePlayTest = () => {
     const textToSpeak = sampleTextMode.value === 'word' ? customSampleWord : customSampleSentence;
@@ -49,10 +43,10 @@ const handlePlayTest = () => {
                     </div>
                     <div>
                         <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">
-                            Pengaturan Audio & Pelafalan
+                            Pengaturan Audio & Aksen
                         </h3>
                         <p class="text-slate-400 text-xs mt-0.5">
-                            Sesuaikan kecepatan suara, nada, dan filter aksen Oxford 3000.
+                            Audio penutur asli (Native HD) melalui backend proxy Laravel.
                         </p>
                     </div>
                 </div>
@@ -65,26 +59,45 @@ const handlePlayTest = () => {
                 </button>
             </div>
 
-            <!-- 1. Pilihan Suara -->
-            <div class="space-y-1.5">
+            <!-- 1. Pilihan Aksen Pelafalan (US vs UK) -->
+            <div class="space-y-2">
                 <label class="block text-xs font-semibold text-slate-300">
-                    Karakter Suara (Voice)
+                    Aksen Pelafalan (Native HD 🎙️)
                 </label>
-                <div class="relative">
-                    <select
-                        :value="selectedVoiceURI"
-                        @change="(e) => selectVoice(e.target.value)"
-                        class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 text-xs font-medium text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                <div class="grid grid-cols-2 gap-2">
+                    <button
+                        type="button"
+                        @click="selectVoice('us')"
+                        :class="[
+                            'p-3 rounded-xl border text-left transition-all flex flex-col space-y-1',
+                            selectedVoiceURI === 'us'
+                                ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-md shadow-indigo-600/20 ring-1 ring-indigo-500'
+                                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-900'
+                        ]"
                     >
-                        <option
-                            v-for="voice in englishVoices"
-                            :key="voice.id || voice.voiceURI || voice.name"
-                            :value="voice.id || voice.voiceURI || voice.name"
-                            class="bg-slate-900 text-slate-100"
-                        >
-                            {{ getCleanVoiceName(voice) }}
-                        </option>
-                    </select>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs">[US] American</span>
+                            <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-300 font-semibold">Utama</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Standar Oxford 3000 American</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="selectVoice('uk')"
+                        :class="[
+                            'p-3 rounded-xl border text-left transition-all flex flex-col space-y-1',
+                            selectedVoiceURI === 'uk'
+                                ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-md shadow-indigo-600/20 ring-1 ring-indigo-500'
+                                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-900'
+                        ]"
+                    >
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs">[UK] British</span>
+                            <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 font-semibold">Alternatif</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Aksen British English</span>
+                    </button>
                 </div>
             </div>
 
@@ -93,7 +106,7 @@ const handlePlayTest = () => {
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-1.5">
                         <span class="text-xs">⏱️</span>
-                        <span class="text-xs font-semibold text-slate-200">Kecepatan Bicara</span>
+                        <span class="text-xs font-semibold text-slate-200">Kecepatan Pemutaran</span>
                     </div>
                     <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 font-bold text-[11px]">
                         {{ speechRate.toFixed(2) }}x
@@ -168,66 +181,7 @@ const handlePlayTest = () => {
                 </div>
             </div>
 
-            <!-- 3. Tinggi Nada (Pitch) -->
-            <div class="space-y-2 p-3 sm:p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-1.5">
-                        <span class="text-xs">🎵</span>
-                        <span class="text-xs font-semibold text-slate-200">Tinggi Nada (Pitch)</span>
-                    </div>
-                    <div class="flex items-center space-x-2">
-                        <span class="text-[11px] text-slate-400 font-medium">
-                            {{ speechPitch < 0.95 ? 'Berat' : speechPitch > 1.05 ? 'Tinggi' : 'Normal' }}
-                        </span>
-                        <button
-                            type="button"
-                            @click="setPitch(1.0)"
-                            v-if="speechPitch !== 1.0"
-                            class="text-[10px] text-indigo-400 hover:underline"
-                        >
-                            Reset
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex items-center space-x-2">
-                    <span class="text-[10px] text-slate-500 font-bold shrink-0">Bass</span>
-                    <input
-                        type="range"
-                        min="0.7"
-                        max="1.3"
-                        step="0.05"
-                        :value="speechPitch"
-                        @input="(e) => setPitch(e.target.value)"
-                        class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
-                    />
-                    <span class="text-[10px] text-slate-500 font-bold shrink-0">Treble</span>
-                </div>
-            </div>
-
-            <!-- 4. Filter Aksen US -->
-            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/40 border border-slate-800/80">
-                <div class="pr-2">
-                    <div class="text-xs font-semibold text-slate-200 flex items-center space-x-1.5">
-                        <span>🇺🇸</span>
-                        <span>Hanya Aksen American (US)</span>
-                    </div>
-                    <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">
-                        Saring daftar suara hanya American English sesuai standar Oxford 3000.
-                    </p>
-                </div>
-                <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input
-                        type="checkbox"
-                        :checked="onlyAmericanAccent"
-                        @change="(e) => setOnlyAmerican(e.target.checked)"
-                        class="sr-only peer"
-                    />
-                    <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
-                </label>
-            </div>
-
-            <!-- 5. Uji Coba Suara (Live Audio Test Bench) -->
+            <!-- 3. Uji Coba Suara (Live Audio Test Bench) -->
             <div class="p-3 sm:p-3.5 rounded-xl bg-indigo-950/30 border border-indigo-500/20 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
@@ -242,7 +196,7 @@ const handlePlayTest = () => {
                                 sampleTextMode === 'word' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
                             ]"
                         >
-                            Kata
+                            Contoh 1
                         </button>
                         <button
                             type="button"
@@ -252,7 +206,7 @@ const handlePlayTest = () => {
                                 sampleTextMode === 'sentence' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
                             ]"
                         >
-                            Kalimat
+                            Contoh 2
                         </button>
                     </div>
                 </div>
@@ -272,7 +226,7 @@ const handlePlayTest = () => {
                         <span class="w-1.5 h-3 bg-white rounded-full animate-bounce"></span>
                         <span class="w-1.5 h-4 bg-white rounded-full animate-bounce [animation-delay:0.15s]"></span>
                         <span class="w-1.5 h-3 bg-white rounded-full animate-bounce [animation-delay:0.3s]"></span>
-                        <span class="ml-1">Sedang Berbunyi...</span>
+                        <span class="ml-1">Sedang Memutar...</span>
                     </span>
                 </button>
             </div>

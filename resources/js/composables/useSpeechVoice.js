@@ -1,211 +1,121 @@
-import { ref, computed, watch, onMounted } from 'vue';
-import { useSpeechSynthesis } from 'vue-text-to-speech';
+import { ref, computed } from 'vue';
+
+const ACCENT_OPTIONS = [
+    { id: 'us', label: '[US] American English (Native HD 🎙️)', lang: 'en-US' },
+    { id: 'uk', label: '[UK] British English (Native HD 🎙️)', lang: 'en-GB' },
+];
+
+const selectedAccent = ref(
+    typeof window !== 'undefined'
+        ? localStorage.getItem('oxford_audio_accent') || 'us'
+        : 'us'
+);
+
+const speechRate = ref(
+    typeof window !== 'undefined'
+        ? parseFloat(localStorage.getItem('oxford_speech_rate') || '0.9')
+        : 0.9
+);
+
+const isTesting = ref(false);
+let currentAudio = null;
 
 export function useSpeechVoice() {
-    const tts = useSpeechSynthesis({
-        rate: typeof window !== 'undefined'
-            ? parseFloat(localStorage.getItem('oxford_speech_rate') || '0.9')
-            : 0.9,
-        pitch: typeof window !== 'undefined'
-            ? parseFloat(localStorage.getItem('oxford_speech_pitch') || '1.0')
-            : 1.0,
-    });
-
-    const selectedVoiceURI = ref(
-        typeof window !== 'undefined'
-            ? localStorage.getItem('oxford_selected_voice_uri') || ''
-            : ''
-    );
-
-    const speechRate = ref(tts.rate.value || 0.9);
-    const speechPitch = ref(tts.pitch.value || 1.0);
-    const onlyAmericanAccent = ref(
-        typeof window !== 'undefined'
-            ? localStorage.getItem('oxford_only_us_accent') === 'true'
-            : false
-    );
-    const isTesting = ref(false);
-
-    const getVoiceGenderLabel = (voice) => {
-        const name = (voice.name || '').toLowerCase();
-        if (
-            name.includes('female') ||
-            name.includes('zira') ||
-            name.includes('jenny') ||
-            name.includes('aria') ||
-            name.includes('samantha') ||
-            name.includes('victoria') ||
-            name.includes('susan') ||
-            name.includes('hazel') ||
-            name.includes('catherine') ||
-            name.includes('karen') ||
-            name.includes('lisa') ||
-            name.includes('emma') ||
-            name.includes('ana') ||
-            name.includes('stephanie') ||
-            name.includes('clara') ||
-            name.includes('sonia') ||
-            name.includes('natasha') ||
-            (name.includes('google') && name.includes('us english'))
-        ) {
-            return '👩 Perempuan';
-        }
-        if (
-            name.includes('male') ||
-            name.includes('david') ||
-            name.includes('guy') ||
-            name.includes('mark') ||
-            name.includes('george') ||
-            name.includes('alex') ||
-            name.includes('fred') ||
-            name.includes('daniel') ||
-            name.includes('james') ||
-            name.includes('brian') ||
-            name.includes('ryan') ||
-            name.includes('oliver')
-        ) {
-            return '👨 Laki-laki';
-        }
-        return '🎙️ Netral';
-    };
-
-    const getCountryTag = (lang) => {
-        if (!lang) return '[EN]';
-        const l = lang.toLowerCase();
-        if (l.startsWith('en-us') || l.startsWith('en_us')) return '[US]';
-        if (l.startsWith('en-gb') || l.startsWith('en_gb')) return '[UK]';
-        if (l.startsWith('en-au') || l.startsWith('en_au')) return '[AU]';
-        if (l.startsWith('en-ca') || l.startsWith('en_ca')) return '[CA]';
-        if (l.startsWith('en-in') || l.startsWith('en_in')) return '[IN]';
-        return '[EN]';
-    };
-
-    const getCleanVoiceName = (voice) => {
-        const tag = getCountryTag(voice.lang);
-        const gender = getVoiceGenderLabel(voice);
-        let shortName = (voice.name || '')
-            .replace(/ - English \(United States\)/gi, '')
-            .replace(/ - English \(United Kingdom\)/gi, '')
-            .replace(/ - English \(Australia\)/gi, '')
-            .replace(/ - English \(Canada\)/gi, '')
-            .replace(/English \(United States\)/gi, '')
-            .replace(/English \(United Kingdom\)/gi, '')
-            .replace(/Microsoft /gi, 'MS ')
-            .trim();
-
-        return `${tag} ${shortName} (${gender})`;
-    };
-
-    const hasUsVoice = computed(() => {
-        return (tts.voices.value || []).some(v => {
-            const l = (v.lang || '').toLowerCase();
-            return l === 'en-us' || l === 'en_us';
-        });
-    });
-
-    const englishVoices = computed(() => {
-        const list = (tts.voices.value || []).filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-
-        if (onlyAmericanAccent.value) {
-            const usList = list.filter(v => {
-                const l = (v.lang || '').toLowerCase();
-                return l === 'en-us' || l === 'en_us';
-            });
-            if (usList.length > 0) return usList;
-        }
-
-        return list.length > 0 ? list : (tts.voices.value || []);
-    });
+    const englishVoices = computed(() => ACCENT_OPTIONS);
 
     const currentVoice = computed(() => {
-        const list = tts.voices.value || [];
-        const found = list.find(v => (v.id === selectedVoiceURI.value || v.name === selectedVoiceURI.value));
-        return found || englishVoices.value[0] || null;
+        return ACCENT_OPTIONS.find(a => a.id === selectedAccent.value) || ACCENT_OPTIONS[0];
     });
 
-    // Inisialisasi suara dari localStorage jika tersedia
-    const syncSelectedVoice = () => {
-        if (!selectedVoiceURI.value && englishVoices.value.length > 0) {
-            const defaultVoice = englishVoices.value.find(v => (v.lang || '').toLowerCase().includes('us'))
-                || englishVoices.value[0];
-            if (defaultVoice) {
-                selectedVoiceURI.value = defaultVoice.id || defaultVoice.name;
-            }
-        }
-    };
-
-    watch(() => tts.voices.value, () => {
-        syncSelectedVoice();
-    }, { immediate: true });
-
-    onMounted(() => {
-        tts.loadVoices().then(() => {
-            syncSelectedVoice();
-        });
+    const selectedVoiceURI = computed({
+        get: () => selectedAccent.value,
+        set: (val) => selectVoice(val),
     });
 
-    const selectVoice = (uri) => {
-        selectedVoiceURI.value = uri;
-        const voiceObj = (tts.voices.value || []).find(v => v.id === uri || v.name === uri);
-        if (voiceObj) {
-            tts.selectedVoice.value = voiceObj;
-        }
+    const selectVoice = (accentId) => {
+        selectedAccent.value = accentId === 'uk' ? 'uk' : 'us';
         if (typeof window !== 'undefined') {
-            localStorage.setItem('oxford_selected_voice_uri', uri);
+            localStorage.setItem('oxford_audio_accent', selectedAccent.value);
         }
     };
 
     const setRate = (rateVal) => {
         const val = Math.min(2.0, Math.max(0.5, parseFloat(rateVal) || 0.9));
         speechRate.value = Math.round(val * 100) / 100;
-        tts.rate.value = speechRate.value;
         if (typeof window !== 'undefined') {
             localStorage.setItem('oxford_speech_rate', speechRate.value.toString());
         }
     };
 
-    const setPitch = (pitchVal) => {
-        const val = Math.min(1.5, Math.max(0.6, parseFloat(pitchVal) || 1.0));
-        speechPitch.value = Math.round(val * 100) / 100;
-        tts.pitch.value = speechPitch.value;
-        if (typeof window !== 'undefined') {
-            localStorage.setItem('oxford_speech_pitch', speechPitch.value.toString());
-        }
-    };
-
-    const setOnlyAmerican = (val) => {
-        onlyAmericanAccent.value = Boolean(val);
-        if (typeof window !== 'undefined') {
-            localStorage.setItem('oxford_only_us_accent', onlyAmericanAccent.value.toString());
-        }
-    };
-
     const resetAudioSettings = () => {
+        selectVoice('us');
         setRate(0.9);
-        setPitch(1.0);
-        setOnlyAmerican(false);
     };
 
-    const playSpeech = async (text, onEnd = null) => {
-        if (!text) {
+    const getCleanVoiceName = (voice) => {
+        return voice.label || voice.name || '[US] American English';
+    };
+
+    // Pemutar suara melalui Laravel Backend Audio Proxy (Native MP3)
+    const playSpeech = (text, onEnd = null) => {
+        if (!text || typeof window === 'undefined') {
             if (onEnd) onEnd();
             return;
         }
 
-        try {
-            tts.stop();
-
-            const voiceToUse = currentVoice.value || tts.selectedVoice.value;
-            await tts.speak(text, {
-                voice: voiceToUse,
-                rate: speechRate.value,
-                pitch: speechPitch.value,
-            });
-        } catch (e) {
-            console.error('[vue-text-to-speech] Playback error:', e);
-        } finally {
-            if (onEnd) onEnd();
+        // Hentikan audio sebelumnya jika ada
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentAudio = null;
         }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        const cleanWord = text.trim();
+        const accent = selectedAccent.value;
+        const audioUrl = `/audio/pronounce?word=${encodeURIComponent(cleanWord)}&accent=${accent}`;
+
+        const audio = new Audio(audioUrl);
+        audio.playbackRate = speechRate.value;
+        currentAudio = audio;
+
+        audio.onended = () => {
+            currentAudio = null;
+            if (onEnd) onEnd();
+        };
+
+        audio.onerror = () => {
+            currentAudio = null;
+            // Fallback halus ke SpeechSynthesis lokal jika server audio tidak merespon
+            fallbackSpeechSynthesis(cleanWord, accent, onEnd);
+        };
+
+        audio.play().catch(() => {
+            currentAudio = null;
+            fallbackSpeechSynthesis(cleanWord, accent, onEnd);
+        });
+    };
+
+    const fallbackSpeechSynthesis = (text, accent, onEnd = null) => {
+        if (!('speechSynthesis' in window)) {
+            if (onEnd) onEnd();
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+        utterance.rate = speechRate.value;
+
+        utterance.onend = () => {
+            if (onEnd) onEnd();
+        };
+        utterance.onerror = () => {
+            if (onEnd) onEnd();
+        };
+
+        window.speechSynthesis.speak(utterance);
     };
 
     const testVoice = (sampleText = 'According to the weather report, it will rain tomorrow.') => {
@@ -216,29 +126,19 @@ export function useSpeechVoice() {
     };
 
     return {
-        // Dari vue-text-to-speech
-        tts,
-        isSupported: tts.isSupported,
-        isSpeaking: tts.isSpeaking,
-        // Properti yang digunakan UI Pokédex
-        voices: tts.voices,
+        selectedAccent,
         englishVoices,
         currentVoice,
         selectedVoiceURI,
         speechRate,
-        speechPitch,
-        onlyAmericanAccent,
-        hasUsVoice,
-        isLoaded: computed(() => !tts.isLoadingVoices.value),
+        isLoaded: ref(true),
         isTesting,
         selectVoice,
         setRate,
-        setPitch,
-        setOnlyAmerican,
         resetAudioSettings,
         playSpeech,
         testVoice,
         getCleanVoiceName,
-        loadVoices: tts.loadVoices,
+        loadVoices: () => Promise.resolve(),
     };
 }
