@@ -205,7 +205,7 @@ const getCefrColor = (level) => {
                             </div>
                             <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-sky-300 transition-colors">Pokédex Kosakata</h3>
                             <p class="text-slate-400 text-xs leading-relaxed">
-                                Telusuri katalog 3.000 kata Oxford American. Cari kata, dengarkan pelafalan US, dan cek statusmu.
+                                Telusuri katalog 3.000 kata Oxford. Cari kata, dengarkan pelafalan audio, dan cek statusmu.
                             </p>
                         </div>
                         <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-800/60 flex items-center justify-between">

@@ -143,13 +143,13 @@ const getStatusBadge = (word) => {
                 <div>
                     <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] sm:text-xs font-semibold mb-1.5 sm:mb-2">
                         <span>📚</span>
-                        <span>Oxford 3000 American</span>
+                        <span>Oxford 3000</span>
                     </div>
                     <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
                         Pokédex Kosakata
                     </h1>
                     <p class="text-slate-400 text-xs sm:text-sm mt-0.5 sm:mt-1 max-w-xl leading-relaxed">
-                        Katalog 3.000 kata dasar bahasa Inggris dengan arti Indonesia, audio US, dan level CEFR.
+                        Katalog 3.000 kata dasar bahasa Inggris dengan arti Indonesia, audio pelafalan asli, dan level CEFR.
                     </p>
                 </div>
 
