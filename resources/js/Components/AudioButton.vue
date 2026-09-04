@@ -14,41 +14,15 @@ const props = defineProps({
 });
 
 const isPlaying = ref(false);
-const { currentVoice, speechRate, speechPitch } = useSpeechVoice();
+const { playSpeech } = useSpeechVoice();
 
 const speak = (e) => {
     e.stopPropagation();
+    isPlaying.value = true;
 
-    if (!('speechSynthesis' in window)) {
-        console.warn('Speech synthesis not supported by this browser.');
-        return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(props.word);
-    if (currentVoice.value) {
-        utterance.voice = currentVoice.value;
-        utterance.lang = currentVoice.value.lang || 'en-US';
-    } else {
-        utterance.lang = 'en-US';
-    }
-    utterance.rate = speechRate.value;
-    utterance.pitch = speechPitch.value;
-
-    utterance.onstart = () => {
-        isPlaying.value = true;
-    };
-
-    utterance.onend = () => {
+    playSpeech(props.word, () => {
         isPlaying.value = false;
-    };
-
-    utterance.onerror = () => {
-        isPlaying.value = false;
-    };
-
-    window.speechSynthesis.speak(utterance);
+    });
 };
 </script>
 
