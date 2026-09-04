@@ -19,32 +19,32 @@ class LearnController extends Controller
     {
         $user = $request->user();
 
-        // Ambil 5 kata yang belum pernah dipelajari pengguna (prioritas A1 -> B2)
+        // Ambil 5 kata yang belum pernah dipelajari pengguna (prioritas A1 -> B2, diacak)
         $wordsQuery = WordSense::with('word')
             ->whereDoesntHave('progress', function ($q) use ($user) {
                 $q->where('user_id', $user->id);
             })
             ->orderByRaw("CASE cefr WHEN 'A1' THEN 1 WHEN 'A2' THEN 2 WHEN 'B1' THEN 3 WHEN 'B2' THEN 4 ELSE 5 END")
-            ->orderBy('id')
+            ->inRandomOrder()
             ->take(5);
 
         $words = $wordsQuery->get();
 
-        // Fallback jika semua kata di database sudah dipelajari: ambil kata di Box 1
+        // Fallback jika semua kata di database sudah dipelajari: ambil kata di Box 1 secara acak
         if ($words->isEmpty()) {
             $words = WordSense::with('word')
                 ->whereHas('progress', function ($q) use ($user) {
                     $q->where('user_id', $user->id)->where('box_level', 1);
                 })
-                ->orderBy('id')
+                ->inRandomOrder()
                 ->take(5)
                 ->get();
         }
 
-        // Jika masih kosong (misal baru seeding minimal): ambil kata apapun yang ada
+        // Jika masih kosong (misal baru seeding minimal): ambil kata apapun yang ada secara acak
         if ($words->isEmpty()) {
             $words = WordSense::with('word')
-                ->orderBy('id')
+                ->inRandomOrder()
                 ->take(5)
                 ->get();
         }

@@ -76,11 +76,34 @@ const slotSizeClass = computed(() => {
     }
 });
 
+// Reactive cache untuk posisi indeks huruf petunjuk (clue) acak per kartu
+const cardClueIndices = ref({});
+
+const getClueIndexForCard = (card) => {
+    if (!card) return 0;
+    if (cardClueIndices.value[card.id] !== undefined) {
+        return cardClueIndices.value[card.id];
+    }
+    const word = (card.clean_word || card.headword || '').trim();
+    const cleanLetters = word.replace(/[\s-]/g, '');
+    const totalLetters = cleanLetters.length;
+    if (totalLetters <= 1) {
+        cardClueIndices.value[card.id] = 0;
+        return 0;
+    }
+    // Pilih posisi indeks acak antara 0 sampai totalLetters - 1
+    const randomIdx = Math.floor(Math.random() * totalLetters);
+    cardClueIndices.value[card.id] = randomIdx;
+    return randomIdx;
+};
+
 // Slot huruf interaktif per karakter (Wordle/OTP style)
 const targetSlots = computed(() => {
     if (!currentCard.value) return [];
-    const word = (currentCard.value.clean_word || currentCard.value.headword || '').trim();
+    const card = currentCard.value;
+    const word = (card.clean_word || card.headword || '').trim();
     const typedClean = typedAnswer.value.replace(/[\s-]/g, '');
+    const clueIdx = getClueIndexForCard(card);
     let letterIdx = 0;
 
     return word.split('').map((char, index) => {
@@ -99,8 +122,8 @@ const targetSlots = computed(() => {
         const typedChar = typedClean[currentLetterIdx] || '';
         const isFilled = Boolean(typedChar);
         const isCurrent = currentLetterIdx === typedClean.length;
-        // Clue huruf pertama jika slot 0 belum diketik
-        const isFirstClue = currentLetterIdx === 0 && !typedChar;
+        // Huruf petunjuk (clue) pada posisi acak jika slot tersebut belum diketik
+        const isClue = currentLetterIdx === clueIdx && !typedChar;
 
         return {
             id: `slot-${index}`,
@@ -110,7 +133,7 @@ const targetSlots = computed(() => {
             typedChar: typedChar,
             isFilled: isFilled,
             isCurrent: isCurrent,
-            isFirstClue: isFirstClue,
+            isClue: isClue,
         };
     });
 });
@@ -123,12 +146,15 @@ const focusAnswerInput = () => {
 
 const onAnswerInput = () => {
     if (!currentCard.value) return;
-    const targetWord = (currentCard.value.clean_word || currentCard.value.headword || '').trim();
+    const card = currentCard.value;
+    const targetWord = (card.clean_word || card.headword || '').trim();
     const firstChar = targetWord[0] || '';
     let val = typedAnswer.value;
 
-    // Jika pengguna langsung mengetik mulai dari huruf kedua (misal: "bandon" untuk target "abandon")
-    if (val.length === 1 && firstChar && val.toLowerCase() !== firstChar.toLowerCase()) {
+    const clueIdx = getClueIndexForCard(card);
+
+    // Jika clue kebetulan berada di huruf pertama (index 0) dan pengguna mengetik mulai dari huruf kedua
+    if (clueIdx === 0 && val.length === 1 && firstChar && val.toLowerCase() !== firstChar.toLowerCase()) {
         const secondChar = targetWord[1] || '';
         if (secondChar && val.toLowerCase() === secondChar.toLowerCase()) {
             val = firstChar + val;
@@ -246,11 +272,12 @@ const checkAnswer = () => {
 
     isChecking.value = true;
 
+    const clueIdx = getClueIndexForCard(currentCard.value);
     const expectedClean = expected.replace(/[\s-]/g, '');
     const actualClean = actual.replace(/[\s-]/g, '');
     const isCorrect = actual === expected ||
                       actualClean === expectedClean ||
-                      (expectedClean[0] + actualClean) === expectedClean;
+                      (clueIdx === 0 && (expectedClean[0] + actualClean) === expectedClean);
 
     if (isCorrect) {
         // ================= JAWABAN BENAR! =================
@@ -584,6 +611,8 @@ onUnmounted(() => {
                                                         ? 'bg-indigo-950/70 border-indigo-400 text-white shadow-md ring-1 ring-indigo-500/30'
                                                         : slot.isCurrent
                                                         ? 'bg-slate-900 border-indigo-400 text-indigo-200 ring-2 ring-indigo-400/50 scale-105 shadow-md'
+                                                        : slot.isClue
+                                                        ? 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300 ring-1 ring-indigo-500/20'
                                                         : 'bg-slate-950/80 border-slate-700/80 text-slate-500'
                                                 ]"
                                             >
@@ -592,8 +621,8 @@ onUnmounted(() => {
                                                     {{ slot.typedChar }}
                                                 </span>
 
-                                                <!-- Clue huruf awal (jika slot 0 belum diketik) -->
-                                                <span v-else-if="slot.isFirstClue" class="uppercase text-indigo-400/50 font-extrabold">
+                                                <!-- Clue huruf pada posisi acak (jika slot tersebut belum diketik) -->
+                                                <span v-else-if="slot.isClue" class="uppercase text-indigo-400/70 font-extrabold">
                                                     {{ slot.char }}
                                                 </span>
 
