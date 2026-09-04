@@ -14,7 +14,7 @@ const props = defineProps({
 });
 
 const isPlaying = ref(false);
-const { currentVoice } = useSpeechVoice();
+const { currentVoice, speechRate, speechPitch } = useSpeechVoice();
 
 const speak = (e) => {
     e.stopPropagation();
@@ -33,7 +33,8 @@ const speak = (e) => {
     } else {
         utterance.lang = 'en-US';
     }
-    utterance.rate = 0.9; // Sedikit lebih lambat agar artikulasi jelas bagi learner
+    utterance.rate = speechRate.value;
+    utterance.pitch = speechPitch.value;
 
     utterance.onstart = () => {
         isPlaying.value = true;

@@ -1,10 +1,12 @@
 <script setup>
-import { onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useSpeechVoice } from '@/composables/useSpeechVoice';
+import AudioSettingsModal from '@/Components/AudioSettingsModal.vue';
 
 const {
     englishVoices,
     selectedVoiceURI,
+    speechRate,
     isLoaded,
     isTesting,
     selectVoice,
@@ -12,6 +14,8 @@ const {
     getCleanVoiceName,
     loadVoices,
 } = useSpeechVoice();
+
+const isSettingsOpen = ref(false);
 
 onMounted(() => {
     loadVoices();
@@ -73,5 +77,22 @@ const onChangeVoice = (e) => {
             </span>
             <span class="text-[11px] hidden xs:inline">Tes</span>
         </button>
+
+        <!-- Tombol Pengaturan Audio Lanjutan (Gear Button) -->
+        <button
+            type="button"
+            @click="isSettingsOpen = true"
+            title="Buka pengaturan audio & pelafalan lanjutan"
+            class="px-2.5 py-1.5 rounded-xl border border-slate-700/60 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold shrink-0 transition-all flex items-center space-x-1 active:scale-95 touch-manipulation"
+        >
+            <span class="text-xs">⚙️</span>
+            <span class="text-[10px] text-indigo-400 font-bold hidden sm:inline">{{ speechRate }}x</span>
+        </button>
+
+        <!-- Modal Pengaturan Audio Lanjutan -->
+        <AudioSettingsModal
+            :show="isSettingsOpen"
+            @close="isSettingsOpen = false"
+        />
     </div>
 </template>

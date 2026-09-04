@@ -106,6 +106,22 @@ const loadVoices = () => {
     }
 };
 
+const speechRate = ref(
+    typeof window !== 'undefined'
+        ? parseFloat(localStorage.getItem('oxford_speech_rate') || '0.9')
+        : 0.9
+);
+const speechPitch = ref(
+    typeof window !== 'undefined'
+        ? parseFloat(localStorage.getItem('oxford_speech_pitch') || '1.0')
+        : 1.0
+);
+const onlyAmericanAccent = ref(
+    typeof window !== 'undefined'
+        ? localStorage.getItem('oxford_only_us_accent') === 'true'
+        : false
+);
+
 // Pasang event listener saat modul dimuat di client
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     loadVoices();
@@ -116,7 +132,18 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 
 export function useSpeechVoice() {
     const englishVoices = computed(() => {
-        const list = voices.value.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        let list = voices.value.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+        if (onlyAmericanAccent.value) {
+            const usList = list.filter(v => {
+                const l = (v.lang || '').toLowerCase();
+                return l === 'en-us' || l === 'en_us';
+            });
+            if (usList.length > 0) {
+                list = usList;
+            }
+        }
+
         return list.length > 0 ? list : voices.value;
     });
 
@@ -131,7 +158,47 @@ export function useSpeechVoice() {
         }
     };
 
-    const testVoice = (sampleText = 'Hello! Welcome to Oxford 3000.') => {
+    const setRate = (rate) => {
+        const val = Math.min(2.0, Math.max(0.5, parseFloat(rate) || 0.9));
+        speechRate.value = Math.round(val * 100) / 100;
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('oxford_speech_rate', speechRate.value.toString());
+        }
+    };
+
+    const setPitch = (pitch) => {
+        const val = Math.min(1.5, Math.max(0.6, parseFloat(pitch) || 1.0));
+        speechPitch.value = Math.round(val * 100) / 100;
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('oxford_speech_pitch', speechPitch.value.toString());
+        }
+    };
+
+    const setOnlyAmerican = (val) => {
+        onlyAmericanAccent.value = Boolean(val);
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('oxford_only_us_accent', onlyAmericanAccent.value.toString());
+        }
+
+        // Jika suara terpilih saat ini bukan US, otomatis pilih suara US pertama yang tersedia
+        if (onlyAmericanAccent.value && currentVoice.value) {
+            const isUs = (currentVoice.value.lang || '').toLowerCase().includes('us');
+            if (!isUs) {
+                const firstUs = voices.value.find(v => (v.lang || '').toLowerCase().includes('us'));
+                if (firstUs) {
+                    selectVoice(firstUs.voiceURI);
+                }
+            }
+        }
+    };
+
+    const resetAudioSettings = () => {
+        setRate(0.9);
+        setPitch(1.0);
+        setOnlyAmerican(false);
+    };
+
+    const testVoice = (sampleText = 'Hello! Welcome to Oxford 3000.', customRate = null, customPitch = null) => {
         if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
         window.speechSynthesis.cancel();
@@ -143,7 +210,9 @@ export function useSpeechVoice() {
         } else {
             utterance.lang = 'en-US';
         }
-        utterance.rate = 0.9;
+
+        utterance.rate = customRate !== null ? customRate : speechRate.value;
+        utterance.pitch = customPitch !== null ? customPitch : speechPitch.value;
 
         isTesting.value = true;
         utterance.onend = () => { isTesting.value = false; };
@@ -157,9 +226,16 @@ export function useSpeechVoice() {
         englishVoices,
         currentVoice,
         selectedVoiceURI,
+        speechRate,
+        speechPitch,
+        onlyAmericanAccent,
         isLoaded,
         isTesting,
         selectVoice,
+        setRate,
+        setPitch,
+        setOnlyAmerican,
+        resetAudioSettings,
         testVoice,
         getCleanVoiceName,
         loadVoices,
