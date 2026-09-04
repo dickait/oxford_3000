@@ -4,32 +4,10 @@ const voices = ref([]);
 const isLoaded = ref(false);
 const isTesting = ref(false);
 
-// Sumber Suara Online Berkualitas Tinggi (American & British)
-const ONLINE_VOICES = [
-    {
-        voiceURI: 'online-us-natural',
-        name: 'American English (US Native HD)',
-        lang: 'en-US',
-        isOnline: true,
-        gender: '👩 Perempuan',
-        label: '[US] American Native (Online HD • 👩)',
-        url: (text) => `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&client=tw-ob&q=${encodeURIComponent(text)}`,
-    },
-    {
-        voiceURI: 'online-uk-natural',
-        name: 'British English (UK Native HD)',
-        lang: 'en-GB',
-        isOnline: true,
-        gender: '👩 Perempuan',
-        label: '[UK] British Native (Online HD • 👩)',
-        url: (text) => `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-GB&client=tw-ob&q=${encodeURIComponent(text)}`,
-    },
-];
-
 const selectedVoiceURI = ref(
     typeof window !== 'undefined'
-        ? localStorage.getItem('oxford_selected_voice_uri') || 'online-us-natural'
-        : 'online-us-natural'
+        ? localStorage.getItem('oxford_selected_voice_uri') || ''
+        : ''
 );
 
 const speechRate = ref(
@@ -105,8 +83,6 @@ const getCountryTag = (lang) => {
 };
 
 const getCleanVoiceName = (voice) => {
-    if (voice.label) return voice.label;
-
     const tag = getCountryTag(voice.lang);
     const gender = getVoiceGenderLabel(voice);
     let shortName = (voice.name || '')
@@ -129,10 +105,23 @@ const loadVoices = () => {
     if (available && available.length > 0) {
         voices.value = available;
         isLoaded.value = true;
+
+        const exists = available.some(v => v.voiceURI === selectedVoiceURI.value);
+        if (!selectedVoiceURI.value || !exists) {
+            // Utamakan suara US jika ada, jika tidak ada pilih suara English pertama
+            const preferred = available.find(v => (v.lang === 'en-US' || v.lang === 'en_US'))
+                || available.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+                || available[0];
+
+            if (preferred) {
+                selectedVoiceURI.value = preferred.voiceURI;
+                localStorage.setItem('oxford_selected_voice_uri', preferred.voiceURI);
+            }
+        }
     }
 };
 
-// Inisialisasi SpeechSynthesis di browser
+// Inisialisasi Web Speech API saat dimuat di browser
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     loadVoices();
     window.speechSynthesis.onvoiceschanged = () => {
@@ -140,60 +129,33 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     };
 }
 
-let currentAudio = null;
-
 export function useSpeechVoice() {
-    const englishVoices = computed(() => {
-        // 1. Suara Online
-        let onlineList = ONLINE_VOICES;
-        if (onlyAmericanAccent.value) {
-            onlineList = onlineList.filter(v => v.lang === 'en-US');
-        }
+    const hasUsVoice = computed(() => {
+        return voices.value.some(v => {
+            const l = (v.lang || '').toLowerCase();
+            return l === 'en-us' || l === 'en_us';
+        });
+    });
 
-        // 2. Suara Browser / Sistem Lokal
-        let localList = voices.value.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    const englishVoices = computed(() => {
+        let list = voices.value.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
         if (onlyAmericanAccent.value) {
-            const usList = localList.filter(v => {
+            const usList = list.filter(v => {
                 const l = (v.lang || '').toLowerCase();
                 return l === 'en-us' || l === 'en_us';
             });
-            // Jika ada suara US lokal, gunakan; jika belum diinstal di OS, tetap tampilkan list online
+            // Jika ada suara US, saring; jika belum ada, tetap tampilkan list agar tidak kosong
             if (usList.length > 0) {
-                localList = usList;
+                list = usList;
             }
         }
 
-        const formattedLocal = localList.map(v => ({
-            voiceURI: v.voiceURI,
-            name: v.name,
-            lang: v.lang,
-            isOnline: false,
-            gender: getVoiceGenderLabel(v),
-            label: getCleanVoiceName(v),
-            rawVoice: v,
-        }));
-
-        return [...onlineList, ...formattedLocal];
+        return list.length > 0 ? list : voices.value;
     });
 
     const currentVoice = computed(() => {
-        const foundOnline = ONLINE_VOICES.find(v => v.voiceURI === selectedVoiceURI.value);
-        if (foundOnline) return foundOnline;
-
-        const foundLocal = voices.value.find(v => v.voiceURI === selectedVoiceURI.value);
-        if (foundLocal) {
-            return {
-                voiceURI: foundLocal.voiceURI,
-                name: foundLocal.name,
-                lang: foundLocal.lang,
-                isOnline: false,
-                gender: getVoiceGenderLabel(foundLocal),
-                label: getCleanVoiceName(foundLocal),
-                rawVoice: foundLocal,
-            };
-        }
-
-        return ONLINE_VOICES[0];
+        return voices.value.find(v => v.voiceURI === selectedVoiceURI.value) || englishVoices.value[0] || null;
     });
 
     const selectVoice = (uri) => {
@@ -225,72 +187,33 @@ export function useSpeechVoice() {
             localStorage.setItem('oxford_only_us_accent', onlyAmericanAccent.value.toString());
         }
 
-        // Jika suara terpilih saat ini bukan US, otomatis alihkan ke American Native Online
+        // Jika suara terpilih saat ini bukan US dan ada suara US, alihkan ke suara US pertama
         if (onlyAmericanAccent.value && currentVoice.value) {
             const isUs = (currentVoice.value.lang || '').toLowerCase().includes('us');
             if (!isUs) {
-                selectVoice('online-us-natural');
+                const firstUs = voices.value.find(v => (v.lang || '').toLowerCase().includes('us'));
+                if (firstUs) {
+                    selectVoice(firstUs.voiceURI);
+                }
             }
         }
     };
 
     const resetAudioSettings = () => {
-        selectVoice('online-us-natural');
+        const defaultVoice = voices.value.find(v => (v.lang || '').toLowerCase().includes('us'))
+            || voices.value.find(v => (v.lang || '').startsWith('en'))
+            || voices.value[0];
+        if (defaultVoice) {
+            selectVoice(defaultVoice.voiceURI);
+        }
         setRate(0.9);
         setPitch(1.0);
         setOnlyAmerican(false);
     };
 
-    // Fungsi pemutar audio universal: mendukung Online HD & SpeechSynthesis Browser
+    // Pemutar suara murni menggunakan Web Speech API (window.speechSynthesis)
     const playSpeech = (text, onEnd = null) => {
-        if (typeof window === 'undefined') {
-            if (onEnd) onEnd();
-            return;
-        }
-
-        // Hentikan pemutaran sebelumnya
-        if (currentAudio) {
-            currentAudio.pause();
-            currentAudio.currentTime = 0;
-            currentAudio = null;
-        }
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-        }
-
-        const voice = currentVoice.value;
-        const rate = speechRate.value;
-
-        // 1. Jika sumber Online HD dipilih
-        if (voice?.isOnline && voice?.url) {
-            const audio = new Audio(voice.url(text));
-            audio.playbackRate = rate;
-            currentAudio = audio;
-
-            audio.onended = () => {
-                currentAudio = null;
-                if (onEnd) onEnd();
-            };
-
-            audio.onerror = () => {
-                currentAudio = null;
-                // Fallback otomatis ke speech synthesis jika jaringan offline
-                speakWithSpeechSynthesis(text, onEnd);
-            };
-
-            audio.play().catch(() => {
-                currentAudio = null;
-                speakWithSpeechSynthesis(text, onEnd);
-            });
-            return;
-        }
-
-        // 2. Pemutaran via browser SpeechSynthesis lokal
-        speakWithSpeechSynthesis(text, onEnd);
-    };
-
-    const speakWithSpeechSynthesis = (text, onEnd = null) => {
-        if (!('speechSynthesis' in window)) {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
             if (onEnd) onEnd();
             return;
         }
@@ -298,11 +221,7 @@ export function useSpeechVoice() {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
 
-        const voiceObj = currentVoice.value?.rawVoice
-            || voices.value.find(v => v.voiceURI === selectedVoiceURI.value)
-            || voices.value.find(v => (v.lang || '').startsWith('en'))
-            || voices.value[0];
-
+        const voiceObj = currentVoice.value;
         if (voiceObj) {
             utterance.voice = voiceObj;
             utterance.lang = voiceObj.lang || 'en-US';
@@ -338,6 +257,7 @@ export function useSpeechVoice() {
         speechRate,
         speechPitch,
         onlyAmericanAccent,
+        hasUsVoice,
         isLoaded,
         isTesting,
         selectVoice,

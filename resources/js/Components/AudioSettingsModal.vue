@@ -18,6 +18,7 @@ const {
     speechRate,
     speechPitch,
     onlyAmericanAccent,
+    hasUsVoice,
     isTesting,
     selectVoice,
     setRate,
@@ -225,6 +226,20 @@ const handlePlayTest = () => {
                     />
                     <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
                 </label>
+            </div>
+
+            <!-- Tip Banner jika OS belum menginstall suara US -->
+            <div v-if="!hasUsVoice" class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs space-y-1">
+                <div class="font-bold flex items-center space-x-1.5 text-amber-300">
+                    <span>💡</span>
+                    <span>Ingin suara aksen American (US)?</span>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Browser Anda (Web Speech API) membaca suara dari sistem operasi Windows. Untuk menambahkan suara US asli (seperti <em>Microsoft David</em> & <em>Zira</em>), buka:
+                </p>
+                <div class="text-[11px] text-amber-200 font-mono bg-slate-900/80 px-2 py-1 rounded border border-amber-500/20">
+                    Windows Settings ➔ Time & Language ➔ Speech ➔ Add voices ➔ English (United States)
+                </div>
             </div>
 
             <!-- 5. Uji Coba Suara (Live Audio Test Bench) -->
