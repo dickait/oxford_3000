@@ -4,6 +4,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
 import Modal from '@/Components/Modal.vue';
 import PokedexSkeleton from '@/Components/PokedexSkeleton.vue';
+import VoiceSelector from '@/Components/VoiceSelector.vue';
 import { Head, router } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -169,26 +170,32 @@ const getStatusBadge = (word) => {
                 </div>
             </div>
 
-            <!-- 2. Search Bar & Horizontal Touch-Scrollable Filter Controls -->
+            <!-- 2. Search Bar, Voice Selector & Horizontal Filter Controls -->
             <div class="p-3.5 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
-                <!-- Search Input Row -->
-                <div class="relative w-full">
-                    <input
-                        v-model="search"
-                        type="text"
-                        placeholder="Cari kata Inggris atau arti Indonesia..."
-                        class="w-full pl-9 sm:pl-10 pr-9 py-2 sm:py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/60 text-white placeholder-slate-500 text-xs sm:text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
-                    />
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 absolute left-3 top-2.5 sm:top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                    <button
-                        v-if="search"
-                        @click="search = ''"
-                        class="absolute right-3 top-2 sm:top-2.5 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800"
-                    >
-                        ✕
-                    </button>
+                <!-- Search Input & Voice Selector Row -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+                    <!-- Search Input -->
+                    <div class="relative flex-1">
+                        <input
+                            v-model="search"
+                            type="text"
+                            placeholder="Cari kata Inggris atau arti Indonesia..."
+                            class="w-full pl-9 sm:pl-10 pr-9 py-2 sm:py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/60 text-white placeholder-slate-500 text-xs sm:text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+                        />
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-500 absolute left-3 top-2.5 sm:top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <button
+                            v-if="search"
+                            @click="search = ''"
+                            class="absolute right-3 top-2 sm:top-2.5 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800"
+                        >
+                            ✕
+                        </button>
+                    </div>
+
+                    <!-- Voice Selector Dropdown with test button -->
+                    <VoiceSelector />
                 </div>
 
                 <!-- CEFR Pills (Horizontally swipeable for mobile thumbs) -->

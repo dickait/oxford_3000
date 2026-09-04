@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import { useSpeechVoice } from '@/composables/useSpeechVoice';
 
 const props = defineProps({
     word: {
@@ -13,6 +14,7 @@ const props = defineProps({
 });
 
 const isPlaying = ref(false);
+const { currentVoice } = useSpeechVoice();
 
 const speak = (e) => {
     e.stopPropagation();
@@ -25,7 +27,12 @@ const speak = (e) => {
     window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(props.word);
-    utterance.lang = 'en-US';
+    if (currentVoice.value) {
+        utterance.voice = currentVoice.value;
+        utterance.lang = currentVoice.value.lang || 'en-US';
+    } else {
+        utterance.lang = 'en-US';
+    }
     utterance.rate = 0.9; // Sedikit lebih lambat agar artikulasi jelas bagi learner
 
     utterance.onstart = () => {
