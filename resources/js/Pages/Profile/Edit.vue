@@ -228,21 +228,23 @@ const sampleWord = 'achievement';
                 </div>
             </div>
 
-            <!-- 3. Navigation Tabs (Pills Segmented Bar) -->
-            <div class="flex items-center space-x-1.5 sm:space-x-2 p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800 overflow-x-auto no-scrollbar shadow-lg">
+            <!-- 3. Navigation Tabs (Full Width 4-Column Grid Bar) -->
+            <div class="grid grid-cols-4 w-full gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-lg">
                 <!-- Tab: Data Akun -->
                 <button
                     type="button"
                     @click="activeTab = 'account'"
                     :class="[
-                        'flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer',
+                        'w-full flex flex-col sm:flex-row items-center justify-center py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl transition-all cursor-pointer font-bold',
                         activeTab === 'account'
                             ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                             : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
                     ]"
                 >
-                    <span>👤</span>
-                    <span>Informasi Akun</span>
+                    <span class="text-base sm:text-base sm:mr-2">👤</span>
+                    <span class="text-[10px] xs:text-[11px] sm:text-xs md:text-sm mt-0.5 sm:mt-0 leading-tight truncate">
+                        <span class="hidden sm:inline">Informasi </span>Akun
+                    </span>
                 </button>
 
                 <!-- Tab: Audio & Suara -->
@@ -250,14 +252,16 @@ const sampleWord = 'achievement';
                     type="button"
                     @click="activeTab = 'audio'"
                     :class="[
-                        'flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer',
+                        'w-full flex flex-col sm:flex-row items-center justify-center py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl transition-all cursor-pointer font-bold',
                         activeTab === 'audio'
                             ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                             : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
                     ]"
                 >
-                    <span>🎙️</span>
-                    <span>Preferensi Audio</span>
+                    <span class="text-base sm:text-base sm:mr-2">🎙️</span>
+                    <span class="text-[10px] xs:text-[11px] sm:text-xs md:text-sm mt-0.5 sm:mt-0 leading-tight truncate">
+                        <span class="hidden sm:inline">Preferensi </span>Audio
+                    </span>
                 </button>
 
                 <!-- Tab: Keamanan -->
@@ -265,14 +269,16 @@ const sampleWord = 'achievement';
                     type="button"
                     @click="activeTab = 'security'"
                     :class="[
-                        'flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer',
+                        'w-full flex flex-col sm:flex-row items-center justify-center py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl transition-all cursor-pointer font-bold',
                         activeTab === 'security'
                             ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                             : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
                     ]"
                 >
-                    <span>🔒</span>
-                    <span>Keamanan Sandi</span>
+                    <span class="text-base sm:text-base sm:mr-2">🔒</span>
+                    <span class="text-[10px] xs:text-[11px] sm:text-xs md:text-sm mt-0.5 sm:mt-0 leading-tight truncate">
+                        <span class="hidden sm:inline">Keamanan </span>Sandi
+                    </span>
                 </button>
 
                 <!-- Tab: Zona Bahaya -->
@@ -280,14 +286,16 @@ const sampleWord = 'achievement';
                     type="button"
                     @click="activeTab = 'danger'"
                     :class="[
-                        'flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer',
+                        'w-full flex flex-col sm:flex-row items-center justify-center py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl transition-all cursor-pointer font-bold',
                         activeTab === 'danger'
                             ? 'bg-rose-600 text-white shadow-md shadow-rose-600/30'
                             : 'text-rose-400 hover:text-rose-200 hover:bg-rose-950/30'
                     ]"
                 >
-                    <span>⚠️</span>
-                    <span>Zona Bahaya</span>
+                    <span class="text-base sm:text-base sm:mr-2">⚠️</span>
+                    <span class="text-[10px] xs:text-[11px] sm:text-xs md:text-sm mt-0.5 sm:mt-0 leading-tight truncate">
+                        <span class="hidden sm:inline">Zona </span>Bahaya
+                    </span>
                 </button>
             </div>
 
