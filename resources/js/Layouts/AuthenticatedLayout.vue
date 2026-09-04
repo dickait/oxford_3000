@@ -16,8 +16,8 @@ const user = computed(() => page.props.auth?.user || {});
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <div class="flex h-14 sm:h-16 justify-between items-center">
                     <!-- Brand Logo -->
-                    <div class="flex items-center space-x-2 sm:space-x-8">
-                        <Link :href="route('dashboard')" class="flex items-center space-x-2 sm:space-x-2.5 group">
+                    <div class="flex items-center space-x-3 md:space-x-6 lg:space-x-8">
+                        <Link :href="route('dashboard')" class="flex items-center space-x-2 sm:space-x-2.5 group shrink-0">
                             <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 p-0.5 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-200 shrink-0">
                                 <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
                                     <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-300 text-xs sm:text-base">OX</span>
@@ -31,47 +31,47 @@ const user = computed(() => page.props.auth?.user || {});
                             </div>
                         </Link>
 
-                        <!-- Primary Desktop Nav Links -->
-                        <div class="hidden sm:flex sm:items-center sm:space-x-2">
+                        <!-- Primary Desktop Nav Links (Visible on Tablet Landscape and Desktop) -->
+                        <div class="hidden md:flex items-center space-x-2">
                             <NavLink
                                 :href="route('dashboard')"
                                 :active="route().current('dashboard')"
-                                class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors"
                             >
-                                📊 Dashboard
+                                <span class="mr-1.5">📊</span>
+                                <span>Dashboard</span>
                             </NavLink>
                             <NavLink
                                 :href="route('pokedex')"
                                 :active="route().current('pokedex')"
-                                class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors"
                             >
-                                📚 Pokédex Kata
+                                <span class="mr-1.5">📚</span>
+                                <span>Pokédex Kata</span>
                             </NavLink>
                         </div>
                     </div>
 
                     <!-- Right Side: Gamification Stats (Visible on Both Desktop & Mobile Header) -->
-                    <div class="flex items-center space-x-1.5 sm:space-x-3">
+                    <div class="flex items-center space-x-1.5 sm:space-x-2.5">
                         <!-- Streak Flame -->
-                        <div class="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[11px] sm:text-xs font-bold" title="Daily Streak">
+                        <div class="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[11px] sm:text-xs font-bold shrink-0" title="Daily Streak">
                             <span>🔥</span>
                             <span>{{ user.streak_count || 0 }}<span class="hidden sm:inline"> Hari</span></span>
                         </div>
 
                         <!-- XP Badge -->
-                        <div class="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] sm:text-xs font-semibold" title="Total XP">
+                        <div class="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] sm:text-xs font-semibold shrink-0" title="Total XP">
                             <span>⭐</span>
                             <span>{{ (user.xp || 0).toLocaleString() }}<span class="hidden sm:inline"> XP</span></span>
                         </div>
 
                         <!-- Level Badge (Desktop only) -->
-                        <div class="hidden md:flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold" title="Level Pengguna">
+                        <div class="hidden lg:flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold shrink-0" title="Level Pengguna">
                             <span>🛡️</span>
                             <span>Lv. {{ user.level || 1 }}</span>
                         </div>
 
                         <!-- Desktop Profile Dropdown -->
-                        <div class="hidden sm:block relative ms-2">
+                        <div class="hidden md:block relative ms-1.5">
                             <Dropdown align="right" width="48">
                                 <template #trigger>
                                     <button
@@ -104,14 +104,14 @@ const user = computed(() => page.props.auth?.user || {});
         </header>
 
         <!-- Main Page Content with ample bottom padding to clear the bottom navigation bar comfortably -->
-        <main class="flex-1 pt-3.5 sm:pt-6 pb-36 sm:pb-16">
+        <main class="flex-1 pt-3.5 sm:pt-6 pb-28 md:pb-12">
             <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
                 <slot />
             </div>
         </main>
 
-        <!-- 2. Mobile App Bottom Navigation Bar (With proper safe area & generous vertical padding) -->
-        <div class="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-4 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.5)]">
+        <!-- 2. Mobile App Bottom Navigation Bar (Visible on mobile/tablet < md) -->
+        <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-4 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.5)]">
             <!-- Dashboard Tab -->
             <Link
                 :href="route('dashboard')"
