@@ -89,7 +89,7 @@ class ImportVocabularyCommand extends Command
                                 'meaning_id' => $senseData['meaning_id'] ?? "arti {$word->clean_word}",
                                 'definition_id' => $senseData['definition_id'] ?? null,
                                 'example_en' => $senseData['example_en'] ?? "Example sentence for {$word->clean_word}.",
-                                'example_id' => $senseData['example_id'] ?? "Contoh kalimat untuk {$word->clean_word}.",
+                                'example_id' => $senseData['example_id'] ?? '',
                             ]
                         );
                         $totalSenses++;

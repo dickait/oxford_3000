@@ -83,6 +83,25 @@ const maskedExample = computed(() => {
     }
 });
 
+// Terjemahan kalimat contoh: saring placeholder dummy & samarkan jika mengandung kata
+const cleanExampleId = computed(() => {
+    if (!currentCard.value || !currentCard.value.example_id) return '';
+    const text = currentCard.value.example_id;
+    if (text.toLowerCase().includes('contoh kalimat untuk')) {
+        return '';
+    }
+    const word = currentCard.value.clean_word || currentCard.value.headword;
+    if (word) {
+        try {
+            const regex = new RegExp(`\\b${word}\\b`, 'gi');
+            return text.replace(regex, '______');
+        } catch (e) {
+            return text;
+        }
+    }
+    return text;
+});
+
 // Helper warna CEFR
 const getCefrTheme = (cefr) => {
     switch (cefr) {
@@ -496,8 +515,8 @@ onUnmounted(() => {
                                     <p class="text-[11px] sm:text-xs text-indigo-200/90 italic font-medium leading-relaxed">
                                         "{{ maskedExample }}"
                                     </p>
-                                    <p v-if="currentCard.example_id" class="text-[10px] text-slate-400">
-                                        {{ currentCard.example_id }}
+                                    <p v-if="cleanExampleId" class="text-[10px] text-slate-400">
+                                        {{ cleanExampleId }}
                                     </p>
                                 </div>
                             </div>

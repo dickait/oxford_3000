@@ -50,6 +50,11 @@ class LearnController extends Controller
         }
 
         $formattedWords = $words->map(function ($sense) {
+            $exampleId = $sense->example_id;
+            if ($exampleId && str_contains(strtolower($exampleId), 'contoh kalimat untuk')) {
+                $exampleId = null;
+            }
+
             return [
                 'id' => $sense->id,
                 'word_id' => $sense->word_id,
@@ -61,7 +66,7 @@ class LearnController extends Controller
                 'meaning_id' => $sense->meaning_id,
                 'definition_id' => $sense->definition_id,
                 'example_en' => $sense->example_en,
-                'example_id' => $sense->example_id,
+                'example_id' => $exampleId,
             ];
         });
 
