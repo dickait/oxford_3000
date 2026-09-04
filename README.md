@@ -7,10 +7,14 @@ Platform web pembelajaran dan gamifikasi kosakata bahasa Inggris (Oxford 3000) b
 ## 📂 Struktur Repositori
 
 - **`assets/`**: Sumber file PDF resmi `American_Oxford_3000.pdf`.
-- **`brainstorming/`**: Catatan arsitektur dan ide produk:
-  - `convo1.txt`: Arsitektur konten (Hybrid pre-generated database vs real-time AI).
-  - `convo2.txt`: Tech stack (Laravel + Inertia.js + Vue 3 + PostgreSQL di VPS 2C/2GB).
-  - `convo3.txt`: Game modes, spaced repetition, dan gamifikasi (Streak, XP, Pokédex 3.000 kata).
+- **`docs/`**: **Dokumentasi Engineering Lengkap**:
+  - [PRD.md](docs/PRD.md): Product Requirements, User Persona, MVP Scope & KPIs.
+  - [ARCHITECTURE.md](docs/ARCHITECTURE.md): Arsitektur Laravel 11 + Inertia.js + Vue 3, optimasi VPS 2GB.
+  - [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md): ERD visual, data dictionary, indexing, query samples.
+  - [SRS_ALGORITHM.md](docs/SRS_ALGORITHM.md): Spesifikasi Leitner 5-Box SRS, formula skoring Blitz, streak, dan XP.
+  - [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md): Strategi TDD (Red-Green-Refactor) & daftar unit test Pest PHP.
+  - [ROADMAP.md](docs/ROADMAP.md): Sprint plan & checklist pengembangan dari MVP hingga deploy.
+- **`brainstorming/`**: Catatan arsitektur dan ide produk awal (`convo1.txt`, `convo2.txt`, `convo3.txt`).
 - **`data/`**:
   - `oxford_3000_extracted.json`: Hasil ekstraksi 3.000 kata dan 3.806 senses (A1-B2).
   - `oxford_3000_extracted.csv`: Format spreadsheet dari data hasil ekstraksi.
