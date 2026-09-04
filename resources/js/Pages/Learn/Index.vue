@@ -214,6 +214,16 @@ const cleanExampleId = computed(() => {
     return text;
 });
 
+// Terjemahan kalimat contoh untuk sisi depan (tanpa disamarkan / unmasked)
+const frontExampleId = computed(() => {
+    if (!currentCard.value || !currentCard.value.example_id) return '';
+    const text = currentCard.value.example_id;
+    if (text.toLowerCase().includes('contoh kalimat untuk')) {
+        return '';
+    }
+    return text;
+});
+
 // Helper warna CEFR
 const getCefrTheme = (cefr) => {
     switch (cefr) {
@@ -278,10 +288,10 @@ const toggleFlip = () => {
     }
 };
 
-// Helper format pengucapan audio kartu depan (misal: "few, adjective")
+// Helper format pengucapan audio kartu depan (hanya kata utama)
 const getFrontSpeechText = (card) => {
     if (!card) return '';
-    return card.pos ? `${card.headword}, ${card.pos}` : card.headword;
+    return card.headword;
 };
 
 // Selesaikan kartu saat ini dan lanjutkan ke kartu berikutnya
@@ -548,19 +558,19 @@ onUnmounted(() => {
             <div v-if="!isCompleted && currentCard" class="space-y-4 sm:space-y-5">
                 <!-- 3D Card Scene Container -->
                 <div
-                    class="scene w-full min-h-[410px] sm:min-h-[440px] select-none"
+                    class="scene w-full min-h-[430px] sm:min-h-[460px] select-none"
                     @click="!isFlipped ? toggleFlip() : null"
                 >
                     <div
                         :class="[
-                            'card-3d w-full h-full min-h-[410px] sm:min-h-[440px] relative rounded-3xl shadow-2xl transition-transform duration-500',
+                            'card-3d w-full h-full min-h-[430px] sm:min-h-[460px] relative rounded-3xl shadow-2xl transition-transform duration-500',
                             isFlipped ? 'is-flipped' : 'cursor-pointer'
                         ]"
                     >
                         <!-- ================= SISI DEPAN (FRONT CARD) ================= -->
                         <div
                             :class="[
-                                'card-face card-front absolute inset-0 rounded-3xl p-6 sm:p-8 flex flex-col justify-between border bg-gradient-to-br',
+                                'card-face card-front absolute inset-0 rounded-3xl p-5 sm:p-7 flex flex-col justify-between border bg-gradient-to-br',
                                 getCefrTheme(currentCard.cefr).glow,
                                 getCefrTheme(currentCard.cefr).border
                             ]"
@@ -577,13 +587,27 @@ onUnmounted(() => {
                                 </span>
                             </div>
 
-                            <!-- Center: Headword (Kata Utama) -->
-                            <div class="text-center space-y-3.5 my-auto">
-                                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
+                            <!-- Center: Headword, Arti, Definisi, Badges & Contoh Kalimat -->
+                            <div class="text-center space-y-3 sm:space-y-3.5 my-auto py-1">
+                                <!-- Kata Utama -->
+                                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight drop-shadow-md">
                                     {{ currentCard.headword }}
                                 </h2>
 
-                                <!-- Badges CEFR, PoS, dan Audio Tepat di Bawah Kata -->
+                                <!-- Arti & Definisi di Bawah Kata -->
+                                <div class="space-y-1">
+                                    <div v-if="currentCard.meaning_id" class="text-base sm:text-lg font-bold text-emerald-400 tracking-wide">
+                                        {{ currentCard.meaning_id }}
+                                    </div>
+                                    <p v-if="currentCard.definition_id" class="text-xs sm:text-sm text-slate-300/85 max-w-md mx-auto leading-relaxed px-2">
+                                        {{ currentCard.definition_id }}
+                                    </p>
+                                    <p v-if="currentCard.clarification" class="text-[11px] text-slate-400 italic">
+                                        ({{ currentCard.clarification }})
+                                    </p>
+                                </div>
+
+                                <!-- Badges CEFR, PoS, dan Audio Tepat di Bawah Kata/Definisi -->
                                 <div class="flex items-center justify-center space-x-2 pt-0.5">
                                     <span
                                         :class="[
@@ -600,18 +624,42 @@ onUnmounted(() => {
                                         <AudioButton
                                             :word="getFrontSpeechText(currentCard)"
                                             size="md"
-                                            title="Dengarkan pelafalan kata dan jenis kata"
+                                            title="Dengarkan pelafalan kata"
                                         />
                                     </div>
                                 </div>
 
-                                <p v-if="currentCard.clarification" class="text-xs sm:text-sm text-slate-400 italic">
-                                    ({{ currentCard.clarification }})
-                                </p>
+                                <!-- Contoh Penggunaan pada Kalimat di Bawah Badge -->
+                                <div
+                                    v-if="currentCard.example_en"
+                                    class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 text-left space-y-1 max-w-md mx-auto shadow-inner"
+                                >
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1">
+                                            <span>📖</span>
+                                            <span>Contoh Kalimat</span>
+                                        </span>
+                                        <button
+                                            type="button"
+                                            @click.stop="playSpeech(currentCard.example_en)"
+                                            class="px-2 py-0.5 rounded-md bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-[10px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                                            title="Dengarkan audio kalimat"
+                                        >
+                                            <span>🔊</span>
+                                            <span>Audio</span>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-indigo-100/90 italic font-medium leading-relaxed font-sans">
+                                        "{{ currentCard.example_en }}"
+                                    </p>
+                                    <p v-if="frontExampleId" class="text-[11px] text-slate-400 leading-snug">
+                                        {{ frontExampleId }}
+                                    </p>
+                                </div>
                             </div>
 
                             <!-- Bottom Prompt -->
-                            <div class="text-center pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-1.5 text-xs text-slate-400">
+                            <div class="text-center pt-3 border-t border-slate-800/80 flex items-center justify-center space-x-1.5 text-xs text-slate-400">
                                 <span>👆</span>
                                 <span>Ketuk kartu untuk menguji ingatan Anda</span>
                                 <span class="hidden sm:inline text-slate-500 font-mono">[Spasi]</span>
