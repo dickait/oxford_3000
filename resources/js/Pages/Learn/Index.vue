@@ -344,41 +344,48 @@ onUnmounted(() => {
                                 getCefrTheme(currentCard.cefr).border
                             ]"
                         >
-                            <!-- Top Header: CEFR & Part of Speech -->
+                            <!-- Top Header: Brand Tag -->
                             <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-2">
+                                <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/60 border border-slate-800 text-[11px] font-semibold text-slate-400">
+                                    <span>📚</span>
+                                    <span>Oxford 3000</span>
+                                </span>
+
+                                <span class="text-[10px] text-slate-500 font-mono">
+                                    Kartu Belajar
+                                </span>
+                            </div>
+
+                            <!-- Center: Headword & Badges CEFR/PoS Tepat di Bawahnya -->
+                            <div class="text-center space-y-3.5 my-auto">
+                                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
+                                    {{ currentCard.headword }}
+                                </h2>
+
+                                <!-- Badges CEFR, PoS, dan Audio Tepat di Bawah Kata -->
+                                <div class="flex items-center justify-center space-x-2 pt-0.5">
                                     <span
                                         :class="[
-                                            'px-3 py-1 rounded-full text-xs font-extrabold border uppercase tracking-wider',
+                                            'px-3 py-1 rounded-full text-xs font-extrabold border uppercase tracking-wider shadow-sm',
                                             getCefrTheme(currentCard.cefr).badge
                                         ]"
                                     >
                                         {{ currentCard.cefr }}
                                     </span>
-                                    <span class="px-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs font-semibold capitalize">
+                                    <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold capitalize shadow-sm">
                                         {{ currentCard.pos }}
                                     </span>
+                                    <div @click.stop class="inline-flex">
+                                        <AudioButton
+                                            :word="currentCard.headword"
+                                            size="md"
+                                            title="Dengarkan pelafalan kata"
+                                        />
+                                    </div>
                                 </div>
 
-                                <div @click.stop>
-                                    <AudioButton
-                                        :word="currentCard.headword"
-                                        size="md"
-                                        title="Dengarkan pelafalan kata"
-                                    />
-                                </div>
-                            </div>
-
-                            <!-- Center: Headword & Clarification -->
-                            <div class="text-center space-y-2 my-auto">
-                                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
-                                    {{ currentCard.headword }}
-                                </h2>
                                 <p v-if="currentCard.clarification" class="text-xs sm:text-sm text-slate-400 italic">
                                     ({{ currentCard.clarification }})
-                                </p>
-                                <p class="text-xs text-indigo-300 font-mono tracking-wider pt-1">
-                                    Oxford 3000 Vocabulary
                                 </p>
                             </div>
 
