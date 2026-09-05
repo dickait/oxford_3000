@@ -82,9 +82,9 @@ const sampleWord = 'achievement';
 // Progression Curve Chart (SVG)
 const chartSvgRef = ref(null);
 const hoveredLevel = ref(null);
-const chartWidth = 560;
-const chartHeight = 160;
-const chartPad = { left: 42, right: 25, top: 22, bottom: 26 };
+const chartWidth = 570;
+const chartHeight = 175;
+const chartPad = { left: 48, right: 28, top: 24, bottom: 38 };
 const maxLevelXp = 858593;
 
 const getXpForLevel = (lvl) => {
@@ -715,7 +715,7 @@ const handleChartMouseLeave = () => {
                             <div class="w-full bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-800/80 overflow-hidden relative group">
                                 <svg
                                     ref="chartSvgRef"
-                                    viewBox="0 0 560 160"
+                                    viewBox="0 0 570 175"
                                     class="w-full h-auto overflow-visible select-none cursor-crosshair"
                                     @mousemove="handleChartMouseMove"
                                     @touchmove.passive="handleChartTouchMove"
@@ -743,19 +743,46 @@ const handleChartMouseLeave = () => {
                                         </filter>
                                     </defs>
 
+                                    <!-- Y-Axis Label (Rotated on the far left) -->
+                                    <text
+                                        x="12"
+                                        y="78"
+                                        fill="#94a3b8"
+                                        font-size="8"
+                                        font-weight="bold"
+                                        letter-spacing="1.2"
+                                        transform="rotate(-90 12 78)"
+                                        text-anchor="middle"
+                                        font-family="sans-serif"
+                                    >
+                                        SUMBU Y: TOTAL XP
+                                    </text>
+
+                                    <!-- Top Y-Axis Indicator Header -->
+                                    <text
+                                        x="48"
+                                        y="14"
+                                        fill="#818cf8"
+                                        font-size="8"
+                                        font-weight="bold"
+                                        font-family="sans-serif"
+                                    >
+                                        ▲ XP (Akumulasi)
+                                    </text>
+
                                     <!-- Grid Lines (Horizontal XP levels) -->
-                                    <line x1="42" y1="22" x2="535" y2="22" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.4" />
-                                    <text x="36" y="25" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">850k</text>
+                                    <line x1="48" y1="24" x2="542" y2="24" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.4" />
+                                    <text x="44" y="27" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">850k</text>
 
-                                    <line x1="42" y1="58" x2="535" y2="58" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.3" />
-                                    <text x="36" y="61" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">500k</text>
+                                    <line x1="48" y1="62" x2="542" y2="62" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.3" />
+                                    <text x="44" y="65" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">500k</text>
 
-                                    <line x1="42" y1="96" x2="535" y2="96" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.3" />
-                                    <text x="36" y="99" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">200k</text>
+                                    <line x1="48" y1="100" x2="542" y2="100" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.3" />
+                                    <text x="44" y="103" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">200k</text>
 
                                     <!-- Baseline X-axis -->
-                                    <line x1="42" y1="134" x2="535" y2="134" stroke="#475569" stroke-width="1.2" opacity="0.7" />
-                                    <text x="36" y="137" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">0 XP</text>
+                                    <line x1="48" y1="137" x2="542" y2="137" stroke="#475569" stroke-width="1.2" opacity="0.7" />
+                                    <text x="44" y="140" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">0 XP</text>
 
                                     <!-- Area Fill -->
                                     <path :d="chartAreaD" fill="url(#levelCurveGradient)" />
@@ -782,13 +809,27 @@ const handleChartMouseLeave = () => {
                                         />
                                     </g>
 
-                                    <!-- X-Axis Level Labels -->
-                                    <text x="42" y="150" fill="#94a3b8" font-size="9" text-anchor="middle" font-weight="bold">Lv.1</text>
-                                    <text x="116" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.15</text>
-                                    <text x="191" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.30</text>
-                                    <text x="291" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.50</text>
-                                    <text x="415" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.75</text>
-                                    <text x="535" y="150" fill="#f43f5e" font-size="9" text-anchor="middle" font-weight="bold">Lv.100</text>
+                                    <!-- X-Axis Level Milestone Labels -->
+                                    <text x="48" y="150" fill="#94a3b8" font-size="8.5" text-anchor="middle" font-weight="bold">Lv.1</text>
+                                    <text x="123" y="150" fill="#64748b" font-size="8" text-anchor="middle">Lv.15</text>
+                                    <text x="198" y="150" fill="#64748b" font-size="8" text-anchor="middle">Lv.30</text>
+                                    <text x="295" y="150" fill="#64748b" font-size="8" text-anchor="middle">Lv.50</text>
+                                    <text x="419" y="150" fill="#64748b" font-size="8" text-anchor="middle">Lv.75</text>
+                                    <text x="542" y="150" fill="#f43f5e" font-size="8.5" text-anchor="middle" font-weight="bold">Lv.100</text>
+
+                                    <!-- X-Axis Main Axis Label Title -->
+                                    <text
+                                        x="295"
+                                        y="167"
+                                        fill="#94a3b8"
+                                        font-size="8.5"
+                                        font-weight="bold"
+                                        letter-spacing="1.2"
+                                        text-anchor="middle"
+                                        font-family="sans-serif"
+                                    >
+                                        SUMBU X: JENJANG LEVEL (1 — 100) ►
+                                    </text>
 
                                     <!-- User Live Position Pinpoint & Radar Wave -->
                                     <g v-if="playerChartPos">
@@ -797,7 +838,7 @@ const handleChartMouseLeave = () => {
                                             :x1="playerChartPos.x"
                                             :y1="playerChartPos.y"
                                             :x2="playerChartPos.x"
-                                            y2="134"
+                                            y2="137"
                                             stroke="#ec4899"
                                             stroke-dasharray="2 2"
                                             stroke-width="1.2"
@@ -826,7 +867,7 @@ const handleChartMouseLeave = () => {
                                         <!-- Pinpoint Tooltip Badge (hidden when hovered to prevent visual collision) -->
                                         <g
                                             v-if="!hoveredPoint"
-                                            :transform="`translate(${Math.min(460, Math.max(70, playerChartPos.x))}, ${Math.max(20, playerChartPos.y - 14)})`"
+                                            :transform="`translate(${Math.min(460, Math.max(70, playerChartPos.x))}, ${Math.max(22, playerChartPos.y - 14)})`"
                                         >
                                             <rect
                                                 x="-38"
@@ -857,9 +898,9 @@ const handleChartMouseLeave = () => {
                                         <!-- Vertical Crosshair Line -->
                                         <line
                                             :x1="hoveredPoint.x"
-                                            y1="20"
+                                            y1="24"
                                             :x2="hoveredPoint.x"
-                                            y2="134"
+                                            y2="137"
                                             stroke="#38bdf8"
                                             stroke-dasharray="2 2"
                                             stroke-width="1.5"
@@ -930,8 +971,8 @@ const handleChartMouseLeave = () => {
                                     <rect
                                         x="0"
                                         y="0"
-                                        width="560"
-                                        height="160"
+                                        width="570"
+                                        height="175"
                                         fill="transparent"
                                         class="cursor-crosshair"
                                     />
