@@ -12,13 +12,10 @@ use Inertia\Response;
 class GameController extends Controller
 {
     /**
-     * Tampilkan arena permainan Spell Blaster Speed Challenge.
+     * Helper untuk mengambil data kata terstruktur untuk Spell Blaster.
      */
-    public function spellBlaster(Request $request): Response
+    private function getSpellBlasterWords(string $tier = 'all', int $limit = 200, array $excludeIds = []): array
     {
-        $user = $request->user();
-        $tier = $request->query('tier', 'all');
-
         $query = WordSense::with('word');
 
         if ($tier === 'beginner') {
@@ -29,9 +26,12 @@ class GameController extends Controller
             $query->where('cefr', 'C1');
         }
 
-        // Ambil 40 kata secara acak untuk sesi game
-        $words = $query->inRandomOrder()
-            ->take(40)
+        if (!empty($excludeIds)) {
+            $query->whereNotIn('id', $excludeIds);
+        }
+
+        $senses = $query->inRandomOrder()
+            ->take($limit)
             ->get()
             ->filter(fn ($sense) => !empty($sense->word?->clean_word) && strlen(trim($sense->word->clean_word)) >= 3)
             ->map(fn ($sense) => [
@@ -45,7 +45,27 @@ class GameController extends Controller
                 'definition' => $sense->definition_id,
                 'example' => $sense->example_en,
             ])
-            ->values();
+            ->values()
+            ->toArray();
+
+        // Jika excludeIds membuat kuota terlalu sedikit, lakukan query fallback tanpa filter exclude
+        if (count($senses) < 10 && !empty($excludeIds)) {
+            return $this->getSpellBlasterWords($tier, $limit, []);
+        }
+
+        return $senses;
+    }
+
+    /**
+     * Tampilkan arena permainan Spell Blaster Speed Challenge.
+     */
+    public function spellBlaster(Request $request): Response
+    {
+        $user = $request->user();
+        $tier = $request->query('tier', 'all');
+
+        // Muat pool awal 200 kata acak
+        $words = $this->getSpellBlasterWords($tier, 200);
 
         $personalBest = GameSession::where('user_id', $user->id)
             ->where('game_type', 'spell_blaster')
@@ -55,6 +75,24 @@ class GameController extends Controller
             'words' => $words,
             'personalBest' => (int) $personalBest,
             'selectedTier' => $tier,
+        ]);
+    }
+
+    /**
+     * Endpoint API untuk background fetch kata baru saat sisa 10% kata.
+     */
+    public function fetchWords(Request $request): JsonResponse
+    {
+        $tier = $request->query('tier', 'all');
+        $excludeIds = $request->input('exclude_ids', []);
+        if (is_string($excludeIds)) {
+            $excludeIds = array_filter(explode(',', $excludeIds));
+        }
+
+        $words = $this->getSpellBlasterWords($tier, 150, (array) $excludeIds);
+
+        return response()->json([
+            'words' => $words,
         ]);
     }
 

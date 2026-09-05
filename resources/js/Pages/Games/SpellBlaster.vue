@@ -128,24 +128,64 @@ let floatingTexts = [];
 let lastSpawnTime = 0;
 let screenShake = 0;
 
+// Word Pool & Asynchronous Background Prefetching
+const wordPool = ref([...(props.words || [])]);
+const isFetchingMore = ref(false);
+
+// Background Prefetch Kata saat tersisa 10% (Index >= 90% dari daftar kata aktif)
+const checkPrefetchNextWords = async () => {
+    const list = filteredWords.value;
+    if (list.length === 0) return;
+
+    // Trigger prefetch saat mencapai index ke-90% kata (sisa 10% kata)
+    const threshold = Math.max(5, Math.floor(list.length * 0.9));
+    if (currentWordIndex.value >= threshold && !isFetchingMore.value) {
+        isFetchingMore.value = true;
+        try {
+            const excludeIds = wordPool.value.map(w => w.id).slice(-400);
+            const res = await axios.get(route('games.spell-blaster.words'), {
+                params: {
+                    tier: activeConfig.value.tier || 'all',
+                    exclude_ids: excludeIds.join(','),
+                },
+            });
+            if (res.data && res.data.words && res.data.words.length > 0) {
+                const existingIds = new Set(wordPool.value.map(w => w.id));
+                const newUniqueWords = res.data.words.filter(w => !existingIds.has(w.id));
+                if (newUniqueWords.length > 0) {
+                    wordPool.value.push(...newUniqueWords);
+                } else {
+                    // Jika seluruh database kata pada tier telah termuat, lakukan re-shuffle acak
+                    const reShuffled = [...res.data.words].sort(() => Math.random() - 0.5);
+                    wordPool.value.push(...reShuffled);
+                }
+            }
+        } catch (err) {
+            console.error('Failed to prefetch next words in background:', err);
+        } finally {
+            isFetchingMore.value = false;
+        }
+    }
+};
+
 // Filtered Words based on active tier
 const filteredWords = computed(() => {
-    if (!props.words || props.words.length === 0) return [];
+    if (!wordPool.value || wordPool.value.length === 0) return [];
     if (activeConfig.value.tier === 'beginner') {
-        return props.words.filter(w => ['A1', 'A2'].includes(w.cefr));
+        return wordPool.value.filter(w => ['A1', 'A2'].includes(w.cefr));
     }
     if (activeConfig.value.tier === 'intermediate') {
-        return props.words.filter(w => ['B1', 'B2'].includes(w.cefr));
+        return wordPool.value.filter(w => ['B1', 'B2'].includes(w.cefr));
     }
     if (activeConfig.value.tier === 'advanced') {
-        return props.words.filter(w => w.cefr === 'C1');
+        return wordPool.value.filter(w => w.cefr === 'C1');
     }
-    return props.words;
+    return wordPool.value;
 });
 
 // Current Active Word
 const currentWord = computed(() => {
-    const list = filteredWords.value.length > 0 ? filteredWords.value : props.words;
+    const list = filteredWords.value.length > 0 ? filteredWords.value : wordPool.value;
     if (!list || list.length === 0) return null;
     return list[currentWordIndex.value % list.length];
 });
@@ -309,6 +349,11 @@ const startGame = () => {
     particles = [];
     floatingTexts = [];
     screenShake = 0;
+
+    // Pastikan pool kata cukup jika tier tertentu dipilih
+    if (filteredWords.value.length < 25) {
+        checkPrefetchNextWords();
+    }
 
     nextTick(() => {
         resizeCanvas();
@@ -533,6 +578,7 @@ const handleWordCompleted = () => {
 
     currentWordIndex.value++;
     currentLetterIndex.value = 0;
+    checkPrefetchNextWords();
 };
 
 // Handle Miss / Wrong Letter

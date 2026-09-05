@@ -78,3 +78,27 @@ test('user can complete a spell blaster session and receive xp rewards', functio
         ->and($user->streak_count)->toBe(1)
         ->and($user->last_study_date)->not->toBeNull();
 });
+
+test('authenticated user can prefetch next batch of words for spell blaster', function () {
+    $user = User::factory()->create();
+
+    $word1 = Word::create(['headword' => 'abandon', 'clean_word' => 'abandon']);
+    WordSense::create([
+        'word_id' => $word1->id,
+        'pos' => 'verb',
+        'cefr' => 'B2',
+        'meaning_id' => 'meninggalkan',
+        'definition_id' => 'meninggalkan seseorang atau sesuatu',
+        'example_en' => 'They abandoned the ship.',
+        'example_id' => 'Mereka meninggalkan kapal.',
+    ]);
+
+    $response = $this->actingAs($user)->getJson(route('games.spell-blaster.words', ['tier' => 'all']));
+
+    $response->assertStatus(200)
+        ->assertJsonStructure([
+            'words' => [
+                '*' => ['id', 'word', 'headword', 'ipa', 'pos', 'cefr', 'meaning', 'definition'],
+            ],
+        ]);
+});
