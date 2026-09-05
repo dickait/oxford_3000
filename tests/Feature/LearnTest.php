@@ -108,7 +108,7 @@ test('completing a learn session updates database to Box 1, adds XP, and sets st
     $response->assertOk();
     $response->assertJson([
         'success' => true,
-        'xp_earned' => 50,
+        'xp_earned' => 40,
     ]);
 
     // Verifikasi 5 kata masuk ke Box 1 di user_word_progress
@@ -122,9 +122,9 @@ test('completing a learn session updates database to Box 1, adds XP, and sets st
         ]);
     }
 
-    // Verifikasi XP & streak bertambah
+    // Verifikasi XP & streak bertambah (5 kata A1 x 8 XP = 40 XP)
     $user->refresh();
-    expect($user->xp)->toBe(50);
+    expect($user->xp)->toBe(40);
     expect($user->streak_count)->toBe(1);
     expect($user->hasStudiedToday())->toBeTrue();
 
@@ -132,6 +132,40 @@ test('completing a learn session updates database to Box 1, adds XP, and sets st
     $this->assertDatabaseHas('game_sessions', [
         'user_id' => $user->id,
         'game_type' => 'learn_new',
-        'xp_earned' => 50,
+        'xp_earned' => 40,
     ]);
+});
+
+test('learn session with advanced C1 words awards higher CEFR-scaled XP', function () {
+    $user = User::factory()->create(['xp' => 0]);
+
+    $senses = [];
+    for ($i = 1; $i <= 5; $i++) {
+        $word = Word::create(['headword' => "c1word{$i}", 'clean_word' => "c1word{$i}"]);
+        $senses[] = WordSense::create([
+            'word_id' => $word->id,
+            'pos' => 'adjective',
+            'cefr' => 'C1',
+            'meaning_id' => "makna C1 {$i}",
+            'example_en' => "C1 example {$i}.",
+            'example_id' => "Contoh C1 {$i}.",
+        ]);
+    }
+
+    $senseIds = collect($senses)->pluck('id')->toArray();
+
+    $response = $this->actingAs($user)->postJson('/learn/complete', [
+        'sense_ids' => $senseIds,
+        'duration_seconds' => 50,
+    ]);
+
+    $response->assertOk();
+    // 5 kata C1 x 20 XP = 100 XP
+    $response->assertJson([
+        'success' => true,
+        'xp_earned' => 100,
+    ]);
+
+    $user->refresh();
+    expect($user->xp)->toBe(100);
 });

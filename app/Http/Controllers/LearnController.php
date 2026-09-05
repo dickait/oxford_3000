@@ -115,6 +115,8 @@ class LearnController extends Controller
         $duration = $validated['duration_seconds'] ?? 60;
 
         // 1. Masukkan ke tabel user_word_progress (Box 1, interval 1 hari)
+        $senses = WordSense::whereIn('id', $senseIds)->get();
+
         foreach ($senseIds as $senseId) {
             $progress = UserWordProgress::firstOrNew([
                 'user_id' => $user->id,
@@ -130,8 +132,11 @@ class LearnController extends Controller
             $progress->save();
         }
 
-        // 2. Berikan Reward XP (+50 XP)
-        $xpEarned = 50;
+        // 2. Berikan Reward XP Berbasis Bobot CEFR per Kata
+        $xpEarned = $senses->isNotEmpty()
+            ? (int) $senses->sum(fn ($s) => WordSense::getCefrXpWeight($s->cefr, 'learn'))
+            : count($senseIds) * 10;
+
         $user->addXp($xpEarned);
 
         // 3. Perbarui Streak Harian
@@ -152,7 +157,7 @@ class LearnController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Hebat! 5 kosakata baru berhasil dipelajari dan masuk ke Leitner Box 1.',
+            'message' => "Hebat! " . count($senseIds) . " kosakata baru berhasil dipelajari dan masuk ke Leitner Box 1 (+{$xpEarned} XP).",
             'xp_earned' => $xpEarned,
             'new_xp' => $user->xp,
             'new_level' => $user->level,

@@ -102,3 +102,41 @@ test('authenticated user can prefetch next batch of words for spell blaster', fu
             ],
         ]);
 });
+
+test('spell blaster calculates organic xp based on completed words cefr levels and bonuses', function () {
+    $user = User::factory()->create([
+        'xp' => 0,
+        'level' => 1,
+    ]);
+
+    $payload = [
+        'score' => 6200,
+        'correct_count' => 3,
+        'total_questions' => 3,
+        'accuracy' => 100.0,
+        'max_combo' => 15,
+        'duration_seconds' => 40,
+        'completed_words' => [
+            ['word' => 'APPLE', 'cefr' => 'A1'], // 6 XP
+            ['word' => 'CULTURE', 'cefr' => 'B1'], // 10 XP
+            ['word' => 'RIGOROUS', 'cefr' => 'C1'], // 16 XP
+        ],
+    ];
+
+    // Expected Base XP: 6 + 10 + 16 = 32 XP
+    // Accuracy >= 90: +15 XP
+    // Max Combo >= 10: +15 XP
+    // Total Expected XP: 62 XP
+
+    $response = $this->actingAs($user)->postJson(route('games.spell-blaster.complete'), $payload);
+
+    $response->assertStatus(200)
+        ->assertJson([
+            'success' => true,
+            'xp_earned' => 62,
+            'new_xp' => 62,
+        ]);
+
+    $user->refresh();
+    expect($user->xp)->toBe(62);
+});

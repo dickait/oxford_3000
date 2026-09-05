@@ -46,6 +46,10 @@ class User extends Authenticatable
         ];
     }
 
+    protected $appends = [
+        'rank_details',
+    ];
+
     public function progress(): HasMany
     {
         return $this->hasMany(UserWordProgress::class);
@@ -67,14 +71,94 @@ class User extends Authenticatable
         return $this->last_study_date && $this->last_study_date->isToday();
     }
 
+    /**
+     * Hitung total akumulasi XP minimum yang dibutuhkan untuk mencapai level tertentu.
+     * Formula: 50 * (level - 1)^2 + 15 * (level - 1)^2.2
+     */
+    public static function getRequiredXpForLevel(int $level): int
+    {
+        if ($level <= 1) {
+            return 0;
+        }
+
+        $base = $level - 1;
+        return (int) round((50 * pow($base, 2)) + (15 * pow($base, 2.2)));
+    }
+
+    /**
+     * Dapatkan detail titel rank dan tema lencana berdasarkan level (1-100).
+     */
+    public function getRankDetailsAttribute(): array
+    {
+        $level = $this->level ?? 1;
+
+        if ($level >= 100) {
+            return [
+                'title' => 'Oxford Legend',
+                'tier' => 'radiant',
+                'badge' => '👑',
+                'color' => 'from-amber-400 via-pink-400 to-purple-500',
+                'border' => 'border-amber-400',
+            ];
+        }
+
+        if ($level >= 76) {
+            return [
+                'title' => 'Supreme Linguist',
+                'tier' => 'amethyst',
+                'badge' => '🔮',
+                'color' => 'from-purple-500 to-pink-500',
+                'border' => 'border-purple-400',
+            ];
+        }
+
+        if ($level >= 51) {
+            return [
+                'title' => 'Grandmaster Polyglot',
+                'tier' => 'platinum',
+                'badge' => '💎',
+                'color' => 'from-cyan-400 to-blue-500',
+                'border' => 'border-cyan-400',
+            ];
+        }
+
+        if ($level >= 31) {
+            return [
+                'title' => 'Master Scholar',
+                'tier' => 'gold',
+                'badge' => '🥇',
+                'color' => 'from-amber-400 to-yellow-500',
+                'border' => 'border-amber-400',
+            ];
+        }
+
+        if ($level >= 16) {
+            return [
+                'title' => 'Apprentice Blaster',
+                'tier' => 'silver',
+                'badge' => '🥈',
+                'color' => 'from-slate-300 to-slate-400',
+                'border' => 'border-slate-400',
+            ];
+        }
+
+        return [
+            'title' => 'Novice Explorer',
+            'tier' => 'bronze',
+            'badge' => '🥉',
+            'color' => 'from-amber-700 to-amber-800',
+            'border' => 'border-amber-700',
+        ];
+    }
+
     public function addXp(int $amount): int
     {
         $this->xp = max(0, ($this->xp ?? 0) + $amount);
 
-        // Recalculate level based on formula 100 * (level ^ 1.5), capped at 50
+        // Recalculate level based on formula, capped at level 100
         $level = 1;
-        for ($lvl = 50; $lvl >= 1; $lvl--) {
-            $required = (int) (100 * pow($lvl, 1.5));
+        for ($lvl = 100; $lvl >= 1; $lvl--) {
+            $required = static::getRequiredXpForLevel($lvl);
             if ($this->xp >= $required) {
                 $level = $lvl;
                 break;

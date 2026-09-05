@@ -97,7 +97,7 @@ class GameController extends Controller
     }
 
     /**
-     * Catat hasil sesi permainan Spell Blaster dan berikan reward XP.
+     * Catat hasil sesi permainan Spell Blaster dan berikan reward XP organik berbasis CEFR.
      */
     public function completeSession(Request $request): JsonResponse
     {
@@ -108,12 +108,43 @@ class GameController extends Controller
             'accuracy' => ['required', 'numeric', 'min:0', 'max:100'],
             'max_combo' => ['required', 'integer', 'min:0'],
             'duration_seconds' => ['required', 'integer', 'min:1'],
+            'completed_words' => ['nullable', 'array'],
+            'completed_words.*.cefr' => ['nullable', 'string'],
         ]);
 
         $user = $request->user();
+        $completedWords = $validated['completed_words'] ?? [];
 
-        // Hitung XP terkalibrasi aman: 10 XP per kata benar + bonus 2% dari score (maks 250 XP per sesi 60 detik)
-        $xpEarned = min(250, (int) round(($validated['correct_count'] * 10) + ($validated['score'] * 0.02)));
+        // 1. Hitung Base XP per Kata Berbasis Bobot CEFR
+        $baseWordXp = 0;
+        if (!empty($completedWords)) {
+            foreach ($completedWords as $cw) {
+                $baseWordXp += WordSense::getCefrXpWeight($cw['cefr'] ?? 'A1', 'game');
+            }
+        } else {
+            $baseWordXp = $validated['correct_count'] * 8;
+        }
+
+        // 2. Bonus Performa (Akurasi & Max Combo)
+        $accuracyBonus = 0;
+        if ($validated['accuracy'] >= 90) {
+            $accuracyBonus = 15;
+        } elseif ($validated['accuracy'] >= 75) {
+            $accuracyBonus = 8;
+        }
+
+        $comboBonus = 0;
+        if ($validated['max_combo'] >= 10) {
+            $comboBonus = 15;
+        } elseif ($validated['max_combo'] >= 5) {
+            $comboBonus = 5;
+        }
+
+        $xpEarned = (int) ($baseWordXp + $accuracyBonus + $comboBonus);
+
+        // Sanity check backend: Cegah anomali data jika terjadi manipulasi request
+        $maxReasonableXp = max(50, ($validated['duration_seconds'] * 25));
+        $xpEarned = min($xpEarned, $maxReasonableXp);
 
         // Cek apakah skor saat ini adalah rekor pribadi baru
         $previousBest = GameSession::where('user_id', $user->id)
@@ -135,44 +166,11 @@ class GameController extends Controller
             'xp_earned' => $xpEarned,
         ]);
 
-        // Perbarui XP dan Level Pengguna
-        $user->xp = ($user->xp ?? 0) + $xpEarned;
-
-        // Formula Level: Level N membutuhkan 100 * (N ^ 1.5) XP
-        while (true) {
-            $nextLevelThreshold = (int) (100 * pow(($user->level ?? 1) + 1, 1.5));
-            if ($user->xp >= $nextLevelThreshold) {
-                $user->level = ($user->level ?? 1) + 1;
-            } else {
-                break;
-            }
-        }
+        // Perbarui XP & Level Pengguna (menggunakan kurva level 1-100 baru)
+        $user->addXp($xpEarned);
 
         // Perbarui Streak Harian
-        $today = now()->startOfDay();
-        $lastStudy = $user->last_study_date ? $user->last_study_date->startOfDay() : null;
-
-        if (! $lastStudy) {
-            $user->streak_count = 1;
-            $user->best_streak = 1;
-            $user->last_study_date = now();
-        } elseif ($lastStudy->equalTo($today->copy()->subDay())) {
-            $user->streak_count = ($user->streak_count ?? 0) + 1;
-            if ($user->streak_count > ($user->best_streak ?? 0)) {
-                $user->best_streak = $user->streak_count;
-            }
-            $user->last_study_date = now();
-        } elseif (! $lastStudy->equalTo($today)) {
-            // Absen lebih dari 1 hari
-            if (($user->streak_freeze_count ?? 0) > 0) {
-                $user->streak_freeze_count--;
-            } else {
-                $user->streak_count = 1;
-            }
-            $user->last_study_date = now();
-        }
-
-        $user->save();
+        $user->recordStudySession();
 
         return response()->json([
             'success' => true,

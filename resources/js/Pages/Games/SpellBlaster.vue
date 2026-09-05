@@ -543,9 +543,21 @@ const handleCorrectHit = (hitBubble) => {
     }
 };
 
+// CEFR Score Multiplier Helper
+const getCefrMultiplier = (cefr) => {
+    switch ((cefr || '').toUpperCase()) {
+        case 'C1': return 2.2;
+        case 'B2': return 1.8;
+        case 'B1': return 1.5;
+        case 'A2': return 1.2;
+        default: return 1.0;
+    }
+};
+
 // Handle Word Complete
 const handleWordCompleted = () => {
-    const wordBonus = Math.round(500 * comboMultiplier.value);
+    const cefrMultiplier = getCefrMultiplier(currentWord.value?.cefr);
+    const wordBonus = Math.round(500 * cefrMultiplier * comboMultiplier.value);
     score.value += wordBonus;
 
     if (currentWord.value) {
@@ -561,7 +573,8 @@ const handleWordCompleted = () => {
         const cx = canvasRef.value.width / 2;
         const cy = canvasRef.value.height / 3;
         createExplosion(cx, cy, '#fbbf24', 36);
-        createFloatingText(`WORD BONUS +${wordBonus}! 🔥`, cx, cy, '#fbbf24');
+        const cefrBadge = currentWord.value?.cefr ? ` (${currentWord.value.cefr})` : '';
+        createFloatingText(`WORD BONUS +${wordBonus}!${cefrBadge} 🔥`, cx, cy, '#fbbf24');
     }
 
     playWordCompleteSound();
@@ -737,6 +750,10 @@ const endGame = async () => {
             accuracy: accuracy.value,
             max_combo: maxCombo.value,
             duration_seconds: playedDuration > 0 ? playedDuration : 60,
+            completed_words: completedWords.value.map(w => ({
+                word: w.word,
+                cefr: w.cefr,
+            })),
         };
 
         const res = await axios.post(route('games.spell-blaster.complete'), payload);
