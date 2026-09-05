@@ -348,6 +348,13 @@ const getCefrTheme = (cefr) => {
                 border: 'border-amber-500/30',
                 text: 'text-amber-400',
             };
+        case 'C1':
+            return {
+                badge: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+                glow: 'from-rose-600/20 via-slate-900 to-slate-950',
+                border: 'border-rose-500/30',
+                text: 'text-rose-400',
+            };
         default:
             return {
                 badge: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
@@ -785,10 +792,20 @@ onUnmounted(() => {
 
                             <!-- Center: Headword, Arti, Definisi, Badges & Contoh Kalimat -->
                             <div class="text-center space-y-3 sm:space-y-3.5 my-auto py-1">
-                                <!-- Kata Utama -->
-                                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight drop-shadow-md">
-                                    {{ currentCard.headword }}
-                                </h2>
+                                <!-- Kata Utama & IPA Phonetic / Pelafalan -->
+                                <div class="space-y-1">
+                                    <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight drop-shadow-md">
+                                        {{ currentCard.headword }}
+                                    </h2>
+                                    <div v-if="currentCard.ipa || currentCard.pronunciation_id" class="flex items-center justify-center gap-2 pt-0.5">
+                                        <span v-if="currentCard.ipa" class="px-2.5 py-0.5 rounded-lg bg-indigo-950/70 border border-indigo-500/30 text-indigo-300 font-mono text-xs sm:text-sm shadow-sm tracking-wide">
+                                            {{ currentCard.ipa }}
+                                        </span>
+                                        <span v-if="currentCard.pronunciation_id" class="text-slate-400 text-xs sm:text-sm italic font-sans">
+                                            ({{ currentCard.pronunciation_id }})
+                                        </span>
+                                    </div>
+                                </div>
 
                                 <!-- Arti & Definisi di Bawah Kata -->
                                 <div class="space-y-1">

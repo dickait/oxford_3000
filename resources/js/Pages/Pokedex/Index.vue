@@ -117,6 +117,7 @@ const getCefrBadgeClass = (level) => {
         case 'A2': return 'bg-sky-500/15 text-sky-400 border-sky-500/30';
         case 'B1': return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
         case 'B2': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+        case 'C1': return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
         default: return 'bg-slate-500/15 text-slate-400 border-slate-500/30';
     }
 };
@@ -214,7 +215,7 @@ const getStatusBadge = (word) => {
                         Semua Level
                     </button>
                     <button
-                        v-for="level in ['A1', 'A2', 'B1', 'B2']"
+                        v-for="level in ['A1', 'A2', 'B1', 'B2', 'C1']"
                         :key="level"
                         @click="filterByCefr(level)"
                         :class="[
@@ -301,6 +302,9 @@ const getStatusBadge = (word) => {
                                             {{ word.clean_word }}
                                         </h3>
                                         <AudioButton :word="word.clean_word" size="sm" />
+                                    </div>
+                                    <div v-if="word.ipa" class="text-[11px] font-mono text-indigo-300/80">
+                                        {{ word.ipa }}
                                     </div>
                                     <div v-if="word.clarification" class="text-[11px] text-slate-500 italic">
                                         ({{ word.clarification }})
@@ -422,6 +426,14 @@ const getStatusBadge = (word) => {
                         <div class="flex items-center space-x-2.5">
                             <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">{{ activeWord.clean_word }}</h2>
                             <AudioButton :word="activeWord.clean_word" size="md" />
+                        </div>
+                        <div v-if="activeWord.ipa || activeWord.pronunciation_id" class="flex items-center gap-2 mt-1">
+                            <span v-if="activeWord.ipa" class="px-2 py-0.5 rounded-md bg-indigo-950/70 border border-indigo-500/30 text-indigo-300 font-mono text-xs">
+                                {{ activeWord.ipa }}
+                            </span>
+                            <span v-if="activeWord.pronunciation_id" class="text-slate-400 text-xs italic">
+                                ({{ activeWord.pronunciation_id }})
+                            </span>
                         </div>
                         <p v-if="activeWord.clarification" class="text-xs text-slate-400 italic mt-0.5">
                             Konteks / Pembeda: {{ activeWord.clarification }}

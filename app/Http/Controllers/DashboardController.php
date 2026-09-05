@@ -44,7 +44,7 @@ class DashboardController extends Controller
 
         // Progres per level CEFR
         $cefrStats = [];
-        $levels = ['A1', 'A2', 'B1', 'B2'];
+        $levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
         foreach ($levels as $lvl) {
             $totalInLevel = WordSense::where('cefr', $lvl)->count();
             $masteredInLevel = UserWordProgress::where('user_id', $user->id)

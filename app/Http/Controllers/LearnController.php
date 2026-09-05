@@ -19,12 +19,12 @@ class LearnController extends Controller
     {
         $user = $request->user();
 
-        // Ambil 5 kata yang belum pernah dipelajari pengguna (prioritas A1 -> B2, diacak)
+        // Ambil 5 kata yang belum pernah dipelajari pengguna (prioritas A1 -> C1, diacak)
         $wordsQuery = WordSense::with('word')
             ->whereDoesntHave('progress', function ($q) use ($user) {
                 $q->where('user_id', $user->id);
             })
-            ->orderByRaw("CASE cefr WHEN 'A1' THEN 1 WHEN 'A2' THEN 2 WHEN 'B1' THEN 3 WHEN 'B2' THEN 4 ELSE 5 END")
+            ->orderByRaw("CASE cefr WHEN 'A1' THEN 1 WHEN 'A2' THEN 2 WHEN 'B1' THEN 3 WHEN 'B2' THEN 4 WHEN 'C1' THEN 5 ELSE 6 END")
             ->inRandomOrder()
             ->take(5);
 
@@ -61,6 +61,8 @@ class LearnController extends Controller
                 'headword' => $sense->word->headword ?? '',
                 'clean_word' => $sense->word->clean_word ?? '',
                 'clarification' => $sense->word->clarification ?? null,
+                'ipa' => $sense->word->ipa ?? null,
+                'pronunciation_id' => $sense->word->pronunciation_id ?? null,
                 'pos' => $sense->pos,
                 'cefr' => $sense->cefr,
                 'meaning_id' => $sense->meaning_id,

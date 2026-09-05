@@ -80,6 +80,8 @@ class ImportVocabularyCommand extends Command
                     [
                         'clean_word' => $cleanWord,
                         'raw_text' => $entry['raw_text'] ?? null,
+                        'ipa' => $entry['ipa'] ?? null,
+                        'pronunciation_id' => $entry['pronunciation_id'] ?? $entry['pronunciation'] ?? null,
                     ]
                 );
 

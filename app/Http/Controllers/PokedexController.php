@@ -34,7 +34,7 @@ class PokedexController extends Controller
         }
 
         // Filter CEFR level
-        if ($cefr && in_array($cefr, ['A1', 'A2', 'B1', 'B2'])) {
+        if ($cefr && in_array($cefr, ['A1', 'A2', 'B1', 'B2', 'C1'])) {
             $query->whereHas('senses', function ($q) use ($cefr) {
                 $q->where('cefr', $cefr);
             });

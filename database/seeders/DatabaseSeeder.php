@@ -23,7 +23,19 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $this->command?->info('Mengimpor kosakata Oxford 3000 dari data/oxford_3000_enriched.json...');
-        $this->command?->call('vocabulary:import');
+        // Import Oxford 3000
+        if (file_exists(base_path('data/oxford_3000_enriched.json'))) {
+            $this->command?->info('Mengimpor kosakata Oxford 3000...');
+            $this->command?->call('vocabulary:import', ['file' => 'data/oxford_3000_enriched.json']);
+        } elseif (file_exists(base_path('data/oxford_3000_sample_enriched.json'))) {
+            $this->command?->info('Mengimpor sample kosakata Oxford 3000...');
+            $this->command?->call('vocabulary:import', ['file' => 'data/oxford_3000_sample_enriched.json']);
+        }
+
+        // Import Oxford 5000
+        if (file_exists(base_path('data/oxford_5000_enriched.json'))) {
+            $this->command?->info('Mengimpor kosakata Oxford 5000...');
+            $this->command?->call('vocabulary:import', ['file' => 'data/oxford_5000_enriched.json']);
+        }
     }
 }

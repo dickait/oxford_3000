@@ -15,6 +15,8 @@ class Word extends Model
         'clean_word',
         'clarification',
         'raw_text',
+        'ipa',
+        'pronunciation_id',
     ];
 
     public function senses(): HasMany
