@@ -78,6 +78,47 @@ const {
 } = useSpeechVoice();
 
 const sampleWord = 'achievement';
+
+// Progression Curve Chart (SVG)
+const chartWidth = 560;
+const chartHeight = 160;
+const chartPad = { left: 42, right: 25, top: 22, bottom: 26 };
+const maxLevelXp = 858593;
+
+const chartSamplePoints = computed(() => {
+    const pts = [];
+    const sampleLevels = [1, 5, 10, 15, 20, 30, 40, 50, 65, 75, 85, 100];
+    for (const lvl of sampleLevels) {
+        const xp = Math.round((50 * Math.pow(lvl - 1, 2)) + (15 * Math.pow(lvl - 1, 2.2)));
+        const x = chartPad.left + ((lvl - 1) / 99) * (chartWidth - chartPad.left - chartPad.right);
+        const y = chartHeight - chartPad.bottom - (xp / maxLevelXp) * (chartHeight - chartPad.top - chartPad.bottom);
+        pts.push({ lvl, xp, x, y });
+    }
+    return pts;
+});
+
+const chartPathD = computed(() => {
+    if (chartSamplePoints.value.length === 0) return '';
+    return chartSamplePoints.value.reduce((acc, pt, idx) => {
+        return idx === 0 ? `M ${pt.x} ${pt.y}` : `${acc} L ${pt.x} ${pt.y}`;
+    }, '');
+});
+
+const chartAreaD = computed(() => {
+    if (chartSamplePoints.value.length === 0) return '';
+    const first = chartSamplePoints.value[0];
+    const last = chartSamplePoints.value[chartSamplePoints.value.length - 1];
+    const bottomY = chartHeight - chartPad.bottom;
+    return `${chartPathD.value} L ${last.x} ${bottomY} L ${first.x} ${bottomY} Z`;
+});
+
+const playerChartPos = computed(() => {
+    const lvl = Math.min(100, Math.max(1, props.stats?.level || 1));
+    const xp = Math.min(maxLevelXp, Math.max(0, props.stats?.xp || 0));
+    const x = chartPad.left + ((lvl - 1) / 99) * (chartWidth - chartPad.left - chartPad.right);
+    const y = chartHeight - chartPad.bottom - (xp / maxLevelXp) * (chartHeight - chartPad.top - chartPad.bottom);
+    return { x, y, lvl, xp };
+});
 </script>
 
 <template>
@@ -550,9 +591,9 @@ const sampleWord = 'achievement';
 
             <!-- 4. Interactive Level & Rank Roadmap Modal (Level 1 - 100) -->
             <Modal :show="isLevelModalOpen" @close="isLevelModalOpen = false" max-width="2xl">
-                <div class="p-6 sm:p-8 bg-slate-900 text-slate-100 rounded-3xl space-y-6 border border-indigo-500/30">
-                    <!-- Modal Header -->
-                    <div class="flex items-start justify-between pb-4 border-b border-slate-800">
+                <div class="flex flex-col h-full max-h-[85vh] sm:max-h-[80vh] overflow-hidden bg-slate-900 text-slate-100">
+                    <!-- Modal Header (Sticky) -->
+                    <div class="p-5 sm:p-6 pb-4 border-b border-slate-800 bg-slate-900 shrink-0 flex items-start justify-between">
                         <div class="space-y-1">
                             <div class="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
                                 <span>🏆 Jenjang Level & Pangkat</span>
@@ -573,120 +614,276 @@ const sampleWord = 'achievement';
                         </button>
                     </div>
 
-                    <!-- Current Player Status Highlight Card -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-950/80 via-slate-950 to-purple-950/60 border border-indigo-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
-                        <div class="flex items-center space-x-3.5 text-left w-full sm:w-auto">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-pink-500 p-0.5 shadow-lg shadow-indigo-500/20 shrink-0">
-                                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-2xl">
-                                    {{ stats.rankDetails?.badge || '🥉' }}
+                    <!-- Scrollable Modal Body -->
+                    <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1 no-scrollbar">
+                        <!-- Current Player Status Highlight Card -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-950/80 via-slate-950 to-purple-950/60 border border-indigo-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                            <div class="flex items-center space-x-3.5 text-left w-full sm:w-auto">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-pink-500 p-0.5 shadow-lg shadow-indigo-500/20 shrink-0">
+                                    <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-2xl">
+                                        {{ stats.rankDetails?.badge || '🥉' }}
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Pangkat Aktif Kamu</div>
+                                    <div class="text-base sm:text-lg font-black text-white">
+                                        {{ stats.rankTitle }}
+                                    </div>
+                                    <div class="text-xs text-indigo-300 font-medium">
+                                        Level {{ stats.level }} • ⭐ {{ stats.xp.toLocaleString() }} XP
+                                    </div>
                                 </div>
                             </div>
-                            <div>
-                                <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Pangkat Aktif Kamu</div>
-                                <div class="text-base sm:text-lg font-black text-white">
-                                    {{ stats.rankTitle }}
+
+                            <div class="w-full sm:w-auto text-left sm:text-right px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <div class="text-[10px] text-slate-400 uppercase font-semibold">Menuju Level {{ stats.level + 1 }}</div>
+                                <div class="text-xs font-bold text-amber-300">
+                                    Sisa {{ stats.xpNeededForNext.toLocaleString() }} XP
                                 </div>
-                                <div class="text-xs text-indigo-300 font-medium">
-                                    Level {{ stats.level }} • ⭐ {{ stats.xp.toLocaleString() }} XP
+                                <div class="text-[10px] text-emerald-400 font-mono">
+                                    Progres: {{ stats.levelProgressPercentage }}%
                                 </div>
                             </div>
                         </div>
 
-                        <div class="w-full sm:w-auto text-left sm:text-right px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800">
-                            <div class="text-[10px] text-slate-400 uppercase font-semibold">Menuju Level {{ stats.level + 1 }}</div>
-                            <div class="text-xs font-bold text-amber-300">
-                                Sisa {{ stats.xpNeededForNext.toLocaleString() }} XP
+                        <!-- Interactive Progression Curve Line Chart -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3 shadow-inner">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-base">📈</span>
+                                    <span class="text-xs font-black text-slate-200 tracking-wide uppercase">Kurva XP & Leveling (1 - 100)</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-[11px] text-slate-400 font-medium">
+                                    <span>Puncak Lv. 100:</span>
+                                    <span class="text-amber-400 font-mono font-bold">858.593 XP</span>
+                                </div>
                             </div>
-                            <div class="text-[10px] text-emerald-400 font-mono">
-                                Progres: {{ stats.levelProgressPercentage }}%
+
+                            <!-- SVG Chart Container -->
+                            <div class="w-full bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-800/80 overflow-hidden relative">
+                                <svg
+                                    viewBox="0 0 560 160"
+                                    class="w-full h-auto overflow-visible select-none"
+                                >
+                                    <defs>
+                                        <!-- Gradient Fill for Area Under Curve -->
+                                        <linearGradient id="levelCurveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45" />
+                                            <stop offset="50%" stop-color="#6366f1" stop-opacity="0.2" />
+                                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0" />
+                                        </linearGradient>
+                                        <!-- Gradient Stroke for Curve Line -->
+                                        <linearGradient id="levelStrokeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#38bdf8" />
+                                            <stop offset="35%" stop-color="#818cf8" />
+                                            <stop offset="70%" stop-color="#c084fc" />
+                                            <stop offset="100%" stop-color="#fb7185" />
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Grid Lines (Horizontal XP levels) -->
+                                    <line x1="42" y1="22" x2="535" y2="22" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.4" />
+                                    <text x="36" y="25" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">850k</text>
+
+                                    <line x1="42" y1="58" x2="535" y2="58" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.3" />
+                                    <text x="36" y="61" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">500k</text>
+
+                                    <line x1="42" y1="96" x2="535" y2="96" stroke="#334155" stroke-dasharray="3 3" stroke-width="0.8" opacity="0.3" />
+                                    <text x="36" y="99" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">200k</text>
+
+                                    <!-- Baseline X-axis -->
+                                    <line x1="42" y1="134" x2="535" y2="134" stroke="#475569" stroke-width="1.2" opacity="0.7" />
+                                    <text x="36" y="137" fill="#64748b" font-size="8" text-anchor="end" font-family="monospace">0 XP</text>
+
+                                    <!-- Area Fill -->
+                                    <path :d="chartAreaD" fill="url(#levelCurveGradient)" />
+
+                                    <!-- Progression Line Path -->
+                                    <path
+                                        :d="chartPathD"
+                                        fill="none"
+                                        stroke="url(#levelStrokeGradient)"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+
+                                    <!-- Tier Milestone Marks on Curve -->
+                                    <g v-for="pt in chartSamplePoints" :key="pt.lvl">
+                                        <circle
+                                            :cx="pt.x"
+                                            :cy="pt.y"
+                                            r="3.5"
+                                            fill="#0f172a"
+                                            stroke="#a855f7"
+                                            stroke-width="1.8"
+                                        />
+                                    </g>
+
+                                    <!-- X-Axis Level Labels -->
+                                    <text x="42" y="150" fill="#94a3b8" font-size="9" text-anchor="middle" font-weight="bold">Lv.1</text>
+                                    <text x="116" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.15</text>
+                                    <text x="191" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.30</text>
+                                    <text x="291" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.50</text>
+                                    <text x="415" y="150" fill="#64748b" font-size="8.5" text-anchor="middle">Lv.75</text>
+                                    <text x="535" y="150" fill="#f43f5e" font-size="9" text-anchor="middle" font-weight="bold">Lv.100</text>
+
+                                    <!-- User Live Position Pinpoint & Radar Wave -->
+                                    <g v-if="playerChartPos">
+                                        <!-- Vertical Guide Line to X Axis -->
+                                        <line
+                                            :x1="playerChartPos.x"
+                                            :y1="playerChartPos.y"
+                                            :x2="playerChartPos.x"
+                                            y2="134"
+                                            stroke="#ec4899"
+                                            stroke-dasharray="2 2"
+                                            stroke-width="1.2"
+                                            opacity="0.8"
+                                        />
+
+                                        <!-- Outer Glow / Ring Circle -->
+                                        <circle
+                                            :cx="playerChartPos.x"
+                                            :cy="playerChartPos.y"
+                                            r="9"
+                                            fill="#ec4899"
+                                            opacity="0.25"
+                                        />
+
+                                        <!-- Core Marker -->
+                                        <circle
+                                            :cx="playerChartPos.x"
+                                            :cy="playerChartPos.y"
+                                            r="5"
+                                            fill="#f43f5e"
+                                            stroke="#ffffff"
+                                            stroke-width="2"
+                                        />
+
+                                        <!-- Pinpoint Tooltip Badge -->
+                                        <g :transform="`translate(${Math.min(460, Math.max(70, playerChartPos.x))}, ${Math.max(20, playerChartPos.y - 14)})`">
+                                            <rect
+                                                x="-38"
+                                                y="-16"
+                                                width="76"
+                                                height="18"
+                                                rx="9"
+                                                fill="#0f172a"
+                                                stroke="#f43f5e"
+                                                stroke-width="1.5"
+                                            />
+                                            <text
+                                                x="0"
+                                                y="-4"
+                                                fill="#ffffff"
+                                                font-size="9"
+                                                font-weight="bold"
+                                                text-anchor="middle"
+                                                font-family="sans-serif"
+                                            >
+                                                📍 Kamu (Lv. {{ stats.level }})
+                                            </text>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="text-[11px] text-slate-400 text-center leading-relaxed">
+                                Sumbu horizontal: <strong>Level 1 - 100</strong>, sumbu vertikal: <strong>Total Akumulasi XP</strong>. Formula penskalaan semakin menantang seiring tingginya level Anda!
                             </div>
                         </div>
-                    </div>
 
-                    <!-- 6 Rank Tiers List -->
-                    <div class="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
-                        <div
-                            v-for="t in allTiers"
-                            :key="t.tier"
-                            class="p-4 rounded-2xl border transition-all relative overflow-hidden"
-                            :class="[
-                                stats.level >= t.min_level && stats.level <= t.max_level
-                                    ? `bg-slate-900/95 ${t.border} shadow-xl ring-2 ring-indigo-500/40 scale-[1.01]`
-                                    : stats.level > t.max_level
-                                        ? 'bg-slate-900/50 border-slate-800/80 opacity-80'
-                                        : 'bg-slate-950/40 border-slate-800/40 opacity-55'
-                            ]"
-                        >
-                            <!-- Active Pulsing Border Glow -->
+                        <!-- 6 Rank Tiers List -->
+                        <div class="space-y-3">
+                            <div class="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                                🎖️ Daftar 6 Tier Pangkat & Benefit CEFR:
+                            </div>
                             <div
-                                v-if="stats.level >= t.min_level && stats.level <= t.max_level"
-                                class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-indigo-500 to-pink-500"
-                            ></div>
+                                v-for="t in allTiers"
+                                :key="t.tier"
+                                class="p-4 rounded-2xl border transition-all relative overflow-hidden"
+                                :class="[
+                                    stats.level >= t.min_level && stats.level <= t.max_level
+                                        ? `bg-slate-900/95 ${t.border} shadow-xl ring-2 ring-indigo-500/40 scale-[1.01]`
+                                        : stats.level > t.max_level
+                                            ? 'bg-slate-900/50 border-slate-800/80 opacity-80'
+                                            : 'bg-slate-950/40 border-slate-800/40 opacity-55'
+                                ]"
+                            >
+                                <!-- Active Pulsing Border Glow -->
+                                <div
+                                    v-if="stats.level >= t.min_level && stats.level <= t.max_level"
+                                    class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-indigo-500 to-pink-500"
+                                ></div>
 
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="flex items-start space-x-3 text-left">
-                                    <span class="text-2xl sm:text-3xl shrink-0 mt-0.5">{{ t.badge }}</span>
-                                    <div class="space-y-0.5">
-                                        <div class="flex items-center space-x-2 flex-wrap">
-                                            <h4 class="font-extrabold text-white text-sm sm:text-base">
-                                                {{ t.name }}
-                                            </h4>
-                                            <span class="px-2 py-0.2 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold" :class="t.text_color">
-                                                {{ t.level_range }}
-                                            </span>
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start space-x-3 text-left">
+                                        <span class="text-2xl sm:text-3xl shrink-0 mt-0.5">{{ t.badge }}</span>
+                                        <div class="space-y-0.5">
+                                            <div class="flex items-center space-x-2 flex-wrap">
+                                                <h4 class="font-extrabold text-white text-sm sm:text-base">
+                                                    {{ t.name }}
+                                                </h4>
+                                                <span class="px-2 py-0.2 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold" :class="t.text_color">
+                                                    {{ t.level_range }}
+                                                </span>
+                                            </div>
+                                            <div class="text-xs font-semibold text-indigo-300/90">
+                                                🎯 Fokus: {{ t.cefr_focus }}
+                                            </div>
+                                            <p class="text-[11px] text-slate-400 leading-snug pt-0.5">
+                                                {{ t.desc }}
+                                            </p>
                                         </div>
-                                        <div class="text-xs font-semibold text-indigo-300/90">
-                                            🎯 Fokus: {{ t.cefr_focus }}
-                                        </div>
-                                        <p class="text-[11px] text-slate-400 leading-snug pt-0.5">
-                                            {{ t.desc }}
-                                        </p>
                                     </div>
-                                </div>
 
-                                <!-- Status Pill -->
-                                <div class="shrink-0 text-right">
-                                    <span
-                                        v-if="stats.level > t.max_level"
-                                        class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold"
-                                    >
-                                        <span>✓ Selesai</span>
-                                    </span>
-                                    <span
-                                        v-else-if="stats.level >= t.min_level && stats.level <= t.max_level"
-                                        class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-indigo-500/25 text-indigo-300 border border-indigo-400 text-[10px] font-extrabold animate-pulse shadow-md shadow-indigo-500/30"
-                                    >
-                                        <span>📍 Pangkat Saat Ini</span>
-                                    </span>
-                                    <span
-                                        v-else
-                                        class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-500 border border-slate-700/60 text-[10px] font-semibold"
-                                    >
-                                        <span>🔒 Min. Lv. {{ t.min_level }}</span>
-                                    </span>
+                                    <!-- Status Pill -->
+                                    <div class="shrink-0 text-right">
+                                        <span
+                                            v-if="stats.level > t.max_level"
+                                            class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold"
+                                        >
+                                            <span>✓ Selesai</span>
+                                        </span>
+                                        <span
+                                            v-else-if="stats.level >= t.min_level && stats.level <= t.max_level"
+                                            class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-indigo-500/25 text-indigo-300 border border-indigo-400 text-[10px] font-extrabold animate-pulse shadow-md shadow-indigo-500/30"
+                                        >
+                                            <span>📍 Pangkat Saat Ini</span>
+                                        </span>
+                                        <span
+                                            v-else
+                                            class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-500 border border-slate-700/60 text-[10px] font-semibold"
+                                        >
+                                            <span>🔒 Min. Lv. {{ t.min_level }}</span>
+                                        </span>
 
-                                    <div class="text-[9px] text-slate-500 font-mono mt-1">
-                                        Min: {{ t.min_xp.toLocaleString() }} XP
+                                        <div class="text-[9px] text-slate-500 font-mono mt-1">
+                                            Min: {{ t.min_xp.toLocaleString() }} XP
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- How to Earn XP Quick Guide -->
-                    <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-left space-y-1.5 text-xs text-slate-400">
-                        <div class="font-bold text-slate-300 uppercase text-[10px] tracking-wider flex items-center space-x-1">
-                            <span>💡 Cara Cepat Menaikkan Level & Rank:</span>
+                        <!-- How to Earn XP Quick Guide -->
+                        <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-left space-y-1.5 text-xs text-slate-400">
+                            <div class="font-bold text-slate-300 uppercase text-[10px] tracking-wider flex items-center space-x-1">
+                                <span>💡 Cara Cepat Menaikkan Level & Rank:</span>
+                            </div>
+                            <ul class="list-disc list-inside space-y-0.5 text-[11px] text-slate-400 leading-relaxed">
+                                <li>Belajar kosakata harian (+40 s/d +100 XP per sesi sesuai level CEFR kata).</li>
+                                <li>Tantangan Speed Challenge <strong>Spell Blaster</strong> (skor dan XP organik tanpa batas).</li>
+                                <li>Pertahankan streak belajar harian berturut-turut untuk bonus ekstra XP!</li>
+                            </ul>
                         </div>
-                        <ul class="list-disc list-inside space-y-0.5 text-[11px] text-slate-400 leading-relaxed">
-                            <li>Belajar kosakata harian (+40 s/d +100 XP per sesi sesuai level CEFR kata).</li>
-                            <li>Tantangan Speed Challenge <strong>Spell Blaster</strong> (skor dan XP organik tanpa batas).</li>
-                            <li>Pertahankan streak belajar harian berturut-turut untuk bonus ekstra XP!</li>
-                        </ul>
                     </div>
 
-                    <!-- Modal Action Button -->
-                    <div class="pt-2 flex justify-end">
+                    <!-- Modal Sticky Footer (Always Visible) -->
+                    <div class="p-4 sm:p-5 bg-slate-950/95 border-t border-slate-800 shrink-0 flex items-center justify-between gap-3">
+                        <div class="text-[11px] text-slate-400 hidden sm:block">
+                            Progress level disimpan otomatis di cloud ☁️
+                        </div>
                         <button
                             type="button"
                             @click="isLevelModalOpen = false"
