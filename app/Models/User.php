@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -21,6 +22,7 @@ class User extends Authenticatable
         'password',
         'xp',
         'level',
+        'coins',
         'streak_count',
         'best_streak',
         'last_study_date',
@@ -40,6 +42,7 @@ class User extends Authenticatable
             'last_study_date' => 'date',
             'xp' => 'integer',
             'level' => 'integer',
+            'coins' => 'integer',
             'streak_count' => 'integer',
             'best_streak' => 'integer',
             'streak_freeze_count' => 'integer',
@@ -64,6 +67,30 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Achievement::class, 'user_achievements')
             ->withPivot('unlocked_at');
+    }
+
+    public function towerProgress(): HasOne
+    {
+        return $this->hasOne(UserTowerProgress::class);
+    }
+
+    public function towerInventory(): HasMany
+    {
+        return $this->hasMany(UserTowerInventory::class);
+    }
+
+    public function getOrCreateTowerProgress(): UserTowerProgress
+    {
+        return $this->towerProgress()->firstOrCreate([
+            'user_id' => $this->id,
+        ], [
+            'current_floor' => 0,
+            'max_unlocked_floor' => 0,
+            'player_current_hp' => 100,
+            'base_max_hp' => 100,
+            'stat_atk_bonus' => 0,
+            'stat_def_bonus' => 0,
+        ]);
     }
 
     public function hasStudiedToday(): bool

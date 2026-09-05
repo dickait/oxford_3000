@@ -187,7 +187,30 @@ const getCefrColor = (level) => {
                     </h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                    <!-- Action 0: Vocab Adventure (Tower of Words RPG) -->
+                    <Link
+                        :href="route('tower.arena')"
+                        class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-amber-950/60 via-slate-900 to-red-950/40 border border-amber-500/40 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-amber-950/30"
+                    >
+                        <div class="space-y-1.5 sm:space-y-2">
+                            <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider animate-pulse">
+                                🏰 8-Bit Vocab RPG
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-amber-300 transition-colors">Tower of Words</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Petualangan dungeon 100 lantai! Lawan monster camp, kalahkan Raid Boss dengan mantra ejaan, dan kumpulkan loot!
+                            </p>
+                        </div>
+                        <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-800/60 flex items-center justify-between">
+                            <span class="text-xs font-medium text-amber-400">Lantai 1–100</span>
+                            <span class="inline-flex items-center space-x-1 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 group-hover:from-amber-400 group-hover:to-yellow-400 text-slate-950 font-extrabold text-xs transition-colors shadow-lg shadow-amber-500/30">
+                                <span>Mulai Menara</span>
+                                <span>➔</span>
+                            </span>
+                        </div>
+                    </Link>
+
                     <!-- Action 1: Spell Blaster Speed Challenge -->
                     <Link
                         :href="route('games.spell-blaster')"
