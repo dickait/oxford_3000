@@ -1,0 +1,80 @@
+<?php
+
+use App\Models\GameSession;
+use App\Models\User;
+use App\Models\Word;
+use App\Models\WordSense;
+
+test('spell blaster game page requires authentication', function () {
+    $response = $this->get(route('games.spell-blaster'));
+
+    $response->assertRedirect(route('login'));
+});
+
+test('authenticated user can load spell blaster game page with words', function () {
+    $user = User::factory()->create();
+
+    $word = Word::create([
+        'headword' => 'absorb',
+        'clean_word' => 'absorb',
+        'ipa' => '/əbˈzɔːrb/',
+    ]);
+
+    WordSense::create([
+        'word_id' => $word->id,
+        'pos' => 'verb',
+        'cefr' => 'B2',
+        'meaning_id' => 'menyerap',
+        'definition_id' => 'mengambil atau menyerap zat',
+        'example_en' => 'Plants absorb water.',
+        'example_id' => 'Tumbuhan menyerap air.',
+    ]);
+
+    $response = $this->actingAs($user)->get(route('games.spell-blaster'));
+
+    $response->assertStatus(200);
+    $response->assertInertia(fn ($page) => $page
+        ->component('Games/SpellBlaster')
+        ->has('words')
+        ->has('personalBest')
+        ->has('selectedTier')
+    );
+});
+
+test('user can complete a spell blaster session and receive xp rewards', function () {
+    $user = User::factory()->create([
+        'xp' => 50,
+        'level' => 1,
+        'streak_count' => 0,
+    ]);
+
+    $payload = [
+        'score' => 4500,
+        'correct_count' => 8,
+        'total_questions' => 10,
+        'accuracy' => 90.00,
+        'max_combo' => 12,
+        'duration_seconds' => 60,
+    ];
+
+    $response = $this->actingAs($user)->postJson(route('games.spell-blaster.complete'), $payload);
+
+    $response->assertStatus(200)
+        ->assertJson([
+            'success' => true,
+            'is_new_high_score' => true,
+        ]);
+
+    $this->assertDatabaseHas('game_sessions', [
+        'user_id' => $user->id,
+        'game_type' => 'spell_blaster',
+        'score' => 4500,
+        'correct_count' => 8,
+        'max_combo' => 12,
+    ]);
+
+    $user->refresh();
+    expect($user->xp)->toBeGreaterThan(50)
+        ->and($user->streak_count)->toBe(1)
+        ->and($user->last_study_date)->not->toBeNull();
+});

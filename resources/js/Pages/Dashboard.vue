@@ -176,15 +176,18 @@ const getCefrColor = (level) => {
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
-                    <!-- Action 1: Translate Blitz -->
-                    <div class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/50 via-slate-900 to-purple-950/40 border border-indigo-500/30 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-indigo-950/20">
+                    <!-- Action 1: Spell Blaster Speed Challenge -->
+                    <Link
+                        :href="route('games.spell-blaster')"
+                        class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/50 via-slate-900 to-purple-950/40 border border-indigo-500/30 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-indigo-950/20"
+                    >
                         <div class="space-y-1.5 sm:space-y-2">
                             <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
                                 ⚡ Speed Challenge
                             </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">Translate Blitz</h3>
+                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">Spell Blaster</h3>
                             <p class="text-slate-400 text-xs leading-relaxed">
-                                Kuis kilat 60 detik. Uji insting recall kosakata dan lipatgandakan skor dengan combo beruntun!
+                                Arcade susun huruf 60 detik. Tembak huruf jatuh secara beruntun dan kumpulkan kombo multiplier tertinggi!
                             </p>
                         </div>
                         <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-800/60 flex items-center justify-between">
@@ -194,7 +197,7 @@ const getCefrColor = (level) => {
                                 <span>➔</span>
                             </span>
                         </div>
-                    </div>
+                    </Link>
 
                     <!-- Action 2: Learn New Words (Opens Difficulty Modal) -->
                     <div

@@ -1,0 +1,776 @@
+Menurutku **Spell Blaster sangat cocok**, dan ide kustomisasi kamu justru bisa menjadi pembeda utama aplikasinya. Jangan jadikan game ini sekadar:
+
+> arti Indonesia → ketik kata Inggris
+
+Tetapi buat sebagai **Vocabulary Game Engine** dengan banyak parameter yang bisa dikombinasikan.
+
+## 1. Konsep utama: Spell Blaster
+
+Flow dasarnya:
+
+```text
+CLUE
+↓
+Player memahami clue
+↓
+Menebak TARGET
+↓
+Menyusun / menembak huruf
+↓
+Complete word
+↓
+Score + Combo + XP
+```
+
+Dengan data `absorb`:
+
+```json
+{
+  "headword": "absorb",
+  "ipa": "/əbˈzɔːrb/",
+  "pronunciation_id": "eb-zorb",
+  "senses": [
+    {
+      "pos": "verb",
+      "cefr": "B2",
+      "meaning_id": "menyerap",
+      "definition_id": "mengambil atau menyerap zat, cairan, atau informasi",
+      "example_en": "Plants absorb water from the soil.",
+      "example_id": "Tumbuhan menyerap air dari dalam tanah."
+    }
+  ]
+}
+```
+
+Kamu sebenarnya punya banyak sekali kemungkinan **input → output**.
+
+---
+
+# 2. Clue & Target System
+
+Ini menurutku inti kustomisasinya.
+
+## Available Clue
+
+User bisa memilih:
+
+```text
+🇮🇩 Indonesian Meaning
+📖 Indonesian Definition
+🇬🇧 English Example
+🇮🇩 Indonesian Example
+🔊 Audio
+🔤 IPA
+🗣 Pronunciation Hint
+```
+
+## Available Target
+
+Lalu target yang harus ditebak:
+
+```text
+🇬🇧 English Word
+🇮🇩 Indonesian Meaning
+🔤 IPA
+🗣 Pronunciation
+📖 English Definition
+```
+
+Jadi sebelum game dimulai:
+
+```text
+┌─────────────────────────────────────┐
+│          SPELL BLASTER              │
+│                                     │
+│ CLUE                               │
+│ ┌───────────────────────────────┐   │
+│ │ 🇮🇩 Indonesian Meaning     ▼ │   │
+│ └───────────────────────────────┘   │
+│                                     │
+│ TARGET                              │
+│ ┌───────────────────────────────┐   │
+│ │ 🇬🇧 English Word           ▼ │   │
+│ └───────────────────────────────┘   │
+│                                     │
+│          [ START GAME ]             │
+└─────────────────────────────────────┘
+```
+
+Contoh:
+
+### Mode klasik
+
+```text
+CLUE
+🇮🇩 menyerap
+
+TARGET
+ABSORB
+```
+
+### Mode pronunciation
+
+```text
+CLUE
+/əbˈzɔːrb/
+
+TARGET
+ABSORB
+```
+
+### Reverse mode
+
+```text
+CLUE
+ABSORB
+
+TARGET
+MENYERAP
+```
+
+Tetapi untuk **Spell Blaster**, menurutku target terbaik tetap sesuatu yang bisa dieja:
+
+* English word
+* Indonesian word/phrase tertentu
+* pronunciation hint
+
+Target seperti definition kurang cocok karena terlalu panjang.
+
+---
+
+# 3. Difficulty jangan hanya berdasarkan CEFR
+
+Ini penting.
+
+Kalau hanya:
+
+```text
+Beginner = A1
+Intermediate = B1
+Advanced = C1
+```
+
+game bisa terasa terlalu sederhana.
+
+Lebih bagus difficulty terdiri dari **Vocabulary Difficulty + Game Difficulty**.
+
+## A. Vocabulary Difficulty
+
+```text
+Beginner
+A1 – A2
+
+Intermediate
+B1 – B2
+
+Advanced
+C1 – C2
+```
+
+Karena dataset Oxford 3000 kamu sampai level tertentu, tinggal filter berdasarkan CEFR yang tersedia.
+
+Contoh:
+
+```javascript
+const levels = {
+  beginner: ['A1', 'A2'],
+  intermediate: ['B1'],
+  advanced: ['B2']
+}
+```
+
+---
+
+## B. Game Difficulty
+
+Ini terpisah.
+
+### 🟢 Casual
+
+```text
+Speed       Slow
+Distractor  Few
+Hint        Available
+Penalty     Low
+Combo       Forgiving
+```
+
+### 🟡 Normal
+
+```text
+Speed       Medium
+Distractor  Normal
+Hint        Limited
+Penalty     Combo reset
+```
+
+### 🔴 Hardcore
+
+```text
+Speed       Fast
+Distractor  Many
+Hint        None
+Penalty     HP / Score
+Combo       Strict
+```
+
+Jadi user bisa memilih:
+
+> Vocabulary: B2
+> Gameplay: Casual
+
+Ini bagus untuk orang yang ingin belajar kata sulit tapi tidak ingin game terlalu hectic.
+
+---
+
+# 4. Customization Popup
+
+Aku membayangkan sebelum mulai seperti ini:
+
+```text
+┌──────────────────────────────────────┐
+│  🚀 SPELL BLASTER                    │
+│                                      │
+│  VOCABULARY LEVEL                    │
+│  [ Beginner ] [ Intermediate ] [ Advanced ]
+│                                      │
+│  CLUE                                │
+│  ☑ Indonesian Meaning                │
+│  ☐ Definition                        │
+│  ☐ Example Sentence                  │
+│  ☐ IPA                               │
+│  ☐ Audio                             │
+│                                      │
+│  TARGET                              │
+│  ☑ English Word                      │
+│                                      │
+│  GAME SPEED                          │
+│  ●──────○──────○──────○              │
+│  Slow      Normal     Fast     Insane│
+│                                      │
+│  DURATION                             │
+│  [ 30s ] [ 60s ] [ 120s ] [ Endless ]│
+│                                      │
+│  DIFFICULTY                          │
+│  [ Casual ] [ Normal ] [ Hardcore ] │
+│                                      │
+│           [ START BLASTING 🚀 ]      │
+└──────────────────────────────────────┘
+```
+
+Menurutku **jangan semua opsi langsung terlihat**. Bisa ada:
+
+```text
+Quick Play
+Custom Game
+```
+
+Quick Play:
+
+```text
+60 sec
+Normal
+Random B1–B2
+Meaning → English
+```
+
+Custom Game baru membuka semuanya.
+
+---
+
+# 5. Mekanik Spell Blaster
+
+Menurutku yang paling seru adalah huruf turun dari atas.
+
+```text
+              🇮🇩
+            MENYERAP
+
+        _ _ _ _ _ _
+
+             ↓
+
+       A        Z       X
+
+               B
+
+          Q         S
+
+
+             🚀
+```
+
+Target kata:
+
+```text
+ABSORB
+```
+
+Player harus menembak huruf secara **berurutan**:
+
+```text
+TARGET: A
+```
+
+Setelah menembak `A`:
+
+```text
+A _ _ _ _ _
+```
+
+Lalu:
+
+```text
+TARGET: B
+```
+
+dan seterusnya.
+
+Ini membuat gameplay punya dua tahap:
+
+1. User harus tahu jawabannya.
+2. User harus cepat menemukan huruf yang benar.
+
+---
+
+# 6. Jangan pakai random letter biasa
+
+Agar lebih menarik, setiap huruf punya tipe.
+
+Contoh:
+
+### Normal Letter
+
+```text
+[A]
+```
+
+### Correct Letter
+
+```text
+[A] 🎯
+```
+
+### Bomb
+
+```text
+💣
+```
+
+Kalau tertembak:
+
+```text
+- combo
+```
+
+### Freeze
+
+```text
+❄
+```
+
+Memperlambat huruf selama 3 detik.
+
+### Multiplier
+
+```text
+×2
+```
+
+Skor berikutnya dua kali lipat.
+
+### Shield
+
+```text
+🛡
+```
+
+Melindungi dari satu kesalahan.
+
+Jadi nanti bukan hanya:
+
+> cari huruf A
+
+Tetapi ada strategi kecil.
+
+---
+
+# 7. Combo System 🔥
+
+Ini penting untuk membuat addictive.
+
+Contoh:
+
+```text
+1 correct = +100 XP
+```
+
+Combo:
+
+```text
+Combo 1–4    ×1.0
+Combo 5–9    ×1.2
+Combo 10–19  ×1.5
+Combo 20–29  ×2.0
+Combo 30+    ×3.0
+```
+
+Atau rumus:
+
+```text
+score =
+base_score
+× combo_multiplier
+× difficulty_multiplier
+× speed_multiplier
+```
+
+Contoh:
+
+```text
+Base Score        100
+Combo x12         1.5
+Hardcore          1.5
+Speed Fast        1.25
+
+= 281 XP
+```
+
+Dengan sistem seperti ini, leaderboard nanti bisa membandingkan score secara adil jika ada metadata konfigurasi game.
+
+---
+
+# 8. XP dan Game Score sebaiknya dipisahkan
+
+Ini menurutku penting.
+
+Jangan:
+
+```text
+Game Score = User XP
+```
+
+Lebih baik:
+
+```text
+GAME SCORE
+untuk leaderboard / high score
+
+XP
+untuk progression akun
+```
+
+Misalnya:
+
+```text
+GAME SCORE
+8,420
+```
+
+Sedangkan:
+
+```text
+ACCOUNT XP
++240 XP
+```
+
+Karena kalau user bermain:
+
+```text
+Insane Mode
+```
+
+mungkin dapat score tinggi, tetapi XP tetap perlu dibatasi agar tidak bisa farming berlebihan.
+
+---
+
+# 9. Parameter Game yang bisa kamu buat
+
+Saya akan membuat konfigurasi seperti ini:
+
+```javascript
+const gameConfig = {
+  vocabularyLevel: ['B1', 'B2'],
+
+  clueType: 'meaning_id',
+  targetType: 'english_word',
+
+  duration: 60,
+
+  fallSpeed: 1.0,
+
+  spawnRate: 1200,
+
+  distractorCount: 4,
+
+  hintEnabled: true,
+
+  comboEnabled: true,
+
+  penaltyMode: 'combo_reset',
+
+  scoring: {
+    baseScore: 100,
+    speedMultiplier: 1.25,
+    difficultyMultiplier: 1.5
+  }
+}
+```
+
+Lalu nanti bisa disimpan sebagai:
+
+```text
+Quick Play Preset
+Custom Preset
+Daily Challenge Preset
+```
+
+---
+
+# 10. Tambahkan mode yang lebih unik
+
+## 🎯 Target Lock
+
+Huruf target ditampilkan:
+
+```text
+NEXT LETTER: B
+```
+
+Cocok untuk beginner.
+
+## 🧠 Recall Mode
+
+Tidak ditampilkan target letter.
+
+User harus ingat sendiri:
+
+```text
+🇮🇩 MENYERAP
+
+_ _ _ _ _ _
+```
+
+Semua huruf turun dan user harus memilih urutan sendiri.
+
+Lebih sulit.
+
+## ⚡ Frenzy Mode
+
+Setelah combo tertentu:
+
+```text
+🔥 FRENZY MODE
+```
+
+Huruf bergerak lebih cepat.
+
+Score:
+
+```text
+×3
+```
+
+## 💀 Survival
+
+Tidak ada durasi.
+
+```text
+❤️ ❤️ ❤️
+```
+
+Game selesai setelah semua HP habis.
+
+## 🏆 Daily Challenge
+
+Semua user mendapatkan:
+
+```text
+Same words
+Same seed
+Same configuration
+```
+
+Ini penting kalau suatu hari kamu ingin leaderboard.
+
+---
+
+# 11. Library JavaScript yang saya sarankan
+
+Untuk game seperti ini, **jangan membuat semuanya dengan DOM/Vue component biasa** kalau nanti banyak huruf bergerak.
+
+Vue bagus untuk:
+
+```text
+Menu
+Popup
+Settings
+Score
+Dashboard
+Result Screen
+```
+
+Tetapi game arena:
+
+```text
+Falling Letters
+Collision
+Laser
+Particles
+Animation
+```
+
+lebih baik pakai **Canvas/WebGL game engine**.
+
+## Pilihan utama saya: Phaser ⭐⭐⭐⭐⭐
+
+[Phaser](https://phaser.io?utm_source=chatgpt.com)
+
+Arsitektur:
+
+```text
+Laravel
+   │
+   ▼
+Vue 3
+├── Menu
+├── Settings
+├── Result
+│
+└── Phaser
+     │
+     ├── Falling Letters
+     ├── Player
+     ├── Laser
+     ├── Collision
+     ├── Particle
+     └── Game Loop
+```
+
+Untuk game kamu, Phaser sangat cocok karena sudah punya:
+
+* game loop
+* physics
+* sprites
+* collision detection
+* input keyboard/mouse/touch
+* particle effects
+* Canvas/WebGL rendering
+* scene management
+
+---
+
+## Alternatif: PixiJS ⭐⭐⭐⭐
+
+[PixiJS](https://pixijs.com?utm_source=chatgpt.com)
+
+Kalau kamu ingin:
+
+```text
+Super lightweight rendering
++
+Custom game logic
+```
+
+PixiJS sangat cepat.
+
+Tetapi kamu perlu membuat sendiri:
+
+* collision
+* game logic
+* beberapa mekanik
+
+Jadi:
+
+```text
+Phaser = lebih cepat membuat game
+PixiJS = lebih bebas/custom
+```
+
+Untuk kamu, saya pilih:
+
+> **Phaser untuk Spell Blaster.**
+
+---
+
+# Arsitektur terbaik menurutku
+
+Karena kamu pakai Laravel + Vue:
+
+```text
+┌─────────────────────────────────┐
+│             VUE 3               │
+│                                 │
+│  Home                           │
+│  Game Selection                 │
+│  Customization Modal            │
+│  Result                         │
+│  Profile                        │
+└──────────────┬──────────────────┘
+               │
+               ▼
+┌─────────────────────────────────┐
+│            PHASER               │
+│                                 │
+│        SPELL BLASTER            │
+│                                 │
+│  Letter Spawner                 │
+│  Falling Physics                │
+│  Laser                          │
+│  Collision                      │
+│  Combo                          │
+│  Score                          │
+└──────────────┬──────────────────┘
+               │
+               ▼
+┌─────────────────────────────────┐
+│           LARAVEL               │
+│                                 │
+│ Word API                        │
+│ Game Config                     │
+│ User Progress                   │
+│ XP                              │
+│ Statistics                      │
+└─────────────────────────────────┘
+```
+
+## Kesimpulan desain
+
+Menurutku kamu bisa menjadikan **Spell Blaster bukan satu game statis, tetapi game dengan preset system**:
+
+```text
+⚡ QUICK PLAY
+60 sec · Normal · Meaning → English
+
+🎓 LEARNING MODE
+Slow · Hint ON · A1–A2
+
+🔥 SPEED RUN
+30 sec · Fast · No Hint
+
+💀 SURVIVAL
+Endless · 3 HP · Increasing Speed
+
+🛠 CUSTOM
+User menentukan sendiri semuanya
+```
+
+Dan parameter utamanya:
+
+1. **Vocabulary CEFR range**
+2. **Clue type**
+3. **Target type**
+4. **Duration**
+5. **Fall speed**
+6. **Spawn rate**
+7. **Distractor amount**
+8. **Hint**
+9. **Penalty**
+10. **Combo**
+11. **HP**
+12. **Score multiplier**
+13. **XP multiplier**
+14. **Special items/power-ups**
+15. **Game mode**
+
+Menurutku kombinasi **Vue untuk aplikasi + Phaser untuk arena game** adalah pilihan paling balance: UI tetap mudah dikembangkan, tetapi gameplay tidak terasa seperti website biasa dan tetap responsif saat banyak huruf bergerak.

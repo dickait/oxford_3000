@@ -1,0 +1,1525 @@
+<script setup>
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import AudioButton from '@/Components/AudioButton.vue';
+import Modal from '@/Components/Modal.vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import axios from 'axios';
+
+const props = defineProps({
+    words: {
+        type: Array,
+        required: true,
+    },
+    personalBest: {
+        type: Number,
+        default: 0,
+    },
+    selectedTier: {
+        type: String,
+        default: 'all',
+    },
+});
+
+// Game Presets Configuration
+const presets = [
+    {
+        id: 'quick',
+        name: 'Quick Play',
+        icon: '⚡',
+        desc: '60 Detik · Kecepatan Normal · Campuran A1-C1',
+        mode: 'time',
+        duration: 60,
+        speedMultiplier: 1.2,
+        tier: 'all',
+        clueType: 'meaning',
+        badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
+    },
+    {
+        id: 'learning',
+        name: 'Learning Mode',
+        icon: '🎓',
+        desc: '90 Detik · Kecepatan Santai · Pemula (A1-A2)',
+        mode: 'time',
+        duration: 90,
+        speedMultiplier: 0.85,
+        tier: 'beginner',
+        clueType: 'meaning',
+        badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+    },
+    {
+        id: 'speedrun',
+        name: 'Speed Run',
+        icon: '🔥',
+        desc: '30 Detik · Kecepatan Cepat · Skor Tinggi',
+        mode: 'time',
+        duration: 30,
+        speedMultiplier: 1.6,
+        tier: 'all',
+        clueType: 'meaning',
+        badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
+    },
+    {
+        id: 'survival',
+        name: 'Survival Mode',
+        icon: '💀',
+        desc: 'Tanpa Waktu · 3 Nyawa (❤️❤️❤️) · Game Over jika 3 Salah',
+        mode: 'survival',
+        duration: 0,
+        speedMultiplier: 1.2,
+        tier: 'all',
+        clueType: 'meaning',
+        badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+    },
+];
+
+// Active Game Settings
+const selectedPresetId = ref('quick');
+const activeConfig = ref({ ...presets[0] });
+const isCustomModalOpen = ref(false);
+
+// Custom Configuration Form
+const customConfig = ref({
+    mode: 'time',
+    duration: 60,
+    speedMultiplier: 1.2,
+    tier: 'all',
+    clueType: 'meaning',
+    lives: 3, // Custom HP up to 10
+});
+
+// Game State
+const gameState = ref('ready'); // 'ready' | 'playing' | 'paused' | 'gameover'
+const timeLeft = ref(60);
+const lives = ref(3); // For Survival mode
+const maxLives = computed(() => {
+    if (activeConfig.value.mode === 'survival') {
+        return activeConfig.value.lives || 3;
+    }
+    return 3;
+});
+const score = ref(0);
+const combo = ref(0);
+const maxCombo = ref(0);
+const totalShots = ref(0);
+const correctShots = ref(0);
+const currentWordIndex = ref(0);
+const currentLetterIndex = ref(0);
+const completedWords = ref([]);
+const isNewRecord = ref(false);
+const xpEarned = ref(0);
+const isSubmitting = ref(false);
+
+// Power-ups State
+const shieldCount = ref(0);
+const isFreezeActive = ref(false);
+const freezeTimeRemaining = ref(0);
+const isDoubleScoreActive = ref(false);
+const doubleScoreTimeRemaining = ref(0);
+
+// Canvas Refs & Objects
+const canvasRef = ref(null);
+let animationFrameId = null;
+let timerInterval = null;
+let powerupInterval = null;
+let bubbles = [];
+let particles = [];
+let floatingTexts = [];
+let lastSpawnTime = 0;
+let screenShake = 0;
+
+// Filtered Words based on active tier
+const filteredWords = computed(() => {
+    if (!props.words || props.words.length === 0) return [];
+    if (activeConfig.value.tier === 'beginner') {
+        return props.words.filter(w => ['A1', 'A2'].includes(w.cefr));
+    }
+    if (activeConfig.value.tier === 'intermediate') {
+        return props.words.filter(w => ['B1', 'B2'].includes(w.cefr));
+    }
+    if (activeConfig.value.tier === 'advanced') {
+        return props.words.filter(w => w.cefr === 'C1');
+    }
+    return props.words;
+});
+
+// Current Active Word
+const currentWord = computed(() => {
+    const list = filteredWords.value.length > 0 ? filteredWords.value : props.words;
+    if (!list || list.length === 0) return null;
+    return list[currentWordIndex.value % list.length];
+});
+
+// Target clean word string (uppercase letters only)
+const targetWordStr = computed(() => {
+    if (!currentWord.value) return '';
+    return currentWord.value.word.replace(/[^A-Z]/gi, '').toUpperCase();
+});
+
+// Current next letter that player must shoot
+const nextTargetLetter = computed(() => {
+    if (!targetWordStr.value) return '';
+    if (currentLetterIndex.value >= targetWordStr.value.length) return '';
+    return targetWordStr.value[currentLetterIndex.value];
+});
+
+// Combo Multiplier
+const comboMultiplier = computed(() => {
+    let multi = 1.0;
+    if (combo.value >= 15) multi = 3.0;
+    else if (combo.value >= 10) multi = 2.0;
+    else if (combo.value >= 6) multi = 1.5;
+    else if (combo.value >= 3) multi = 1.2;
+
+    if (isDoubleScoreActive.value) multi *= 2.0;
+    return multi;
+});
+
+// Accuracy
+const accuracy = computed(() => {
+    if (totalShots.value === 0) return 100;
+    return Math.round((correctShots.value / totalShots.value) * 100);
+});
+
+// Custom Description & Helpers
+const customSpeedLabel = computed(() => {
+    if (customConfig.value.speedMultiplier <= 0.85) return 'Santai';
+    if (customConfig.value.speedMultiplier <= 1.2) return 'Normal';
+    if (customConfig.value.speedMultiplier <= 1.6) return 'Cepat';
+    return 'Ekstrem';
+});
+
+const customTierLabel = computed(() => {
+    switch (customConfig.value.tier) {
+        case 'beginner': return 'Pemula (A1-A2)';
+        case 'intermediate': return 'Menengah (B1-B2)';
+        case 'advanced': return 'Mahir (C1)';
+        default: return 'Semua Level (A1-C1)';
+    }
+});
+
+const customDesc = computed(() => {
+    const modeText = customConfig.value.mode === 'survival'
+        ? `${customConfig.value.lives || 3} HP (❤️ x${customConfig.value.lives || 3})`
+        : `${customConfig.value.duration} Detik`;
+    return `${modeText} · ${customSpeedLabel.value} · ${customTierLabel.value}`;
+});
+
+// Apply Preset
+const applyPreset = (preset) => {
+    selectedPresetId.value = preset.id;
+    activeConfig.value = { ...preset };
+};
+
+// Apply Custom Mode & Save
+const selectCustomMode = (openModal = false) => {
+    selectedPresetId.value = 'custom';
+    activeConfig.value = {
+        id: 'custom',
+        name: 'Custom Game',
+        icon: '🛠️',
+        desc: customDesc.value,
+        ...customConfig.value,
+    };
+    if (openModal) {
+        isCustomModalOpen.value = true;
+    }
+};
+
+const saveCustomConfig = () => {
+    selectCustomMode(false);
+    isCustomModalOpen.value = false;
+};
+
+// Audio Synthesizer (Web Audio API)
+let audioCtx = null;
+const initAudio = () => {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+};
+
+const playTone = (freq, type = 'sine', duration = 0.1, gainVal = 0.15) => {
+    try {
+        if (!audioCtx) initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+};
+
+const playCorrectSound = () => {
+    playTone(523.25, 'triangle', 0.12, 0.2); // C5
+    setTimeout(() => playTone(659.25, 'triangle', 0.15, 0.2), 60); // E5
+};
+
+const playWordCompleteSound = () => {
+    playTone(523.25, 'sine', 0.1, 0.25);
+    setTimeout(() => playTone(659.25, 'sine', 0.1, 0.25), 80);
+    setTimeout(() => playTone(783.99, 'sine', 0.1, 0.25), 160);
+    setTimeout(() => playTone(1046.50, 'sine', 0.25, 0.3), 240);
+};
+
+const playPowerupSound = () => {
+    playTone(440, 'sine', 0.1, 0.25);
+    setTimeout(() => playTone(554.37, 'sine', 0.1, 0.25), 60);
+    setTimeout(() => playTone(659.25, 'sine', 0.1, 0.25), 120);
+    setTimeout(() => playTone(880, 'triangle', 0.2, 0.3), 180);
+};
+
+const playBombSound = () => {
+    playTone(150, 'sawtooth', 0.3, 0.3);
+    playTone(90, 'triangle', 0.4, 0.25);
+};
+
+const playMissSound = () => {
+    playTone(180, 'sawtooth', 0.2, 0.2);
+    playTone(140, 'sawtooth', 0.25, 0.15);
+};
+
+// Start Game
+const startGame = () => {
+    initAudio();
+    gameState.value = 'playing';
+    timeLeft.value = activeConfig.value.duration || 60;
+    lives.value = maxLives.value;
+    score.value = 0;
+    combo.value = 0;
+    maxCombo.value = 0;
+    totalShots.value = 0;
+    correctShots.value = 0;
+    currentWordIndex.value = 0;
+    currentLetterIndex.value = 0;
+    completedWords.value = [];
+    isNewRecord.value = false;
+    shieldCount.value = 0;
+    isFreezeActive.value = false;
+    freezeTimeRemaining.value = 0;
+    isDoubleScoreActive.value = false;
+    doubleScoreTimeRemaining.value = 0;
+    bubbles = [];
+    particles = [];
+    floatingTexts = [];
+    screenShake = 0;
+
+    nextTick(() => {
+        resizeCanvas();
+        startLoops();
+    });
+};
+
+// Spawn Falling Items (Letter or Power-up Bubble)
+const spawnBubble = (forcedLetter = null, isTarget = false) => {
+    if (!canvasRef.value) return;
+    const canvas = canvasRef.value;
+    const radius = Math.max(22, Math.min(32, canvas.width / 16));
+    const x = radius + Math.random() * (canvas.width - radius * 2);
+    const y = -radius - 10;
+
+    // 12% Chance to spawn a special Power-up item if not forced
+    const powerupChance = Math.random();
+    if (!forcedLetter && powerupChance < 0.13) {
+        const types = ['freeze', 'shield', 'multiplier', 'bomb'];
+        if (activeConfig.value.mode === 'time') types.push('time');
+        const powerType = types[Math.floor(Math.random() * types.length)];
+
+        let icon = '❄️';
+        let borderColor = '#38bdf8';
+        let bgColor = 'rgba(14, 165, 233, 0.4)';
+
+        if (powerType === 'shield') {
+            icon = '🛡️';
+            borderColor = '#fbbf24';
+            bgColor = 'rgba(245, 158, 11, 0.4)';
+        } else if (powerType === 'multiplier') {
+            icon = '✨';
+            borderColor = '#f472b6';
+            bgColor = 'rgba(236, 72, 153, 0.4)';
+        } else if (powerType === 'bomb') {
+            icon = '💣';
+            borderColor = '#ef4444';
+            bgColor = 'rgba(239, 68, 68, 0.4)';
+        } else if (powerType === 'time') {
+            icon = '⏱️';
+            borderColor = '#34d399';
+            bgColor = 'rgba(16, 185, 129, 0.4)';
+        }
+
+        bubbles.push({
+            type: 'powerup',
+            powerType,
+            icon,
+            x,
+            y,
+            radius: radius * 1.1,
+            speed: 1.0 * activeConfig.value.speedMultiplier,
+            color: { bg: bgColor, border: borderColor, text: '#ffffff' },
+            wobble: Math.random() * Math.PI * 2,
+            wobbleSpeed: 0.04,
+        });
+        return;
+    }
+
+    // Spawn Normal Letter
+    let letter = forcedLetter;
+    if (!letter) {
+        if (Math.random() < 0.45 && nextTargetLetter.value) {
+            letter = nextTargetLetter.value;
+            isTarget = true;
+        } else {
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            letter = alphabet[Math.floor(Math.random() * alphabet.length)];
+            isTarget = letter === nextTargetLetter.value;
+        }
+    }
+
+    const colors = [
+        { bg: 'rgba(99, 102, 241, 0.35)', border: '#818cf8', text: '#ffffff' },
+        { bg: 'rgba(168, 85, 247, 0.35)', border: '#c084fc', text: '#ffffff' },
+        { bg: 'rgba(14, 165, 233, 0.35)', border: '#38bdf8', text: '#ffffff' },
+        { bg: 'rgba(236, 72, 153, 0.35)', border: '#f472b6', text: '#ffffff' },
+    ];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    const baseSpeed = (1.0 + Math.min(1.6, (60 - timeLeft.value) * 0.02)) * activeConfig.value.speedMultiplier;
+    const speed = baseSpeed + (Math.random() * 0.5);
+
+    bubbles.push({
+        type: 'letter',
+        x,
+        y,
+        radius,
+        letter,
+        isTarget,
+        speed,
+        color,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.03 + Math.random() * 0.03,
+    });
+};
+
+// Create Particle Burst
+const createExplosion = (x, y, color = '#818cf8', count = 16) => {
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 4.5;
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: 2 + Math.random() * 3,
+            color,
+            alpha: 1,
+            decay: 0.02 + Math.random() * 0.03,
+        });
+    }
+};
+
+// Create Floating Score Popup
+const createFloatingText = (text, x, y, color = '#34d399') => {
+    floatingTexts.push({
+        text,
+        x,
+        y,
+        vy: -1.5,
+        alpha: 1,
+        color,
+    });
+};
+
+// Activate Power-Up
+const triggerPowerup = (hitBubble) => {
+    const { powerType, x, y } = hitBubble;
+    createExplosion(x, y, hitBubble.color.border, 24);
+    playPowerupSound();
+
+    if (powerType === 'freeze') {
+        isFreezeActive.value = true;
+        freezeTimeRemaining.value = 4;
+        createFloatingText('❄️ FREEZE! (-50% Speed)', x, y, '#38bdf8');
+        // Instantly drop a target letter if not already on screen
+        const hasTargetOnScreen = bubbles.some(b => b.type === 'letter' && b.letter === nextTargetLetter.value);
+        if (!hasTargetOnScreen && nextTargetLetter.value) {
+            spawnBubble(nextTargetLetter.value, true);
+        }
+    } else if (powerType === 'shield') {
+        shieldCount.value = Math.min(3, shieldCount.value + 1);
+        createFloatingText(`🛡️ SHIELD +1 (${shieldCount.value})`, x, y, '#fbbf24');
+    } else if (powerType === 'multiplier') {
+        isDoubleScoreActive.value = true;
+        doubleScoreTimeRemaining.value = 8;
+        createFloatingText('✨ DOUBLE SCORE x2 (8s)!', x, y, '#f472b6');
+    } else if (powerType === 'bomb') {
+        playBombSound();
+        screenShake = 14;
+        createFloatingText('💣 SMART BOMB BLAST!', x, y, '#ef4444');
+        // Clear all distractor bubbles
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+            const b = bubbles[i];
+            if (b.type === 'letter' && b.letter !== nextTargetLetter.value) {
+                createExplosion(b.x, b.y, '#ef4444', 8);
+                bubbles.splice(i, 1);
+            }
+        }
+    } else if (powerType === 'time') {
+        timeLeft.value += 5;
+        createFloatingText('⏱️ +5 SECONDS!', x, y, '#34d399');
+    }
+};
+
+// Handle Successful Letter Hit
+const handleCorrectHit = (hitBubble) => {
+    totalShots.value++;
+    correctShots.value++;
+    combo.value++;
+    if (combo.value > maxCombo.value) maxCombo.value = combo.value;
+
+    const baseLetterScore = 100;
+    const earnedPoints = Math.round(baseLetterScore * comboMultiplier.value);
+    score.value += earnedPoints;
+
+    createExplosion(hitBubble.x, hitBubble.y, '#34d399', 20);
+    createFloatingText(`+${earnedPoints}`, hitBubble.x, hitBubble.y, '#34d399');
+    playCorrectSound();
+
+    currentLetterIndex.value++;
+
+    if (currentLetterIndex.value >= targetWordStr.value.length) {
+        handleWordCompleted();
+    }
+};
+
+// Handle Word Complete
+const handleWordCompleted = () => {
+    const wordBonus = Math.round(500 * comboMultiplier.value);
+    score.value += wordBonus;
+
+    if (currentWord.value) {
+        completedWords.value.push({
+            word: currentWord.value.word,
+            meaning: currentWord.value.meaning,
+            cefr: currentWord.value.cefr,
+            pos: currentWord.value.pos,
+        });
+    }
+
+    if (canvasRef.value) {
+        const cx = canvasRef.value.width / 2;
+        const cy = canvasRef.value.height / 3;
+        createExplosion(cx, cy, '#fbbf24', 36);
+        createFloatingText(`WORD BONUS +${wordBonus}! 🔥`, cx, cy, '#fbbf24');
+    }
+
+    playWordCompleteSound();
+
+    // Speech Audio for English word pronunciation
+    if ('speechSynthesis' in window && currentWord.value) {
+        try {
+            const utterance = new SpeechSynthesisUtterance(currentWord.value.word);
+            utterance.lang = 'en-US';
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        } catch (e) {}
+    }
+
+    currentWordIndex.value++;
+    currentLetterIndex.value = 0;
+};
+
+// Handle Miss / Wrong Letter
+const handleMiss = (hitBubble = null) => {
+    totalShots.value++;
+
+    // Check Shield Protection
+    if (shieldCount.value > 0) {
+        shieldCount.value--;
+        const px = hitBubble ? hitBubble.x : (canvasRef.value ? canvasRef.value.width / 2 : 200);
+        const py = hitBubble ? hitBubble.y : (canvasRef.value ? canvasRef.value.height / 2 : 200);
+        createExplosion(px, py, '#fbbf24', 18);
+        createFloatingText('🛡️ SHIELD PROTECTED!', px, py, '#fbbf24');
+        return;
+    }
+
+    combo.value = 0;
+    screenShake = 12;
+    playMissSound();
+
+    if (hitBubble) {
+        createExplosion(hitBubble.x, hitBubble.y, '#f87171', 14);
+        createFloatingText('MISS!', hitBubble.x, hitBubble.y, '#f87171');
+    } else if (canvasRef.value) {
+        const cx = canvasRef.value.width / 2;
+        const cy = canvasRef.value.height / 2;
+        createFloatingText('COMBO RESET!', cx, cy, '#f87171');
+    }
+
+    // Handle Survival Mode Life Deduction
+    if (activeConfig.value.mode === 'survival') {
+        lives.value--;
+        if (lives.value <= 0) {
+            endGame();
+        }
+    }
+};
+
+// Process Letter or Power-up Input
+const shootLetter = (letterChar, sourceBubble = null) => {
+    if (gameState.value !== 'playing') return;
+
+    if (sourceBubble && sourceBubble.type === 'powerup') {
+        const idx = bubbles.indexOf(sourceBubble);
+        if (idx !== -1) bubbles.splice(idx, 1);
+        triggerPowerup(sourceBubble);
+        return;
+    }
+
+    const charUpper = letterChar.toUpperCase();
+
+    if (charUpper === nextTargetLetter.value) {
+        if (sourceBubble) {
+            const idx = bubbles.indexOf(sourceBubble);
+            if (idx !== -1) bubbles.splice(idx, 1);
+            handleCorrectHit(sourceBubble);
+        } else {
+            const matchingBubbles = bubbles.filter(b => b.type === 'letter' && b.letter === charUpper);
+            if (matchingBubbles.length > 0) {
+                matchingBubbles.sort((a, b) => b.y - a.y);
+                const targetB = matchingBubbles[0];
+                const idx = bubbles.indexOf(targetB);
+                if (idx !== -1) bubbles.splice(idx, 1);
+                handleCorrectHit(targetB);
+            } else {
+                const fakePos = {
+                    x: canvasRef.value ? canvasRef.value.width / 2 : 200,
+                    y: canvasRef.value ? canvasRef.value.height / 2 : 200,
+                };
+                handleCorrectHit(fakePos);
+            }
+        }
+    } else {
+        if (sourceBubble) {
+            const idx = bubbles.indexOf(sourceBubble);
+            if (idx !== -1) bubbles.splice(idx, 1);
+            handleMiss(sourceBubble);
+        } else {
+            handleMiss(null);
+        }
+    }
+};
+
+// Canvas Pointer Click / Tap Handler
+const handleCanvasPointer = (event) => {
+    if (gameState.value !== 'playing') return;
+    const canvas = canvasRef.value;
+    if (!canvas) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+
+    const clientX = event.clientX || (event.touches && event.touches[0]?.clientX);
+    const clientY = event.clientY || (event.touches && event.touches[0]?.clientY);
+    if (clientX === undefined || clientY === undefined) return;
+
+    const clickX = (clientX - rect.left) * scaleX;
+    const clickY = (clientY - rect.top) * scaleY;
+
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        const dist = Math.hypot(b.x - clickX, b.y - clickY);
+        if (dist <= b.radius * 1.3) {
+            if (b.type === 'powerup') {
+                shootLetter('', b);
+            } else {
+                shootLetter(b.letter, b);
+            }
+            return;
+        }
+    }
+};
+
+// Keyboard Handler
+const handleKeyDown = (event) => {
+    if (gameState.value !== 'playing') return;
+    if (event.key >= 'a' && event.key <= 'z' || event.key >= 'A' && event.key <= 'Z') {
+        shootLetter(event.key);
+    }
+};
+
+// Game Over & API Submission
+const endGame = async () => {
+    gameState.value = 'gameover';
+    clearInterval(timerInterval);
+    clearInterval(powerupInterval);
+    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+    isSubmitting.value = true;
+    try {
+        const playedDuration = activeConfig.value.mode === 'survival'
+            ? 60
+            : (activeConfig.value.duration - timeLeft.value || activeConfig.value.duration || 60);
+
+        const payload = {
+            score: score.value,
+            correct_count: completedWords.value.length,
+            total_questions: currentWordIndex.value + 1,
+            accuracy: accuracy.value,
+            max_combo: maxCombo.value,
+            duration_seconds: playedDuration > 0 ? playedDuration : 60,
+        };
+
+        const res = await axios.post(route('games.spell-blaster.complete'), payload);
+        if (res.data && res.data.success) {
+            xpEarned.value = res.data.xp_earned;
+            isNewRecord.value = res.data.is_new_high_score;
+        }
+    } catch (err) {
+        console.error('Failed to submit game session:', err);
+    } finally {
+        isSubmitting.value = false;
+    }
+};
+
+// Canvas Resize & Animation Loop
+const resizeCanvas = () => {
+    const canvas = canvasRef.value;
+    if (!canvas) return;
+    const parent = canvas.parentElement;
+    if (!parent) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const width = parent.clientWidth;
+    const height = Math.min(520, Math.max(380, window.innerHeight * 0.52));
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+};
+
+const startLoops = () => {
+    // Timer Loop
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        if (gameState.value === 'playing') {
+            if (activeConfig.value.mode === 'time') {
+                timeLeft.value--;
+                if (timeLeft.value <= 0) {
+                    endGame();
+                }
+            }
+        }
+    }, 1000);
+
+    // Power-up Tick Loop
+    clearInterval(powerupInterval);
+    powerupInterval = setInterval(() => {
+        if (gameState.value === 'playing') {
+            if (isFreezeActive.value) {
+                freezeTimeRemaining.value--;
+                if (freezeTimeRemaining.value <= 0) isFreezeActive.value = false;
+            }
+            if (isDoubleScoreActive.value) {
+                doubleScoreTimeRemaining.value--;
+                if (doubleScoreTimeRemaining.value <= 0) isDoubleScoreActive.value = false;
+            }
+        }
+    }, 1000);
+
+    // Canvas Render Loop
+    let lastTime = performance.now();
+    const render = (now) => {
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+
+        updateAndDraw(now);
+
+        if (gameState.value === 'playing') {
+            animationFrameId = requestAnimationFrame(render);
+        }
+    };
+    animationFrameId = requestAnimationFrame(render);
+};
+
+const updateAndDraw = (now) => {
+    const canvas = canvasRef.value;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const width = parseFloat(canvas.style.width) || canvas.width;
+    const height = parseFloat(canvas.style.height) || canvas.height;
+
+    // Screen Shake
+    let offsetX = 0;
+    let offsetY = 0;
+    if (screenShake > 0) {
+        offsetX = (Math.random() - 0.5) * screenShake;
+        offsetY = (Math.random() - 0.5) * screenShake;
+        screenShake *= 0.88;
+        if (screenShake < 0.5) screenShake = 0;
+    }
+
+    ctx.save();
+    ctx.translate(offsetX, offsetY);
+
+    // Clear Canvas with subtle dark grid
+    ctx.fillStyle = isFreezeActive.value ? '#051329' : '#090d16';
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle background grid lines
+    ctx.strokeStyle = isFreezeActive.value ? 'rgba(56, 189, 248, 0.25)' : 'rgba(30, 41, 59, 0.4)';
+    ctx.lineWidth = 1;
+    const gridSize = 40;
+    for (let x = 0; x < width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+    }
+    for (let y = 0; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+    }
+
+    // Freeze Aura Border if active
+    if (isFreezeActive.value) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(0, 0, width, height);
+        ctx.restore();
+    }
+
+    // Spawn New Bubbles (Continuous flow even during freeze)
+    const baseSpawnRate = Math.max(450, 850 - (60 - timeLeft.value) * 6);
+    const spawnInterval = baseSpawnRate * (activeConfig.value.speedMultiplier ? (1 / Math.max(0.5, activeConfig.value.speedMultiplier)) : 1);
+    if (now - lastSpawnTime > spawnInterval) {
+        spawnBubble();
+        const hasTargetOnScreen = bubbles.some(b => b.type === 'letter' && b.letter === nextTargetLetter.value);
+        if (!hasTargetOnScreen && nextTargetLetter.value) {
+            spawnBubble(nextTargetLetter.value, true);
+        }
+        lastSpawnTime = now;
+    }
+
+    // Update & Draw Bubbles (50% speed during freeze)
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        const actualSpeed = isFreezeActive.value ? b.speed * 0.5 : b.speed;
+        b.y += actualSpeed;
+        b.wobble += b.wobbleSpeed;
+        const drawX = b.x + Math.sin(b.wobble) * 4;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(drawX, b.y, b.radius, 0, Math.PI * 2);
+
+        if (b.type === 'powerup') {
+            // Power-up Bubble Styling
+            ctx.shadowColor = b.color.border;
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = b.color.bg;
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = b.color.border;
+            ctx.stroke();
+
+            // Draw Icon
+            ctx.font = `${Math.round(b.radius * 1.05)}px ui-sans-serif, system-ui, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(b.icon, drawX, b.y);
+        } else {
+            // Normal Letter Bubble Styling
+            ctx.shadowColor = b.color.border;
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = b.color.bg;
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = b.color.border;
+            ctx.stroke();
+
+            // Draw Letter Text
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${Math.round(b.radius * 0.95)}px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(b.letter, drawX, b.y);
+        }
+        ctx.restore();
+
+        // Remove if off-screen bottom
+        if (b.y - b.radius > height) {
+            bubbles.splice(i, 1);
+        }
+    }
+
+    // Update & Draw Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    // Update & Draw Floating Texts
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y += ft.vy;
+        ft.alpha -= 0.02;
+
+        if (ft.alpha <= 0) {
+            floatingTexts.splice(i, 1);
+            continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = ft.alpha;
+        ctx.fillStyle = ft.color;
+        ctx.shadowColor = ft.color;
+        ctx.shadowBlur = 8;
+        ctx.font = 'bold 15px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+    }
+
+    ctx.restore();
+};
+
+onMounted(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', resizeCanvas);
+});
+
+onUnmounted(() => {
+    window.removeEventListener('keydown', handleKeyDown);
+    window.removeEventListener('resize', resizeCanvas);
+    clearInterval(timerInterval);
+    clearInterval(powerupInterval);
+    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    if (audioCtx) {
+        try { audioCtx.close(); } catch (e) {}
+    }
+});
+</script>
+
+<template>
+    <Head title="Spell Blaster — Speed Challenge Oxford" />
+
+    <AuthenticatedLayout>
+        <div class="max-w-5xl mx-auto space-y-4 sm:space-y-6 pb-12">
+            <!-- 1. Lobby & Preset Selector Screen -->
+            <div
+                v-if="gameState === 'ready'"
+                class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-900 border border-indigo-500/30 p-6 sm:p-10 shadow-2xl shadow-indigo-950/50 space-y-6 text-center"
+            >
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                    <span>⚡ Speed Challenge</span>
+                    <span>•</span>
+                    <span>Spell Blaster Engine</span>
+                </div>
+
+                <div class="max-w-2xl mx-auto space-y-2">
+                    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                        Spell <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">Blaster</span> 🚀
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Tembak huruf yang jatuh secara berurutan untuk menyusun kata Oxford. Rebut power-ups spesial dan kumpulkan kombo multiplier tertinggi!
+                    </p>
+                </div>
+
+                <!-- Presets Grid (4 Built-in Presets + 1 Dynamic Custom Game Card) -->
+                <div class="space-y-2.5 max-w-4xl mx-auto text-left">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pilih Mode Permainan:</span>
+                        <span class="text-[11px] text-slate-500 font-medium">Klik card untuk memilih atau sesuaikan konfigurasi</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
+                        <!-- 4 Preset Cards -->
+                        <div
+                            v-for="p in presets"
+                            :key="p.id"
+                            @click="applyPreset(p)"
+                            class="p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between"
+                            :class="selectedPresetId === p.id
+                                ? 'bg-indigo-950/70 border-indigo-500 shadow-lg shadow-indigo-600/25 scale-[1.02]'
+                                : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
+                        >
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl">{{ p.icon }}</span>
+                                    <span
+                                        v-if="selectedPresetId === p.id"
+                                        class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"
+                                    ></span>
+                                </div>
+                                <h4 class="font-bold text-white text-xs sm:text-sm">{{ p.name }}</h4>
+                                <p class="text-[11px] text-slate-400 leading-tight">{{ p.desc }}</p>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-slate-800/80 text-[10px] font-semibold text-indigo-400">
+                                {{ selectedPresetId === p.id ? '✓ Mode Terpilih' : 'Pilih Mode' }}
+                            </div>
+                        </div>
+
+                        <!-- 5th Card: Custom Game Card with Dynamic Description & Settings Trigger -->
+                        <div
+                            @click="selectCustomMode(false)"
+                            class="p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between group"
+                            :class="selectedPresetId === 'custom'
+                                ? 'bg-indigo-950/70 border-indigo-500 shadow-lg shadow-indigo-600/25 scale-[1.02]'
+                                : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
+                        >
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl">🛠️</span>
+                                    <button
+                                        type="button"
+                                        @click.stop="isCustomModalOpen = true"
+                                        class="px-2 py-0.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-[10px] font-bold border border-indigo-500/30 transition-colors cursor-pointer"
+                                        title="Ubah Konfigurasi Kustom"
+                                    >
+                                        ⚙️ Setting
+                                    </button>
+                                </div>
+                                <h4 class="font-bold text-white text-xs sm:text-sm">Custom Game</h4>
+                                <p class="text-[11px] text-indigo-200/90 leading-tight">
+                                    {{ customDesc }}
+                                </p>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-semibold text-indigo-400">
+                                <span>{{ selectedPresetId === 'custom' ? '✓ Mode Terpilih' : 'Pilih Kustom' }}</span>
+                                <span
+                                    @click.stop="isCustomModalOpen = true"
+                                    class="text-slate-400 hover:text-white underline cursor-pointer"
+                                >
+                                    Ubah
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Power-ups Legend -->
+                <div class="max-w-3xl mx-auto p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-left space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">🌟 Special Power-Ups yang Muncul di Arena:</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+                        <div class="flex items-center space-x-1.5 text-slate-300">
+                            <span class="text-base">❄️</span>
+                            <span class="text-[11px]"><strong>Freeze</strong> (Slow 4s)</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 text-slate-300">
+                            <span class="text-base">🛡️</span>
+                            <span class="text-[11px]"><strong>Shield</strong> (Anti-Miss)</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 text-slate-300">
+                            <span class="text-base">✨</span>
+                            <span class="text-[11px]"><strong>x2 Score</strong> (Boost 8s)</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 text-slate-300">
+                            <span class="text-base">💣</span>
+                            <span class="text-[11px]"><strong>Bomb</strong> (Clear Distractors)</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 text-slate-300">
+                            <span class="text-base">⏱️</span>
+                            <span class="text-[11px]"><strong>+5s</strong> (Extra Time)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Best Badge & Stats Preview -->
+                <div class="flex items-center justify-center gap-3 sm:gap-6 flex-wrap">
+                    <div class="px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-center min-w-[130px]">
+                        <div class="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Rekor Pribadi</div>
+                        <div class="text-xl sm:text-2xl font-black text-amber-400">🏆 {{ personalBest.toLocaleString() }}</div>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-center min-w-[130px]">
+                        <div class="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Mode Aktif</div>
+                        <div class="text-xs sm:text-sm font-bold text-indigo-300 mt-1">{{ activeConfig.name }}</div>
+                    </div>
+                </div>
+
+                <!-- Start Button & Back Link -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <Link
+                        :href="route('dashboard')"
+                        class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs sm:text-sm transition-colors"
+                    >
+                        ← Kembali ke Dashboard
+                    </Link>
+                    <button
+                        type="button"
+                        @click="startGame"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-indigo-600/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                    >
+                        START BLASTING 🚀
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Active Game Arena -->
+            <div v-else class="space-y-3 sm:space-y-4">
+                <!-- Top HUD Row (Timer / Lives, Score, Combo Multiplier & Exit) -->
+                <div class="grid grid-cols-3 items-center gap-2 p-3 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-md">
+                    <!-- Left: Timer or Survival Lives -->
+                    <div class="flex items-center space-x-2 sm:space-x-3">
+                        <!-- Mode Time -->
+                        <template v-if="activeConfig.mode === 'time'">
+                            <div
+                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-black text-base sm:text-lg border transition-all"
+                                :class="timeLeft <= 10
+                                    ? 'bg-rose-500/20 border-rose-500 text-rose-400 animate-pulse'
+                                    : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'"
+                            >
+                                {{ timeLeft }}s
+                            </div>
+                            <div class="hidden sm:block text-left">
+                                <div class="text-[10px] uppercase font-bold text-slate-400">Waktu</div>
+                                <div class="text-xs text-slate-200 font-medium">Sisa {{ timeLeft }}s</div>
+                            </div>
+                        </template>
+
+                        <!-- Mode Survival (Dynamic Lives / HP up to 10) -->
+                        <template v-else>
+                            <div class="flex items-center space-x-1.5 bg-slate-950/60 border border-slate-800 px-3 py-1.5 rounded-xl">
+                                <div class="text-[10px] uppercase font-bold text-slate-400">HP:</div>
+                                <div class="flex items-center space-x-1 text-sm sm:text-base font-black text-rose-400">
+                                    <span>❤️</span>
+                                    <span>{{ lives }} / {{ maxLives }}</span>
+                                </div>
+                                <div v-if="maxLives <= 6" class="hidden sm:flex items-center space-x-0.5 ml-1">
+                                    <span v-for="i in maxLives" :key="i" class="text-xs transition-transform" :class="i <= lives ? 'scale-100' : 'opacity-25 scale-90'">
+                                        {{ i <= lives ? '❤️' : '🖤' }}
+                                    </span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Score Center -->
+                    <div class="text-center">
+                        <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Score</div>
+                        <div class="text-xl sm:text-3xl font-black text-white tracking-tight">
+                            {{ score.toLocaleString() }}
+                        </div>
+                    </div>
+
+                    <!-- Combo Multiplier & Exit -->
+                    <div class="flex items-center justify-end space-x-2 sm:space-x-3">
+                        <div
+                            class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border text-right transition-all"
+                            :class="combo >= 3
+                                ? 'bg-orange-500/20 border-orange-500/50 text-orange-300 shadow-md shadow-orange-500/20 scale-105'
+                                : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+                        >
+                            <div class="text-[9px] sm:text-[10px] uppercase font-bold">
+                                {{ combo > 0 ? `🔥 Streak x${combo}` : 'Streak' }}
+                            </div>
+                            <div class="text-xs sm:text-sm font-black text-amber-400">
+                                {{ comboMultiplier }}x Multiplier
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            @click="endGame"
+                            class="p-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 text-xs font-bold transition-colors cursor-pointer"
+                            title="Selesai / Keluar"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Clue Header Card (Indonesian Meaning, POS, CEFR, IPA & Audio) -->
+                <div
+                    v-if="currentWord"
+                    class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/30 text-center space-y-2 shadow-lg"
+                >
+                    <div class="flex items-center justify-center space-x-2">
+                        <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] font-bold uppercase tracking-wider border border-indigo-500/30">
+                            {{ currentWord.cefr }}
+                        </span>
+                        <span class="text-slate-400 text-xs italic font-medium">
+                            {{ currentWord.pos }}
+                        </span>
+                        <AudioButton :word="currentWord.word" size="sm" />
+                    </div>
+
+                    <!-- Clue: Meaning / Definition based on config -->
+                    <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+                        {{ activeConfig.clueType === 'definition' && currentWord.definition ? currentWord.definition : currentWord.meaning }}
+                    </h2>
+
+                    <!-- Phonetic IPA -->
+                    <div v-if="currentWord.ipa" class="text-xs font-mono text-indigo-300/80">
+                        {{ currentWord.ipa }}
+                    </div>
+                </div>
+
+                <!-- Word Slots Progress (e.g. [ A ] [ B ] [ _ ] [ _ ]) -->
+                <div class="flex items-center justify-center gap-1.5 sm:gap-2.5 py-1">
+                    <template v-for="(char, idx) in targetWordStr" :key="idx">
+                        <div
+                            class="w-9 h-11 sm:w-12 sm:h-14 rounded-xl flex items-center justify-center font-black text-base sm:text-xl transition-all duration-150"
+                            :class="[
+                                idx < currentLetterIndex
+                                    ? 'bg-emerald-500/25 border-2 border-emerald-400 text-emerald-300 shadow-md shadow-emerald-500/20'
+                                    : idx === currentLetterIndex
+                                        ? 'bg-indigo-600/30 border-2 border-sky-400 text-white animate-pulse shadow-lg shadow-sky-400/30 scale-105'
+                                        : 'bg-slate-900/90 border border-slate-700/60 text-slate-500'
+                            ]"
+                        >
+                            {{ idx < currentLetterIndex ? char : (idx === currentLetterIndex ? '?' : '_') }}
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Canvas Game Arena with Floating Power-Up HUD Overlay -->
+                <div class="relative w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl touch-none">
+                    <!-- Floating Power-Up Badges Overlay (Top-Right, Zero Layout Shift) -->
+                    <div
+                        v-if="isFreezeActive || isDoubleScoreActive || shieldCount > 0"
+                        class="absolute top-3 right-3 z-10 flex flex-col items-end gap-1.5 pointer-events-none"
+                    >
+                        <div
+                            v-if="isFreezeActive"
+                            class="px-2.5 py-1 rounded-full bg-sky-950/80 border border-sky-400 text-sky-200 text-[11px] sm:text-xs font-bold shadow-lg backdrop-blur-md animate-pulse flex items-center space-x-1.5"
+                        >
+                            <span>❄️ FREEZE</span>
+                            <span class="text-white font-mono">({{ freezeTimeRemaining }}s)</span>
+                        </div>
+                        <div
+                            v-if="isDoubleScoreActive"
+                            class="px-2.5 py-1 rounded-full bg-pink-950/80 border border-pink-400 text-pink-200 text-[11px] sm:text-xs font-bold shadow-lg backdrop-blur-md animate-pulse flex items-center space-x-1.5"
+                        >
+                            <span>✨ 2x SCORE</span>
+                            <span class="text-white font-mono">({{ doubleScoreTimeRemaining }}s)</span>
+                        </div>
+                        <div
+                            v-if="shieldCount > 0"
+                            class="px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-400 text-amber-200 text-[11px] sm:text-xs font-bold shadow-lg backdrop-blur-md flex items-center space-x-1.5"
+                        >
+                            <span>🛡️ SHIELD</span>
+                            <span class="text-white font-mono">({{ shieldCount }})</span>
+                        </div>
+                    </div>
+
+                    <canvas
+                        ref="canvasRef"
+                        class="w-full cursor-crosshair block"
+                        @mousedown="handleCanvasPointer"
+                        @touchstart.passive="handleCanvasPointer"
+                    ></canvas>
+                </div>
+            </div>
+
+            <!-- 3. Result / Game Over Modal -->
+            <Modal :show="gameState === 'gameover'" @close="router.visit(route('dashboard'))" max-width="lg">
+                <div class="p-6 sm:p-8 bg-slate-900 text-slate-100 rounded-3xl space-y-6 border border-slate-800 text-center">
+                    <!-- Top Icon & Title -->
+                    <div class="space-y-2">
+                        <div class="text-5xl animate-bounce">
+                            {{ score > personalBest && score > 0 ? '👑' : '🎯' }}
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                            {{ isNewRecord ? 'REKOR BARU TERCIPTA!' : 'Sesi Permainan Selesai!' }}
+                        </h2>
+                        <p class="text-slate-400 text-xs sm:text-sm">
+                            Hebat! Kamu telah menyelesaikan sesi Speed Challenge Spell Blaster.
+                        </p>
+                    </div>
+
+                    <!-- Final Score Board -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-indigo-950/60 via-slate-950 to-slate-950 border border-indigo-500/30 space-y-1">
+                        <div class="text-xs uppercase font-bold text-slate-400">Total Game Score</div>
+                        <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">
+                            {{ score.toLocaleString() }}
+                        </div>
+                        <div v-if="isNewRecord" class="text-xs text-emerald-400 font-bold mt-1">
+                            ✨ Rekor Pribadi Baru! (Sebelumnya: {{ personalBest.toLocaleString() }})
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid Breakdown -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                            <div class="text-lg font-black text-emerald-400">{{ completedWords.length }}</div>
+                            <div class="text-[10px] text-slate-400 uppercase font-semibold">Kata Selesai</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                            <div class="text-lg font-black text-sky-400">{{ accuracy }}%</div>
+                            <div class="text-[10px] text-slate-400 uppercase font-semibold">Akurasi</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                            <div class="text-lg font-black text-orange-400">🔥 {{ maxCombo }}x</div>
+                            <div class="text-[10px] text-slate-400 uppercase font-semibold">Max Combo</div>
+                        </div>
+                    </div>
+
+                    <!-- XP Reward Pill -->
+                    <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">🚀</span>
+                            <span class="text-xs text-emerald-300 font-bold">Reward Akun</span>
+                        </div>
+                        <div class="text-base font-black text-emerald-400">
+                            +{{ xpEarned }} XP
+                        </div>
+                    </div>
+
+                    <!-- Words Completed List Preview -->
+                    <div v-if="completedWords.length > 0" class="text-left space-y-2 max-h-36 overflow-y-auto pr-1">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                            Kata yang berhasil diselesaikan:
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                v-for="(w, idx) in completedWords"
+                                :key="idx"
+                                class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 flex items-center space-x-1"
+                            >
+                                <strong class="text-white font-bold">{{ w.word }}</strong>
+                                <span class="text-slate-400 text-[10px]">({{ w.meaning }})</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+                        <Link
+                            :href="route('dashboard')"
+                            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors"
+                        >
+                            🏠 Dashboard
+                        </Link>
+                        <button
+                            type="button"
+                            @click="startGame"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                        >
+                            🔁 Main Lagi
+                        </button>
+                    </div>
+                </div>
+            </Modal>
+
+            <!-- 4. Custom Game Settings Modal -->
+            <Modal :show="isCustomModalOpen" @close="isCustomModalOpen = false" max-width="lg">
+                <div class="p-6 sm:p-7 bg-slate-900 text-slate-100 rounded-3xl space-y-5 border border-slate-800">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl">🛠️</span>
+                            <h3 class="text-lg font-bold text-white">Kustomisasi Game Spell Blaster</h3>
+                        </div>
+                        <button
+                            type="button"
+                            @click="isCustomModalOpen = false"
+                            class="text-slate-400 hover:text-white text-sm"
+                        >
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="space-y-4 text-xs">
+                        <!-- Game Mode & Duration -->
+                        <div class="space-y-2">
+                            <label class="font-bold text-slate-300 uppercase tracking-wider">Mode Permainan:</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button
+                                    type="button"
+                                    @click="customConfig.mode = 'time'"
+                                    class="p-2.5 rounded-xl border text-center font-bold transition-all cursor-pointer"
+                                    :class="customConfig.mode === 'time'
+                                        ? 'bg-indigo-600 text-white border-indigo-500'
+                                        : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+                                >
+                                    ⏱️ Berbasis Waktu (Time)
+                                </button>
+                                <button
+                                    type="button"
+                                    @click="customConfig.mode = 'survival'"
+                                    class="p-2.5 rounded-xl border text-center font-bold transition-all cursor-pointer"
+                                    :class="customConfig.mode === 'survival'
+                                        ? 'bg-indigo-600 text-white border-indigo-500'
+                                        : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+                                >
+                                    💀 Survival ({{ customConfig.lives || 3 }} HP)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- HP / Lives Selector (If Survival mode, Max 10) -->
+                        <div v-if="customConfig.mode === 'survival'" class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="font-bold text-slate-300 uppercase tracking-wider">Jumlah HP (Maksimal 10):</label>
+                                <span class="text-rose-400 font-black text-sm">
+                                    ❤️ {{ customConfig.lives || 3 }} HP
+                                </span>
+                            </div>
+
+                            <!-- Stepper & Slider -->
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    @click="customConfig.lives = Math.max(1, (customConfig.lives || 3) - 1)"
+                                    class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-lg border border-slate-700 transition-colors flex items-center justify-center cursor-pointer"
+                                >
+                                    -
+                                </button>
+
+                                <div class="flex-1 px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+                                    <input
+                                        type="range"
+                                        v-model.number="customConfig.lives"
+                                        min="1"
+                                        max="10"
+                                        step="1"
+                                        class="w-full accent-rose-500 cursor-pointer"
+                                    />
+                                </div>
+
+                                <button
+                                    type="button"
+                                    @click="customConfig.lives = Math.min(10, (customConfig.lives || 3) + 1)"
+                                    class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-lg border border-slate-700 transition-colors flex items-center justify-center cursor-pointer"
+                                >
+                                    +
+                                </button>
+                            </div>
+
+                            <!-- Quick Preset Buttons for HP -->
+                            <div class="grid grid-cols-5 gap-1.5 pt-1">
+                                <button
+                                    v-for="hp in [1, 3, 5, 7, 10]"
+                                    :key="hp"
+                                    type="button"
+                                    @click="customConfig.lives = hp"
+                                    class="py-1.5 rounded-lg border text-center font-bold text-xs transition-all cursor-pointer"
+                                    :class="(customConfig.lives || 3) === hp
+                                        ? 'bg-rose-500/25 border-rose-500 text-rose-300 font-black'
+                                        : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-white'"
+                                >
+                                    {{ hp }} HP
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Duration Selector (If Time mode) -->
+                        <div v-if="customConfig.mode === 'time'" class="space-y-2">
+                            <label class="font-bold text-slate-300 uppercase tracking-wider">Durasi Sesi:</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button
+                                    v-for="d in [30, 60, 90, 120]"
+                                    :key="d"
+                                    type="button"
+                                    @click="customConfig.duration = d"
+                                    class="py-2 rounded-xl border text-center font-bold transition-all cursor-pointer"
+                                    :class="customConfig.duration === d
+                                        ? 'bg-indigo-600 text-white border-indigo-500'
+                                        : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+                                >
+                                    {{ d }}s
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Fall Speed -->
+                        <div class="space-y-2">
+                            <label class="font-bold text-slate-300 uppercase tracking-wider">Kecepatan Huruf Jatuh:</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button
+                                    v-for="s in [
+                                        { val: 0.85, label: 'Santai' },
+                                        { val: 1.2, label: 'Normal' },
+                                        { val: 1.6, label: 'Cepat' },
+                                        { val: 2.2, label: 'Ekstrem' }
+                                    ]"
+                                    :key="s.val"
+                                    type="button"
+                                    @click="customConfig.speedMultiplier = s.val"
+                                    class="py-2 rounded-xl border text-center font-bold transition-all cursor-pointer"
+                                    :class="customConfig.speedMultiplier === s.val
+                                        ? 'bg-indigo-600 text-white border-indigo-500'
+                                        : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+                                >
+                                    {{ s.label }}
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CEFR Tier Level -->
+                        <div class="space-y-2">
+                            <label class="font-bold text-slate-300 uppercase tracking-wider">Level Kosakata (CEFR):</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <button
+                                    v-for="t in [
+                                        { key: 'all', label: 'Semua (A1-C1)' },
+                                        { key: 'beginner', label: 'Beginner (A1-A2)' },
+                                        { key: 'intermediate', label: 'Intermediate (B1-B2)' },
+                                        { key: 'advanced', label: 'Advanced (C1)' }
+                                    ]"
+                                    :key="t.key"
+                                    type="button"
+                                    @click="customConfig.tier = t.key"
+                                    class="py-2 px-1 rounded-xl border text-center font-bold text-[11px] transition-all cursor-pointer"
+                                    :class="customConfig.tier === t.key
+                                        ? 'bg-indigo-600 text-white border-indigo-500'
+                                        : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+                                >
+                                    {{ t.label }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save & Start Custom Game -->
+                    <div class="pt-3 border-t border-slate-800 flex justify-end space-x-2">
+                        <button
+                            type="button"
+                            @click="isCustomModalOpen = false"
+                            class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold text-xs"
+                        >
+                            Batal
+                        </button>
+                        <button
+                            type="button"
+                            @click="saveCustomConfig"
+                            class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 cursor-pointer"
+                        >
+                            Terapkan & Pilih
+                        </button>
+                    </div>
+                </div>
+            </Modal>
+        </div>
+    </AuthenticatedLayout>
+</template>

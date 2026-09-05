@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AudioProxyController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GameController;
 use App\Http\Controllers\LearnController;
 use App\Http\Controllers\PokedexController;
 use App\Http\Controllers\ProfileController;
@@ -25,6 +26,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/learn', [LearnController::class, 'index'])->name('learn.index');
     Route::post('/learn/complete', [LearnController::class, 'complete'])->name('learn.complete');
+
+    Route::get('/games/spell-blaster', [GameController::class, 'spellBlaster'])->name('games.spell-blaster');
+    Route::post('/games/spell-blaster/complete', [GameController::class, 'completeSession'])->name('games.spell-blaster.complete');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
