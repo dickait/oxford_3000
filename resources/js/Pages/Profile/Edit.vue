@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import Modal from '@/Components/Modal.vue';
 import DeleteUserForm from './Partials/DeleteUserForm.vue';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm.vue';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm.vue';
@@ -20,9 +21,18 @@ const props = defineProps({
         type: Object,
         default: () => ({
             level: 1,
-            rankTitle: 'Vocab Novice 🌱',
+            rankTitle: 'Novice Explorer 🥉',
+            rankDetails: {
+                title: 'Novice Explorer',
+                tier: 'bronze',
+                badge: '🥉',
+                color: 'from-amber-700 to-amber-800',
+                border: 'border-amber-700',
+            },
             xp: 0,
-            xpForNextLevel: 100,
+            xpForNextLevel: 65,
+            xpForCurrentLevel: 0,
+            xpNeededForNext: 65,
             levelProgressPercentage: 0,
             streakCount: 0,
             bestStreak: 0,
@@ -32,10 +42,15 @@ const props = defineProps({
             memberSince: 'Hari Ini',
         }),
     },
+    allTiers: {
+        type: Array,
+        default: () => [],
+    },
 });
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
+const isLevelModalOpen = ref(false);
 
 // User Initials
 const userInitials = computed(() => {
@@ -98,9 +113,15 @@ const sampleWord = 'achievement';
                                 <h1 class="text-lg sm:text-2xl font-black text-white tracking-tight leading-snug">
                                     {{ user.name || 'Pengguna' }}
                                 </h1>
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-[10px] sm:text-xs font-semibold">
-                                    🚀 Lv. {{ stats.level }}
-                                </span>
+                                <button
+                                    type="button"
+                                    @click="isLevelModalOpen = true"
+                                    class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-200 hover:text-white text-[10px] sm:text-xs font-bold transition-all hover:scale-105 cursor-pointer shadow-sm shadow-indigo-500/20"
+                                    title="Klik untuk melihat Jenjang & Roadmap Level 1-100"
+                                >
+                                    <span>🚀 Lv. {{ stats.level }}</span>
+                                    <span class="text-[9px] text-indigo-300 font-normal">ℹ️ Roadmap</span>
+                                </button>
                             </div>
 
                             <p class="text-xs sm:text-sm text-slate-400 font-mono">
@@ -108,9 +129,14 @@ const sampleWord = 'achievement';
                             </p>
 
                             <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] sm:text-xs text-slate-400">
-                                <span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-300 font-medium">
-                                    {{ stats.rankTitle }}
-                                </span>
+                                <button
+                                    type="button"
+                                    @click="isLevelModalOpen = true"
+                                    class="px-2.5 py-0.5 rounded-md bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/60 hover:border-amber-500/40 text-amber-300 font-bold transition-all cursor-pointer flex items-center space-x-1"
+                                    title="Klik untuk melihat detail Pangkat"
+                                >
+                                    <span>{{ stats.rankTitle }}</span>
+                                </button>
                                 <span>•</span>
                                 <span class="text-slate-400">
                                     🗓️ Bergabung {{ stats.memberSince }}
@@ -121,20 +147,27 @@ const sampleWord = 'achievement';
 
                     <!-- Right Side: Level Progress Box & Logout -->
                     <div class="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end justify-between gap-3 w-full md:w-auto md:min-w-[260px]">
-                        <!-- XP Level Progress -->
-                        <div class="w-full p-3 rounded-xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-1.5">
+                        <!-- XP Level Progress (Clickable) -->
+                        <div
+                            @click="isLevelModalOpen = true"
+                            class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/50 backdrop-blur-sm space-y-1.5 cursor-pointer transition-all hover:shadow-lg hover:shadow-indigo-500/10 group"
+                            title="Klik untuk melihat Jenjang Level 1-100"
+                        >
                             <div class="flex justify-between items-center text-xs">
-                                <span class="text-slate-400 font-medium">Progres Level {{ stats.level }}</span>
-                                <span class="text-indigo-400 font-bold">{{ stats.xp.toLocaleString() }} / {{ stats.xpForNextLevel.toLocaleString() }} XP</span>
+                                <span class="text-slate-400 group-hover:text-indigo-300 font-medium transition-colors flex items-center space-x-1">
+                                    <span>Progres Level {{ stats.level }}</span>
+                                    <span class="text-[10px] text-indigo-400">🔍</span>
+                                </span>
+                                <span class="text-indigo-400 font-bold font-mono">{{ stats.xp.toLocaleString() }} / {{ stats.xpForNextLevel.toLocaleString() }} XP</span>
                             </div>
-                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-slate-700/50">
+                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-slate-700/50 group-hover:border-indigo-500/40 transition-colors">
                                 <div
                                     class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-500"
                                     :style="{ width: `${stats.levelProgressPercentage}%` }"
                                 ></div>
                             </div>
                             <div class="flex justify-between items-center text-[10px] text-slate-400">
-                                <span>Menuju Level {{ stats.level + 1 }}</span>
+                                <span>Menuju Level {{ stats.level + 1 }} (Sisa {{ stats.xpNeededForNext.toLocaleString() }} XP)</span>
                                 <span class="text-emerald-400 font-bold">{{ stats.levelProgressPercentage }}%</span>
                             </div>
                         </div>
@@ -514,6 +547,156 @@ const sampleWord = 'achievement';
                     <DeleteUserForm />
                 </div>
             </div>
+
+            <!-- 4. Interactive Level & Rank Roadmap Modal (Level 1 - 100) -->
+            <Modal :show="isLevelModalOpen" @close="isLevelModalOpen = false" max-width="2xl">
+                <div class="p-6 sm:p-8 bg-slate-900 text-slate-100 rounded-3xl space-y-6 border border-indigo-500/30">
+                    <!-- Modal Header -->
+                    <div class="flex items-start justify-between pb-4 border-b border-slate-800">
+                        <div class="space-y-1">
+                            <div class="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
+                                <span>🏆 Jenjang Level & Pangkat</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+                                Oxford Progression Roadmap 🚀
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                Perjalanan penguasaan 5.900+ kosakata Oxford 3000 & 5000 dari Level 1 hingga 100.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            @click="isLevelModalOpen = false"
+                            class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition-colors cursor-pointer"
+                        >
+                            ✕
+                        </button>
+                    </div>
+
+                    <!-- Current Player Status Highlight Card -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-950/80 via-slate-950 to-purple-950/60 border border-indigo-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                        <div class="flex items-center space-x-3.5 text-left w-full sm:w-auto">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-pink-500 p-0.5 shadow-lg shadow-indigo-500/20 shrink-0">
+                                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-2xl">
+                                    {{ stats.rankDetails?.badge || '🥉' }}
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Pangkat Aktif Kamu</div>
+                                <div class="text-base sm:text-lg font-black text-white">
+                                    {{ stats.rankTitle }}
+                                </div>
+                                <div class="text-xs text-indigo-300 font-medium">
+                                    Level {{ stats.level }} • ⭐ {{ stats.xp.toLocaleString() }} XP
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-full sm:w-auto text-left sm:text-right px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <div class="text-[10px] text-slate-400 uppercase font-semibold">Menuju Level {{ stats.level + 1 }}</div>
+                            <div class="text-xs font-bold text-amber-300">
+                                Sisa {{ stats.xpNeededForNext.toLocaleString() }} XP
+                            </div>
+                            <div class="text-[10px] text-emerald-400 font-mono">
+                                Progres: {{ stats.levelProgressPercentage }}%
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6 Rank Tiers List -->
+                    <div class="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
+                        <div
+                            v-for="t in allTiers"
+                            :key="t.tier"
+                            class="p-4 rounded-2xl border transition-all relative overflow-hidden"
+                            :class="[
+                                stats.level >= t.min_level && stats.level <= t.max_level
+                                    ? `bg-slate-900/95 ${t.border} shadow-xl ring-2 ring-indigo-500/40 scale-[1.01]`
+                                    : stats.level > t.max_level
+                                        ? 'bg-slate-900/50 border-slate-800/80 opacity-80'
+                                        : 'bg-slate-950/40 border-slate-800/40 opacity-55'
+                            ]"
+                        >
+                            <!-- Active Pulsing Border Glow -->
+                            <div
+                                v-if="stats.level >= t.min_level && stats.level <= t.max_level"
+                                class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-indigo-500 to-pink-500"
+                            ></div>
+
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-start space-x-3 text-left">
+                                    <span class="text-2xl sm:text-3xl shrink-0 mt-0.5">{{ t.badge }}</span>
+                                    <div class="space-y-0.5">
+                                        <div class="flex items-center space-x-2 flex-wrap">
+                                            <h4 class="font-extrabold text-white text-sm sm:text-base">
+                                                {{ t.name }}
+                                            </h4>
+                                            <span class="px-2 py-0.2 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold" :class="t.text_color">
+                                                {{ t.level_range }}
+                                            </span>
+                                        </div>
+                                        <div class="text-xs font-semibold text-indigo-300/90">
+                                            🎯 Fokus: {{ t.cefr_focus }}
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 leading-snug pt-0.5">
+                                            {{ t.desc }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Status Pill -->
+                                <div class="shrink-0 text-right">
+                                    <span
+                                        v-if="stats.level > t.max_level"
+                                        class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold"
+                                    >
+                                        <span>✓ Selesai</span>
+                                    </span>
+                                    <span
+                                        v-else-if="stats.level >= t.min_level && stats.level <= t.max_level"
+                                        class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-indigo-500/25 text-indigo-300 border border-indigo-400 text-[10px] font-extrabold animate-pulse shadow-md shadow-indigo-500/30"
+                                    >
+                                        <span>📍 Pangkat Saat Ini</span>
+                                    </span>
+                                    <span
+                                        v-else
+                                        class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-500 border border-slate-700/60 text-[10px] font-semibold"
+                                    >
+                                        <span>🔒 Min. Lv. {{ t.min_level }}</span>
+                                    </span>
+
+                                    <div class="text-[9px] text-slate-500 font-mono mt-1">
+                                        Min: {{ t.min_xp.toLocaleString() }} XP
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- How to Earn XP Quick Guide -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-left space-y-1.5 text-xs text-slate-400">
+                        <div class="font-bold text-slate-300 uppercase text-[10px] tracking-wider flex items-center space-x-1">
+                            <span>💡 Cara Cepat Menaikkan Level & Rank:</span>
+                        </div>
+                        <ul class="list-disc list-inside space-y-0.5 text-[11px] text-slate-400 leading-relaxed">
+                            <li>Belajar kosakata harian (+40 s/d +100 XP per sesi sesuai level CEFR kata).</li>
+                            <li>Tantangan Speed Challenge <strong>Spell Blaster</strong> (skor dan XP organik tanpa batas).</li>
+                            <li>Pertahankan streak belajar harian berturut-turut untuk bonus ekstra XP!</li>
+                        </ul>
+                    </div>
+
+                    <!-- Modal Action Button -->
+                    <div class="pt-2 flex justify-end">
+                        <button
+                            type="button"
+                            @click="isLevelModalOpen = false"
+                            class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                        >
+                            Tutup Roadmap
+                        </button>
+                    </div>
+                </div>
+            </Modal>
         </div>
     </AuthenticatedLayout>
 </template>

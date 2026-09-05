@@ -15,12 +15,16 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
-        // Level & XP Formula: Level = 100 * (level ^ 1.5)
+        // Level & XP Formula: Level 1-100 (50 * (L-1)^2 + 15 * (L-1)^2.2)
         $currentLevel = $user->level ?? 1;
         $currentXp = $user->xp ?? 0;
-        $xpForNextLevel = (int) (100 * pow($currentLevel + 1, 1.5));
-        $xpForCurrentLevel = (int) (100 * pow($currentLevel, 1.5));
-        $levelProgressPercentage = min(100, max(0, (int) ((($currentXp - $xpForCurrentLevel) / max(1, $xpForNextLevel - $xpForCurrentLevel)) * 100)));
+        $xpForCurrentLevel = \App\Models\User::getRequiredXpForLevel($currentLevel);
+        $xpForNextLevel = \App\Models\User::getRequiredXpForLevel($currentLevel + 1);
+
+        $xpInLevel = max(0, $currentXp - $xpForCurrentLevel);
+        $xpLevelDiff = max(1, $xpForNextLevel - $xpForCurrentLevel);
+        $levelProgressPercentage = min(100, max(0, (int) round(($xpInLevel / $xpLevelDiff) * 100)));
+        $rankDetails = $user->rank_details;
 
         // SRS Due Review Count
         $dueReviewCount = UserWordProgress::where('user_id', $user->id)
@@ -106,8 +110,11 @@ class DashboardController extends Controller
             'stats' => [
                 'xp' => $currentXp,
                 'level' => $currentLevel,
+                'rankTitle' => $rankDetails['title'] . ' ' . $rankDetails['badge'],
+                'rankDetails' => $rankDetails,
                 'levelProgressPercentage' => $levelProgressPercentage,
                 'xpForNextLevel' => $xpForNextLevel,
+                'xpNeededForNext' => max(0, $xpForNextLevel - $currentXp),
                 'streakCount' => $user->streak_count ?? 0,
                 'bestStreak' => $user->best_streak ?? 0,
                 'streakFreezeCount' => $user->streak_freeze_count ?? 0,
