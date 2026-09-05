@@ -60,22 +60,47 @@ class DashboardController extends Controller
             ];
         }
 
-        // 5 kata yang direkomendasikan untuk dipelajari hari ini
+        // 5 kata yang direkomendasikan untuk dipelajari hari ini (diacak)
         $recommendedWords = WordSense::with('word')
             ->whereDoesntHave('progress', fn ($q) => $q->where('user_id', $user->id))
-            ->orderBy('id')
+            ->inRandomOrder()
             ->take(5)
             ->get()
             ->map(fn ($sense) => [
                 'id' => $sense->id,
                 'word' => $sense->word->clean_word,
                 'headword' => $sense->word->headword,
+                'ipa' => $sense->word->ipa,
                 'pos' => $sense->pos,
                 'cefr' => $sense->cefr,
                 'meaning' => $sense->meaning_id,
                 'definition' => $sense->definition_id,
                 'example' => $sense->example_en,
             ]);
+
+        // Statistik kata per difficulty tier untuk modal pemilihan level
+        $tierDefinitions = [
+            'beginner' => ['A1', 'A2'],
+            'intermediate' => ['B1', 'B2'],
+            'advanced' => ['C1'],
+            'mixed' => ['A1', 'A2', 'B1', 'B2', 'C1'],
+        ];
+
+        $tierStats = [];
+        foreach ($tierDefinitions as $tierKey => $tierCefrs) {
+            $totalInTier = WordSense::whereIn('cefr', $tierCefrs)->count();
+            $unseenInTier = WordSense::whereIn('cefr', $tierCefrs)
+                ->whereDoesntHave('progress', fn ($q) => $q->where('user_id', $user->id))
+                ->count();
+
+            $tierStats[$tierKey] = [
+                'total' => $totalInTier,
+                'unseen' => $unseenInTier,
+                'mastered' => WordSense::whereIn('cefr', $tierCefrs)
+                    ->whereHas('progress', fn ($q) => $q->where('user_id', $user->id)->where('status', 'mastered'))
+                    ->count(),
+            ];
+        }
 
         return Inertia::render('Dashboard', [
             'stats' => [
@@ -94,6 +119,7 @@ class DashboardController extends Controller
                 'totalWordsInApp' => $totalWordsInApp,
             ],
             'cefrStats' => $cefrStats,
+            'tierStats' => $tierStats,
             'recommendedWords' => $recommendedWords,
         ]);
     }

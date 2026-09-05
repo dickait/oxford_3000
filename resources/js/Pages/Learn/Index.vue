@@ -22,6 +22,23 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    selectedTier: {
+        type: String,
+        default: 'mixed',
+    },
+});
+
+const tierInfo = computed(() => {
+    switch (props.selectedTier) {
+        case 'beginner':
+            return { label: 'Beginner (A1-A2)', icon: '🌱', badge: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/15' };
+        case 'intermediate':
+            return { label: 'Intermediate (B1-B2)', icon: '⚡', badge: 'text-purple-400 border-purple-500/30 bg-purple-500/15' };
+        case 'advanced':
+            return { label: 'Advanced (C1)', icon: '🔥', badge: 'text-rose-400 border-rose-500/30 bg-rose-500/15' };
+        default:
+            return { label: 'Adaptif (A1-C1)', icon: '✨', badge: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/15' };
+    }
 });
 
 const { playSpeech, playSequence, stopSpeech } = useSpeechVoice();
@@ -82,7 +99,7 @@ const englishTargetWord = computed(() => {
 // Dynamic sizing kotak huruf agar muat sempurna di layar mobile untuk kata panjang maupun pendek
 const getSlotSizeClass = (targetWord) => {
     if (!targetWord) return 'w-8 h-10 text-sm rounded-lg';
-    const cleanLetters = targetWord.replace(/[\s-]/g, '');
+    const cleanLetters = targetWord.replace(/[^a-zA-Z0-9]/g, '');
     const count = cleanLetters.length;
     if (count <= 4) {
         return 'w-9 h-11 sm:w-11 sm:h-13 text-sm sm:text-xl rounded-xl';
@@ -112,11 +129,13 @@ const initClueIndices = () => {
 const generateSlotsForWord = (targetWord, typedValue, clueIndex = 0) => {
     if (!targetWord) return [];
     const word = targetWord.trim();
-    const typedClean = (typedValue || '').replace(/[\s-]/g, '');
+    const typedClean = (typedValue || '').replace(/[^a-zA-Z0-9]/g, '');
     let letterIdx = 0;
 
     return word.split('').map((char, index) => {
-        const isSeparator = char === ' ' || char === '-' || char === '\'' || char === '.' || char === '/';
+        const isLetterOrDigit = /[a-zA-Z0-9]/.test(char);
+        const isSeparator = !isLetterOrDigit;
+
         if (isSeparator) {
             return {
                 id: `sep-${index}`,
@@ -179,15 +198,15 @@ const focusInitialInput = () => {
 // Penanganan pengetikan cerdas jika pengguna melompati huruf clue yang sudah ditampilkan
 const handleSmartClueInput = (val, targetWord, clueIndex) => {
     if (!targetWord || !val || clueIndex === null || clueIndex === undefined) return val;
-    const cleanWord = targetWord.replace(/[\s-]/g, '');
-    const cleanVal = val.replace(/[\s-]/g, '');
+    const cleanWord = targetWord.replace(/[^a-zA-Z0-9]/g, '');
+    const cleanVal = val.replace(/[^a-zA-Z0-9]/g, '');
 
     // Jika clue di index 0 dan pengguna langsung mengetik huruf index 1
     if (clueIndex === 0 && cleanVal.length === 1) {
         const firstChar = cleanWord[0] || '';
         const secondChar = cleanWord[1] || '';
         if (firstChar && secondChar && cleanVal.toLowerCase() === secondChar.toLowerCase()) {
-            return firstChar + val;
+            return firstChar + cleanVal;
         }
     }
 
@@ -202,7 +221,7 @@ const handleSmartClueInput = (val, targetWord, clueIndex) => {
         }
     }
 
-    return val;
+    return cleanVal;
 };
 
 const onEnglishInput = () => {
@@ -210,8 +229,8 @@ const onEnglishInput = () => {
     const targetWord = englishTargetWord.value;
     typedEnglish.value = handleSmartClueInput(typedEnglish.value, targetWord, englishClueIndex.value);
 
-    const cleanWord = targetWord.replace(/[\s-]/g, '');
-    const typedClean = typedEnglish.value.trim().replace(/[\s-]/g, '');
+    const cleanWord = targetWord.replace(/[^a-zA-Z0-9]/g, '');
+    const typedClean = typedEnglish.value.replace(/[^a-zA-Z0-9]/g, '');
 
     // Auto-advance ke input arti bahasa Indonesia pertama
     if (typedClean.length >= cleanWord.length) {
@@ -231,8 +250,8 @@ const onIndoInput = (idx) => {
         indoClueIndices.value[idx] ?? 0
     );
 
-    const cleanWord = targetWord.replace(/[\s-]/g, '');
-    const typedClean = (typedIndoMeanings.value[idx] || '').trim().replace(/[\s-]/g, '');
+    const cleanWord = targetWord.replace(/[^a-zA-Z0-9]/g, '');
+    const typedClean = (typedIndoMeanings.value[idx] || '').replace(/[^a-zA-Z0-9]/g, '');
 
     // Auto-advance ke input arti berikutnya atau submit jika baris terakhir
     if (typedClean.length >= cleanWord.length) {
@@ -262,9 +281,16 @@ const focusNextIndoOrCheck = (idx) => {
 };
 
 const isFormComplete = computed(() => {
-    if (!typedEnglish.value.trim()) return false;
+    const cleanEnglish = englishTargetWord.value.replace(/[^a-zA-Z0-9]/g, '');
+    const cleanTypedEng = typedEnglish.value.replace(/[^a-zA-Z0-9]/g, '');
+    if (!cleanTypedEng || cleanTypedEng.length < Math.max(1, cleanEnglish.length - 1)) return false;
+
     if (typedIndoMeanings.value.length !== indonesianMeanings.value.length) return false;
-    return typedIndoMeanings.value.every(m => m && m.trim().length > 0);
+    return indonesianMeanings.value.every((targetIndo, idx) => {
+        const cleanTarget = targetIndo.replace(/[^a-zA-Z0-9]/g, '');
+        const cleanTyped = (typedIndoMeanings.value[idx] || '').replace(/[^a-zA-Z0-9]/g, '');
+        return cleanTyped.length >= Math.max(1, cleanTarget.length - 1);
+    });
 });
 
 watch(currentCard, () => {
@@ -479,19 +505,21 @@ const normalizeWord = (str) => {
     if (!str) return '';
     return str
         .toLowerCase()
-        .replace(/[^a-z0-9\s-]/gi, '')
+        .replace(/[^a-z0-9]/gi, '')
         .trim();
 };
 
 const isWordMatch = (typed, target, clueIndex = null) => {
-    const t = normalizeWord(typed);
-    const exp = normalizeWord(target);
-    if (!t || !exp) return false;
-    if (t === exp) return true;
+    const cleanTyped = normalizeWord(typed);
+    const cleanTarget = normalizeWord(target);
+
+    if (!cleanTyped || !cleanTarget) return false;
+    if (cleanTyped === cleanTarget) return true;
+
     // Toleransi jika pengguna melompati huruf clue di posisi clueIndex
-    if (clueIndex !== null && clueIndex >= 0 && clueIndex < exp.length) {
-        const withClue = t.slice(0, clueIndex) + exp[clueIndex] + t.slice(clueIndex);
-        if (withClue === exp) return true;
+    if (clueIndex !== null && clueIndex >= 0 && clueIndex < cleanTarget.length) {
+        const withClue = cleanTyped.slice(0, clueIndex) + cleanTarget[clueIndex] + cleanTyped.slice(clueIndex);
+        if (withClue === cleanTarget) return true;
     }
     return false;
 };
@@ -778,15 +806,16 @@ onUnmounted(() => {
                             ]"
                             @click="handleCardClick"
                         >
-                            <!-- Top Header: Brand Tag -->
+                            <!-- Top Header: Brand Tag & Selected Difficulty Tier -->
                             <div class="flex items-center justify-between">
                                 <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/60 border border-slate-800 text-[11px] font-semibold text-slate-400">
                                     <span>📚</span>
-                                    <span>Oxford 3000</span>
+                                    <span>Oxford 3000/5000</span>
                                 </span>
 
-                                <span class="text-[10px] text-slate-500 font-mono">
-                                    Kartu Belajar
+                                <span :class="['inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold shadow-sm', tierInfo.badge]">
+                                    <span>{{ tierInfo.icon }}</span>
+                                    <span>{{ tierInfo.label }}</span>
                                 </span>
                             </div>
 
@@ -797,12 +826,9 @@ onUnmounted(() => {
                                     <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight drop-shadow-md">
                                         {{ currentCard.headword }}
                                     </h2>
-                                    <div v-if="currentCard.ipa || currentCard.pronunciation_id" class="flex items-center justify-center gap-2 pt-0.5">
-                                        <span v-if="currentCard.ipa" class="px-2.5 py-0.5 rounded-lg bg-indigo-950/70 border border-indigo-500/30 text-indigo-300 font-mono text-xs sm:text-sm shadow-sm tracking-wide">
+                                    <div v-if="currentCard.ipa" class="flex items-center justify-center pt-0.5">
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-950/70 border border-indigo-500/30 text-indigo-300 font-mono text-xs sm:text-sm shadow-sm tracking-wide">
                                             {{ currentCard.ipa }}
-                                        </span>
-                                        <span v-if="currentCard.pronunciation_id" class="text-slate-400 text-xs sm:text-sm italic font-sans">
-                                            ({{ currentCard.pronunciation_id }})
                                         </span>
                                     </div>
                                 </div>
@@ -917,9 +943,9 @@ onUnmounted(() => {
 
                                 <!-- Center: Multi Kotak Huruf Area -->
                                 <div class="space-y-3.5 my-auto py-1 w-full">
-                                    <!-- Clue Konteks: Definisi Singkat jika ada -->
-                                    <div v-if="currentCard.definition_id" class="px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-center">
-                                        <p class="text-[11px] text-slate-300/90 leading-snug line-clamp-2">
+                                    <!-- Clue Konteks: Definisi Kosakata (Ukuran Font Lebih Jelas & Nyaman) -->
+                                    <div v-if="currentCard.definition_id" class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800/90 text-center shadow-inner">
+                                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
                                             💡 <span class="italic">{{ currentCard.definition_id }}</span>
                                         </p>
                                     </div>
@@ -943,7 +969,7 @@ onUnmounted(() => {
                                                 spellcheck="false"
                                                 autocomplete="off"
                                                 :disabled="isChecking || feedbackState !== null"
-                                                :maxlength="englishTargetWord.length"
+                                                :maxlength="englishTargetWord.length + 10"
                                                 class="absolute inset-0 w-full h-full opacity-0 z-20 cursor-pointer"
                                                 @keydown.enter.prevent="indonesianInputRefs[0]?.focus() || checkAnswer()"
                                                 @input="onEnglishInput"
@@ -954,9 +980,10 @@ onUnmounted(() => {
                                                 <template v-for="slot in englishSlots" :key="slot.id">
                                                     <div
                                                         v-if="slot.isSeparator"
-                                                        class="flex items-center justify-center px-0.5 text-slate-500 font-black text-xs sm:text-sm"
+                                                        class="flex items-center justify-center px-0.5 text-slate-400 font-bold text-xs sm:text-sm"
                                                     >
-                                                        <span>{{ slot.char === ' ' ? ' ' : '-' }}</span>
+                                                        <span v-if="slot.char === ' '" class="w-1.5 sm:w-2 inline-block"></span>
+                                                        <span v-else>{{ slot.char }}</span>
                                                     </div>
                                                     <div
                                                         v-else
@@ -1010,7 +1037,7 @@ onUnmounted(() => {
                                                 spellcheck="false"
                                                 autocomplete="off"
                                                 :disabled="isChecking || feedbackState !== null"
-                                                :maxlength="targetMeaning.length"
+                                                :maxlength="targetMeaning.length + 10"
                                                 class="absolute inset-0 w-full h-full opacity-0 z-20 cursor-pointer"
                                                 @keydown.enter.prevent="focusNextIndoOrCheck(idx)"
                                                 @input="onIndoInput(idx)"
@@ -1021,9 +1048,10 @@ onUnmounted(() => {
                                                 <template v-for="slot in getIndoSlots(targetMeaning, idx)" :key="slot.id">
                                                     <div
                                                         v-if="slot.isSeparator"
-                                                        class="flex items-center justify-center px-0.5 text-slate-500 font-black text-xs sm:text-sm"
+                                                        class="flex items-center justify-center px-0.5 text-slate-400 font-bold text-xs sm:text-sm"
                                                     >
-                                                        <span>{{ slot.char === ' ' ? ' ' : '-' }}</span>
+                                                        <span v-if="slot.char === ' '" class="w-1.5 sm:w-2 inline-block"></span>
+                                                        <span v-else>{{ slot.char }}</span>
                                                     </div>
                                                     <div
                                                         v-else

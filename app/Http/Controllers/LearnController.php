@@ -18,21 +18,30 @@ class LearnController extends Controller
     public function index(Request $request): Response
     {
         $user = $request->user();
+        $tier = (string) ($request->input('tier') ?? $request->input('level') ?? 'mixed');
 
-        // Ambil 5 kata yang belum pernah dipelajari pengguna (prioritas A1 -> C1, diacak)
+        $cefrLevels = match ($tier) {
+            'beginner' => ['A1', 'A2'],
+            'intermediate' => ['B1', 'B2'],
+            'advanced' => ['C1'],
+            default => ['A1', 'A2', 'B1', 'B2', 'C1'],
+        };
+
+        // Ambil 5 kata yang belum pernah dipelajari pengguna pada tier yang dipilih secara acak murni (random)
         $wordsQuery = WordSense::with('word')
+            ->whereIn('cefr', $cefrLevels)
             ->whereDoesntHave('progress', function ($q) use ($user) {
                 $q->where('user_id', $user->id);
             })
-            ->orderByRaw("CASE cefr WHEN 'A1' THEN 1 WHEN 'A2' THEN 2 WHEN 'B1' THEN 3 WHEN 'B2' THEN 4 WHEN 'C1' THEN 5 ELSE 6 END")
             ->inRandomOrder()
             ->take(5);
 
         $words = $wordsQuery->get();
 
-        // Fallback jika semua kata di database sudah dipelajari: ambil kata di Box 1 secara acak
+        // Fallback 1 jika semua kata di tier tersebut sudah dipelajari: ambil kata di Box 1
         if ($words->isEmpty()) {
             $words = WordSense::with('word')
+                ->whereIn('cefr', $cefrLevels)
                 ->whereHas('progress', function ($q) use ($user) {
                     $q->where('user_id', $user->id)->where('box_level', 1);
                 })
@@ -41,7 +50,16 @@ class LearnController extends Controller
                 ->get();
         }
 
-        // Jika masih kosong (misal baru seeding minimal): ambil kata apapun yang ada secara acak
+        // Fallback 2: ambil kata apapun di tier tersebut
+        if ($words->isEmpty()) {
+            $words = WordSense::with('word')
+                ->whereIn('cefr', $cefrLevels)
+                ->inRandomOrder()
+                ->take(5)
+                ->get();
+        }
+
+        // Fallback 3 jika tier kosong sama sekali: ambil kata apa saja
         if ($words->isEmpty()) {
             $words = WordSense::with('word')
                 ->inRandomOrder()
@@ -77,6 +95,7 @@ class LearnController extends Controller
             'dailyGoal' => 5,
             'streakCount' => $user->streak_count ?? 0,
             'hasStudiedToday' => $user->hasStudiedToday(),
+            'selectedTier' => $tier,
         ]);
     }
 

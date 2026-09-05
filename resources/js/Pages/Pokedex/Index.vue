@@ -1,8 +1,7 @@
 <script setup>
-import { ref, watch, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
-import Modal from '@/Components/Modal.vue';
 import PokedexSkeleton from '@/Components/PokedexSkeleton.vue';
 import VoiceSelector from '@/Components/VoiceSelector.vue';
 import { Head, router } from '@inertiajs/vue3';
@@ -27,18 +26,30 @@ const selectedCefr = ref(props.filters.cefr || null);
 const selectedStatus = ref(props.filters.status || null);
 const isLoading = ref(false);
 
-// Modal state
-const isModalOpen = ref(false);
-const activeWord = ref(null);
+// State expand / collapse per-kartu dan global
+const expandedWordIds = ref(new Set());
 
-const openDetail = (word) => {
-    activeWord.value = word;
-    isModalOpen.value = true;
+const isExpanded = (id) => expandedWordIds.value.has(id);
+
+const toggleExpand = (id) => {
+    if (expandedWordIds.value.has(id)) {
+        expandedWordIds.value.delete(id);
+    } else {
+        expandedWordIds.value.add(id);
+    }
 };
 
-const closeModal = () => {
-    isModalOpen.value = false;
-    activeWord.value = null;
+const isAllExpanded = computed(() => {
+    if (!props.words.data || props.words.data.length === 0) return false;
+    return props.words.data.every(w => expandedWordIds.value.has(w.id));
+});
+
+const toggleExpandAll = () => {
+    if (isAllExpanded.value) {
+        expandedWordIds.value.clear();
+    } else {
+        props.words.data?.forEach(w => expandedWordIds.value.add(w.id));
+    }
 };
 
 // Filter actions with Partial Reload & Instant Loading state
@@ -123,7 +134,6 @@ const getCefrBadgeClass = (level) => {
 };
 
 const getStatusBadge = (word) => {
-    // Cek apakah ada sense yang mastered atau learning
     const hasMastered = word.senses?.some(s => s.progress?.some(p => p.status === 'mastered'));
     if (hasMastered) return { text: 'Dikuasai', class: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' };
 
@@ -135,22 +145,22 @@ const getStatusBadge = (word) => {
 </script>
 
 <template>
-    <Head title="Pokédex Kosakata Oxford 3000" />
+    <Head title="Pokédex Kosakata Oxford 3000 & 5000" />
 
     <AuthenticatedLayout>
         <div class="space-y-4 sm:space-y-6">
-            <!-- 1. Header & Quick Summary Banner -->
-            <div class="rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 lg:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6 shadow-xl shadow-black/20">
+            <!-- 1. Header Hero & Quick Statistics -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] sm:text-xs font-semibold mb-1.5 sm:mb-2">
-                        <span>📚</span>
-                        <span>Oxford 3000</span>
+                    <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold mb-1 sm:mb-1.5">
+                        <span>📖</span>
+                        <span>Katalog Kosakata Oxford</span>
                     </div>
-                    <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                         Pokédex Kosakata
                     </h1>
                     <p class="text-slate-400 text-xs sm:text-sm mt-0.5 sm:mt-1 max-w-xl leading-relaxed">
-                        Katalog 3.000 kata dasar bahasa Inggris dengan arti Indonesia, audio pelafalan asli, dan level CEFR.
+                        Katalog kata bahasa Inggris dengan arti Indonesia, transkripsi fonetik IPA, audio pelafalan asli, dan level CEFR.
                     </p>
                 </div>
 
@@ -205,7 +215,7 @@ const getStatusBadge = (word) => {
                     <button
                         @click="filterByCefr(null)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-semibold shrink-0 whitespace-nowrap transition-all flex items-center',
+                            'px-3 py-1 rounded-full text-xs font-semibold shrink-0 whitespace-nowrap transition-all flex items-center cursor-pointer',
                             selectedCefr === null
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                                 : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
@@ -219,7 +229,7 @@ const getStatusBadge = (word) => {
                         :key="level"
                         @click="filterByCefr(level)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-bold shrink-0 whitespace-nowrap transition-all border flex items-center',
+                            'px-3 py-1 rounded-full text-xs font-bold shrink-0 whitespace-nowrap transition-all border flex items-center cursor-pointer',
                             selectedCefr === level
                                 ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/30'
                                 : [getCefrBadgeClass(level), 'hover:opacity-80']
@@ -236,7 +246,7 @@ const getStatusBadge = (word) => {
                     <button
                         @click="filterByStatus(null)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all flex items-center',
+                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all flex items-center cursor-pointer',
                             selectedStatus === null
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                                 : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
@@ -254,7 +264,7 @@ const getStatusBadge = (word) => {
                         :key="st.key"
                         @click="filterByStatus(st.key)"
                         :class="[
-                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all flex items-center',
+                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all flex items-center cursor-pointer',
                             selectedStatus === st.key
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                                 : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
@@ -268,33 +278,52 @@ const getStatusBadge = (word) => {
                     <button
                         v-if="selectedCefr || selectedStatus || search"
                         @click="search = ''; selectedCefr = null; selectedStatus = null; applyFilters();"
-                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 shrink-0 whitespace-nowrap ml-auto transition-colors"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 shrink-0 whitespace-nowrap ml-auto transition-colors cursor-pointer"
                     >
                         ✕ Reset Filter
                     </button>
                 </div>
             </div>
 
-            <!-- 3. Word Cards Grid or Loading Skeleton Component -->
+            <!-- 3. Toolbar Row: Result Count & Global Expand/Collapse Toggle Button -->
+            <div v-if="words.data && words.data.length > 0" class="flex items-center justify-between gap-2 px-1">
+                <span class="text-xs font-medium text-slate-400">
+                    Menampilkan <strong class="text-slate-200">{{ words.data.length }}</strong> kata di halaman ini
+                </span>
+
+                <button
+                    type="button"
+                    @click="toggleExpandAll"
+                    class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-sm active:scale-95"
+                    :class="isAllExpanded
+                        ? 'bg-indigo-600/25 border-indigo-500/40 text-indigo-300 hover:bg-indigo-600/35'
+                        : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800'"
+                >
+                    <span>{{ isAllExpanded ? '⊟' : '⊞' }}</span>
+                    <span>{{ isAllExpanded ? 'Ciutkan Semua' : 'Buka Semua Contoh Kalimat' }}</span>
+                </button>
+            </div>
+
+            <!-- 4. Word Cards Grid or Loading Skeleton Component -->
             <transition name="fade" mode="out-in">
                 <!-- Loading Skeleton Section -->
                 <div v-if="isLoading" key="loading">
                     <PokedexSkeleton :count="12" />
                 </div>
 
-                <!-- Word Cards Grid -->
+                <!-- Word Cards Grid with Inline Expand/Collapse -->
                 <div
                     v-else-if="words.data && words.data.length > 0"
                     key="cards"
-                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-stretch"
                 >
                     <div
                         v-for="word in words.data"
                         :key="word.id"
-                        @click="openDetail(word)"
-                        class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 hover:bg-slate-900/90 active:scale-[0.99] transition-all duration-150 cursor-pointer flex flex-col justify-between group shadow-lg shadow-black/20"
+                        class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 transition-all duration-200 flex flex-col justify-between h-full group shadow-lg shadow-black/20"
                     >
-                        <div>
+                        <div class="space-y-3 flex-1 flex flex-col">
+                            <!-- Card Header: Headword, Audio, IPA, Clarification & Status Badge -->
                             <div class="flex items-start justify-between gap-2">
                                 <div>
                                     <div class="flex items-center space-x-2">
@@ -303,10 +332,10 @@ const getStatusBadge = (word) => {
                                         </h3>
                                         <AudioButton :word="word.clean_word" size="sm" />
                                     </div>
-                                    <div v-if="word.ipa" class="text-[11px] font-mono text-indigo-300/80">
+                                    <div v-if="word.ipa" class="text-[11px] font-mono text-indigo-300/90 mt-0.5">
                                         {{ word.ipa }}
                                     </div>
-                                    <div v-if="word.clarification" class="text-[11px] text-slate-500 italic">
+                                    <div v-if="word.clarification" class="text-[11px] text-slate-500 italic mt-0.5">
                                         ({{ word.clarification }})
                                     </div>
                                 </div>
@@ -315,12 +344,12 @@ const getStatusBadge = (word) => {
                                 </span>
                             </div>
 
-                            <!-- Senses Preview -->
-                            <div class="mt-3 space-y-1.5">
+                            <!-- Senses List -->
+                            <div class="space-y-3 flex-1 flex flex-col">
                                 <div
-                                    v-for="sense in word.senses"
-                                    :key="sense.id"
-                                    class="text-xs"
+                                    v-for="(sense, sIdx) in word.senses"
+                                    :key="sense.id || sIdx"
+                                    class="space-y-1.5 text-xs"
                                 >
                                     <div class="flex items-center space-x-1.5">
                                         <span :class="['px-1.5 py-0.2 rounded text-[9px] sm:text-[10px] font-bold border', getCefrBadgeClass(sense.cefr)]">
@@ -328,17 +357,67 @@ const getStatusBadge = (word) => {
                                         </span>
                                         <span class="text-slate-400 italic font-medium text-[11px]">{{ sense.pos }}</span>
                                     </div>
-                                    <p class="text-slate-200 font-medium mt-0.5 line-clamp-1 text-xs">
+
+                                    <!-- Arti Indonesia -->
+                                    <p class="text-slate-200 font-semibold text-xs sm:text-sm leading-snug">
                                         {{ sense.meaning_id }}
                                     </p>
+
+                                    <!-- Definisi Indonesia Langsung di Bawah Arti (Italic) -->
+                                    <p
+                                        v-if="sense.definition_id"
+                                        class="text-xs text-slate-400 italic leading-relaxed"
+                                    >
+                                        {{ sense.definition_id }}
+                                    </p>
+
+                                    <!-- Bagian Expandable: Contoh Kalimat Langsung di Card -->
+                                    <div
+                                        v-if="isExpanded(word.id) && sense.example_en"
+                                        class="space-y-2 pt-2 border-t border-slate-800/80 animate-fade-in"
+                                    >
+                                        <!-- Contoh Kalimat Bahasa Inggris & Terjemahan -->
+                                        <div
+                                            class="p-2.5 rounded-xl bg-indigo-950/30 border border-indigo-500/20 space-y-1"
+                                        >
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">
+                                                    📖 Contoh Kalimat
+                                                </span>
+                                                <AudioButton :word="sense.example_en" size="sm" />
+                                            </div>
+                                            <p class="text-xs text-indigo-100 italic font-medium leading-relaxed font-sans">
+                                                "{{ sense.example_en }}"
+                                            </p>
+                                            <p v-if="sense.example_id" class="text-slate-400 text-[11px] leading-snug">
+                                                ➔ {{ sense.example_id }}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400 group-hover:text-indigo-400 transition-colors">
-                            <span>Lihat detail & contoh</span>
-                            <span>➔</span>
-                        </div>
+                        <!-- Card Footer: Tombol Expand / Collapse Contoh Kalimat -->
+                        <button
+                            type="button"
+                            @click="toggleExpand(word.id)"
+                            class="mt-3.5 pt-2.5 border-t border-slate-800/60 w-full flex items-center justify-between text-[11px] font-medium transition-colors cursor-pointer"
+                            :class="isExpanded(word.id) ? 'text-indigo-300 hover:text-indigo-200' : 'text-slate-400 hover:text-slate-200'"
+                        >
+                            <span v-if="isExpanded(word.id)" class="flex items-center gap-1 font-semibold">
+                                <span>Ciutkan</span>
+                            </span>
+                            <span v-else class="flex items-center gap-1">
+                                <span>Lihat contoh kalimat</span>
+                            </span>
+                            <span
+                                class="inline-block transition-transform duration-200 font-bold"
+                                :class="isExpanded(word.id) ? 'rotate-180 text-indigo-400' : 'text-slate-500'"
+                            >
+                                ▾
+                            </span>
+                        </button>
                     </div>
                 </div>
 
@@ -355,14 +434,14 @@ const getStatusBadge = (word) => {
                     </p>
                     <button
                         @click="search = ''; selectedCefr = null; selectedStatus = null; applyFilters();"
-                        class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-xs hover:bg-indigo-500 transition-colors"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-xs hover:bg-indigo-500 transition-colors cursor-pointer"
                     >
                         Reset Pencarian
                     </button>
                 </div>
             </transition>
 
-            <!-- 4. Pagination Controls (Dual Mode: Mobile Prev/Next & Desktop Numbers) -->
+            <!-- 5. Pagination Controls (Dual Mode: Mobile Prev/Next & Desktop Numbers) -->
             <div v-if="!isLoading && words.links && words.links.length > 3" class="pt-4 pb-8 sm:pb-4">
                 <!-- Mobile Pagination: Compact Prev/Next Bar -->
                 <div class="flex sm:hidden items-center justify-between px-1">
@@ -416,85 +495,6 @@ const getStatusBadge = (word) => {
                 </div>
             </div>
         </div>
-
-        <!-- 5. Word Detail Modal Popup (Bottom Sheet on Mobile, Centered on Desktop) -->
-        <Modal :show="isModalOpen" @close="closeModal" max-width="2xl">
-            <div v-if="activeWord" class="p-4 sm:p-7 bg-slate-900 text-slate-100 rounded-2xl space-y-4 sm:space-y-6">
-                <!-- Modal Header -->
-                <div class="flex items-start justify-between pb-3 sm:pb-4 border-b border-slate-800">
-                    <div>
-                        <div class="flex items-center space-x-2.5">
-                            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">{{ activeWord.clean_word }}</h2>
-                            <AudioButton :word="activeWord.clean_word" size="md" />
-                        </div>
-                        <div v-if="activeWord.ipa || activeWord.pronunciation_id" class="flex items-center gap-2 mt-1">
-                            <span v-if="activeWord.ipa" class="px-2 py-0.5 rounded-md bg-indigo-950/70 border border-indigo-500/30 text-indigo-300 font-mono text-xs">
-                                {{ activeWord.ipa }}
-                            </span>
-                            <span v-if="activeWord.pronunciation_id" class="text-slate-400 text-xs italic">
-                                ({{ activeWord.pronunciation_id }})
-                            </span>
-                        </div>
-                        <p v-if="activeWord.clarification" class="text-xs text-slate-400 italic mt-0.5">
-                            Konteks / Pembeda: {{ activeWord.clarification }}
-                        </p>
-                    </div>
-                    <button
-                        @click="closeModal"
-                        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors text-sm"
-                    >
-                        ✕
-                    </button>
-                </div>
-
-                <!-- Senses Detail List -->
-                <div class="space-y-3 sm:space-y-4 max-h-[60vh] overflow-y-auto pr-1">
-                    <div
-                        v-for="(sense, idx) in activeWord.senses"
-                        :key="sense.id"
-                        class="p-3.5 sm:p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2.5 sm:space-y-3"
-                    >
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center space-x-2">
-                                <span class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase">Makna #{{ idx + 1 }}</span>
-                                <span class="text-[11px] sm:text-xs font-semibold text-indigo-400 italic">{{ sense.pos }}</span>
-                            </div>
-                            <span :class="['px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold border', getCefrBadgeClass(sense.cefr)]">
-                                Level {{ sense.cefr }}
-                            </span>
-                        </div>
-
-                        <!-- Meaning & Definition -->
-                        <div>
-                            <div class="text-sm sm:text-base font-bold text-white">{{ sense.meaning_id }}</div>
-                            <p v-if="sense.definition_id" class="text-xs text-slate-400 mt-1 leading-relaxed">
-                                {{ sense.definition_id }}
-                            </p>
-                        </div>
-
-                        <!-- Examples -->
-                        <div class="pt-2 border-t border-slate-800/80 space-y-1">
-                            <div class="flex items-center space-x-2">
-                                <span class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase">Contoh:</span>
-                                <AudioButton :word="sense.example_en" size="sm" />
-                            </div>
-                            <p class="text-xs text-slate-200 italic">"{{ sense.example_en }}"</p>
-                            <p class="text-xs text-slate-400">➔ {{ sense.example_id }}</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal Footer -->
-                <div class="pt-3 sm:pt-4 border-t border-slate-800 flex justify-end">
-                    <button
-                        @click="closeModal"
-                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition-colors text-center"
-                    >
-                        Tutup
-                    </button>
-                </div>
-            </div>
-        </Modal>
     </AuthenticatedLayout>
 </template>
 
@@ -506,5 +506,20 @@ const getStatusBadge = (word) => {
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.2s ease-out forwards;
 }
 </style>

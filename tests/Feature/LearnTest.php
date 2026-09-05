@@ -40,6 +40,39 @@ test('authenticated user can view learn page with unlearned words', function () 
     );
 });
 
+test('learn page filters words correctly by difficulty tier', function () {
+    $user = User::factory()->create();
+
+    // Buat kata Beginner (A1) dan Advanced (C1)
+    $wordA1 = Word::create(['headword' => 'easy', 'clean_word' => 'easy']);
+    WordSense::create([
+        'word_id' => $wordA1->id,
+        'pos' => 'adjective',
+        'cefr' => 'A1',
+        'meaning_id' => 'mudah',
+        'example_en' => 'This is easy.',
+        'example_id' => 'Ini mudah.',
+    ]);
+
+    $wordC1 = Word::create(['headword' => 'sophisticated', 'clean_word' => 'sophisticated']);
+    WordSense::create([
+        'word_id' => $wordC1->id,
+        'pos' => 'adjective',
+        'cefr' => 'C1',
+        'meaning_id' => 'canggih',
+        'example_en' => 'This is sophisticated.',
+        'example_id' => 'Ini canggih.',
+    ]);
+
+    $response = $this->actingAs($user)->get('/learn?tier=advanced');
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('Learn/Index')
+        ->where('selectedTier', 'advanced')
+        ->where('words.0.headword', 'sophisticated')
+    );
+});
+
 test('completing a learn session updates database to Box 1, adds XP, and sets streak', function () {
     $user = User::factory()->create([
         'xp' => 0,
