@@ -696,7 +696,23 @@ const handleCanvasPointer = (event) => {
 // Keyboard Handler
 const handleKeyDown = (event) => {
     if (gameState.value !== 'playing') return;
-    if (event.key >= 'a' && event.key <= 'z' || event.key >= 'A' && event.key <= 'Z') {
+
+    // Spacebar untuk mengklaim Power-up terdekat (paling bawah di arena)
+    if (event.code === 'Space' || event.key === ' ') {
+        event.preventDefault();
+        const powerupBubbles = bubbles.filter(b => b.type === 'powerup');
+        if (powerupBubbles.length > 0) {
+            // Urutkan dari yang paling bawah (y terbesar)
+            powerupBubbles.sort((a, b) => b.y - a.y);
+            const targetPowerup = powerupBubbles[0];
+            const idx = bubbles.indexOf(targetPowerup);
+            if (idx !== -1) bubbles.splice(idx, 1);
+            triggerPowerup(targetPowerup);
+        }
+        return;
+    }
+
+    if ((event.key >= 'a' && event.key <= 'z') || (event.key >= 'A' && event.key <= 'Z')) {
         shootLetter(event.key);
     }
 };
@@ -884,10 +900,15 @@ const updateAndDraw = (now) => {
             ctx.stroke();
 
             // Draw Icon
-            ctx.font = `${Math.round(b.radius * 1.05)}px ui-sans-serif, system-ui, sans-serif`;
+            ctx.font = `${Math.round(b.radius * 0.95)}px ui-sans-serif, system-ui, sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(b.icon, drawX, b.y);
+            ctx.fillText(b.icon, drawX, b.y - 4);
+
+            // Draw [SPACE] keyboard hint badge under icon
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${Math.max(9, Math.round(b.radius * 0.32))}px ui-sans-serif, system-ui, sans-serif`;
+            ctx.fillText('SPACE', drawX, b.y + b.radius * 0.52);
         } else {
             // Normal Letter Bubble Styling
             ctx.shadowColor = b.color.border;
@@ -1100,6 +1121,9 @@ onUnmounted(() => {
                             <span class="text-[11px]"><strong>+5s</strong> (Extra Time)</span>
                         </div>
                     </div>
+                    <div class="pt-1.5 border-t border-slate-800/80 text-[11px] text-indigo-300 font-medium flex items-center justify-center space-x-1.5">
+                        <span>💡 <strong>Tip Keyboard:</strong> Tekan tombol <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-amber-300 font-bold text-[10px]">SPASI</kbd> untuk langsung mengambil Power-Up terdekat!</span>
+                    </div>
                 </div>
 
                 <!-- Personal Best Badge & Stats Preview -->
@@ -1285,6 +1309,12 @@ onUnmounted(() => {
                         @mousedown="handleCanvasPointer"
                         @touchstart.passive="handleCanvasPointer"
                     ></canvas>
+
+                    <!-- Bottom Power-Up / Spacebar Quick Hint Overlay -->
+                    <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 pointer-events-none flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-950/80 border border-slate-700/60 backdrop-blur-md shadow-lg text-[10px] sm:text-[11px] text-slate-300">
+                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono font-black text-[9px] sm:text-[10px] border border-amber-500/30">SPASI</span>
+                        <span>Ambil Power-Up terdekat 🚀</span>
+                    </div>
                 </div>
             </div>
 
