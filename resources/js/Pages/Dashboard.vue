@@ -190,7 +190,7 @@ const getCefrColor = (level) => {
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
                     <!-- Action 0: Vocab Adventure (Tower of Words RPG) -->
                     <Link
-                        :href="route('tower.arena')"
+                        :href="route('tower.index')"
                         class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-amber-950/60 via-slate-900 to-red-950/40 border border-amber-500/40 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-amber-950/30"
                     >
                         <div class="space-y-1.5 sm:space-y-2">

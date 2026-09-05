@@ -51,6 +51,36 @@ class TowerCombatTest extends TestCase
         );
     }
 
+    public function test_user_can_start_seamless_encounter_via_json_api(): void
+    {
+        $user = User::factory()->create();
+
+        $word = Word::create(['headword' => 'achieve', 'clean_word' => 'achieve']);
+        WordSense::create([
+            'word_id' => $word->id,
+            'pos' => 'verb',
+            'cefr' => 'B1',
+            'meaning_id' => 'mencapai',
+            'example_en' => 'She achieved her goals.',
+            'example_id' => 'Dia mencapai tujuannya.',
+        ]);
+
+        $response = $this->actingAs($user)->postJson('/tower/encounter/start', [
+            'floor' => 1,
+            'camp_id' => 'camp_1',
+        ]);
+
+        $response->assertOk();
+        $response->assertJson([
+            'success' => true,
+        ]);
+        $response->assertJsonStructure([
+            'monster' => ['id', 'name', 'max_hp', 'current_hp', 'atk'],
+            'word_pool',
+            'player',
+        ]);
+    }
+
     public function test_submit_spell_calculates_damage_accurately(): void
     {
         $user = User::factory()->create();

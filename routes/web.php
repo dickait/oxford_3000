@@ -43,6 +43,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/tower/chest/open', [\App\Http\Controllers\TowerMapController::class, 'openChest'])->name('tower.chest.open');
 
     Route::get('/tower/arena', [\App\Http\Controllers\TowerCombatController::class, 'arena'])->name('tower.arena');
+    Route::post('/tower/encounter/start', [\App\Http\Controllers\TowerCombatController::class, 'startEncounter'])->name('tower.encounter.start');
     Route::post('/tower/encounter/submit-spell', [\App\Http\Controllers\TowerCombatController::class, 'submitSpell'])->name('tower.submit-spell');
     Route::post('/tower/encounter/enemy-attack', [\App\Http\Controllers\TowerCombatController::class, 'enemyAttack'])->name('tower.enemy-attack');
     Route::post('/tower/encounter/guard', [\App\Http\Controllers\TowerCombatController::class, 'guard'])->name('tower.guard');

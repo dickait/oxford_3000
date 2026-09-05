@@ -20,6 +20,99 @@ class TowerCombatController extends Controller
     ) {}
 
     /**
+     * Start a seamless in-map battle encounter (JSON API).
+     */
+    public function startEncounter(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $progress = $user->getOrCreateTowerProgress();
+
+        $floorNumber = (int) $request->input('floor', max(1, $progress->current_floor));
+        $floor = DungeonFloor::where('floor_number', $floorNumber)->first()
+            ?? DungeonFloor::where('floor_number', 1)->firstOrFail();
+
+        $campId = $request->input('camp_id'); // null if boss battle
+        $isBoss = empty($campId) && $floor->isBossFloor();
+
+        if ($isBoss) {
+            $monster = [
+                'id' => 'boss_' . $floor->floor_number,
+                'name' => $floor->boss_name,
+                'type' => 'boss',
+                'sprite' => $floor->boss_sprite ?? 'boss_slime_king',
+                'max_hp' => $floor->boss_hp ?? 500,
+                'current_hp' => $floor->boss_hp ?? 500,
+                'atk' => $floor->boss_atk ?? 25,
+                'attack_interval_sec' => $floor->boss_attack_interval_sec ?? 5,
+                'is_boss' => true,
+            ];
+        } else {
+            $camps = $floor->camps_config ?? [];
+            $campData = collect($camps)->firstWhere('id', $campId) ?? ($camps[0] ?? [
+                'id' => 'camp_1',
+                'name' => 'Monster Outpost',
+                'monster_type' => 'slime_green',
+                'hp' => 100,
+                'atk' => 10,
+                'drop_item' => 'potion_hp_small',
+            ]);
+
+            $monster = [
+                'id' => $campData['id'],
+                'name' => $campData['name'],
+                'type' => $campData['monster_type'] ?? 'slime_green',
+                'sprite' => $campData['monster_type'] ?? 'slime_green',
+                'max_hp' => $campData['hp'] ?? 100,
+                'current_hp' => $campData['hp'] ?? 100,
+                'atk' => $campData['atk'] ?? 10,
+                'attack_interval_sec' => 8,
+                'is_boss' => false,
+                'drop_item' => $campData['drop_item'] ?? null,
+            ];
+        }
+
+        $quickItems = UserTowerInventory::with('item')
+            ->where('user_id', $user->id)
+            ->whereNotNull('quick_slot')
+            ->where('quantity', '>', 0)
+            ->orderBy('quick_slot')
+            ->get()
+            ->map(fn ($inv) => [
+                'inventory_id' => $inv->id,
+                'item_id' => $inv->item_id,
+                'code' => $inv->item->code,
+                'name' => $inv->item->name,
+                'type' => $inv->item->type,
+                'effect_type' => $inv->item->effect_type,
+                'effect_value' => $inv->item->effect_value,
+                'icon_asset' => $inv->item->icon_asset,
+                'quantity' => $inv->quantity,
+                'quick_slot' => $inv->quick_slot,
+            ]);
+
+        $wordPool = $this->combatService->generateWordPoolForFloor(
+            $floor->floor_number,
+            $floor->recommended_cefr,
+            20
+        );
+
+        return response()->json([
+            'success' => true,
+            'monster' => $monster,
+            'quick_items' => $quickItems,
+            'word_pool' => $wordPool,
+            'player' => [
+                'current_hp' => $progress->player_current_hp,
+                'max_hp' => $progress->base_max_hp,
+                'atk' => $progress->stat_atk_bonus,
+                'def' => $progress->stat_def_bonus,
+                'coins' => $user->coins,
+                'active_buffs' => $progress->active_buffs ?? [],
+            ],
+        ]);
+    }
+
+    /**
      * Render the Tower Battle Arena Inertia page.
      */
     public function arena(Request $request): Response
