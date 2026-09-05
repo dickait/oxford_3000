@@ -80,16 +80,32 @@ const {
 const sampleWord = 'achievement';
 
 // Progression Curve Chart (SVG)
+const chartSvgRef = ref(null);
+const hoveredLevel = ref(null);
 const chartWidth = 560;
 const chartHeight = 160;
 const chartPad = { left: 42, right: 25, top: 22, bottom: 26 };
 const maxLevelXp = 858593;
 
+const getXpForLevel = (lvl) => {
+    if (lvl <= 1) return 0;
+    return Math.round((50 * Math.pow(lvl - 1, 2)) + (15 * Math.pow(lvl - 1, 2.2)));
+};
+
+const getTierForLevel = (lvl) => {
+    if (lvl >= 100) return { name: 'Oxford Legend', badge: '🌌', cefr: 'C2', color: 'text-rose-400' };
+    if (lvl >= 75) return { name: 'Grand Scholar', badge: '👑', cefr: 'C1', color: 'text-amber-400' };
+    if (lvl >= 50) return { name: 'Lexicon Champion', badge: '💎', cefr: 'B2', color: 'text-cyan-400' };
+    if (lvl >= 30) return { name: 'Elite Polyglot', badge: '🥇', cefr: 'B1', color: 'text-yellow-400' };
+    if (lvl >= 15) return { name: 'Word Master', badge: '🥈', cefr: 'A2', color: 'text-slate-300' };
+    return { name: 'Novice Explorer', badge: '🥉', cefr: 'A1', color: 'text-amber-600' };
+};
+
 const chartSamplePoints = computed(() => {
     const pts = [];
     const sampleLevels = [1, 5, 10, 15, 20, 30, 40, 50, 65, 75, 85, 100];
     for (const lvl of sampleLevels) {
-        const xp = Math.round((50 * Math.pow(lvl - 1, 2)) + (15 * Math.pow(lvl - 1, 2.2)));
+        const xp = getXpForLevel(lvl);
         const x = chartPad.left + ((lvl - 1) / 99) * (chartWidth - chartPad.left - chartPad.right);
         const y = chartHeight - chartPad.bottom - (xp / maxLevelXp) * (chartHeight - chartPad.top - chartPad.bottom);
         pts.push({ lvl, xp, x, y });
@@ -119,6 +135,42 @@ const playerChartPos = computed(() => {
     const y = chartHeight - chartPad.bottom - (xp / maxLevelXp) * (chartHeight - chartPad.top - chartPad.bottom);
     return { x, y, lvl, xp };
 });
+
+const hoveredPoint = computed(() => {
+    if (hoveredLevel.value === null) return null;
+    const lvl = hoveredLevel.value;
+    const xp = getXpForLevel(lvl);
+    const x = chartPad.left + ((lvl - 1) / 99) * (chartWidth - chartPad.left - chartPad.right);
+    const y = chartHeight - chartPad.bottom - (xp / maxLevelXp) * (chartHeight - chartPad.top - chartPad.bottom);
+    const tier = getTierForLevel(lvl);
+    return { lvl, xp, x, y, tier };
+});
+
+const handleChartPointer = (clientX) => {
+    if (!chartSvgRef.value) return;
+    const rect = chartSvgRef.value.getBoundingClientRect();
+    const mouseX = clientX - rect.left;
+    const svgX = (mouseX / rect.width) * chartWidth;
+    const usableWidth = chartWidth - chartPad.left - chartPad.right;
+    const clampedX = Math.max(chartPad.left, Math.min(chartWidth - chartPad.right, svgX));
+    const ratio = (clampedX - chartPad.left) / usableWidth;
+    const lvl = Math.round(1 + ratio * 99);
+    hoveredLevel.value = Math.max(1, Math.min(100, lvl));
+};
+
+const handleChartMouseMove = (e) => {
+    handleChartPointer(e.clientX);
+};
+
+const handleChartTouchMove = (e) => {
+    if (e.touches && e.touches.length > 0) {
+        handleChartPointer(e.touches[0].clientX);
+    }
+};
+
+const handleChartMouseLeave = () => {
+    hoveredLevel.value = null;
+};
 </script>
 
 <template>
@@ -659,11 +711,17 @@ const playerChartPos = computed(() => {
                                 </div>
                             </div>
 
-                            <!-- SVG Chart Container -->
-                            <div class="w-full bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-800/80 overflow-hidden relative">
+                            <!-- SVG Chart Container with Pointer Event Listeners -->
+                            <div class="w-full bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-800/80 overflow-hidden relative group">
                                 <svg
+                                    ref="chartSvgRef"
                                     viewBox="0 0 560 160"
-                                    class="w-full h-auto overflow-visible select-none"
+                                    class="w-full h-auto overflow-visible select-none cursor-crosshair"
+                                    @mousemove="handleChartMouseMove"
+                                    @touchmove.passive="handleChartTouchMove"
+                                    @touchstart.passive="handleChartTouchMove"
+                                    @mouseleave="handleChartMouseLeave"
+                                    @touchend="handleChartMouseLeave"
                                 >
                                     <defs>
                                         <!-- Gradient Fill for Area Under Curve -->
@@ -679,6 +737,10 @@ const playerChartPos = computed(() => {
                                             <stop offset="70%" stop-color="#c084fc" />
                                             <stop offset="100%" stop-color="#fb7185" />
                                         </linearGradient>
+                                        <!-- Tooltip Shadow Filter -->
+                                        <filter id="tooltipShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.6" />
+                                        </filter>
                                     </defs>
 
                                     <!-- Grid Lines (Horizontal XP levels) -->
@@ -761,8 +823,11 @@ const playerChartPos = computed(() => {
                                             stroke-width="2"
                                         />
 
-                                        <!-- Pinpoint Tooltip Badge -->
-                                        <g :transform="`translate(${Math.min(460, Math.max(70, playerChartPos.x))}, ${Math.max(20, playerChartPos.y - 14)})`">
+                                        <!-- Pinpoint Tooltip Badge (hidden when hovered to prevent visual collision) -->
+                                        <g
+                                            v-if="!hoveredPoint"
+                                            :transform="`translate(${Math.min(460, Math.max(70, playerChartPos.x))}, ${Math.max(20, playerChartPos.y - 14)})`"
+                                        >
                                             <rect
                                                 x="-38"
                                                 y="-16"
@@ -786,10 +851,114 @@ const playerChartPos = computed(() => {
                                             </text>
                                         </g>
                                     </g>
+
+                                    <!-- Interactive Hover State Indicator & Tooltip -->
+                                    <g v-if="hoveredPoint">
+                                        <!-- Vertical Crosshair Line -->
+                                        <line
+                                            :x1="hoveredPoint.x"
+                                            y1="20"
+                                            :x2="hoveredPoint.x"
+                                            y2="134"
+                                            stroke="#38bdf8"
+                                            stroke-dasharray="2 2"
+                                            stroke-width="1.5"
+                                            opacity="0.9"
+                                        />
+
+                                        <!-- Active Hover Ring -->
+                                        <circle
+                                            :cx="hoveredPoint.x"
+                                            :cy="hoveredPoint.y"
+                                            r="8"
+                                            fill="#38bdf8"
+                                            opacity="0.35"
+                                        />
+
+                                        <!-- Active Hover Target Dot -->
+                                        <circle
+                                            :cx="hoveredPoint.x"
+                                            :cy="hoveredPoint.y"
+                                            r="4.5"
+                                            fill="#0284c7"
+                                            stroke="#ffffff"
+                                            stroke-width="2"
+                                        />
+
+                                        <!-- Floating Detailed Tooltip -->
+                                        <g
+                                            :transform="`translate(${Math.min(465, Math.max(95, hoveredPoint.x))}, ${hoveredPoint.y > 55 ? hoveredPoint.y - 20 : hoveredPoint.y + 35})`"
+                                        >
+                                            <rect
+                                                x="-75"
+                                                y="-18"
+                                                width="150"
+                                                height="34"
+                                                rx="8"
+                                                fill="#020617"
+                                                fill-opacity="0.96"
+                                                stroke="#38bdf8"
+                                                stroke-width="1.4"
+                                                filter="url(#tooltipShadow)"
+                                            />
+                                            <text
+                                                x="0"
+                                                y="-4"
+                                                fill="#ffffff"
+                                                font-size="9"
+                                                font-weight="bold"
+                                                text-anchor="middle"
+                                                font-family="sans-serif"
+                                            >
+                                                Level {{ hoveredPoint.lvl }} • {{ hoveredPoint.tier.badge }} {{ hoveredPoint.tier.name }}
+                                            </text>
+                                            <text
+                                                x="0"
+                                                y="9"
+                                                fill="#38bdf8"
+                                                font-size="8.5"
+                                                font-weight="bold"
+                                                text-anchor="middle"
+                                                font-family="monospace"
+                                            >
+                                                ⭐ {{ hoveredPoint.xp.toLocaleString() }} XP • CEFR {{ hoveredPoint.tier.cefr }}
+                                            </text>
+                                        </g>
+                                    </g>
+
+                                    <!-- Transparent Overlay to Capture All Pointer Events Smoothly -->
+                                    <rect
+                                        x="0"
+                                        y="0"
+                                        width="560"
+                                        height="160"
+                                        fill="transparent"
+                                        class="cursor-crosshair"
+                                    />
                                 </svg>
                             </div>
-                            <div class="text-[11px] text-slate-400 text-center leading-relaxed">
-                                Sumbu horizontal: <strong>Level 1 - 100</strong>, sumbu vertikal: <strong>Total Akumulasi XP</strong>. Formula penskalaan semakin menantang seiring tingginya level Anda!
+
+                            <!-- Live Inspection Details Card / Interactive Hint -->
+                            <div v-if="hoveredPoint" class="p-2.5 rounded-xl bg-gradient-to-r from-sky-950/90 via-slate-900 to-indigo-950/90 border border-sky-500/40 flex items-center justify-between gap-2 shadow-lg transition-all">
+                                <div class="flex items-center space-x-2 text-xs">
+                                    <span class="text-base">{{ hoveredPoint.tier.badge }}</span>
+                                    <span class="font-black text-white">Level {{ hoveredPoint.lvl }}</span>
+                                    <span class="text-slate-300 font-semibold">({{ hoveredPoint.tier.name }})</span>
+                                    <span class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-500/30 text-[10px] font-bold text-sky-300">
+                                        Fokus {{ hoveredPoint.tier.cefr }}
+                                    </span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs font-mono font-bold text-amber-300">
+                                        {{ hoveredPoint.xp.toLocaleString() }} XP
+                                    </div>
+                                    <div class="text-[9px] text-slate-400">
+                                        {{ hoveredPoint.lvl > stats.level ? `+${(hoveredPoint.xp - stats.xp).toLocaleString()} XP lagi` : (hoveredPoint.lvl === stats.level ? 'Level aktif kamu 📍' : 'Sudah terlampaui ✓') }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div v-else class="p-2 rounded-xl bg-slate-900/60 border border-slate-800/80 text-[11px] text-slate-400 text-center leading-relaxed">
+                                💡 <strong>Sentuh atau geser kursor di atas kurva</strong> untuk menginspeksi target XP, pangkat tier, dan fokus CEFR dari Level 1 hingga 100.
                             </div>
                         </div>
 
