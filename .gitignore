@@ -21,5 +21,9 @@ env/
 Thumbs.db
 
 # Checkpoint files generated during enrichment
-data/checkpoints/*.json
-!data/checkpoints/.gitkeep
+data/checkpoints/
+data/checkpoints_5000/
+data/checkpoints_phonetics/
+data/*.backup.json
+data/*copy*.json
+
