@@ -30,7 +30,7 @@ const user = computed(() => page.props.auth?.user || {});
                                     VOCAB
                                 </span>
                                 <span class="text-[8px] sm:text-[10px] uppercase font-bold tracking-wider text-slate-400 mt-0.5">
-                                    Learn, Play, Master
+                                    Learn • Play • Master
                                 </span>
                             </div>
                         </Link>
