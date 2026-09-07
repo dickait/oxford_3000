@@ -96,6 +96,16 @@ test('learn page filters words correctly by part of speech (pos)', function () {
         'example_id' => 'Berlari cepat.',
     ]);
 
+    $adverbWord = Word::create(['headword' => 'quickly', 'clean_word' => 'quickly']);
+    WordSense::create([
+        'word_id' => $adverbWord->id,
+        'pos' => 'adverb',
+        'cefr' => 'A1',
+        'meaning_id' => 'dengan cepat',
+        'example_en' => 'He walked quickly.',
+        'example_id' => 'Dia berjalan dengan cepat.',
+    ]);
+
     $response = $this->actingAs($user)->get('/learn?tier=beginner&pos=verb');
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -103,6 +113,7 @@ test('learn page filters words correctly by part of speech (pos)', function () {
         ->where('selectedTier', 'beginner')
         ->where('selectedPos', 'verb')
         ->where('words.0.headword', 'run')
+        ->where('words.0.pos', 'verb')
     );
 });
 

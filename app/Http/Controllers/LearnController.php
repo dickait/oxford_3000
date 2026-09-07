@@ -30,18 +30,22 @@ class LearnController extends Controller
 
         $applyPosFilter = function ($query) use ($pos) {
             return match ($pos) {
-                'noun' => $query->where('pos', 'like', '%noun%'),
-                'verb' => $query->where('pos', 'like', '%verb%'),
+                'noun' => $query->where('pos', 'not like', '%pronoun%')->where(function ($q) {
+                    $q->where('pos', 'noun')->orWhere('pos', 'like', '%noun%');
+                }),
+                'verb' => $query->where('pos', 'not like', '%adverb%')->where(function ($q) {
+                    $q->where('pos', 'verb')->orWhere('pos', 'like', '%verb%');
+                }),
                 'adjective', 'adj' => $query->where(function ($q) {
-                    $q->where('pos', 'like', '%adj%')->orWhere('pos', 'adjective');
+                    $q->where('pos', 'adjective')->orWhere('pos', 'like', '%adj%');
                 }),
-                'adverb' => $query->where('pos', 'like', '%adverb%'),
-                'other' => $query->where(function ($q) {
-                    $q->where('pos', 'not like', '%noun%')
-                      ->where('pos', 'not like', '%verb%')
-                      ->where('pos', 'not like', '%adj%')
-                      ->where('pos', 'not like', '%adverb%');
+                'adverb' => $query->where(function ($q) {
+                    $q->where('pos', 'adverb')->orWhere('pos', 'like', '%adverb%');
                 }),
+                'other' => $query->where('pos', 'not like', '%noun%')
+                    ->where('pos', 'not like', '%verb%')
+                    ->where('pos', 'not like', '%adj%')
+                    ->where('pos', 'not like', '%adverb%'),
                 default => $query,
             };
         };
