@@ -2,8 +2,8 @@
 import { ref } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
-import Modal from '@/Components/Modal.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
+import LearnTargetModal from '@/Components/LearnTargetModal.vue';
+import { Head, Link } from '@inertiajs/vue3';
 
 const props = defineProps({
     stats: {
@@ -25,11 +25,6 @@ const props = defineProps({
 });
 
 const isDifficultyModalOpen = ref(false);
-
-const selectTierAndStart = (tier) => {
-    isDifficultyModalOpen.value = false;
-    router.visit(route('learn.index', { tier }));
-};
 
 const getCefrColor = (level) => {
     switch (level) {
@@ -356,148 +351,11 @@ const getCefrColor = (level) => {
             </div>
         </div>
 
-        <!-- Modal Pemilihan Tingkat Kesulitan (Difficulty Tier Selection) -->
-        <Modal :show="isDifficultyModalOpen" @close="isDifficultyModalOpen = false" max-width="2xl">
-            <div class="p-5 sm:p-7 bg-slate-900 text-slate-100 rounded-3xl space-y-5 border border-slate-800">
-                <!-- Header Modal -->
-                <div class="flex items-start justify-between pb-3 border-b border-slate-800">
-                    <div>
-                        <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold mb-1">
-                            <span>🎯</span>
-                            <span>Target Kosakata</span>
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">Pilih Tingkat Kesulitan</h2>
-                        <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
-                            Pilih level kosakata Oxford yang ingin Anda pelajari pada sesi 5 kata hari ini:
-                        </p>
-                    </div>
-                    <button
-                        @click="isDifficultyModalOpen = false"
-                        class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors text-sm cursor-pointer"
-                    >
-                        ✕
-                    </button>
-                </div>
-
-                <!-- Tier Option Cards Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <!-- 1. Beginner (A1-A2) -->
-                    <div
-                        @click="selectTierAndStart('beginner')"
-                        class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-950/40 via-slate-950 to-slate-950 border border-emerald-500/30 hover:border-emerald-400 hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 cursor-pointer flex flex-col justify-between group shadow-lg shadow-emerald-950/20"
-                    >
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-2xl">🌱</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">
-                                    A1 & A2
-                                </span>
-                            </div>
-                            <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">
-                                Beginner (Pemula)
-                            </h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Kosakata fundamental, aktivitas harian, benda sekitar, dan percakapan dasar.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                            <span class="text-slate-400 text-[11px] font-medium">
-                                {{ tierStats?.beginner?.unseen ?? 0 }} kata belum dipelajari
-                            </span>
-                            <span class="text-emerald-400 font-semibold group-hover:translate-x-1 transition-transform">
-                                Mulai ➔
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- 2. Intermediate (B1-B2) -->
-                    <div
-                        @click="selectTierAndStart('intermediate')"
-                        class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-purple-950/40 via-slate-950 to-slate-950 border border-purple-500/30 hover:border-purple-400 hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 cursor-pointer flex flex-col justify-between group shadow-lg shadow-purple-950/20"
-                    >
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-2xl">⚡</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[11px] font-bold">
-                                    B1 & B2
-                                </span>
-                            </div>
-                            <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
-                                Intermediate (Menengah)
-                            </h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Komunikasi aktif, argumen & opini, situasi kerja, dan percakapan sosial luas.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                            <span class="text-slate-400 text-[11px] font-medium">
-                                {{ tierStats?.intermediate?.unseen ?? 0 }} kata belum dipelajari
-                            </span>
-                            <span class="text-purple-400 font-semibold group-hover:translate-x-1 transition-transform">
-                                Mulai ➔
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- 3. Advanced (C1) -->
-                    <div
-                        @click="selectTierAndStart('advanced')"
-                        class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-rose-950/40 via-slate-950 to-slate-950 border border-rose-500/30 hover:border-rose-400 hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 cursor-pointer flex flex-col justify-between group shadow-lg shadow-rose-950/20"
-                    >
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-2xl">🔥</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-bold">
-                                    C1
-                                </span>
-                            </div>
-                            <h3 class="text-base font-bold text-white group-hover:text-rose-300 transition-colors">
-                                Advanced (Mahir)
-                            </h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Kosakata profesional mendalam, teks akademis, literatur, dan nuansa makna kompleks.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                            <span class="text-slate-400 text-[11px] font-medium">
-                                {{ tierStats?.advanced?.unseen ?? 0 }} kata belum dipelajari
-                            </span>
-                            <span class="text-rose-400 font-semibold group-hover:translate-x-1 transition-transform">
-                                Mulai ➔
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- 4. Mixed / Adaptive -->
-                    <div
-                        @click="selectTierAndStart('mixed')"
-                        class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-indigo-950/40 via-slate-950 to-slate-950 border border-indigo-500/30 hover:border-indigo-400 hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 cursor-pointer flex flex-col justify-between group shadow-lg shadow-indigo-950/20"
-                    >
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-2xl">✨</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-[11px] font-bold">
-                                    Semua Level (A1-C1)
-                                </span>
-                            </div>
-                            <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
-                                Adaptif (Campuran)
-                            </h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Rekomendasi otomatis sistem Oxford, memprioritaskan kata yang belum dipelajari secara bertahap.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                            <span class="text-slate-400 text-[11px] font-medium">
-                                {{ tierStats?.mixed?.unseen ?? 0 }} total kata tersedia
-                            </span>
-                            <span class="text-indigo-400 font-semibold group-hover:translate-x-1 transition-transform">
-                                Mulai ➔
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </Modal>
+        <!-- Modal Pemilihan Target Belajar (Difficulty Tier & POS) -->
+        <LearnTargetModal
+            :show="isDifficultyModalOpen"
+            :tier-stats="tierStats"
+            @close="isDifficultyModalOpen = false"
+        />
     </AuthenticatedLayout>
 </template>

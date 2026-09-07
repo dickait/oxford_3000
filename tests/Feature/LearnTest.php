@@ -73,6 +73,39 @@ test('learn page filters words correctly by difficulty tier', function () {
     );
 });
 
+test('learn page filters words correctly by part of speech (pos)', function () {
+    $user = User::factory()->create();
+
+    $nounWord = Word::create(['headword' => 'apple', 'clean_word' => 'apple']);
+    WordSense::create([
+        'word_id' => $nounWord->id,
+        'pos' => 'noun',
+        'cefr' => 'A1',
+        'meaning_id' => 'apel',
+        'example_en' => 'An apple a day.',
+        'example_id' => 'Sebuah apel setiap hari.',
+    ]);
+
+    $verbWord = Word::create(['headword' => 'run', 'clean_word' => 'run']);
+    WordSense::create([
+        'word_id' => $verbWord->id,
+        'pos' => 'verb',
+        'cefr' => 'A1',
+        'meaning_id' => 'berlari',
+        'example_en' => 'Run fast.',
+        'example_id' => 'Berlari cepat.',
+    ]);
+
+    $response = $this->actingAs($user)->get('/learn?tier=beginner&pos=verb');
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('Learn/Index')
+        ->where('selectedTier', 'beginner')
+        ->where('selectedPos', 'verb')
+        ->where('words.0.headword', 'run')
+    );
+});
+
 test('completing a learn session updates database to Box 1, adds XP, and sets streak', function () {
     $user = User::factory()->create([
         'xp' => 0,

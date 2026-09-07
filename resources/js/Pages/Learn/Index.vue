@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
+import LearnTargetModal from '@/Components/LearnTargetModal.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useSpeechVoice } from '@/composables/useSpeechVoice';
 
@@ -26,7 +27,13 @@ const props = defineProps({
         type: String,
         default: 'mixed',
     },
+    selectedPos: {
+        type: String,
+        default: 'all',
+    },
 });
+
+const isTargetModalOpen = ref(false);
 
 const tierInfo = computed(() => {
     switch (props.selectedTier) {
@@ -38,6 +45,24 @@ const tierInfo = computed(() => {
             return { label: 'Advanced (C1)', icon: '🔥', badge: 'text-rose-400 border-rose-500/30 bg-rose-500/15' };
         default:
             return { label: 'Adaptif (A1-C1)', icon: '✨', badge: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/15' };
+    }
+});
+
+const posInfo = computed(() => {
+    switch (props.selectedPos) {
+        case 'noun':
+            return { label: 'Noun (Benda)', icon: '📦' };
+        case 'verb':
+            return { label: 'Verb (Kerja)', icon: '⚡' };
+        case 'adjective':
+        case 'adj':
+            return { label: 'Adjective (Sifat)', icon: '🎨' };
+        case 'adverb':
+            return { label: 'Adverb (Keterangan)', icon: '🚀' };
+        case 'other':
+            return { label: 'Lainnya / Grammar', icon: '🧩' };
+        default:
+            return { label: 'Semua Tipe', icon: '✨' };
     }
 });
 
@@ -806,17 +831,27 @@ onUnmounted(() => {
                             ]"
                             @click="handleCardClick"
                         >
-                            <!-- Top Header: Brand Tag & Selected Difficulty Tier -->
-                            <div class="flex items-center justify-between">
+                            <!-- Top Header: Brand Tag & Selected Difficulty Tier + POS with Modal Button -->
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/60 border border-slate-800 text-[11px] font-semibold text-slate-400">
                                     <span>📚</span>
                                     <span>Oxford 3000/5000</span>
                                 </span>
 
-                                <span :class="['inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold shadow-sm', tierInfo.badge]">
+                                <button
+                                    type="button"
+                                    @click.stop="isTargetModalOpen = true"
+                                    class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-bold shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                                    :class="tierInfo.badge"
+                                    title="Klik untuk mengubah level atau tipe kata"
+                                >
                                     <span>{{ tierInfo.icon }}</span>
                                     <span>{{ tierInfo.label }}</span>
-                                </span>
+                                    <span v-if="selectedPos !== 'all'" class="text-slate-300 font-normal">
+                                        • {{ posInfo.icon }} {{ posInfo.label }}
+                                    </span>
+                                    <span class="text-[10px] opacity-75">⚙️</span>
+                                </button>
                             </div>
 
                             <!-- Center: Headword, Arti, Definisi, Badges & Contoh Kalimat -->
@@ -1347,15 +1382,23 @@ onUnmounted(() => {
 
                 <!-- Tombol Navigasi Lanjutan -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button
+                        type="button"
+                        @click="isTargetModalOpen = true"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/30 transition-all text-center flex items-center justify-center space-x-1.5 cursor-pointer"
+                    >
+                        <span>🎯</span>
+                        <span>Pelajari Lagi (Pilih Target)</span>
+                    </button>
                     <Link
                         :href="route('dashboard')"
-                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-600/30 transition-all text-center"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-600/30 transition-all text-center"
                     >
-                        Kembali ke Dashboard ➔
+                        Dashboard ➔
                     </Link>
                     <Link
                         :href="route('pokedex')"
-                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold text-xs sm:text-sm transition-colors text-center"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold text-xs sm:text-sm transition-colors text-center"
                     >
                         Lihat di Pokédex
                     </Link>
@@ -1370,16 +1413,33 @@ onUnmounted(() => {
                 <div class="text-4xl">📚</div>
                 <h3 class="text-lg font-bold text-white">Belum Ada Kata untuk Dipelajari</h3>
                 <p class="text-xs text-slate-400 max-w-sm mx-auto">
-                    Katalog kosakata sedang dipersiapkan atau Anda telah mempelajari seluruh kata yang tersedia saat ini!
+                    Katalog kosakata sedang dipersiapkan atau Anda telah mempelajari seluruh kata pada filter ini!
                 </p>
-                <Link
-                    :href="route('dashboard')"
-                    class="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold"
-                >
-                    Kembali ke Dashboard
-                </Link>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button
+                        type="button"
+                        @click="isTargetModalOpen = true"
+                        class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
+                    >
+                        🎯 Ganti Level / Tipe Kata
+                    </button>
+                    <Link
+                        :href="route('dashboard')"
+                        class="inline-block px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold"
+                    >
+                        Kembali ke Dashboard
+                    </Link>
+                </div>
             </div>
         </div>
+
+        <!-- Modal Pemilihan Target Belajar (Difficulty Tier & POS) -->
+        <LearnTargetModal
+            :show="isTargetModalOpen"
+            :initial-tier="selectedTier"
+            :initial-pos="selectedPos"
+            @close="isTargetModalOpen = false"
+        />
     </AuthenticatedLayout>
 </template>
 
