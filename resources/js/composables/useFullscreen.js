@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 export function useFullscreen() {
     const isFullscreen = ref(false);
     const isSupported = ref(false);
+    const showInstallGuide = ref(false);
 
     const updateState = () => {
         isFullscreen.value = Boolean(
@@ -24,9 +25,12 @@ export function useFullscreen() {
                 await docEl.mozRequestFullScreen();
             } else if (docEl.msRequestFullscreen) {
                 await docEl.msRequestFullscreen();
+            } else {
+                showInstallGuide.value = true;
             }
         } catch (err) {
-            console.warn('Fullscreen request failed:', err);
+            console.warn('Fullscreen request failed, opening install guide:', err);
+            showInstallGuide.value = true;
         }
     };
 
@@ -47,6 +51,12 @@ export function useFullscreen() {
     };
 
     const toggleFullscreen = () => {
+        // If device does not support Fullscreen API (e.g. iPhone iOS Safari), show PWA guide
+        if (!isSupported.value) {
+            showInstallGuide.value = true;
+            return;
+        }
+
         if (isFullscreen.value) {
             exitFullscreen();
         } else {
@@ -79,6 +89,7 @@ export function useFullscreen() {
     return {
         isFullscreen,
         isSupported,
+        showInstallGuide,
         enterFullscreen,
         exitFullscreen,
         toggleFullscreen,

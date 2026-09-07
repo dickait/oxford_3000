@@ -3,13 +3,14 @@ import { computed, ref } from 'vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import DonationModal from '@/Components/DonationModal.vue';
+import InstallGuideModal from '@/Components/InstallGuideModal.vue';
 import { useFullscreen } from '@/composables/useFullscreen';
 import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
 const isDonationModalOpen = ref(false);
-const { isFullscreen, isSupported, toggleFullscreen } = useFullscreen();
+const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFullscreen();
 </script>
 
 <template>
@@ -42,9 +43,8 @@ const { isFullscreen, isSupported, toggleFullscreen } = useFullscreen();
 
                     <!-- Right Side: Gamification Stats & Actions -->
                     <div class="flex items-center space-x-1.5 sm:space-x-2.5">
-                        <!-- Fullscreen Toggle Button -->
+                        <!-- Fullscreen Toggle Button (Always visible) -->
                         <button
-                            v-if="isSupported"
                             type="button"
                             @click="toggleFullscreen"
                             class="flex items-center justify-center h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500 hover:bg-slate-700 active:scale-95 transition-all text-xs shrink-0 cursor-pointer"
@@ -175,6 +175,9 @@ const { isFullscreen, isSupported, toggleFullscreen } = useFullscreen();
 
         <!-- Donation Modal Component -->
         <DonationModal :show="isDonationModalOpen" @close="isDonationModalOpen = false" />
+
+        <!-- PWA / Fullscreen Install Guide Modal -->
+        <InstallGuideModal :show="showInstallGuide" @close="showInstallGuide = false" />
     </div>
 </template>
 
