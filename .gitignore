@@ -20,9 +20,16 @@ env/
 .DS_Store
 Thumbs.db
 
-# Checkpoint files generated during enrichment
-data/checkpoints/*.json
+# Checkpoint and backup files generated during enrichment
+data/checkpoints/
+data/checkpoints_*/
+data/*.backup.*
+data/* copy.*
 !data/checkpoints/.gitkeep
+
+# Audio storage files (large binary assets uploaded via SFTP / generated offline)
+/storage/app/private/audio/*
+!/storage/app/private/audio/.gitkeep
 *.log
 .DS_Store
 .env
