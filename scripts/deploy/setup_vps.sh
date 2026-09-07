@@ -7,6 +7,7 @@
 # ==============================================================================
 
 set -e
+export COMPOSER_ALLOW_SUPERUSER=1
 
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
@@ -28,7 +29,7 @@ fi
 
 # ── 1. Input Parameter Konfigurasi ─────────────────────────────
 echo -e "\n${CYAN}Silakan masukkan informasi konfigurasi:${NC}"
-read -p "1. URL Git Repository (contoh: https://github.com/dickait/oxford_3000.git): " REPO_URL
+read -p "1. URL Git Repository (contoh: https://TOKEN@github.com/dickait/oxford_3000.git): " REPO_URL
 read -p "2. Username PostgreSQL (default: postgres): " DB_USER
 DB_USER="${DB_USER:-postgres}"
 
@@ -38,8 +39,8 @@ echo ""
 read -p "4. Branch untuk Staging (default: feat/ui-dashboard-and-pokedex): " STAGING_BRANCH
 STAGING_BRANCH="${STAGING_BRANCH:-feat/ui-dashboard-and-pokedex}"
 
-read -p "5. Branch untuk Production (default: main): " PROD_BRANCH
-PROD_BRANCH="${PROD_BRANCH:-main}"
+read -p "5. Branch untuk Production (default: feat/ui-dashboard-and-pokedex): " PROD_BRANCH
+PROD_BRANCH="${PROD_BRANCH:-feat/ui-dashboard-and-pokedex}"
 
 # ── 2. Setup Database PostgreSQL ──────────────────────────────
 echo -e "\n${YELLOW}📦 [1/6] Menyiapkan Database (vocab_production & vocab_staging)...${NC}"
@@ -55,23 +56,37 @@ EOF
 echo -e "\n${YELLOW}📦 [2/6] Menyiapkan Direktori Aplikasi di /var/www/...${NC}"
 mkdir -p /var/www
 
-# Production
-if [ ! -d "/var/www/vocab" ]; then
-    echo "Cloning Production ke /var/www/vocab (branch: $PROD_BRANCH)..."
-    git clone -b "$PROD_BRANCH" "$REPO_URL" /var/www/vocab
-else
-    echo "Direktori /var/www/vocab sudah ada, mengambil commit terbaru..."
-    cd /var/www/vocab && git fetch && git checkout "$PROD_BRANCH" && git pull origin "$PROD_BRANCH"
-fi
+# Helper Clone / Pull
+setup_repo() {
+    local target_dir="$1"
+    local branch_name="$2"
+    local env_title="$3"
 
-# Staging
-if [ ! -d "/var/www/vocab-staging" ]; then
-    echo "Cloning Staging ke /var/www/vocab-staging (branch: $STAGING_BRANCH)..."
-    git clone -b "$STAGING_BRANCH" "$REPO_URL" /var/www/vocab-staging
-else
-    echo "Direktori /var/www/vocab-staging sudah ada, mengambil commit terbaru..."
-    cd /var/www/vocab-staging && git fetch && git checkout "$STAGING_BRANCH" && git pull origin "$STAGING_BRANCH"
-fi
+    echo -e "\n${CYAN}Mengatur $env_title ($target_dir)...${NC}"
+    if [ ! -d "$target_dir/.git" ]; then
+        rm -rf "$target_dir"
+        echo "Cloning branch '$branch_name' ke $target_dir..."
+        git clone -b "$branch_name" "$REPO_URL" "$target_dir" || {
+            echo -e "${RED}Gagal clone branch $branch_name. Mencoba clone default branch...${NC}"
+            git clone "$REPO_URL" "$target_dir"
+            cd "$target_dir" && git checkout "$branch_name" || true
+        }
+    else
+        echo "Direktori $target_dir sudah ada, mengambil update terbaru..."
+        cd "$target_dir"
+        git fetch origin
+        git checkout "$branch_name" || true
+        git pull origin "$branch_name" || true
+    fi
+
+    if [ ! -f "$target_dir/composer.json" ]; then
+        echo -e "${RED}❌ Error: File composer.json tidak ditemukan di $target_dir! Pastikan clone berhasil dan branch benar.${NC}"
+        exit 1
+    fi
+}
+
+setup_repo "/var/www/vocab" "$PROD_BRANCH" "Production"
+setup_repo "/var/www/vocab-staging" "$STAGING_BRANCH" "Staging"
 
 # ── 4. Generate File .env ──────────────────────────────────────
 echo -e "\n${YELLOW}📦 [3/6] Mengonfigurasi File .env...${NC}"
