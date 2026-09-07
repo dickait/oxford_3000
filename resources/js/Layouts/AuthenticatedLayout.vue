@@ -24,13 +24,13 @@ const user = computed(() => page.props.auth?.user || {});
                                 class="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform duration-300 shrink-0 drop-shadow-md"
                             />
 
-                            <!-- Brand Name & Tagline (Default Gradient Text) -->
+                            <!-- Brand Name & Tagline -->
                             <div class="flex flex-col">
-                                <span class="font-black text-sm sm:text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400 leading-tight">
+                                <span class="font-black text-base sm:text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400 leading-none">
                                     VOCAB
                                 </span>
-                                <span class="text-[7px] sm:text-[9px] uppercase font-bold tracking-widest text-slate-400 hidden xs:inline">
-                                    Learn • Play • Master
+                                <span class="text-[8px] sm:text-[10px] uppercase font-bold tracking-wider text-slate-400 mt-0.5">
+                                    Learn, Play, Master
                                 </span>
                             </div>
                         </Link>
