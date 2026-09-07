@@ -4,7 +4,6 @@
 #  VOCAB Platform — Setup Sites on Existing VPS
 #  Menyiapkan folder, database, .env, Nginx, dan deploy awal untuk
 #  Production (vocab.my.id) dan Staging (staging.vocab.my.id)
-#  (Tanpa install ulang OS / PHP / Nginx / Node / PostgreSQL)
 # ==============================================================================
 
 set -e
@@ -27,34 +26,9 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
-# ── 1. Cek / Setup SSH Deploy Key jika Repo Private ────────────
-SSH_KEY_PATH="/root/.ssh/id_ed25519"
-if [ ! -f "$SSH_KEY_PATH" ] && [ ! -f "/root/.ssh/id_rsa" ]; then
-    echo -e "\n${CYAN}🔑 Membuat SSH Key untuk akses private repo...${NC}"
-    mkdir -p /root/.ssh
-    ssh-keygen -t ed25519 -C "vps-deploy-key@vocab" -f "$SSH_KEY_PATH" -N ""
-    ssh-keyscan github.com >> /root/.ssh/known_hosts 2>/dev/null || true
-fi
-
-# Cari public key yang ada
-PUB_KEY=""
-if [ -f "$SSH_KEY_PATH.pub" ]; then
-    PUB_KEY=$(cat "$SSH_KEY_PATH.pub")
-elif [ -f "/root/.ssh/id_rsa.pub" ]; then
-    PUB_KEY=$(cat "/root/.ssh/id_rsa.pub")
-fi
-
-if [ -n "$PUB_KEY" ]; then
-    echo -e "\n${GREEN}SSH Public Key Server VPS Anda:${NC}"
-    echo -e "${YELLOW}----------------------------------------------------------------${NC}"
-    echo "$PUB_KEY"
-    echo -e "${YELLOW}----------------------------------------------------------------${NC}"
-    echo -e "Pastikan key di atas sudah dimasukkan ke: ${CYAN}GitHub Repo -> Settings -> Deploy keys${NC}"
-fi
-
-# ── 2. Input Parameter Konfigurasi ─────────────────────────────
+# ── 1. Input Parameter Konfigurasi ─────────────────────────────
 echo -e "\n${CYAN}Silakan masukkan informasi konfigurasi:${NC}"
-read -p "1. URL Git Repository (contoh: git@github.com:dickait/oxford_3000.git): " REPO_URL
+read -p "1. URL Git Repository (contoh: https://github.com/dickait/oxford_3000.git): " REPO_URL
 read -p "2. Username PostgreSQL (default: postgres): " DB_USER
 DB_USER="${DB_USER:-postgres}"
 
@@ -67,7 +41,7 @@ STAGING_BRANCH="${STAGING_BRANCH:-feat/ui-dashboard-and-pokedex}"
 read -p "5. Branch untuk Production (default: main): " PROD_BRANCH
 PROD_BRANCH="${PROD_BRANCH:-main}"
 
-# ── 3. Setup Database PostgreSQL ──────────────────────────────
+# ── 2. Setup Database PostgreSQL ──────────────────────────────
 echo -e "\n${YELLOW}📦 [1/6] Menyiapkan Database (vocab_production & vocab_staging)...${NC}"
 sudo -u postgres psql <<EOF || true
 SELECT 'CREATE DATABASE vocab_production'
@@ -77,7 +51,7 @@ SELECT 'CREATE DATABASE vocab_staging'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'vocab_staging')\gexec
 EOF
 
-# ── 4. Clone Repositori ke 2 Folder ───────────────────────────
+# ── 3. Clone / Pull Repositori ke 2 Folder ────────────────────
 echo -e "\n${YELLOW}📦 [2/6] Menyiapkan Direktori Aplikasi di /var/www/...${NC}"
 mkdir -p /var/www
 
@@ -99,7 +73,7 @@ else
     cd /var/www/vocab-staging && git fetch && git checkout "$STAGING_BRANCH" && git pull origin "$STAGING_BRANCH"
 fi
 
-# ── 5. Generate File .env ──────────────────────────────────────
+# ── 4. Generate File .env ──────────────────────────────────────
 echo -e "\n${YELLOW}📦 [3/6] Mengonfigurasi File .env...${NC}"
 
 # Production .env
@@ -146,7 +120,7 @@ QUEUE_CONNECTION=sync
 EOF
 fi
 
-# ── 6. Konfigurasi Nginx Server Blocks ─────────────────────────
+# ── 5. Konfigurasi Nginx Server Blocks ─────────────────────────
 echo -e "\n${YELLOW}📦 [4/6] Mengonfigurasi Virtual Host Nginx...${NC}"
 
 # Cari socket PHP-FPM yang aktif di server
@@ -234,7 +208,7 @@ ln -sf /etc/nginx/sites-available/staging.vocab.my.id /etc/nginx/sites-enabled/
 nginx -t
 systemctl reload nginx
 
-# ── 7. Build, Migrate & Optimasi Kedua Aplikasi ───────────────
+# ── 6. Build, Migrate & Optimasi Kedua Aplikasi ───────────────
 echo -e "\n${YELLOW}📦 [5/6] Inisialisasi Build & Database Migration...${NC}"
 
 # Build Production
@@ -261,7 +235,7 @@ php artisan storage:link || true
 php artisan optimize:clear
 php artisan optimize
 
-# ── 8. Hak Akses & Permission Folder ──────────────────────────
+# ── 7. Hak Akses & Permission Folder ──────────────────────────
 echo -e "\n${YELLOW}📦 [6/6] Mengatur Permission Folder Storage & Cache...${NC}"
 chown -R www-data:www-data /var/www/vocab /var/www/vocab-staging
 chmod -R 775 /var/www/vocab/storage /var/www/vocab/bootstrap/cache
