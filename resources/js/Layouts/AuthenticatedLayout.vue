@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
-import NavLink from '@/Components/NavLink.vue';
 import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
@@ -16,7 +15,7 @@ const user = computed(() => page.props.auth?.user || {});
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <div class="flex h-14 sm:h-16 justify-between items-center">
                     <!-- Brand Logo Section -->
-                    <div class="flex items-center space-x-3 md:space-x-6 lg:space-x-8">
+                    <div class="flex items-center">
                         <Link :href="route('dashboard')" class="flex items-center space-x-2.5 sm:space-x-3 group shrink-0">
                             <!-- Logo Icon -->
                             <div class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-rose-500 p-0.5 shadow-lg shadow-purple-600/25 group-hover:scale-105 group-hover:shadow-purple-500/40 transition-all duration-300 shrink-0">
@@ -39,24 +38,6 @@ const user = computed(() => page.props.auth?.user || {});
                                 </span>
                             </div>
                         </Link>
-
-                        <!-- Primary Desktop Nav Links (Visible on Tablet Landscape and Desktop) -->
-                        <div class="hidden md:flex items-center space-x-2">
-                            <NavLink
-                                :href="route('dashboard')"
-                                :active="route().current('dashboard')"
-                            >
-                                <span class="mr-1.5">📊</span>
-                                <span>Dashboard</span>
-                            </NavLink>
-                            <NavLink
-                                :href="route('pokedex')"
-                                :active="route().current('pokedex')"
-                            >
-                                <span class="mr-1.5">📚</span>
-                                <span>Pokédex Kata</span>
-                            </NavLink>
-                        </div>
                     </div>
 
                     <!-- Right Side: Gamification Stats (Visible on Both Desktop & Mobile Header) -->
