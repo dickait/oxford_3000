@@ -3,15 +3,17 @@ import { computed, ref } from 'vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import DonationModal from '@/Components/DonationModal.vue';
+import { useFullscreen } from '@/Composables/useFullscreen';
 import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
 const isDonationModalOpen = ref(false);
+const { isFullscreen, isSupported, toggleFullscreen } = useFullscreen();
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white flex flex-col">
+    <div class="min-h-[100dvh] bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white flex flex-col">
         <!-- 1. Top Navigation Bar (Desktop & Mobile Header) -->
         <nav class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md">
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
@@ -40,6 +42,23 @@ const isDonationModalOpen = ref(false);
 
                     <!-- Right Side: Gamification Stats & Actions -->
                     <div class="flex items-center space-x-1.5 sm:space-x-2.5">
+                        <!-- Fullscreen Toggle Button -->
+                        <button
+                            v-if="isSupported"
+                            type="button"
+                            @click="toggleFullscreen"
+                            class="flex items-center justify-center h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500 hover:bg-slate-700 active:scale-95 transition-all text-xs shrink-0 cursor-pointer"
+                            :title="isFullscreen ? 'Keluar Layar Penuh' : 'Mode Layar Penuh (Fullscreen)'"
+                            aria-label="Toggle Fullscreen"
+                        >
+                            <svg v-if="!isFullscreen" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                            </svg>
+                            <svg v-else class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+                            </svg>
+                        </button>
+
                         <!-- Support / Traktir Kopi Button -->
                         <button
                             type="button"
