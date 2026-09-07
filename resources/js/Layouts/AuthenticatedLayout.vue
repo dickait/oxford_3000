@@ -17,16 +17,12 @@ const user = computed(() => page.props.auth?.user || {});
                     <!-- Brand Logo Section -->
                     <div class="flex items-center">
                         <Link :href="route('dashboard')" class="flex items-center space-x-2.5 sm:space-x-3 group shrink-0">
-                            <!-- Logo Icon -->
-                            <div class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-rose-500 p-0.5 shadow-lg shadow-purple-600/25 group-hover:scale-105 group-hover:shadow-purple-500/40 transition-all duration-300 shrink-0">
-                                <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center overflow-hidden p-0.5">
-                                    <img
-                                        src="/assets/images/logo.webp"
-                                        alt="VOCAB Logo"
-                                        class="w-full h-full object-contain rounded-lg drop-shadow-md"
-                                    />
-                                </div>
-                            </div>
+                            <!-- Logo Icon (Direct Image without Border) -->
+                            <img
+                                src="/assets/images/logo.webp"
+                                alt="VOCAB Logo"
+                                class="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform duration-300 shrink-0 drop-shadow-md"
+                            />
 
                             <!-- Brand Name & Tagline (Default Gradient Text) -->
                             <div class="flex flex-col">
