@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import DonationModal from '@/Components/DonationModal.vue';
-import { useFullscreen } from '@/Composables/useFullscreen';
+import { useFullscreen } from '@/composables/useFullscreen';
 import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
