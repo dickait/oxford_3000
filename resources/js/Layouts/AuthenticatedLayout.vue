@@ -1,11 +1,13 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
+import DonationModal from '@/Components/DonationModal.vue';
 import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
+const isDonationModalOpen = ref(false);
 </script>
 
 <template>
@@ -36,8 +38,19 @@ const user = computed(() => page.props.auth?.user || {});
                         </Link>
                     </div>
 
-                    <!-- Right Side: Gamification Stats (Visible on Both Desktop & Mobile Header) -->
+                    <!-- Right Side: Gamification Stats & Actions -->
                     <div class="flex items-center space-x-1.5 sm:space-x-2.5">
+                        <!-- Support / Traktir Kopi Button -->
+                        <button
+                            type="button"
+                            @click="isDonationModalOpen = true"
+                            class="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-pink-500/15 via-rose-500/15 to-purple-500/15 border border-pink-500/30 text-pink-300 hover:text-white hover:border-pink-500/60 hover:shadow-lg hover:shadow-pink-500/20 active:scale-95 transition-all duration-200 text-xs font-semibold shrink-0 cursor-pointer group"
+                            title="Traktir Kopi / Dukung VOCAB"
+                        >
+                            <span class="group-hover:scale-110 transition-transform duration-200">💖</span>
+                            <span class="hidden sm:inline">Dukung</span>
+                        </button>
+
                         <!-- Streak Flame -->
                         <div class="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[11px] sm:text-xs font-bold shrink-0" title="Daily Streak">
                             <span>🔥</span>
@@ -140,5 +153,9 @@ const user = computed(() => page.props.auth?.user || {});
                 <span class="text-[10px] mt-0.5 font-medium tracking-tight">Profil</span>
             </Link>
         </div>
+
+        <!-- Donation Modal Component -->
+        <DonationModal :show="isDonationModalOpen" @close="isDonationModalOpen = false" />
     </div>
 </template>
+
