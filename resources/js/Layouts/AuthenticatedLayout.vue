@@ -15,42 +15,26 @@ const user = computed(() => page.props.auth?.user || {});
         <nav class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md">
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <div class="flex h-14 sm:h-16 justify-between items-center">
-                    <!-- Brand Logo Section (Sandingkan Logo 1 & Logo 2 untuk Komparasi Visual) -->
-                    <div class="flex items-center space-x-2 sm:space-x-4 md:space-x-6">
-                        <Link :href="route('dashboard')" class="flex items-center space-x-2 sm:space-x-3 group shrink-0">
-                            <!-- Opsi Logo 1 -->
-                            <div class="flex items-center space-x-1 sm:space-x-1.5 p-1 sm:p-1.5 rounded-xl bg-slate-900/90 border border-slate-700/60 hover:border-cyan-500/50 hover:bg-slate-800 transition-all duration-200 group-hover:scale-105 shadow-md shadow-cyan-950/20" title="Logo Opsi 1 (logo.webp)">
-                                <img
-                                    src="/assets/images/logo.webp"
-                                    alt="VOCAB Logo 1"
-                                    class="w-6 h-6 sm:w-8 sm:h-8 object-contain rounded-lg drop-shadow-md"
-                                />
-                                <span class="text-[8px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hidden xs:inline">
-                                    Logo 1
-                                </span>
+                    <!-- Brand Logo Section -->
+                    <div class="flex items-center space-x-3 md:space-x-6 lg:space-x-8">
+                        <Link :href="route('dashboard')" class="flex items-center space-x-2.5 sm:space-x-3 group shrink-0">
+                            <!-- Logo Icon -->
+                            <div class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-rose-500 p-0.5 shadow-lg shadow-purple-600/25 group-hover:scale-105 group-hover:shadow-purple-500/40 transition-all duration-300 shrink-0">
+                                <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center overflow-hidden p-0.5">
+                                    <img
+                                        src="/assets/images/logo.webp"
+                                        alt="VOCAB Logo"
+                                        class="w-full h-full object-contain rounded-lg drop-shadow-md"
+                                    />
+                                </div>
                             </div>
 
-                            <!-- Pemisah / Divider Komparasi -->
-                            <span class="text-slate-600 font-semibold text-xs hidden sm:inline">|</span>
-
-                            <!-- Opsi Logo 2 -->
-                            <div class="flex items-center space-x-1 sm:space-x-1.5 p-1 sm:p-1.5 rounded-xl bg-slate-900/90 border border-slate-700/60 hover:border-purple-500/50 hover:bg-slate-800 transition-all duration-200 group-hover:scale-105 shadow-md shadow-purple-950/20" title="Logo Opsi 2 (logo_2.webp)">
-                                <img
-                                    src="/assets/images/logo_2.webp"
-                                    alt="VOCAB Logo 2"
-                                    class="w-6 h-6 sm:w-8 sm:h-8 object-contain rounded-lg drop-shadow-md"
-                                />
-                                <span class="text-[8px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 hidden xs:inline">
-                                    Logo 2
-                                </span>
-                            </div>
-
-                            <!-- Brand Name & Tagline -->
-                            <div class="flex flex-col ml-0.5 sm:ml-1.5">
-                                <span class="font-black text-xs sm:text-base tracking-wider text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:via-purple-300 group-hover:to-pink-300 transition-all leading-tight">
+                            <!-- Brand Name & Tagline (Default Gradient Text) -->
+                            <div class="flex flex-col">
+                                <span class="font-black text-sm sm:text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400 leading-tight">
                                     VOCAB
                                 </span>
-                                <span class="text-[7px] sm:text-[9px] uppercase font-bold tracking-widest text-slate-400 hidden sm:inline">
+                                <span class="text-[7px] sm:text-[9px] uppercase font-bold tracking-widest text-slate-400 hidden xs:inline">
                                     Learn • Play • Master
                                 </span>
                             </div>
