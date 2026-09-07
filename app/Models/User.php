@@ -15,10 +15,25 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /**
+     * Daftar pertanyaan keamanan standar untuk pemulihan kata sandi.
+     */
+    public const SECURITY_QUESTIONS = [
+        'Apa nama hewan peliharaan pertamamu?',
+        'Di kota mana kamu dilahirkan?',
+        'Apa nama sekolah dasar (SD) pertamamu?',
+        'Apa makanan favorit masa kecilmu?',
+        'Apa judul film atau buku favorit pertamamu?',
+        'Siapa nama sahabat terbaik masa kecilmu?',
+        'Apa nama jalan tempat tinggal masa kecilmu?',
+    ];
+
     protected $fillable = [
         'name',
         'email',
         'password',
+        'security_question',
+        'security_answer',
         'xp',
         'level',
         'streak_count',
@@ -29,6 +44,7 @@ class User extends Authenticatable
 
     protected $hidden = [
         'password',
+        'security_answer',
         'remember_token',
     ];
 

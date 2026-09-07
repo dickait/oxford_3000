@@ -31,6 +31,20 @@ test('users can not authenticate with invalid password', function () {
     $this->assertGuest();
 });
 
+test('users can not authenticate with invalid captcha when enabled', function () {
+    config(['captcha.disable' => false]);
+    $user = User::factory()->create();
+
+    $response = $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'password',
+        'captcha' => 'invalid',
+    ]);
+
+    $this->assertGuest();
+    $response->assertSessionHasErrors('captcha');
+});
+
 test('users can logout', function () {
     $user = User::factory()->create();
 

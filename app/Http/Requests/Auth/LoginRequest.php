@@ -27,9 +27,28 @@ class LoginRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+        ];
+
+        if (! config('captcha.disable')) {
+            $rules['captcha'] = ['required', 'captcha'];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'captcha.captcha' => 'Kode captcha tidak sesuai atau sudah kedaluwarsa.',
+            'captcha.required' => 'Kode captcha wajib diisi.',
         ];
     }
 

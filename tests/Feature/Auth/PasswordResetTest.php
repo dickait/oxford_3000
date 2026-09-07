@@ -1,60 +1,98 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
-test('reset password link screen can be rendered', function () {
+test('forgot password screen can be rendered', function () {
     $response = $this->get('/forgot-password');
 
     $response->assertStatus(200);
 });
 
-test('reset password link can be requested', function () {
-    Notification::fake();
+test('account can be found and returns security question', function () {
+    $user = User::factory()->create([
+        'security_question' => 'Apa nama hewan peliharaan pertamamu?',
+        'security_answer' => Hash::make('milo'),
+    ]);
 
-    $user = User::factory()->create();
+    $response = $this->postJson(route('password.find'), [
+        'email' => $user->email,
+    ]);
 
-    $this->post('/forgot-password', ['email' => $user->email]);
-
-    Notification::assertSentTo($user, ResetPassword::class);
-});
-
-test('reset password screen can be rendered', function () {
-    Notification::fake();
-
-    $user = User::factory()->create();
-
-    $this->post('/forgot-password', ['email' => $user->email]);
-
-    Notification::assertSentTo($user, ResetPassword::class, function ($notification) {
-        $response = $this->get('/reset-password/'.$notification->token);
-
-        $response->assertStatus(200);
-
-        return true;
-    });
-});
-
-test('password can be reset with valid token', function () {
-    Notification::fake();
-
-    $user = User::factory()->create();
-
-    $this->post('/forgot-password', ['email' => $user->email]);
-
-    Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user) {
-        $response = $this->post('/reset-password', [
-            'token' => $notification->token,
-            'email' => $user->email,
-            'password' => 'password',
-            'password_confirmation' => 'password',
+    $response
+        ->assertStatus(200)
+        ->assertJson([
+            'success' => true,
+            'question' => 'Apa nama hewan peliharaan pertamamu?',
         ]);
+});
 
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect(route('login'));
+test('account lookup fails for non-existent email', function () {
+    $response = $this->postJson(route('password.find'), [
+        'email' => 'nonexistent@example.com',
+    ]);
 
-        return true;
-    });
+    $response->assertStatus(422)
+        ->assertJsonValidationErrors(['email']);
+});
+
+test('security answer can be verified and generates reset token', function () {
+    $user = User::factory()->create([
+        'security_question' => 'Apa nama hewan peliharaan pertamamu?',
+        'security_answer' => Hash::make('milo'),
+    ]);
+
+    $response = $this->postJson(route('password.verify_answer'), [
+        'email' => $user->email,
+        'security_answer' => 'Milo', // Case insensitive test
+    ]);
+
+    $response
+        ->assertStatus(200)
+        ->assertJsonStructure(['success', 'token']);
+});
+
+test('security answer verification fails with wrong answer', function () {
+    $user = User::factory()->create([
+        'security_question' => 'Apa nama hewan peliharaan pertamamu?',
+        'security_answer' => Hash::make('milo'),
+    ]);
+
+    $response = $this->postJson(route('password.verify_answer'), [
+        'email' => $user->email,
+        'security_answer' => 'Wrong Answer',
+    ]);
+
+    $response
+        ->assertStatus(422)
+        ->assertJsonValidationErrors(['security_answer']);
+});
+
+test('password can be reset with valid token session', function () {
+    $user = User::factory()->create([
+        'security_question' => 'Apa nama hewan peliharaan pertamamu?',
+        'security_answer' => Hash::make('milo'),
+    ]);
+
+    // Step 2: Verify answer
+    $verifyResponse = $this->postJson(route('password.verify_answer'), [
+        'email' => $user->email,
+        'security_answer' => 'milo',
+    ]);
+
+    $token = $verifyResponse->json('token');
+
+    // Step 3: Reset password
+    $response = $this->post(route('password.reset_question'), [
+        'token' => $token,
+        'password' => 'new-password-123',
+        'password_confirmation' => 'new-password-123',
+    ]);
+
+    $response
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('login'));
+
+    $this->assertTrue(Hash::check('new-password-123', $user->fresh()->password));
 });
