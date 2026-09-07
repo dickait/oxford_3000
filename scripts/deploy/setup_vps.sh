@@ -4,8 +4,7 @@
 #  VOCAB Platform — Master VPS Automated Setup Script
 #  Menyiapkan server VPS Ubuntu/Debian untuk Staging & Production sekaligus.
 #
-#  Jalankan di VPS baru dengan:
-#    bash setup_vps.sh [REPO_URL] [DB_PASSWORD]
+#  Mendukung Private Repository via SSH Deploy Key / Token HTTPS.
 # ==============================================================================
 
 set -e
@@ -15,6 +14,7 @@ GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
 RED='\033[0;31m'
+CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 echo -e "${BLUE}================================================================${NC}"
@@ -24,16 +24,40 @@ echo -e "${BLUE}================================================================
 # Cek apakah dijalankan sebagai root / sudo
 if [ "$EUID" -ne 0 ]; then
     echo -e "${RED}❌ Harap jalankan skrip ini sebagai root atau dengan sudo:${NC}"
-    echo "   sudo bash scripts/deploy/setup_vps.sh"
+    echo "   sudo bash setup_vps.sh"
     exit 1
 fi
+
+# ── 0. Bantuan Akses Private Repository (SSH Deploy Key) ───────
+echo -e "\n${CYAN}🔑 [0/8] Pengaturan Akses Private Repository...${NC}"
+
+SSH_KEY_PATH="/root/.ssh/id_ed25519"
+if [ ! -f "$SSH_KEY_PATH" ]; then
+    echo "Membuat SSH Key baru untuk VPS..."
+    mkdir -p /root/.ssh
+    ssh-keygen -t ed25519 -C "vps-deploy-key@vocab" -f "$SSH_KEY_PATH" -N ""
+    ssh-keyscan github.com >> /root/.ssh/known_hosts 2>/dev/null || true
+fi
+
+echo -e "\n${GREEN}Salin SSH Public Key berikut dan pasang di GitHub:${NC}"
+echo -e "${YELLOW}----------------------------------------------------------------${NC}"
+cat "${SSH_KEY_PATH}.pub"
+echo -e "${YELLOW}----------------------------------------------------------------${NC}"
+echo -e "Langkah memasang di GitHub:"
+echo -e "1. Buka Repository GitHub Anda"
+echo -e "2. Masuk ke ${CYAN}Settings${NC} -> ${CYAN}Deploy keys${NC} -> ${CYAN}Add deploy key${NC}"
+echo -e "3. Beri judul (contoh: ${CYAN}VPS Vocab Server${NC}) dan Paste key di atas"
+echo -e "4. Klik ${CYAN}Add key${NC}\n"
+
+read -p "Tekan [ENTER] jika sudah memasang Deploy Key di GitHub..."
 
 REPO_URL="${1:-}"
 DB_PASS="${2:-}"
 
 # Input Interaktif jika argumen tidak diberikan
 if [ -z "$REPO_URL" ]; then
-    read -p "Masukkan URL Git Repository (contoh: https://github.com/user/repo.git): " REPO_URL
+    echo -e "\n${CYAN}Gunakan format SSH URL jika menggunakan Deploy Key:${NC} git@github.com:username/repo.git"
+    read -p "Masukkan URL Git Repository: " REPO_URL
 fi
 
 if [ -z "$DB_PASS" ]; then
