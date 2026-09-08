@@ -101,7 +101,8 @@ test('dashboard includes daily study activity chart data grouped by pos', functi
     $response->assertInertia(fn ($page) => $page
         ->component('Dashboard')
         ->has('chartData')
-        ->where('chartData.range', '30d')
+        ->where('chartData.range', '7d')
+        ->where('chartData.totalDays', 7)
         ->where('chartData.totalWords', 2)
         ->where('chartData.activeDays', 1)
         ->where('chartData.maxDailyCount', 2)
@@ -112,6 +113,14 @@ test('dashboard includes daily study activity chart data grouped by pos', functi
 
 test('dashboard filters chart data based on query range preset and custom range', function () {
     $user = User::factory()->create();
+
+    // 30 days preset
+    $response30d = $this->actingAs($user)->get(route('dashboard', ['chart_range' => '30d']));
+    $response30d->assertOk();
+    $response30d->assertInertia(fn ($page) => $page
+        ->where('chartData.range', '30d')
+        ->where('chartData.totalDays', 30)
+    );
 
     // 7 days preset
     $response7d = $this->actingAs($user)->get(route('dashboard', ['chart_range' => '7d']));

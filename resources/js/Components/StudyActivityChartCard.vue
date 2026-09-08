@@ -7,12 +7,12 @@ const props = defineProps({
         type: Object,
         required: true,
         default: () => ({
-            range: '30d',
+            range: '7d',
             startDate: '',
             endDate: '',
             totalWords: 0,
             activeDays: 0,
-            totalDays: 30,
+            totalDays: 7,
             maxDailyCount: 0,
             posSummary: [],
             dominantPos: null,
@@ -77,6 +77,49 @@ const customEndDate = ref(props.chartData?.endDate || '');
 const hoveredDay = ref(null);
 const chartScrollContainer = ref(null);
 
+// Auto focus to current day (today): select today in HUD and scroll bar into view
+const focusToday = (smooth = true) => {
+    nextTick(() => {
+        // 1. Auto select current day in HUD banner (fallback to latest day in range)
+        const todayDay = props.chartData?.days?.find(d => d.isToday) ||
+            props.chartData?.days?.[props.chartData.days.length - 1];
+
+        if (todayDay) {
+            hoveredDay.value = todayDay;
+        }
+
+        // 2. Auto scroll horizontal chart container to current day bar
+        if (chartScrollContainer.value) {
+            const todayEl = chartScrollContainer.value.querySelector('[data-is-today="true"]');
+            if (todayEl) {
+                todayEl.scrollIntoView({
+                    behavior: smooth ? 'smooth' : 'auto',
+                    inline: 'center',
+                    block: 'nearest',
+                });
+            } else {
+                chartScrollContainer.value.scrollTo({
+                    left: chartScrollContainer.value.scrollWidth,
+                    behavior: smooth ? 'smooth' : 'auto',
+                });
+            }
+        }
+
+        // 3. Mobile screen auto-scroll into view if chart is partially off-screen on expand
+        if (typeof window !== 'undefined' && window.innerWidth < 768 && chartScrollContainer.value) {
+            setTimeout(() => {
+                const rect = chartScrollContainer.value?.getBoundingClientRect();
+                if (rect && (rect.bottom > window.innerHeight || rect.top < 60)) {
+                    chartScrollContainer.value.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center',
+                    });
+                }
+            }, 80);
+        }
+    });
+};
+
 // Initialize localStorage preference for collapse/expand
 onMounted(() => {
     try {
@@ -87,7 +130,9 @@ onMounted(() => {
     } catch {
         // Ignore localStorage error
     }
-    scrollToEnd();
+    if (!isCollapsed.value) {
+        focusToday(false);
+    }
 });
 
 const toggleCollapse = () => {
@@ -97,18 +142,16 @@ const toggleCollapse = () => {
     } catch {
         // Ignore localStorage error
     }
-};
 
-const scrollToEnd = () => {
-    nextTick(() => {
-        if (chartScrollContainer.value) {
-            chartScrollContainer.value.scrollLeft = chartScrollContainer.value.scrollWidth;
-        }
-    });
+    if (!isCollapsed.value) {
+        focusToday(true);
+    }
 };
 
 watch(() => props.chartData, () => {
-    scrollToEnd();
+    if (!isCollapsed.value) {
+        focusToday(false);
+    }
     if (props.chartData?.startDate) {
         customStartDate.value = props.chartData.startDate;
     }
@@ -135,7 +178,7 @@ const selectRange = (rangeKey) => {
             preserveState: true,
             onFinish: () => {
                 isLoading.value = false;
-                scrollToEnd();
+                focusToday(true);
             },
         }
     );
@@ -160,7 +203,7 @@ const applyCustomRange = () => {
             onFinish: () => {
                 isLoading.value = false;
                 isCustomOpen.value = false;
-                scrollToEnd();
+                focusToday(true);
             },
         }
     );
@@ -203,44 +246,47 @@ const getDayPosEntries = (day) => {
 <template>
     <div class="rounded-2xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-md shadow-xl overflow-hidden transition-all duration-300">
         <!-- 1. Header Bar with Expand/Collapse Toggle -->
-        <div class="px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between border-b border-slate-800/80 bg-slate-900/40">
-            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-base sm:text-lg shrink-0">
+        <div
+            @click="toggleCollapse"
+            class="px-3.5 py-3 sm:px-6 sm:py-4 flex items-center justify-between border-b border-slate-800/80 bg-slate-900/40 cursor-pointer hover:bg-slate-900/60 transition-colors select-none group"
+            :title="isCollapsed ? 'Klik untuk membuka grafik aktivitas' : 'Klik untuk menciutkan grafik'"
+        >
+            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1 pr-2">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:border-indigo-500/50 transition-colors">
                     📊
                 </div>
-                <div class="min-w-0">
-                    <div class="flex items-center space-x-2">
-                        <h2 class="text-sm sm:text-base font-bold text-white tracking-tight truncate">
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center space-x-1.5 sm:space-x-2 flex-wrap gap-y-0.5">
+                        <h2 class="text-xs sm:text-base font-bold text-white tracking-tight leading-tight">
                             Statistik & Aktivitas Belajar
                         </h2>
                         <span
                             v-if="chartData.totalWords > 0"
-                            class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold"
+                            class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[9px] sm:text-[10px] font-semibold shrink-0"
                         >
-                            {{ chartData.totalWords }} Kata Dipelajari
+                            {{ chartData.totalWords }} Kata
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-400 truncate mt-0.5">
-                        Ringkasan performa harian & distribusi Part of Speech
+                    <p class="text-[10px] sm:text-[11px] text-slate-400 leading-tight mt-0.5">
+                        <span class="sm:hidden">Performa harian & Part of Speech</span>
+                        <span class="hidden sm:inline">Ringkasan performa harian & distribusi Part of Speech</span>
                     </p>
                 </div>
             </div>
 
-            <!-- Action buttons: Loading Spinner & Collapse Toggle -->
-            <div class="flex items-center space-x-2 shrink-0">
-                <div v-if="isLoading" class="flex items-center space-x-1.5 px-2 py-1 rounded-lg bg-slate-800 text-indigo-400 text-[11px]">
-                    <svg class="animate-spin h-3.5 w-3.5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <!-- Action buttons: Loading Spinner & Single Unified Collapse Toggle -->
+            <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+                <div v-if="isLoading" class="flex items-center space-x-1 px-1.5 py-0.5 rounded-lg bg-slate-800 text-indigo-400 text-[10px] sm:text-[11px]">
+                    <svg class="animate-spin h-3 w-3 sm:h-3.5 sm:w-3.5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                     </svg>
                     <span class="hidden sm:inline">Memuat...</span>
                 </div>
 
-                <button
-                    type="button"
-                    @click="toggleCollapse"
-                    class="inline-flex items-center space-x-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 hover:border-slate-600 text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer shadow-sm"
-                    :title="isCollapsed ? 'Buka grafik aktivitas' : 'Ciutkan grafik aktivitas'"
+                <!-- Desktop button: Full pill with label + icon -->
+                <div
+                    class="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 group-hover:bg-slate-800 border border-slate-700/60 group-hover:border-slate-600 text-xs font-semibold text-slate-300 group-hover:text-white transition-all shadow-sm"
                 >
                     <span>{{ isCollapsed ? 'Buka Grafik' : 'Ciutkan' }}</span>
                     <svg
@@ -253,22 +299,38 @@ const getDayPosEntries = (day) => {
                     >
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
                     </svg>
-                </button>
+                </div>
+
+                <!-- Mobile button: Sleek compact chevron button (saves ~60px of horizontal room) -->
+                <div
+                    class="sm:hidden w-7 h-7 rounded-lg bg-slate-800/90 border border-slate-700/70 flex items-center justify-center text-slate-300 group-hover:text-white transition-colors"
+                >
+                    <svg
+                        class="w-3.5 h-3.5 transition-transform duration-200"
+                        :class="{ 'rotate-180': isCollapsed }"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
+                </div>
             </div>
         </div>
 
         <!-- 2. Integrated Core KPI Stats Grid (Visible in BOTH Expanded & Collapsed) -->
-        <div class="p-4 sm:p-5 border-b border-slate-800/60 bg-slate-900/20">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        <div class="p-3.5 sm:p-5 border-b border-slate-800/60 bg-slate-900/20">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5">
                 <!-- Streak Card -->
-                <div class="p-3 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-orange-500/30 transition-all duration-200 flex flex-col justify-between">
+                <div class="p-2.5 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-orange-500/30 transition-all duration-200 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Streak</span>
                         <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xs sm:text-sm">
                             🔥
                         </div>
                     </div>
-                    <div class="mt-2">
+                    <div class="mt-1.5 sm:mt-2">
                         <div class="text-xl sm:text-2xl font-black text-orange-400 leading-tight">
                             {{ stats.streakCount || 0 }} <span class="text-xs sm:text-sm font-normal text-slate-400">Hari</span>
                         </div>
@@ -280,14 +342,14 @@ const getDayPosEntries = (day) => {
                 </div>
 
                 <!-- SRS Due Reviews -->
-                <div class="p-3 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-emerald-500/30 transition-all duration-200 flex flex-col justify-between">
+                <div class="p-2.5 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-emerald-500/30 transition-all duration-200 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Due Review</span>
                         <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-xs sm:text-sm">
                             🔁
                         </div>
                     </div>
-                    <div class="mt-2">
+                    <div class="mt-1.5 sm:mt-2">
                         <div class="text-xl sm:text-2xl font-black text-emerald-400 leading-tight">
                             {{ stats.dueReviewCount || 0 }} <span class="text-xs sm:text-sm font-normal text-slate-400">Kata</span>
                         </div>
@@ -296,14 +358,14 @@ const getDayPosEntries = (day) => {
                 </div>
 
                 <!-- Mastered & Learning Words -->
-                <div class="p-3 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-indigo-500/30 transition-all duration-200 flex flex-col justify-between">
+                <div class="p-2.5 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-indigo-500/30 transition-all duration-200 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Dikuasai & Belajar</span>
                         <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-xs sm:text-sm">
                             🏆
                         </div>
                     </div>
-                    <div class="mt-2">
+                    <div class="mt-1.5 sm:mt-2">
                         <div class="flex items-baseline gap-1.5 flex-wrap">
                             <span class="text-xl sm:text-2xl font-black text-emerald-400 leading-tight">
                                 {{ stats.masteredCount || 0 }}
@@ -320,14 +382,14 @@ const getDayPosEntries = (day) => {
                 </div>
 
                 <!-- Streak Freeze Protection -->
-                <div class="p-3 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-sky-500/30 transition-all duration-200 flex flex-col justify-between">
+                <div class="p-2.5 sm:p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-sky-500/30 transition-all duration-200 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Freeze Shield</span>
                         <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-xs sm:text-sm">
                             🛡️
                         </div>
                     </div>
-                    <div class="mt-2">
+                    <div class="mt-1.5 sm:mt-2">
                         <div class="text-xl sm:text-2xl font-black text-sky-400 leading-tight">
                             {{ stats.streakFreezeCount || 0 }} <span class="text-xs sm:text-sm font-normal text-slate-400">Tersedia</span>
                         </div>
@@ -336,12 +398,15 @@ const getDayPosEntries = (day) => {
                 </div>
             </div>
 
-            <!-- Collapsed Mini Ribbon (Visible only when Collapsed) -->
+            <!-- Collapsed Mini Ribbon (Informative summary strip without duplicate button) -->
             <div
                 v-if="isCollapsed"
-                class="mt-3 pt-2.5 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs"
+                @click="toggleCollapse"
+                class="mt-3 pt-2.5 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs cursor-pointer hover:bg-slate-900/40 rounded-lg px-1.5 py-1 transition-colors group"
+                title="Klik untuk membuka grafik aktivitas"
             >
-                <div class="flex items-center space-x-2 text-slate-300">
+                <div class="flex items-center space-x-1.5 sm:space-x-2 text-slate-300 text-[11px] sm:text-xs">
+                    <span class="text-indigo-400">📊</span>
                     <span class="text-slate-400">Grafik {{ currentRangeLabel }}:</span>
                     <span class="text-emerald-400 font-bold">{{ chartData.totalWords }} Kata</span>
                     <span class="text-slate-400">({{ chartData.activeDays }} hari aktif)</span>
@@ -357,13 +422,10 @@ const getDayPosEntries = (day) => {
                             {{ getPosInfo(chartData.dominantPos).label }}
                         </span>
                     </div>
-                    <button
-                        type="button"
-                        @click="toggleCollapse"
-                        class="text-[11px] text-indigo-400 hover:text-indigo-300 font-medium underline underline-offset-2 cursor-pointer"
-                    >
-                        Buka grafik ↓
-                    </button>
+                    <span class="text-[10px] text-indigo-400/80 group-hover:text-indigo-300 transition-colors flex items-center space-x-1 font-medium">
+                        <span>Lihat rincian</span>
+                        <span class="text-xs transition-transform group-hover:translate-x-0.5">→</span>
+                    </span>
                 </div>
             </div>
         </div>
@@ -448,7 +510,7 @@ const getDayPosEntries = (day) => {
                 <template v-if="hoveredDay">
                     <div class="flex items-center space-x-1.5 sm:space-x-2 min-w-0 flex-1">
                         <span class="text-indigo-400 font-bold shrink-0 text-[11px] sm:text-xs">
-                            📅 <span class="sm:hidden">{{ hoveredDay.shortDate }} ({{ hoveredDay.dayName }})</span><span class="hidden sm:inline">{{ hoveredDay.fullDate }}</span>
+                            📅 <span v-if="hoveredDay.isToday" class="text-emerald-400 font-bold mr-0.5">Hari ini</span><span class="sm:hidden">({{ hoveredDay.shortDate }}, {{ hoveredDay.dayName }})</span><span class="hidden sm:inline">({{ hoveredDay.fullDate }})</span>
                         </span>
                         <span class="text-slate-600 shrink-0">•</span>
                         <span class="font-semibold text-white shrink-0 text-[10px] sm:text-xs">
@@ -535,6 +597,7 @@ const getDayPosEntries = (day) => {
                         <div
                             v-for="day in chartData.days"
                             :key="day.date"
+                            :data-is-today="day.isToday ? 'true' : 'false'"
                             @mouseenter="hoveredDay = day"
                             @mouseleave="hoveredDay = null"
                             @click="hoveredDay = (hoveredDay?.date === day.date ? null : day)"
@@ -563,13 +626,25 @@ const getDayPosEntries = (day) => {
                                 <!-- When Day has 0 Activity: Subtle Placeholder Dash -->
                                 <div
                                     v-if="day.total === 0"
-                                    class="w-full h-1 rounded-full bg-slate-800/80 group-hover:bg-slate-700 transition-colors"
+                                    class="w-full h-1 rounded-full transition-colors"
+                                    :class="[
+                                        day.isToday || hoveredDay?.date === day.date
+                                            ? 'bg-emerald-400 ring-2 ring-emerald-400/40'
+                                            : 'bg-slate-800/80 group-hover:bg-slate-700'
+                                    ]"
                                 ></div>
 
                                 <!-- When Day has Activity: Stacked Colored Slices -->
                                 <div
                                     v-else
-                                    class="w-full rounded-t-sm sm:rounded-t-md overflow-hidden flex flex-col-reverse shadow-md group-hover:ring-2 group-hover:ring-indigo-400 group-hover:shadow-indigo-500/20 transition-all duration-200"
+                                    class="w-full rounded-t-sm sm:rounded-t-md overflow-hidden flex flex-col-reverse shadow-md transition-all duration-200"
+                                    :class="[
+                                        hoveredDay?.date === day.date
+                                            ? 'ring-2 ring-indigo-400 shadow-indigo-500/30'
+                                            : day.isToday
+                                                ? 'ring-1 sm:ring-2 ring-emerald-400/80 shadow-emerald-500/20'
+                                                : 'group-hover:ring-2 group-hover:ring-indigo-400/60'
+                                    ]"
                                     :style="{
                                         height: `${Math.min(100, Math.max(8, (day.total / maxDaily) * 100))}%`
                                     }"
@@ -590,16 +665,22 @@ const getDayPosEntries = (day) => {
                             <!-- Sumbu X: Date Label underneath -->
                             <div class="absolute -bottom-6 flex flex-col items-center select-none pointer-events-none">
                                 <span
-                                    class="text-[9px] sm:text-[10px] font-mono whitespace-nowrap transition-colors"
+                                    class="text-[9px] sm:text-[10px] font-mono whitespace-nowrap transition-colors flex items-center space-x-0.5"
                                     :class="[
                                         hoveredDay?.date === day.date
                                             ? 'text-indigo-300 font-bold'
-                                            : day.total > 0
-                                                ? 'text-slate-300 font-medium'
-                                                : 'text-slate-600'
+                                            : day.isToday
+                                                ? 'text-emerald-400 font-bold'
+                                                : day.total > 0
+                                                    ? 'text-slate-300 font-medium'
+                                                    : 'text-slate-600'
                                     ]"
                                 >
-                                    <template v-if="chartData.days.length <= 7">
+                                    <template v-if="day.isToday && chartData.days.length <= 7">
+                                        <span class="sm:hidden">Hari Ini</span>
+                                        <span class="hidden sm:inline">{{ day.dayName }} {{ day.shortDate.split(' ')[0] }}</span>
+                                    </template>
+                                    <template v-else-if="chartData.days.length <= 7">
                                         {{ day.dayName }} {{ day.shortDate.split(' ')[0] }}
                                     </template>
                                     <template v-else-if="chartData.days.length <= 30">
@@ -609,6 +690,7 @@ const getDayPosEntries = (day) => {
                                         {{ day.date.endsWith('-01') || day.date.endsWith('-15') ? day.shortDate : '' }}
                                     </template>
                                 </span>
+                                <span v-if="day.isToday" class="w-1 h-1 rounded-full bg-emerald-400 mt-0.5"></span>
                             </div>
                         </div>
                     </div>

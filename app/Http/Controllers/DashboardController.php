@@ -178,7 +178,7 @@ class DashboardController extends Controller
      */
     private function getChartData($user, Request $request): array
     {
-        $chartRange = $request->query('chart_range', '30d');
+        $chartRange = $request->query('chart_range', '7d');
         $today = now()->startOfDay();
 
         switch ($chartRange) {
@@ -186,8 +186,8 @@ class DashboardController extends Controller
                 $startDate = $today->copy()->subDays(2);
                 $endDate = $today->copy();
                 break;
-            case '7d':
-                $startDate = $today->copy()->subDays(6);
+            case '30d':
+                $startDate = $today->copy()->subDays(29);
                 $endDate = $today->copy();
                 break;
             case '6m':
@@ -202,21 +202,21 @@ class DashboardController extends Controller
                 $rawStart = $request->query('start_date');
                 $rawEnd = $request->query('end_date');
                 try {
-                    $startDate = $rawStart ? \Carbon\Carbon::parse($rawStart)->startOfDay() : $today->copy()->subDays(29);
+                    $startDate = $rawStart ? \Carbon\Carbon::parse($rawStart)->startOfDay() : $today->copy()->subDays(6);
                     $endDate = $rawEnd ? \Carbon\Carbon::parse($rawEnd)->startOfDay() : $today->copy();
                     if ($startDate->gt($endDate)) {
                         [$startDate, $endDate] = [$endDate, $startDate];
                     }
                 } catch (\Exception $e) {
-                    $startDate = $today->copy()->subDays(29);
+                    $startDate = $today->copy()->subDays(6);
                     $endDate = $today->copy();
-                    $chartRange = '30d';
+                    $chartRange = '7d';
                 }
                 break;
-            case '30d':
+            case '7d':
             default:
-                $chartRange = '30d';
-                $startDate = $today->copy()->subDays(29);
+                $chartRange = '7d';
+                $startDate = $today->copy()->subDays(6);
                 $endDate = $today->copy();
                 break;
         }
@@ -280,6 +280,7 @@ class DashboardController extends Controller
                 'shortDate' => $current->translatedFormat('d M'),
                 'dayName' => $current->translatedFormat('D'),
                 'fullDate' => $current->translatedFormat('l, d F Y'),
+                'isToday' => $current->isToday(),
                 'total' => $dayTotal,
                 'posBreakdown' => $breakdown,
             ];

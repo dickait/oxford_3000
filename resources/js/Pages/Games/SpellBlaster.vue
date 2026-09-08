@@ -28,6 +28,7 @@ const presets = [
         name: 'Quick Play',
         icon: '⚡',
         desc: '60 Detik · Kecepatan Normal · Campuran A1-C1',
+        badge: '60s · Normal',
         mode: 'time',
         duration: 60,
         speedMultiplier: 1.2,
@@ -40,6 +41,7 @@ const presets = [
         name: 'Learning Mode',
         icon: '🎓',
         desc: '90 Detik · Kecepatan Santai · Pemula (A1-A2)',
+        badge: '90s · A1-A2',
         mode: 'time',
         duration: 90,
         speedMultiplier: 0.85,
@@ -52,6 +54,7 @@ const presets = [
         name: 'Speed Run',
         icon: '🔥',
         desc: '30 Detik · Kecepatan Cepat · Skor Tinggi',
+        badge: '30s · Cepat',
         mode: 'time',
         duration: 30,
         speedMultiplier: 1.6,
@@ -64,6 +67,7 @@ const presets = [
         name: 'Survival Mode',
         icon: '💀',
         desc: 'Tanpa Waktu · 3 Nyawa (❤️❤️❤️) · Game Over jika 3 Salah',
+        badge: '3 Nyawa · No Time',
         mode: 'survival',
         duration: 0,
         speedMultiplier: 1.2,
@@ -1024,152 +1028,185 @@ onUnmounted(() => {
             <!-- 1. Lobby & Preset Selector Screen -->
             <div
                 v-if="gameState === 'ready'"
-                class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-900 border border-indigo-500/30 p-6 sm:p-10 shadow-2xl shadow-indigo-950/50 space-y-6 text-center"
+                class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-900 border border-indigo-500/30 p-4 sm:p-8 md:p-10 shadow-2xl shadow-indigo-950/50 space-y-4 sm:space-y-6 text-center"
             >
-                <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                <div class="inline-flex items-center space-x-1.5 sm:space-x-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
                     <span>⚡ Speed Challenge</span>
                     <span>•</span>
                     <span>Spell Blaster Engine</span>
                 </div>
 
-                <div class="max-w-2xl mx-auto space-y-2">
-                    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                <div class="max-w-2xl mx-auto space-y-1.5 sm:space-y-2">
+                    <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
                         Spell <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">Blaster</span> 🚀
                     </h1>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed px-1">
                         Tembak huruf yang jatuh secara berurutan untuk menyusun kata Oxford. Rebut power-ups spesial dan kumpulkan kombo multiplier tertinggi!
                     </p>
                 </div>
 
-                <!-- Presets Grid (4 Built-in Presets + 1 Dynamic Custom Game Card) -->
-                <div class="space-y-2.5 max-w-4xl mx-auto text-left">
+                <!-- Presets Grid (2x2 Grid on Mobile for 4 Presets + 1 Full-width Custom Game Card) -->
+                <div class="space-y-2 max-w-4xl mx-auto text-left">
                     <div class="flex items-center justify-between px-1">
                         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pilih Mode Permainan:</span>
-                        <span class="text-[11px] text-slate-500 font-medium">Klik card untuk memilih atau sesuaikan konfigurasi</span>
+                        <span class="hidden sm:inline text-[11px] text-slate-500 font-medium">Klik card untuk memilih mode atau sesuaikan konfigurasi</span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
-                        <!-- 4 Preset Cards -->
+                    <!-- 2 Columns on Mobile (2x2 grid), 3 on Laptop, 5 on Desktop -->
+                    <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2 sm:gap-2.5">
+                        <!-- 4 Preset Cards (Forms 2x2 Grid on Mobile) -->
                         <div
                             v-for="p in presets"
                             :key="p.id"
                             @click="applyPreset(p)"
-                            class="p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between"
+                            class="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer flex flex-col justify-between"
                             :class="selectedPresetId === p.id
-                                ? 'bg-indigo-950/70 border-indigo-500 shadow-lg shadow-indigo-600/25 scale-[1.02]'
+                                ? 'bg-indigo-950/80 border-indigo-500 shadow-lg shadow-indigo-600/30 ring-1 ring-indigo-400/40 scale-[1.01]'
                                 : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
                         >
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xl">{{ p.icon }}</span>
+                                    <span class="text-xl sm:text-2xl">{{ p.icon }}</span>
                                     <span
                                         v-if="selectedPresetId === p.id"
-                                        class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"
-                                    ></span>
+                                        class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[10px] font-black"
+                                    >
+                                        ✓
+                                    </span>
                                 </div>
-                                <h4 class="font-bold text-white text-xs sm:text-sm">{{ p.name }}</h4>
-                                <p class="text-[11px] text-slate-400 leading-tight">{{ p.desc }}</p>
+                                <div>
+                                    <h4 class="font-bold text-white text-xs sm:text-sm leading-tight">{{ p.name }}</h4>
+                                    <div class="mt-1 flex flex-wrap gap-1">
+                                        <span
+                                            class="inline-block px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-semibold border"
+                                            :class="p.badgeColor"
+                                        >
+                                            {{ p.badge || p.desc.split(' · ')[0] }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="text-[10px] sm:text-[11px] text-slate-400 leading-snug line-clamp-2">
+                                    {{ p.desc }}
+                                </p>
                             </div>
-                            <div class="mt-3 pt-2 border-t border-slate-800/80 text-[10px] font-semibold text-indigo-400">
-                                {{ selectedPresetId === p.id ? '✓ Mode Terpilih' : 'Pilih Mode' }}
+                            <div
+                                class="mt-2.5 pt-1.5 sm:pt-2 border-t border-slate-800/80 text-[10px] sm:text-[11px] font-semibold flex items-center justify-between"
+                                :class="selectedPresetId === p.id ? 'text-indigo-400' : 'text-slate-500'"
+                            >
+                                <span>{{ selectedPresetId === p.id ? 'Mode Aktif' : 'Pilih Mode' }}</span>
+                                <span v-if="selectedPresetId === p.id" class="text-xs">➔</span>
                             </div>
                         </div>
 
-                        <!-- 5th Card: Custom Game Card with Dynamic Description & Settings Trigger -->
+                        <!-- 5th Card: Custom Game Card (Spans full 2 columns on Mobile beneath 2x2 grid) -->
                         <div
                             @click="selectCustomMode(false)"
-                            class="p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between group"
+                            class="col-span-2 sm:col-span-1 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer flex flex-col justify-between group"
                             :class="selectedPresetId === 'custom'
-                                ? 'bg-indigo-950/70 border-indigo-500 shadow-lg shadow-indigo-600/25 scale-[1.02]'
+                                ? 'bg-indigo-950/80 border-indigo-500 shadow-lg shadow-indigo-600/30 ring-1 ring-indigo-400/40 scale-[1.01]'
                                 : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
                         >
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xl">🛠️</span>
+                                    <div class="flex items-center space-x-1.5">
+                                        <span class="text-xl sm:text-2xl">🛠️</span>
+                                        <span
+                                            v-if="selectedPresetId === 'custom'"
+                                            class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[10px] font-black"
+                                        >
+                                            ✓
+                                        </span>
+                                    </div>
                                     <button
                                         type="button"
                                         @click.stop="isCustomModalOpen = true"
-                                        class="px-2 py-0.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-[10px] font-bold border border-indigo-500/30 transition-colors cursor-pointer"
+                                        class="px-2 py-0.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-[10px] sm:text-xs font-bold border border-indigo-500/30 transition-colors cursor-pointer flex items-center space-x-1"
                                         title="Ubah Konfigurasi Kustom"
                                     >
-                                        ⚙️ Setting
+                                        <span>⚙️</span>
+                                        <span>Atur Kustom</span>
                                     </button>
                                 </div>
-                                <h4 class="font-bold text-white text-xs sm:text-sm">Custom Game</h4>
-                                <p class="text-[11px] text-indigo-200/90 leading-tight">
-                                    {{ customDesc }}
-                                </p>
+                                <div>
+                                    <h4 class="font-bold text-white text-xs sm:text-sm leading-tight">Custom Game</h4>
+                                    <p class="text-[10px] sm:text-[11px] text-indigo-200/90 leading-snug mt-1 line-clamp-2">
+                                        {{ customDesc }}
+                                    </p>
+                                </div>
                             </div>
-                            <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-semibold text-indigo-400">
-                                <span>{{ selectedPresetId === 'custom' ? '✓ Mode Terpilih' : 'Pilih Kustom' }}</span>
+                            <div
+                                class="mt-2.5 pt-1.5 sm:pt-2 border-t border-slate-800/80 text-[10px] sm:text-[11px] font-semibold flex items-center justify-between"
+                                :class="selectedPresetId === 'custom' ? 'text-indigo-400' : 'text-slate-500'"
+                            >
+                                <span>{{ selectedPresetId === 'custom' ? 'Mode Aktif' : 'Pilih Kustom' }}</span>
                                 <span
                                     @click.stop="isCustomModalOpen = true"
-                                    class="text-slate-400 hover:text-white underline cursor-pointer"
+                                    class="text-indigo-300 hover:text-white underline cursor-pointer text-[10px]"
                                 >
-                                    Ubah
+                                    Ubah ⚙️
                                 </span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Special Power-ups Legend -->
-                <div class="max-w-3xl mx-auto p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-left space-y-2">
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">🌟 Special Power-Ups yang Muncul di Arena:</span>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-                        <div class="flex items-center space-x-1.5 text-slate-300">
-                            <span class="text-base">❄️</span>
-                            <span class="text-[11px]"><strong>Freeze</strong> (Slow 4s)</span>
+                <!-- Special Power-ups Legend (Responsive Grid on Mobile) -->
+                <div class="max-w-4xl mx-auto p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-950/60 border border-slate-800/80 text-left space-y-2">
+                    <span class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">🌟 Special Power-Ups yang Muncul di Arena:</span>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+                        <div class="flex items-center space-x-1.5 p-1.5 rounded-lg bg-slate-900/60 border border-slate-800/60 text-slate-300">
+                            <span class="text-sm sm:text-base">❄️</span>
+                            <span class="text-[10px] sm:text-[11px]"><strong>Freeze</strong> (4s)</span>
                         </div>
-                        <div class="flex items-center space-x-1.5 text-slate-300">
-                            <span class="text-base">🛡️</span>
-                            <span class="text-[11px]"><strong>Shield</strong> (Anti-Miss)</span>
+                        <div class="flex items-center space-x-1.5 p-1.5 rounded-lg bg-slate-900/60 border border-slate-800/60 text-slate-300">
+                            <span class="text-sm sm:text-base">🛡️</span>
+                            <span class="text-[10px] sm:text-[11px]"><strong>Shield</strong> (Aman)</span>
                         </div>
-                        <div class="flex items-center space-x-1.5 text-slate-300">
-                            <span class="text-base">✨</span>
-                            <span class="text-[11px]"><strong>x2 Score</strong> (Boost 8s)</span>
+                        <div class="flex items-center space-x-1.5 p-1.5 rounded-lg bg-slate-900/60 border border-slate-800/60 text-slate-300">
+                            <span class="text-sm sm:text-base">✨</span>
+                            <span class="text-[10px] sm:text-[11px]"><strong>x2 Score</strong> (8s)</span>
                         </div>
-                        <div class="flex items-center space-x-1.5 text-slate-300">
-                            <span class="text-base">💣</span>
-                            <span class="text-[11px]"><strong>Bomb</strong> (Clear Distractors)</span>
+                        <div class="flex items-center space-x-1.5 p-1.5 rounded-lg bg-slate-900/60 border border-slate-800/60 text-slate-300">
+                            <span class="text-sm sm:text-base">💣</span>
+                            <span class="text-[10px] sm:text-[11px]"><strong>Bomb</strong> (Clear)</span>
                         </div>
-                        <div class="flex items-center space-x-1.5 text-slate-300">
-                            <span class="text-base">⏱️</span>
-                            <span class="text-[11px]"><strong>+5s</strong> (Extra Time)</span>
+                        <div class="col-span-2 sm:col-span-1 flex items-center justify-center sm:justify-start space-x-1.5 p-1.5 rounded-lg bg-slate-900/60 border border-slate-800/60 text-slate-300">
+                            <span class="text-sm sm:text-base">⏱️</span>
+                            <span class="text-[10px] sm:text-[11px]"><strong>+5s</strong> (Ekstra Waktu)</span>
                         </div>
                     </div>
-                    <div class="pt-1.5 border-t border-slate-800/80 text-[11px] text-indigo-300 font-medium flex items-center justify-center space-x-1.5">
-                        <span>💡 <strong>Tip Keyboard:</strong> Tekan tombol <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-amber-300 font-bold text-[10px]">SPASI</kbd> untuk langsung mengambil Power-Up terdekat!</span>
+                    <div class="pt-1.5 border-t border-slate-800/80 text-[10px] sm:text-[11px] text-indigo-300 font-medium flex items-center justify-center space-x-1.5 text-center">
+                        <span>💡 <strong>Tip:</strong> Di keyboard tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-amber-300 font-bold text-[10px]">SPASI</kbd> atau tap langsung di HP untuk merebut Power-Up!</span>
                     </div>
                 </div>
 
-                <!-- Personal Best Badge & Stats Preview -->
-                <div class="flex items-center justify-center gap-3 sm:gap-6 flex-wrap">
-                    <div class="px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-center min-w-[130px]">
+                <!-- Personal Best Badge & Stats Preview (Grid 2 on mobile) -->
+                <div class="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-center sm:gap-6 max-w-sm sm:max-w-none mx-auto">
+                    <div class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl bg-slate-950/70 border border-slate-800 text-center">
                         <div class="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Rekor Pribadi</div>
-                        <div class="text-xl sm:text-2xl font-black text-amber-400">🏆 {{ personalBest.toLocaleString() }}</div>
+                        <div class="text-lg sm:text-2xl font-black text-amber-400 mt-0.5">🏆 {{ personalBest.toLocaleString() }}</div>
                     </div>
-                    <div class="px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-center min-w-[130px]">
+                    <div class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl bg-slate-950/70 border border-slate-800 text-center">
                         <div class="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Mode Aktif</div>
-                        <div class="text-xs sm:text-sm font-bold text-indigo-300 mt-1">{{ activeConfig.name }}</div>
+                        <div class="text-xs sm:text-sm font-bold text-indigo-300 mt-1 truncate">{{ activeConfig.name }}</div>
                     </div>
                 </div>
 
-                <!-- Start Button & Back Link -->
-                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <Link
-                        :href="route('dashboard')"
-                        class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs sm:text-sm transition-colors"
-                    >
-                        ← Kembali ke Dashboard
-                    </Link>
+                <!-- Start Button & Back Link (Thumb-friendly CTA on Mobile) -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
                     <button
                         type="button"
                         @click="startGame"
-                        class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-indigo-600/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                        class="order-1 sm:order-2 w-full sm:w-auto px-8 py-3.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-indigo-600/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                     >
                         START BLASTING 🚀
                     </button>
+                    <Link
+                        :href="route('dashboard')"
+                        class="order-2 sm:order-1 w-full sm:w-auto px-5 py-3 rounded-xl sm:rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 font-semibold text-xs sm:text-sm transition-colors"
+                    >
+                        ← Kembali ke Dashboard
+                    </Link>
                 </div>
             </div>
 
@@ -1273,10 +1310,10 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Word Slots Progress (e.g. [ A ] [ B ] [ _ ] [ _ ]) -->
-                <div class="flex items-center justify-center gap-1.5 sm:gap-2.5 py-1">
+                <div class="flex items-center justify-center flex-wrap gap-1 sm:gap-2.5 py-1 max-w-full px-2">
                     <template v-for="(char, idx) in targetWordStr" :key="idx">
                         <div
-                            class="w-9 h-11 sm:w-12 sm:h-14 rounded-xl flex items-center justify-center font-black text-base sm:text-xl transition-all duration-150"
+                            class="w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 rounded-lg sm:rounded-xl flex items-center justify-center font-black text-sm sm:text-lg md:text-xl transition-all duration-150 shrink-0"
                             :class="[
                                 idx < currentLetterIndex
                                     ? 'bg-emerald-500/25 border-2 border-emerald-400 text-emerald-300 shadow-md shadow-emerald-500/20'
