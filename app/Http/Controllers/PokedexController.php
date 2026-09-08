@@ -15,6 +15,7 @@ class PokedexController extends Controller
         $user = $request->user();
         $search = trim((string) $request->input('search', ''));
         $cefr = $request->input('cefr');
+        $pos = $request->input('pos');
         $status = $request->input('status');
 
         $query = Word::query()->with(['senses.progress' => function ($q) use ($user) {
@@ -40,6 +41,28 @@ class PokedexController extends Controller
             });
         }
 
+        // Filter Part of Speech (POS)
+        if ($pos) {
+            $posMap = [
+                'noun' => ['noun'],
+                'verb' => ['verb', 'modal verb', 'modal'],
+                'adjective' => ['adjective', 'adj'],
+                'adverb' => ['adverb'],
+                'pronoun' => ['pronoun'],
+                'preposition' => ['preposition', 'prep'],
+                'conjunction' => ['conjunction'],
+                'determiner' => ['determiner', 'indefinite article'],
+                'number' => ['number', 'numeral'],
+                'exclamation' => ['exclamation', 'interjection'],
+            ];
+
+            if (isset($posMap[$pos])) {
+                $query->whereHas('senses', function ($q) use ($posMap, $pos) {
+                    $q->whereIn('pos', $posMap[$pos]);
+                });
+            }
+        }
+
         // Filter user progress status
         if ($status === 'mastered') {
             $query->whereHas('senses.progress', function ($q) use ($user) {
@@ -62,6 +85,7 @@ class PokedexController extends Controller
             'filters' => [
                 'search' => $search,
                 'cefr' => $cefr,
+                'pos' => $pos,
                 'status' => $status,
             ],
             'summary' => fn () => (function () use ($user) {

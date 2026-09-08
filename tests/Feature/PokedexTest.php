@@ -39,3 +39,16 @@ test('pokedex can search words by keyword', function () {
         ->where('filters.search', 'achieve')
     );
 });
+
+test('pokedex can filter words by part of speech (pos)', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->get(route('pokedex', ['pos' => 'verb']));
+
+    $response->assertStatus(200);
+    $response->assertInertia(fn ($page) => $page
+        ->component('Pokedex/Index')
+        ->where('filters.pos', 'verb')
+    );
+});
+

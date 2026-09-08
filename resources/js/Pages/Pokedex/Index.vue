@@ -13,7 +13,7 @@ const props = defineProps({
     },
     filters: {
         type: Object,
-        default: () => ({ search: '', cefr: null, status: null }),
+        default: () => ({ search: '', cefr: null, pos: null, status: null }),
     },
     summary: {
         type: Object,
@@ -23,6 +23,7 @@ const props = defineProps({
 
 const search = ref(props.filters.search || '');
 const selectedCefr = ref(props.filters.cefr || null);
+const selectedPos = ref(props.filters.pos || null);
 const selectedStatus = ref(props.filters.status || null);
 const isLoading = ref(false);
 
@@ -60,6 +61,7 @@ const applyFilters = () => {
         {
             search: search.value || undefined,
             cefr: selectedCefr.value || undefined,
+            pos: selectedPos.value || undefined,
             status: selectedStatus.value || undefined,
         },
         {
@@ -99,10 +101,28 @@ const filterByCefr = (level) => {
     applyFilters();
 };
 
+const filterByPos = (posKey) => {
+    selectedPos.value = selectedPos.value === posKey ? null : posKey;
+    applyFilters();
+};
+
 const filterByStatus = (status) => {
     selectedStatus.value = selectedStatus.value === status ? null : status;
     applyFilters();
 };
+
+const posOptions = [
+    { key: 'noun', label: 'Noun (Benda)', icon: '📦' },
+    { key: 'verb', label: 'Verb (Kerja)', icon: '⚡' },
+    { key: 'adjective', label: 'Adjective (Sifat)', icon: '🎨' },
+    { key: 'adverb', label: 'Adverb (Keterangan)', icon: '🧭' },
+    { key: 'pronoun', label: 'Pronoun (Ganti)', icon: '👤' },
+    { key: 'preposition', label: 'Preposition (Depan)', icon: '📍' },
+    { key: 'conjunction', label: 'Conjunction (Hubung)', icon: '🔗' },
+    { key: 'determiner', label: 'Determiner', icon: '🎯' },
+    { key: 'number', label: 'Number (Angka)', icon: '🔢' },
+    { key: 'exclamation', label: 'Exclamation (Seruan)', icon: '💬' },
+];
 
 // Listen to Inertia visit events for instant responsiveness
 let removeStartListener;
@@ -129,6 +149,22 @@ const getCefrBadgeClass = (level) => {
         case 'B1': return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
         case 'B2': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
         case 'C1': return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+        default: return 'bg-slate-500/15 text-slate-400 border-slate-500/30';
+    }
+};
+
+const getPosBadgeClass = (pos) => {
+    switch (pos) {
+        case 'noun': return 'bg-blue-500/15 text-blue-400 border-blue-500/30';
+        case 'verb': return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+        case 'adjective': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+        case 'adverb': return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
+        case 'pronoun': return 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
+        case 'preposition': return 'bg-teal-500/15 text-teal-400 border-teal-500/30';
+        case 'conjunction': return 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30';
+        case 'determiner': return 'bg-pink-500/15 text-pink-400 border-pink-500/30';
+        case 'number': return 'bg-orange-500/15 text-orange-400 border-orange-500/30';
+        case 'exclamation': return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
         default: return 'bg-slate-500/15 text-slate-400 border-slate-500/30';
     }
 };
@@ -240,6 +276,38 @@ const getStatusBadge = (word) => {
                     </button>
                 </div>
 
+                <!-- POS / Tipe Kata Pills (Horizontally swipeable for mobile thumbs) -->
+                <div class="flex items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1 pt-2 border-t border-slate-800/60">
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Tipe:</span>
+                    <button
+                        @click="filterByPos(null)"
+                        :class="[
+                            'px-3 py-1 rounded-full text-xs font-semibold shrink-0 whitespace-nowrap transition-all flex items-center cursor-pointer',
+                            selectedPos === null
+                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                                : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
+                        ]"
+                    >
+                        <span v-if="selectedPos === null && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
+                        Semua Tipe
+                    </button>
+                    <button
+                        v-for="item in posOptions"
+                        :key="item.key"
+                        @click="filterByPos(item.key)"
+                        :class="[
+                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all border flex items-center space-x-1 cursor-pointer',
+                            selectedPos === item.key
+                                ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/30'
+                                : [getPosBadgeClass(item.key), 'hover:opacity-80']
+                        ]"
+                    >
+                        <span v-if="selectedPos === item.key && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
+                        <span class="text-[11px]">{{ item.icon }}</span>
+                        <span>{{ item.label }}</span>
+                    </button>
+                </div>
+
                 <!-- Status Pills & Reset Row (Horizontally swipeable) -->
                 <div class="flex items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1 pt-2 border-t border-slate-800/60">
                     <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Status:</span>
@@ -276,8 +344,8 @@ const getStatusBadge = (word) => {
 
                     <!-- Reset button pill -->
                     <button
-                        v-if="selectedCefr || selectedStatus || search"
-                        @click="search = ''; selectedCefr = null; selectedStatus = null; applyFilters();"
+                        v-if="selectedCefr || selectedPos || selectedStatus || search"
+                        @click="search = ''; selectedCefr = null; selectedPos = null; selectedStatus = null; applyFilters();"
                         class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 shrink-0 whitespace-nowrap ml-auto transition-colors cursor-pointer"
                     >
                         ✕ Reset Filter
