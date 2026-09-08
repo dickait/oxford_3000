@@ -68,14 +68,38 @@ const RANGE_PRESETS = [
     { key: 'custom', label: 'Kustom' },
 ];
 
+// Device detection & localStorage keys
+const isMobileDevice = () => typeof window !== 'undefined' && window.innerWidth < 768;
+
+const getInitialCollapseState = () => {
+    if (typeof window === 'undefined') return false;
+    const isMobile = window.innerWidth < 768;
+    try {
+        const key = isMobile ? 'oxford_dashboard_chart_collapsed_mobile' : 'oxford_dashboard_chart_collapsed_desktop';
+        const saved = localStorage.getItem(key);
+        if (saved !== null) {
+            return saved === 'true';
+        }
+    } catch {
+        // Ignore localStorage error
+    }
+    // Default on mobile (< 768px): COLLAPSED (true)
+    // Default on desktop (>= 768px): EXPANDED (false)
+    return isMobile;
+};
+
 // Reactive states
-const isCollapsed = ref(false);
+const isCollapsed = ref(getInitialCollapseState());
 const isLoading = ref(false);
 const isCustomOpen = ref(false);
 const customStartDate = ref(props.chartData?.startDate || '');
 const customEndDate = ref(props.chartData?.endDate || '');
 const hoveredDay = ref(null);
 const chartScrollContainer = ref(null);
+
+const selectDay = (day) => {
+    hoveredDay.value = day;
+};
 
 // Auto focus to current day (today): select today in HUD and scroll bar into view
 const focusToday = (smooth = true) => {
@@ -122,14 +146,7 @@ const focusToday = (smooth = true) => {
 
 // Initialize localStorage preference for collapse/expand
 onMounted(() => {
-    try {
-        const saved = localStorage.getItem('oxford_dashboard_chart_collapsed');
-        if (saved !== null) {
-            isCollapsed.value = saved === 'true';
-        }
-    } catch {
-        // Ignore localStorage error
-    }
+    isCollapsed.value = getInitialCollapseState();
     if (!isCollapsed.value) {
         focusToday(false);
     }
@@ -138,7 +155,8 @@ onMounted(() => {
 const toggleCollapse = () => {
     isCollapsed.value = !isCollapsed.value;
     try {
-        localStorage.setItem('oxford_dashboard_chart_collapsed', String(isCollapsed.value));
+        const key = isMobileDevice() ? 'oxford_dashboard_chart_collapsed_mobile' : 'oxford_dashboard_chart_collapsed_desktop';
+        localStorage.setItem(key, String(isCollapsed.value));
     } catch {
         // Ignore localStorage error
     }
@@ -504,47 +522,59 @@ const getDayPosEntries = (day) => {
                 </div>
             </div>
 
-            <!-- Dynamic HUD Tooltip Banner (Compact on Mobile) -->
-            <div class="min-h-[36px] py-1.5 px-2.5 sm:px-3 rounded-xl bg-slate-950/40 border border-slate-800/60 flex items-center justify-between text-[11px] sm:text-xs transition-all">
+            <!-- Dynamic HUD Tooltip Banner (Two-row on mobile, single-row on desktop) -->
+            <div class="min-h-[36px] py-1.5 px-2.5 sm:px-3 rounded-xl bg-slate-950/40 border border-slate-800/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs transition-all">
                 <!-- State A: Saat batang diklik / disentuh / dihover -->
                 <template v-if="hoveredDay">
-                    <div class="flex items-center space-x-1.5 sm:space-x-2 min-w-0 flex-1">
-                        <span class="text-indigo-400 font-bold shrink-0 text-[11px] sm:text-xs">
-                            📅 <span v-if="hoveredDay.isToday" class="text-emerald-400 font-bold mr-0.5">Hari ini</span><span class="sm:hidden">({{ hoveredDay.shortDate }}, {{ hoveredDay.dayName }})</span><span class="hidden sm:inline">({{ hoveredDay.fullDate }})</span>
-                        </span>
-                        <span class="text-slate-600 shrink-0">•</span>
-                        <span class="font-semibold text-white shrink-0 text-[10px] sm:text-xs">
-                            <template v-if="hoveredDay.total > 0">
-                                {{ hoveredDay.total }} <span class="hidden sm:inline">Kata Dipelajari</span><span class="sm:hidden">Kata</span>
-                            </template>
-                            <template v-else>
-                                <span class="text-slate-400">0 Kata</span>
-                            </template>
-                        </span>
+                    <!-- Row 1 (Header info: Date & Total Words + Mobile dismiss button) -->
+                    <div class="flex items-center justify-between sm:justify-start space-x-1.5 sm:space-x-2 min-w-0">
+                        <div class="flex items-center space-x-1.5 min-w-0 truncate">
+                            <span class="text-indigo-400 font-bold shrink-0 text-[11px] sm:text-xs flex items-center space-x-1">
+                                <span>📅</span>
+                                <span v-if="hoveredDay.isToday" class="text-emerald-400 font-bold">Hari ini</span>
+                                <span v-if="hoveredDay.isToday" class="text-slate-500">•</span>
+                                <!-- Mobile: Ringkas (e.g. 08 Sep / 08 Sep, Sel) -->
+                                <span class="text-slate-300 font-semibold sm:hidden">{{ hoveredDay.shortDate }}<span v-if="!hoveredDay.isToday"> ({{ hoveredDay.dayName }})</span></span>
+                                <!-- Desktop: Lengkap (e.g. Tuesday, 08 September 2026) -->
+                                <span class="text-slate-300 font-semibold hidden sm:inline">{{ hoveredDay.fullDate }}</span>
+                            </span>
+                            <span class="text-slate-600 shrink-0">•</span>
+                            <span class="font-bold text-white shrink-0 text-[11px] sm:text-xs">
+                                <template v-if="hoveredDay.total > 0">
+                                    <span class="text-emerald-400 font-mono">{{ hoveredDay.total }}</span> <span class="hidden sm:inline text-slate-300">Kata Dipelajari</span><span class="sm:hidden text-slate-300">Kata</span>
+                                </template>
+                                <template v-else>
+                                    <span class="text-slate-400">0 Kata</span>
+                                </template>
+                            </span>
+                        </div>
+
+                        <!-- Tombol dismiss (berada di ujung kanan baris pertama) -->
+                        <button
+                            type="button"
+                            @click="hoveredDay = null"
+                            class="text-slate-500 hover:text-slate-300 text-xs px-1.5 py-0.5 rounded hover:bg-slate-800/80 cursor-pointer shrink-0 ml-1 transition-colors"
+                            title="Tutup rincian"
+                        >
+                            ✕
+                        </button>
                     </div>
 
-                    <!-- Breakdown badges in HUD (Compact badges) -->
-                    <div v-if="hoveredDay.total > 0" class="flex items-center space-x-1 sm:space-x-1.5 overflow-x-auto shrink-0 pl-1.5 scrollbar-none">
+                    <!-- Row 2 di mobile / Kolom kanan di Desktop: Breakdown badges in HUD (Horizontal Swipe Strip) -->
+                    <div
+                        v-if="hoveredDay.total > 0"
+                        class="flex items-center space-x-1 sm:space-x-1.5 overflow-x-auto shrink-0 py-0.5 sm:py-0 pr-1 scrollbar-none max-w-full"
+                    >
                         <span
                             v-for="item in getDayPosEntries(hoveredDay)"
                             :key="item.pos"
-                            class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold border shrink-0"
+                            class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold border shrink-0 whitespace-nowrap shadow-sm"
                             :class="[item.text, item.border, 'bg-slate-900/90']"
                         >
                             <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="item.color"></span>
                             <span>{{ item.count }} {{ item.label.split(' ')[0] }}</span>
                         </span>
                     </div>
-
-                    <!-- Tombol dismiss di mobile -->
-                    <button
-                        type="button"
-                        @click="hoveredDay = null"
-                        class="ml-1 text-slate-500 hover:text-slate-300 text-xs px-1 py-0.5 rounded hover:bg-slate-800/60 cursor-pointer sm:hidden"
-                        title="Tutup rincian"
-                    >
-                        ✕
-                    </button>
                 </template>
 
                 <!-- State B: Saat belum ada batang yang dipilih (Default Hint) -->
@@ -599,8 +629,7 @@ const getDayPosEntries = (day) => {
                             :key="day.date"
                             :data-is-today="day.isToday ? 'true' : 'false'"
                             @mouseenter="hoveredDay = day"
-                            @mouseleave="hoveredDay = null"
-                            @click="hoveredDay = (hoveredDay?.date === day.date ? null : day)"
+                            @click="selectDay(day)"
                             class="relative flex flex-col items-center justify-end h-full group cursor-pointer"
                             :style="{
                                 width: chartData.days.length <= 3
