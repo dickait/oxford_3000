@@ -4,6 +4,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
 import LearnTargetModal from '@/Components/LearnTargetModal.vue';
 import StudyCalendarCard from '@/Components/StudyCalendarCard.vue';
+import StudyActivityChartCard from '@/Components/StudyActivityChartCard.vue';
 import { Head, Link } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -24,6 +25,10 @@ const props = defineProps({
         default: () => [],
     },
     studyCalendar: {
+        type: Object,
+        default: () => ({}),
+    },
+    chartData: {
         type: Object,
         default: () => ({}),
     },
@@ -100,83 +105,12 @@ const getCefrColor = (level) => {
                 </div>
             </div>
 
-            <!-- 2. Daily Streak & Core Stats Grid (2 Cols on Mobile, 4 Cols on Desktop) -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-                <!-- Streak Card -->
-                <div class="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-orange-500/30 transition-all duration-200 flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Streak</span>
-                        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-sm sm:text-lg">
-                            🔥
-                        </div>
-                    </div>
-                    <div class="mt-2.5 sm:mt-3">
-                        <div class="text-2xl sm:text-3xl font-black text-orange-400 leading-tight">
-                            {{ stats.streakCount }} <span class="text-xs sm:text-sm font-normal text-slate-400">Hari</span>
-                        </div>
-                        <p class="text-[10px] sm:text-xs text-slate-400 mt-1">
-                            <span v-if="stats.hasStudiedToday" class="text-emerald-400 font-medium">✓ Aktif hari ini</span>
-                            <span v-else class="text-amber-400 font-medium">Belum belajar</span>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- SRS Due Reviews -->
-                <div class="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/30 transition-all duration-200 flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Due Review</span>
-                        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-sm sm:text-lg">
-                            🔁
-                        </div>
-                    </div>
-                    <div class="mt-2.5 sm:mt-3">
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-400 leading-tight">
-                            {{ stats.dueReviewCount }} <span class="text-xs sm:text-sm font-normal text-slate-400">Kata</span>
-                        </div>
-                        <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Jadwal SRS</p>
-                    </div>
-                </div>
-
-                <!-- Mastered & Learning Words -->
-                <div class="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/30 transition-all duration-200 flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Dikuasai & Belajar</span>
-                        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-sm sm:text-lg">
-                            🏆
-                        </div>
-                    </div>
-                    <div class="mt-2.5 sm:mt-3">
-                        <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="text-2xl sm:text-3xl font-black text-emerald-400 leading-tight">
-                                {{ stats.masteredCount }}
-                            </span>
-                            <span class="text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
-                                Dikuasai
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between text-[10px] sm:text-xs text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/60">
-                            <span class="text-indigo-300 font-medium">📖 {{ stats.learningCount }} Belajar</span>
-                            <span>/ {{ stats.totalWordsInApp }} Total</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Streak Freeze Protection -->
-                <div class="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-sky-500/30 transition-all duration-200 flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Freeze</span>
-                        <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sm sm:text-lg">
-                            🛡️
-                        </div>
-                    </div>
-                    <div class="mt-2.5 sm:mt-3">
-                        <div class="text-2xl sm:text-3xl font-black text-sky-400 leading-tight">
-                            {{ stats.streakFreezeCount }} <span class="text-xs sm:text-sm font-normal text-slate-400">Tersedia</span>
-                        </div>
-                        <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Perlindungan absen</p>
-                    </div>
-                </div>
-            </div>
+            <!-- 2. Statistik & Aktivitas Belajar Terpadu (Core Stats + POS Stacked Bar Chart) -->
+            <StudyActivityChartCard
+                v-if="chartData && chartData.days"
+                :chart-data="chartData"
+                :stats="stats"
+            />
 
             <!-- 3. Hub Aksi Belajar (Kiri) & Kalender Habit Tracker (Kanan) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">

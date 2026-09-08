@@ -57,3 +57,90 @@ test('dashboard includes monthly study calendar data with active days and words'
         ->where("studyCalendar.days.{$todayKey}.0.meaning", 'kebiasaan')
     );
 });
+
+test('dashboard includes daily study activity chart data grouped by pos', function () {
+    $user = User::factory()->create();
+
+    $nounWord = \App\Models\Word::create(['headword' => 'book', 'clean_word' => 'book']);
+    $nounSense = \App\Models\WordSense::create([
+        'word_id' => $nounWord->id,
+        'pos' => 'noun',
+        'cefr' => 'A1',
+        'meaning_id' => 'buku',
+        'example_en' => 'Read a book.',
+        'example_id' => 'Baca buku.',
+    ]);
+
+    $verbWord = \App\Models\Word::create(['headword' => 'run', 'clean_word' => 'run']);
+    $verbSense = \App\Models\WordSense::create([
+        'word_id' => $verbWord->id,
+        'pos' => 'verb',
+        'cefr' => 'A1',
+        'meaning_id' => 'berlari',
+        'example_en' => 'Run fast.',
+        'example_id' => 'Lari cepat.',
+    ]);
+
+    // Create 2 noun logs and 1 verb log today
+    \App\Models\StudyLog::create([
+        'user_id' => $user->id,
+        'word_sense_id' => $nounSense->id,
+        'studied_date' => now()->toDateString(),
+        'session_type' => 'learn',
+    ]);
+    \App\Models\StudyLog::create([
+        'user_id' => $user->id,
+        'word_sense_id' => $verbSense->id,
+        'studied_date' => now()->toDateString(),
+        'session_type' => 'learn',
+    ]);
+
+    $response = $this->actingAs($user)->get(route('dashboard'));
+
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('Dashboard')
+        ->has('chartData')
+        ->where('chartData.range', '30d')
+        ->where('chartData.totalWords', 2)
+        ->where('chartData.activeDays', 1)
+        ->where('chartData.maxDailyCount', 2)
+        ->has('chartData.days')
+        ->has('chartData.posSummary')
+    );
+});
+
+test('dashboard filters chart data based on query range preset and custom range', function () {
+    $user = User::factory()->create();
+
+    // 7 days preset
+    $response7d = $this->actingAs($user)->get(route('dashboard', ['chart_range' => '7d']));
+    $response7d->assertOk();
+    $response7d->assertInertia(fn ($page) => $page
+        ->where('chartData.range', '7d')
+        ->where('chartData.totalDays', 7)
+    );
+
+    // 3 days preset
+    $response3d = $this->actingAs($user)->get(route('dashboard', ['chart_range' => '3d']));
+    $response3d->assertOk();
+    $response3d->assertInertia(fn ($page) => $page
+        ->where('chartData.range', '3d')
+        ->where('chartData.totalDays', 3)
+    );
+
+    // Custom range
+    $start = now()->subDays(4)->toDateString();
+    $end = now()->toDateString();
+    $responseCustom = $this->actingAs($user)->get(route('dashboard', [
+        'chart_range' => 'custom',
+        'start_date' => $start,
+        'end_date' => $end,
+    ]));
+    $responseCustom->assertOk();
+    $responseCustom->assertInertia(fn ($page) => $page
+        ->where('chartData.range', 'custom')
+        ->where('chartData.totalDays', 5)
+    );
+});
+

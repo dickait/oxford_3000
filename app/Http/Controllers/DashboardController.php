@@ -144,6 +144,8 @@ class DashboardController extends Controller
             'days' => $studyCalendarDays,
         ];
 
+        $chartData = $this->getChartData($user, $request);
+
         return Inertia::render('Dashboard', [
             'stats' => [
                 'xp' => $currentXp,
@@ -167,6 +169,145 @@ class DashboardController extends Controller
             'tierStats' => $tierStats,
             'recommendedWords' => $recommendedWords,
             'studyCalendar' => $studyCalendar,
+            'chartData' => $chartData,
         ]);
+    }
+
+    /**
+     * Menghitung data aktivitas belajar harian berdasarkan Part of Speech (POS)
+     */
+    private function getChartData($user, Request $request): array
+    {
+        $chartRange = $request->query('chart_range', '30d');
+        $today = now()->startOfDay();
+
+        switch ($chartRange) {
+            case '3d':
+                $startDate = $today->copy()->subDays(2);
+                $endDate = $today->copy();
+                break;
+            case '7d':
+                $startDate = $today->copy()->subDays(6);
+                $endDate = $today->copy();
+                break;
+            case '6m':
+                $startDate = $today->copy()->subMonths(6);
+                $endDate = $today->copy();
+                break;
+            case '1y':
+                $startDate = $today->copy()->subYears(1);
+                $endDate = $today->copy();
+                break;
+            case 'custom':
+                $rawStart = $request->query('start_date');
+                $rawEnd = $request->query('end_date');
+                try {
+                    $startDate = $rawStart ? \Carbon\Carbon::parse($rawStart)->startOfDay() : $today->copy()->subDays(29);
+                    $endDate = $rawEnd ? \Carbon\Carbon::parse($rawEnd)->startOfDay() : $today->copy();
+                    if ($startDate->gt($endDate)) {
+                        [$startDate, $endDate] = [$endDate, $startDate];
+                    }
+                } catch (\Exception $e) {
+                    $startDate = $today->copy()->subDays(29);
+                    $endDate = $today->copy();
+                    $chartRange = '30d';
+                }
+                break;
+            case '30d':
+            default:
+                $chartRange = '30d';
+                $startDate = $today->copy()->subDays(29);
+                $endDate = $today->copy();
+                break;
+        }
+
+        $startDateStr = $startDate->toDateString();
+        $endDateStr = $endDate->toDateString();
+
+        $diffInDays = $startDate->diffInDays($endDate);
+        if ($diffInDays > 370) {
+            $startDate = $endDate->copy()->subDays(370);
+            $startDateStr = $startDate->toDateString();
+        }
+
+        $studyLogs = StudyLog::query()
+            ->join('word_senses', 'study_logs.word_sense_id', '=', 'word_senses.id')
+            ->where('study_logs.user_id', $user->id)
+            ->whereDate('study_logs.studied_date', '>=', $startDateStr)
+            ->whereDate('study_logs.studied_date', '<=', $endDateStr)
+            ->selectRaw('DATE(study_logs.studied_date) as studied_date, word_senses.pos, COUNT(*) as total')
+            ->groupBy(\Illuminate\Support\Facades\DB::raw('DATE(study_logs.studied_date)'), 'word_senses.pos')
+            ->orderBy(\Illuminate\Support\Facades\DB::raw('DATE(study_logs.studied_date)'))
+            ->get();
+
+        $logsByDate = [];
+        $posTotalCount = [];
+        $totalWordsInRange = 0;
+
+        foreach ($studyLogs as $log) {
+            $d = \Carbon\Carbon::parse($log->studied_date)->toDateString();
+            $pos = strtolower(trim($log->pos ?? 'other'));
+            $count = (int) $log->total;
+
+            if (!isset($logsByDate[$d])) {
+                $logsByDate[$d] = [];
+            }
+            $logsByDate[$d][$pos] = ($logsByDate[$d][$pos] ?? 0) + $count;
+
+            $posTotalCount[$pos] = ($posTotalCount[$pos] ?? 0) + $count;
+            $totalWordsInRange += $count;
+        }
+
+        $days = [];
+        $current = $startDate->copy();
+        $maxDailyCount = 0;
+        $activeDaysCount = 0;
+
+        while ($current->lte($endDate)) {
+            $dateStr = $current->toDateString();
+            $breakdown = $logsByDate[$dateStr] ?? [];
+            $dayTotal = array_sum($breakdown);
+
+            if ($dayTotal > 0) {
+                $activeDaysCount++;
+            }
+            if ($dayTotal > $maxDailyCount) {
+                $maxDailyCount = $dayTotal;
+            }
+
+            $days[] = [
+                'date' => $dateStr,
+                'shortDate' => $current->translatedFormat('d M'),
+                'dayName' => $current->translatedFormat('D'),
+                'fullDate' => $current->translatedFormat('l, d F Y'),
+                'total' => $dayTotal,
+                'posBreakdown' => $breakdown,
+            ];
+
+            $current->addDay();
+        }
+
+        arsort($posTotalCount);
+        $posSummary = [];
+        foreach ($posTotalCount as $pos => $cnt) {
+            $posSummary[] = [
+                'pos' => $pos,
+                'count' => $cnt,
+                'percentage' => $totalWordsInRange > 0 ? round(($cnt / $totalWordsInRange) * 100, 1) : 0,
+            ];
+        }
+
+        return [
+            'range' => $chartRange,
+            'startDate' => $startDateStr,
+            'endDate' => $endDateStr,
+            'totalWords' => $totalWordsInRange,
+            'activeDays' => $activeDaysCount,
+            'totalDays' => count($days),
+            'maxDailyCount' => $maxDailyCount,
+            'posSummary' => $posSummary,
+            'dominantPos' => count($posSummary) > 0 ? $posSummary[0]['pos'] : null,
+            'days' => $days,
+        ];
     }
 }
