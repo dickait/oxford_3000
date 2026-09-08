@@ -143,8 +143,8 @@ export function useSpeechVoice() {
         playAudioItem(text, onEnd);
     };
 
-    // Pemutar sekuensial 1 per 1 dengan jeda waktu antar elemen
-    const playSequence = (items, delayMs = 350, onAllEnd = null) => {
+    // Pemutar sekuensial 1 per 1 dengan jeda waktu antar elemen (default 120ms untuk jeda cepat dan responsif)
+    const playSequence = (items, delayMs = 120, onAllEnd = null) => {
         stopSpeech();
         const validItems = (Array.isArray(items) ? items : [items])
             .filter(t => Boolean(t && String(t).trim()));

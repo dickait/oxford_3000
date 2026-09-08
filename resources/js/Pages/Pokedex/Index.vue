@@ -96,6 +96,18 @@ watch(search, () => {
     }, 350);
 });
 
+watch(
+    () => props.filters,
+    (newFilters) => {
+        if (newFilters) {
+            selectedCefr.value = newFilters.cefr || null;
+            selectedPos.value = newFilters.pos || null;
+            selectedStatus.value = newFilters.status || null;
+        }
+    },
+    { deep: true }
+);
+
 const filterByCefr = (level) => {
     selectedCefr.value = selectedCefr.value === level ? null : level;
     applyFilters();
@@ -112,16 +124,16 @@ const filterByStatus = (status) => {
 };
 
 const posOptions = [
-    { key: 'noun', label: 'Noun (Benda)', icon: '📦' },
-    { key: 'verb', label: 'Verb (Kerja)', icon: '⚡' },
     { key: 'adjective', label: 'Adjective (Sifat)', icon: '🎨' },
     { key: 'adverb', label: 'Adverb (Keterangan)', icon: '🧭' },
-    { key: 'pronoun', label: 'Pronoun (Ganti)', icon: '👤' },
-    { key: 'preposition', label: 'Preposition (Depan)', icon: '📍' },
     { key: 'conjunction', label: 'Conjunction (Hubung)', icon: '🔗' },
     { key: 'determiner', label: 'Determiner', icon: '🎯' },
-    { key: 'number', label: 'Number (Angka)', icon: '🔢' },
     { key: 'exclamation', label: 'Exclamation (Seruan)', icon: '💬' },
+    { key: 'noun', label: 'Noun (Benda)', icon: '📦' },
+    { key: 'number', label: 'Number (Angka)', icon: '🔢' },
+    { key: 'preposition', label: 'Preposition (Depan)', icon: '📍' },
+    { key: 'pronoun', label: 'Pronoun (Ganti)', icon: '👤' },
+    { key: 'verb', label: 'Verb (Kerja)', icon: '⚡' },
 ];
 
 // Listen to Inertia visit events for instant responsiveness
@@ -276,35 +288,50 @@ const getStatusBadge = (word) => {
                     </button>
                 </div>
 
-                <!-- POS / Tipe Kata Pills (Horizontally swipeable for mobile thumbs) -->
-                <div class="flex items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1 pt-2 border-t border-slate-800/60">
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Tipe:</span>
+                <!-- POS / Tipe (Part of Speech) Dropdown -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-2 border-t border-slate-800/60">
+                    <label for="pos-filter" class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0">
+                        Tipe (Part of Speech):
+                    </label>
+                    <div class="relative w-full sm:w-72">
+                        <select
+                            id="pos-filter"
+                            v-model="selectedPos"
+                            @change="applyFilters"
+                            class="w-full h-9 sm:h-10 pl-3 pr-8 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer appearance-none"
+                            :class="selectedPos
+                                ? 'bg-indigo-950/40 border border-indigo-500/60 text-indigo-200 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400'
+                                : 'bg-slate-950/90 border border-slate-700/60 hover:border-slate-600 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500'"
+                        >
+                            <option :value="null" class="bg-slate-900 text-slate-300">
+                                Semua Tipe (Part of Speech)
+                            </option>
+                            <option
+                                v-for="item in posOptions"
+                                :key="item.key"
+                                :value="item.key"
+                                class="bg-slate-900 text-slate-100 py-1"
+                            >
+                                {{ item.icon }} {{ item.label }}
+                            </option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+                            <span v-if="selectedPos && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-indigo-400 animate-ping mr-1"></span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+
                     <button
-                        @click="filterByPos(null)"
-                        :class="[
-                            'px-3 py-1 rounded-full text-xs font-semibold shrink-0 whitespace-nowrap transition-all flex items-center cursor-pointer',
-                            selectedPos === null
-                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                                : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700'
-                        ]"
+                        v-if="selectedPos"
+                        type="button"
+                        @click="selectedPos = null; applyFilters();"
+                        class="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-slate-800/60 hover:bg-slate-800 transition-colors cursor-pointer w-fit"
+                        title="Reset pilihan tipe"
                     >
-                        <span v-if="selectedPos === null && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
-                        Semua Tipe
-                    </button>
-                    <button
-                        v-for="item in posOptions"
-                        :key="item.key"
-                        @click="filterByPos(item.key)"
-                        :class="[
-                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 whitespace-nowrap transition-all border flex items-center space-x-1 cursor-pointer',
-                            selectedPos === item.key
-                                ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/30'
-                                : [getPosBadgeClass(item.key), 'hover:opacity-80']
-                        ]"
-                    >
-                        <span v-if="selectedPos === item.key && isLoading" class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping mr-1.5"></span>
-                        <span class="text-[11px]">{{ item.icon }}</span>
-                        <span>{{ item.label }}</span>
+                        <span>✕</span>
+                        <span>Reset Tipe</span>
                     </button>
                 </div>
 

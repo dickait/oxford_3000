@@ -53,7 +53,7 @@ const speak = (e) => {
     emit('start');
 
     if (props.sequence && props.sequence.length > 0) {
-        playSequence(props.sequence, 400, () => {
+        playSequence(props.sequence, 120, () => {
             localIsPlaying.value = false;
             emit('end');
         });

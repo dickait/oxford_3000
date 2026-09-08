@@ -110,7 +110,7 @@ const startLearning = () => {
 
 <template>
     <Modal :show="show" @close="emit('close')" max-width="2xl">
-        <div class="p-5 sm:p-7 bg-slate-900 text-slate-100 rounded-3xl space-y-5 border border-slate-800 max-h-[90vh] overflow-y-auto">
+        <div class="p-4 sm:p-7 bg-slate-900 text-slate-100 rounded-2xl sm:rounded-3xl space-y-4 sm:space-y-5 border border-slate-800 max-h-[90vh] overflow-y-auto">
             <!-- Modal Header -->
             <div class="flex items-start justify-between pb-3.5 border-b border-slate-800">
                 <div class="space-y-1">
@@ -142,14 +142,14 @@ const startLearning = () => {
                     <span class="text-[11px] text-slate-400">Pilih 1 level</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                <div class="grid grid-cols-2 gap-2 sm:gap-3">
                     <button
                         v-for="tier in TIERS"
                         :key="tier.id"
                         type="button"
                         @click="selectedTier = tier.id"
                         :class="[
-                            'text-left p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between group relative overflow-hidden',
+                            'text-left p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between group relative overflow-hidden',
                             selectedTier === tier.id
                                 ? [tier.glow, tier.activeRing, 'shadow-lg']
                                 : 'bg-slate-950/60 border-slate-800/90 hover:border-slate-700 hover:bg-slate-950/90'
@@ -158,20 +158,20 @@ const startLearning = () => {
                         <!-- Active Indicator Dot -->
                         <div
                             v-if="selectedTier === tier.id"
-                            class="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400"
+                            class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400"
                         ></div>
 
-                        <div class="space-y-1.5">
-                            <div class="flex items-center justify-between pr-4">
-                                <span class="text-xl">{{ tier.icon }}</span>
-                                <span :class="['px-2 py-0.5 rounded-full border text-[10px] font-bold', tier.badgeClass]">
+                        <div class="space-y-1 sm:space-y-1.5">
+                            <div class="flex items-center justify-between pr-3 sm:pr-4">
+                                <span class="text-base sm:text-xl">{{ tier.icon }}</span>
+                                <span :class="['px-1.5 sm:px-2 py-0.5 rounded-full border text-[9px] sm:text-[10px] font-bold', tier.badgeClass]">
                                     {{ tier.badge }}
                                 </span>
                             </div>
-                            <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-indigo-200 transition-colors">
+                            <h3 class="text-xs sm:text-sm md:text-base font-bold text-white group-hover:text-indigo-200 transition-colors leading-tight">
                                 {{ tier.title }}
                             </h3>
-                            <p class="text-slate-400 text-[11px] leading-relaxed line-clamp-2">
+                            <p class="text-slate-400 text-[10px] sm:text-[11px] leading-relaxed line-clamp-2">
                                 {{ tier.description }}
                             </p>
                         </div>
@@ -179,10 +179,10 @@ const startLearning = () => {
                         <!-- Sub-info unseen count if available -->
                         <div
                             v-if="tierStats && tierStats[tier.id]"
-                            class="mt-2.5 pt-2 border-t border-slate-800/70 text-[10px] text-slate-400 flex items-center justify-between"
+                            class="mt-2 sm:mt-2.5 pt-1.5 sm:pt-2 border-t border-slate-800/70 text-[9px] sm:text-[10px] text-slate-400 flex items-center justify-between flex-wrap gap-1"
                         >
-                            <span>{{ tierStats[tier.id].unseen ?? 0 }} kata belum dipelajari</span>
-                            <span v-if="selectedTier === tier.id" class="text-emerald-400 font-semibold">Dipilih ✓</span>
+                            <span class="truncate">{{ tierStats[tier.id].unseen ?? 0 }} kata belum</span>
+                            <span v-if="selectedTier === tier.id" class="text-emerald-400 font-semibold shrink-0">✓</span>
                         </div>
                     </button>
                 </div>
@@ -226,20 +226,30 @@ const startLearning = () => {
 
             <!-- Section 3: Summary Bar & CTA Action -->
             <div class="pt-3 border-t border-slate-800 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs">
-                    <div class="flex items-center space-x-1.5 text-slate-300">
-                        <span class="text-slate-500">Target Anda:</span>
-                        <span class="font-bold text-indigo-300 flex items-center gap-1">
-                            <span>{{ currentTierObj.icon }}</span>
-                            <span>{{ currentTierObj.title }}</span>
-                        </span>
-                        <span class="text-slate-600">•</span>
-                        <span class="font-bold text-emerald-300 flex items-center gap-1">
-                            <span>{{ currentPosObj.icon }}</span>
-                            <span>{{ currentPosObj.label }}</span>
-                        </span>
+                <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                    <div class="space-y-1.5 sm:space-y-0 sm:flex sm:items-center sm:gap-2.5">
+                        <div class="flex items-center justify-between sm:justify-start">
+                            <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">
+                                Target Anda:
+                            </span>
+                            <span class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">
+                                5 Kartu Baru
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-950/50 border border-indigo-500/30 text-indigo-200 text-xs font-semibold">
+                                <span>{{ currentTierObj.icon }}</span>
+                                <span>{{ currentTierObj.title }}</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/30 text-emerald-200 text-xs font-semibold">
+                                <span>{{ currentPosObj.icon }}</span>
+                                <span>{{ currentPosObj.label }}</span>
+                            </span>
+                        </div>
                     </div>
-                    <span class="text-[11px] text-slate-400">5 Kartu Baru</span>
+                    <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 shrink-0">
+                        5 Kartu Baru
+                    </span>
                 </div>
 
                 <div class="flex items-center justify-end space-x-2.5">
@@ -253,7 +263,7 @@ const startLearning = () => {
                     <button
                         type="button"
                         @click="startLearning"
-                        class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-emerald-950/50 hover:shadow-emerald-600/30 flex items-center space-x-1.5 cursor-pointer active:scale-95"
+                        class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-emerald-950/50 hover:shadow-emerald-600/30 flex items-center justify-center space-x-1.5 cursor-pointer active:scale-95 flex-1 sm:flex-initial"
                     >
                         <span>Mulai Belajar 5 Kata</span>
                         <span>➔</span>

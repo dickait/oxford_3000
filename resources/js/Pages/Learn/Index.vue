@@ -467,7 +467,7 @@ const playFrontCardSequence = (card) => {
     if (!seq.length) return;
 
     isFrontAudioPlaying.value = true;
-    playSequence(seq, 350, () => {
+    playSequence(seq, 120, () => {
         isFrontAudioPlaying.value = false;
     });
 };
@@ -522,7 +522,7 @@ const advanceToNextCard = () => {
             if (queue.value[0]) {
                 playFrontCardSequence(queue.value[0]);
             }
-        }, 250);
+        }, 100);
     }
 };
 
@@ -618,7 +618,7 @@ const checkAnswer = () => {
                     if (queue.value[0]) {
                         playFrontCardSequence(queue.value[0]);
                     }
-                }, 250);
+                }, 100);
             }
         }, 1800);
     }
@@ -688,7 +688,7 @@ const handleGiveUp = () => {
                 if (queue.value[0]) {
                     playFrontCardSequence(queue.value[0]);
                 }
-            }, 250);
+            }, 100);
         }
     }, 1600);
 };
