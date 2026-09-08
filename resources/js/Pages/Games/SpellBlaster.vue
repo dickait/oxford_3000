@@ -1017,7 +1017,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Spell Blaster — Speed Challenge Oxford" />
+    <Head title="Spell Blaster Game" />
 
     <AuthenticatedLayout>
         <div class="max-w-5xl mx-auto space-y-4 sm:space-y-6 pb-12">

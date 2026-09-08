@@ -193,7 +193,7 @@ const getStatusBadge = (word) => {
 </script>
 
 <template>
-    <Head title="Pokédex Kosakata Oxford 3000 & 5000" />
+    <Head title="Pokédex Kosakata" />
 
     <AuthenticatedLayout>
         <div class="space-y-4 sm:space-y-6">

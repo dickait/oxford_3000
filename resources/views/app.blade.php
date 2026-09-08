@@ -4,6 +4,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
+        <!-- Favicon -->
+        <link rel="icon" type="image/webp" href="/assets/images/logo.webp">
+        <link rel="shortcut icon" type="image/webp" href="/assets/images/logo.webp">
+
         <!-- PWA / Mobile Browser Fullscreen & Status Bar Meta -->
         <meta name="theme-color" content="#020617">
         <meta name="mobile-web-app-capable" content="yes">
@@ -13,7 +17,7 @@
         <link rel="manifest" href="/manifest.json">
         <link rel="apple-touch-icon" href="/assets/images/logo.webp">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>{{ config('app.name', 'VOCAB') }}</title>
 
         <!-- Scripts -->
         @routes

@@ -44,7 +44,7 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Masuk ke VOCAB" />
+        <Head title="Masuk" />
 
         <div class="mb-6 text-center">
             <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">

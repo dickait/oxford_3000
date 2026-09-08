@@ -174,7 +174,7 @@ const handleChartMouseLeave = () => {
 </script>
 
 <template>
-    <Head title="Profil Pengguna — Oxford 3000" />
+    <Head title="Profil Pengguna" />
 
     <AuthenticatedLayout>
         <div class="space-y-4 sm:space-y-6 pb-20 sm:pb-8 max-w-5xl mx-auto">

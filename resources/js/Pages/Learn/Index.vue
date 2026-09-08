@@ -764,7 +764,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Pelajari Kata Baru — Oxford 3000" />
+    <Head title="Pelajari Kata Baru" />
 
     <AuthenticatedLayout>
         <div class="max-w-2xl mx-auto space-y-4 sm:space-y-6 pb-20 sm:pb-8">
