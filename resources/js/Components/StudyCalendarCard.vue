@@ -206,13 +206,13 @@ const getCefrBadgeClass = (level) => {
                 </div>
             </div>
 
-            <!-- Sel Tanggal -->
-            <div class="grid grid-cols-7 gap-1 sm:gap-2">
+            <!-- Sel Tanggal (Strictly Uniform Aspect-Ratio Grid) -->
+            <div class="grid grid-cols-7 gap-1 sm:gap-1.5 auto-rows-fr">
                 <template v-for="cell in calendarCells" :key="cell.key || cell.dateKey">
                     <!-- Sel Kosong -->
                     <div
                         v-if="cell.type === 'empty'"
-                        class="aspect-square rounded-xl bg-slate-950/20 border border-transparent pointer-events-none"
+                        class="aspect-square w-full h-full min-h-0 rounded-xl sm:rounded-2xl bg-slate-950/20 border border-transparent pointer-events-none"
                     ></div>
 
                     <!-- Sel Tanggal Normal -->
@@ -222,9 +222,9 @@ const getCefrBadgeClass = (level) => {
                         @mouseleave="onCellLeave"
                         @click="onCellClick(cell)"
                         :class="[
-                            'aspect-square rounded-xl sm:rounded-2xl border transition-all duration-200 flex flex-col items-center justify-between p-1 sm:p-2 relative select-none group',
+                            'aspect-square w-full h-full min-h-0 rounded-xl sm:rounded-2xl border transition-all duration-200 flex flex-col items-center justify-between p-1 sm:p-1.5 relative select-none group overflow-hidden',
                             cell.hasStudied
-                                ? 'bg-gradient-to-b from-amber-950/40 to-orange-950/20 border-orange-500/40 hover:border-orange-400 hover:scale-105 cursor-pointer shadow-md shadow-orange-950/20'
+                                ? 'bg-gradient-to-b from-amber-950/40 to-orange-950/20 border-orange-500/40 hover:border-orange-300 cursor-pointer shadow-md shadow-orange-950/20'
                                 : cell.isFuture
                                     ? 'bg-slate-950/30 border-slate-900/60 text-slate-600 opacity-60'
                                     : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:border-slate-700',
@@ -232,15 +232,15 @@ const getCefrBadgeClass = (level) => {
                                 ? 'ring-2 ring-indigo-500 border-indigo-400'
                                 : '',
                             selectedDateKey === cell.dateKey
-                                ? 'ring-2 ring-orange-400 border-orange-300 scale-105 shadow-lg shadow-orange-500/20'
+                                ? 'ring-2 ring-orange-400 border-orange-300 shadow-lg shadow-orange-500/20 bg-orange-950/30'
                                 : ''
                         ]"
                     >
                         <!-- Angka Tanggal -->
-                        <div class="flex items-center justify-between w-full px-0.5 sm:px-1">
+                        <div class="flex items-center justify-between w-full px-0.5 leading-none">
                             <span
                                 :class="[
-                                    'text-[11px] sm:text-xs font-bold leading-none',
+                                    'text-[10px] sm:text-[11px] font-bold leading-none',
                                     cell.hasStudied ? 'text-orange-200 font-extrabold' : cell.isToday ? 'text-indigo-300 font-black' : 'text-slate-300'
                                 ]"
                             >
@@ -256,9 +256,9 @@ const getCefrBadgeClass = (level) => {
                         </div>
 
                         <!-- Ikon Api atau Status -->
-                        <div class="flex-1 flex items-center justify-center my-auto">
-                            <div v-if="cell.hasStudied" class="flex flex-col items-center transform group-hover:scale-110 transition-transform">
-                                <span class="text-sm sm:text-xl drop-shadow-sm leading-none">🔥</span>
+                        <div class="flex-1 min-h-0 flex items-center justify-center my-auto w-full">
+                            <div v-if="cell.hasStudied" class="flex flex-col items-center justify-center leading-none">
+                                <span class="text-xs sm:text-sm drop-shadow-sm leading-none">🔥</span>
                                 <span class="text-[8px] sm:text-[9px] font-extrabold text-orange-400/90 leading-none mt-0.5">
                                     {{ cell.wordsCount }}
                                 </span>
