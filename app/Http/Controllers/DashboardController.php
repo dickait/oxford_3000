@@ -167,6 +167,7 @@ class DashboardController extends Controller
             ],
             'cefrStats' => $cefrStats,
             'tierStats' => $tierStats,
+            'allTiers' => \App\Models\User::getAllTiers(),
             'recommendedWords' => $recommendedWords,
             'studyCalendar' => $studyCalendar,
             'chartData' => $chartData,

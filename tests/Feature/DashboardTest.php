@@ -16,6 +16,7 @@ test('dashboard screen can be rendered for authenticated users', function () {
         ->component('Dashboard')
         ->has('stats')
         ->has('cefrStats')
+        ->has('allTiers')
         ->has('recommendedWords')
         ->has('studyCalendar')
         ->where('stats.level', 2)

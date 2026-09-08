@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
 import LearnTargetModal from '@/Components/LearnTargetModal.vue';
+import LevelRoadmapModal from '@/Components/LevelRoadmapModal.vue';
 import StudyCalendarCard from '@/Components/StudyCalendarCard.vue';
 import StudyActivityChartCard from '@/Components/StudyActivityChartCard.vue';
 import { Head, Link } from '@inertiajs/vue3';
@@ -20,6 +21,10 @@ const props = defineProps({
         type: Object,
         default: () => ({}),
     },
+    allTiers: {
+        type: Array,
+        default: () => [],
+    },
     recommendedWords: {
         type: Array,
         default: () => [],
@@ -35,6 +40,7 @@ const props = defineProps({
 });
 
 const isDifficultyModalOpen = ref(false);
+const isLevelModalOpen = ref(false);
 
 const getCefrColor = (level) => {
     switch (level) {
@@ -60,15 +66,16 @@ const getCefrColor = (level) => {
 
                 <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6">
                     <div class="space-y-1.5 sm:space-y-2">
-                        <Link
-                            :href="route('profile.edit')"
+                        <button
+                            type="button"
+                            @click="isLevelModalOpen = true"
                             class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 hover:text-white text-[11px] sm:text-xs font-semibold transition-all cursor-pointer"
-                            title="Klik untuk melihat Jenjang Level di Profil"
+                            title="Klik untuk melihat Roadmap Jenjang Level 1-100"
                         >
                             <span>🚀</span>
                             <span>Level {{ stats.level }} — {{ stats.rankTitle || 'Novice Explorer' }}</span>
                             <span class="text-[10px] text-indigo-400 font-normal">→</span>
-                        </Link>
+                        </button>
                         <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
                             Halo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-200 to-pink-300">{{ $page.props.auth?.user?.name || 'Explorer' }}</span>! 👋
                         </h1>
@@ -77,10 +84,14 @@ const getCefrColor = (level) => {
                         </p>
                     </div>
 
-                    <!-- XP & Level Progress Pill (Link to Profile) -->
-                    <Link
-                        :href="route('profile.edit')"
-                        class="flex flex-col w-full md:w-auto md:min-w-[280px] p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 backdrop-blur-sm space-y-2 transition-all group cursor-pointer"
+                    <!-- XP & Level Progress Pill (Opens Roadmap Modal directly) -->
+                    <div
+                        role="button"
+                        tabindex="0"
+                        @click="isLevelModalOpen = true"
+                        @keydown.enter="isLevelModalOpen = true"
+                        @keydown.space.prevent="isLevelModalOpen = true"
+                        class="flex flex-col w-full md:w-auto md:min-w-[280px] p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 backdrop-blur-sm space-y-2 transition-all group cursor-pointer select-none"
                         title="Klik untuk melihat Roadmap Jenjang Level 1-100"
                     >
                         <div class="flex justify-between items-center text-xs">
@@ -88,7 +99,7 @@ const getCefrColor = (level) => {
                                 <span>Progres Level {{ stats.level }}</span>
                                 <span class="text-[10px] text-indigo-400">ℹ️</span>
                             </span>
-                            <span class="text-indigo-400 font-bold font-mono">{{ stats.xp.toLocaleString() }} / {{ stats.xpForNextLevel.toLocaleString() }} XP</span>
+                            <span class="text-indigo-400 font-bold font-mono">{{ (stats.xp || 0).toLocaleString() }} / {{ (stats.xpForNextLevel || 0).toLocaleString() }} XP</span>
                         </div>
                         <!-- Progress Bar -->
                         <div class="w-full h-2.5 sm:h-3 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-slate-700/50 group-hover:border-indigo-500/40 transition-colors">
@@ -101,7 +112,7 @@ const getCefrColor = (level) => {
                             <span>Menuju Level {{ stats.level + 1 }}</span>
                             <span class="text-emerald-400 font-bold">{{ stats.levelProgressPercentage }}%</span>
                         </div>
-                    </Link>
+                    </div>
                 </div>
             </div>
 
@@ -303,6 +314,14 @@ const getCefrColor = (level) => {
             :show="isDifficultyModalOpen"
             :tier-stats="tierStats"
             @close="isDifficultyModalOpen = false"
+        />
+
+        <!-- Modal Jenjang Level & Pangkat Roadmap (Level 1 - 100) -->
+        <LevelRoadmapModal
+            :show="isLevelModalOpen"
+            :stats="stats"
+            :all-tiers="allTiers"
+            @close="isLevelModalOpen = false"
         />
     </AuthenticatedLayout>
 </template>
