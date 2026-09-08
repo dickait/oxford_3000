@@ -1262,16 +1262,12 @@ const updateAndDraw = (now) => {
             ctx.strokeStyle = b.color.border;
             ctx.stroke();
 
-            // Draw Icon
-            ctx.font = `${Math.round(b.radius * 0.95)}px ui-sans-serif, system-ui, sans-serif`;
+            // Draw Icon (Dead-Center with emoji font stack)
+            ctx.shadowBlur = 0;
+            ctx.font = `${Math.round(b.radius * 1.05)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(b.icon, drawX, b.y - 4);
-
-            // Draw [SPACE] keyboard hint badge under icon
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `bold ${Math.max(9, Math.round(b.radius * 0.32))}px ui-sans-serif, system-ui, sans-serif`;
-            ctx.fillText('SPACE', drawX, b.y + b.radius * 0.52);
+            ctx.fillText(b.icon, drawX, b.y);
         } else {
             // Normal Letter Bubble Styling
             ctx.shadowColor = b.color.border;
