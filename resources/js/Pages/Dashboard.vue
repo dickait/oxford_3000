@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import AudioButton from '@/Components/AudioButton.vue';
 import LearnTargetModal from '@/Components/LearnTargetModal.vue';
+import StudyCalendarCard from '@/Components/StudyCalendarCard.vue';
 import { Head, Link } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -21,6 +22,10 @@ const props = defineProps({
     recommendedWords: {
         type: Array,
         default: () => [],
+    },
+    studyCalendar: {
+        type: Object,
+        default: () => ({}),
     },
 });
 
@@ -173,88 +178,96 @@ const getCefrColor = (level) => {
                 </div>
             </div>
 
-            <!-- 3. Quick Action Playcards (Game & Learning Hub) -->
-            <div>
-                <div class="flex items-center justify-between mb-3 sm:mb-4">
-                    <h2 class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center space-x-2">
-                        <span>🎮</span>
-                        <span>Mode Belajar & Game</span>
-                    </h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
-                    <!-- Action 1: Spell Blaster Speed Challenge -->
-                    <Link
-                        :href="route('games.spell-blaster')"
-                        class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/50 via-slate-900 to-purple-950/40 border border-indigo-500/30 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-indigo-950/20"
-                    >
-                        <div class="space-y-1.5 sm:space-y-2">
-                            <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-                                ⚡ Speed Challenge
-                            </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">Spell Blaster</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Arcade susun huruf 60 detik. Tembak huruf jatuh secara beruntun dan kumpulkan kombo multiplier tertinggi!
-                            </p>
-                        </div>
-                        <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-800/60 flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-400">Durasi: 60 Detik</span>
-                            <span class="inline-flex items-center space-x-1 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-indigo-600 group-hover:bg-indigo-500 text-white font-semibold text-xs transition-colors shadow-lg shadow-indigo-600/30">
-                                <span>Mainkan</span>
-                                <span>➔</span>
-                            </span>
-                        </div>
-                    </Link>
-
-                    <!-- Action 2: Learn New Words (Opens Difficulty Modal) -->
-                    <div
-                        @click="isDifficultyModalOpen = true"
-                        class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900/40 via-slate-900 to-slate-900 border border-emerald-500/30 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-emerald-950/20 cursor-pointer"
-                    >
-                        <div class="space-y-1.5 sm:space-y-2">
-                            <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-                                📖 Flashcard Harian
-                            </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Pelajari Kata Baru</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Pelajari 5 kata Oxford baru dengan kartu 3D flip interaktif. Pilih tingkat kesulitan sesuai kemampuanmu!
-                            </p>
-                        </div>
-                        <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-800/60 flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-400">Pilih Level</span>
-                            <span class="inline-flex items-center space-x-1 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white font-semibold text-xs transition-colors shadow-lg shadow-emerald-600/30">
-                                <span>Pilih Level</span>
-                                <span>➔</span>
-                            </span>
-                        </div>
+            <!-- 3. Hub Aksi Belajar (Kiri) & Kalender Habit Tracker (Kanan) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+                <!-- Kolom Kiri: Mode Belajar & Game (7 dari 12 kolom di Desktop) -->
+                <div class="lg:col-span-7 xl:col-span-7 space-y-3 sm:space-y-4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center space-x-2">
+                            <span>🎮</span>
+                            <span>Mode Belajar & Game</span>
+                        </h2>
                     </div>
 
-                    <!-- Action 3: Vocabulary Pokédex -->
-                    <Link
-                        :href="route('pokedex')"
-                        class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-sky-900/40 via-slate-900 to-slate-900 border border-sky-500/30 p-4 sm:p-6 flex flex-col justify-between hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-sky-950/20"
-                    >
-                        <div class="space-y-1.5 sm:space-y-2">
-                            <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-                                📚 Katalog Kosakata
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-1">
+                        <!-- Action 1: Learn New Words (Hero Banner - Span 2 Columns) -->
+                        <div
+                            @click="isDifficultyModalOpen = true"
+                            class="sm:col-span-2 relative group overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-900 border border-emerald-500/30 p-4 sm:p-5 flex flex-col justify-between hover:border-emerald-400/50 hover:scale-[1.005] transition-all duration-200 shadow-xl shadow-emerald-950/20 cursor-pointer"
+                        >
+                            <div class="space-y-1.5 sm:space-y-2">
+                                <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                                    📖 Flashcard Harian
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Pelajari Kata Baru</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed max-w-xl">
+                                    Pelajari 5 kata Oxford baru dengan kartu 3D flip interaktif. Sesuaikan level kesulitan dan kuasai artinya hari ini!
+                                </p>
                             </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-sky-300 transition-colors">Pokédex Kosakata</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Telusuri katalog kosakata Oxford 3000 & 5000. Cari kata, dengarkan pelafalan audio, dan cek statusmu.
-                            </p>
+                            <div class="mt-3 sm:mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between">
+                                <span class="text-xs font-medium text-emerald-400/90">Target: 5 Kata / Sesi</span>
+                                <span class="inline-flex items-center space-x-1 px-3.5 py-1.5 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white font-semibold text-xs transition-colors shadow-lg shadow-emerald-600/30">
+                                    <span>Pilih Level & Mulai</span>
+                                    <span>➔</span>
+                                </span>
+                            </div>
                         </div>
-                        <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-800/60 flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-400">{{ stats.totalWordsInApp }} Kata</span>
-                            <span class="inline-flex items-center space-x-1 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-sky-600 group-hover:bg-sky-500 text-white font-semibold text-xs transition-colors shadow-lg shadow-sky-600/30">
-                                <span>Buka</span>
-                                <span>➔</span>
-                            </span>
-                        </div>
-                    </Link>
+
+                        <!-- Action 2: Spell Blaster Speed Challenge -->
+                        <Link
+                            :href="route('games.spell-blaster')"
+                            class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-950/50 via-slate-900 to-purple-950/40 border border-indigo-500/30 p-4 sm:p-5 flex flex-col justify-between hover:border-indigo-400/50 hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-indigo-950/20"
+                        >
+                            <div class="space-y-1.5 sm:space-y-2">
+                                <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                                    ⚡ Speed Challenge
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">Spell Blaster</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">
+                                    Arcade susun huruf 60 detik. Tembak huruf jatuh dan raih skor tertinggi!
+                                </p>
+                            </div>
+                            <div class="mt-3 sm:mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-400">Durasi: 60 dtk</span>
+                                <span class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-indigo-600 group-hover:bg-indigo-500 text-white font-semibold text-xs transition-colors shadow-lg shadow-indigo-600/30">
+                                    <span>Main</span>
+                                    <span>➔</span>
+                                </span>
+                            </div>
+                        </Link>
+
+                        <!-- Action 3: Vocabulary Pokédex -->
+                        <Link
+                            :href="route('pokedex')"
+                            class="relative group overflow-hidden rounded-2xl bg-gradient-to-br from-sky-950/50 via-slate-900 to-slate-900 border border-sky-500/30 p-4 sm:p-5 flex flex-col justify-between hover:border-sky-400/50 hover:scale-[1.01] transition-all duration-200 shadow-xl shadow-sky-950/20"
+                        >
+                            <div class="space-y-1.5 sm:space-y-2">
+                                <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                                    📚 Katalog Kosakata
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-sky-300 transition-colors">Pokédex Kosakata</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">
+                                    Jelajahi kamus Oxford 3000 & 5000 dengan pelafalan audio penutur asli.
+                                </p>
+                            </div>
+                            <div class="mt-3 sm:mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-400">{{ stats.totalWordsInApp }} Kata</span>
+                                <span class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-sky-600 group-hover:bg-sky-500 text-white font-semibold text-xs transition-colors shadow-lg shadow-sky-600/30">
+                                    <span>Buka</span>
+                                    <span>➔</span>
+                                </span>
+                            </div>
+                        </Link>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Compact Study Calendar Card (5 dari 12 kolom di Desktop) -->
+                <div class="lg:col-span-5 xl:col-span-5 h-full">
+                    <StudyCalendarCard :calendar-data="studyCalendar" />
                 </div>
             </div>
 
-            <!-- 4. CEFR Mastery Progress Breakdown (2 Cols on Mobile, 4 Cols on Desktop) -->
+            <!-- 5. CEFR Mastery Progress Breakdown (2 Cols on Mobile, 4 Cols on Desktop) -->
             <div class="p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl bg-slate-900/60 border border-slate-800/80 space-y-4 sm:space-y-6">
                 <div class="flex items-center justify-between">
                     <div>
@@ -292,7 +305,7 @@ const getCefrColor = (level) => {
                 </div>
             </div>
 
-            <!-- 5. Recommended Words for Today -->
+            <!-- 6. Recommended Words for Today -->
             <div v-if="recommendedWords.length > 0" class="space-y-3 sm:space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center space-x-2">

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\GameSession;
+use App\Models\StudyLog;
 use App\Models\UserWordProgress;
 use App\Models\WordSense;
 use Illuminate\Http\JsonResponse;
@@ -146,6 +147,8 @@ class LearnController extends Controller
         // 1. Masukkan ke tabel user_word_progress (Box 1, interval 1 hari)
         $senses = WordSense::whereIn('id', $senseIds)->get();
 
+        $today = now()->toDateString();
+
         foreach ($senseIds as $senseId) {
             $progress = UserWordProgress::firstOrNew([
                 'user_id' => $user->id,
@@ -159,6 +162,15 @@ class LearnController extends Controller
             $progress->status = 'learning';
             $progress->review_count = ($progress->review_count ?? 0) + 1;
             $progress->save();
+
+            // Catat ke study_logs untuk kalender aktivitas harian
+            StudyLog::firstOrCreate([
+                'user_id' => $user->id,
+                'word_sense_id' => $senseId,
+                'studied_date' => $today,
+            ], [
+                'session_type' => 'learn',
+            ]);
         }
 
         // 2. Berikan Reward XP Berbasis Bobot CEFR per Kata

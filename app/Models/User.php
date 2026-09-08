@@ -71,6 +71,11 @@ class User extends Authenticatable
         return $this->hasMany(UserWordProgress::class);
     }
 
+    public function studyLogs(): HasMany
+    {
+        return $this->hasMany(StudyLog::class);
+    }
+
     public function gameSessions(): HasMany
     {
         return $this->hasMany(GameSession::class);

@@ -164,7 +164,15 @@ test('completing a learn session updates database to Box 1, adds XP, and sets st
             'interval_days' => 1,
             'status' => 'learning',
         ]);
+
+        $this->assertDatabaseHas('study_logs', [
+            'user_id' => $user->id,
+            'word_sense_id' => $id,
+            'session_type' => 'learn',
+        ]);
     }
+
+    expect($user->studyLogs()->whereDate('studied_date', now())->count())->toBe(5);
 
     // Verifikasi XP & streak bertambah (5 kata A1 x 8 XP = 40 XP)
     $user->refresh();

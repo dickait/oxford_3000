@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\StudyLog;
 use App\Models\UserWordProgress;
 use App\Models\Word;
 use App\Models\WordSense;
@@ -106,6 +107,43 @@ class DashboardController extends Controller
             ];
         }
 
+        // Data Kalender Aktivitas Belajar Bulan Ini
+        $startOfMonth = now()->startOfMonth()->toDateString();
+        $endOfMonth = now()->endOfMonth()->toDateString();
+
+        $monthlyStudyLogs = StudyLog::with(['sense.word'])
+            ->where('user_id', $user->id)
+            ->whereBetween('studied_date', [$startOfMonth, $endOfMonth])
+            ->orderBy('studied_date')
+            ->get();
+
+        $studyCalendarDays = [];
+        foreach ($monthlyStudyLogs as $log) {
+            $dateKey = $log->studied_date->format('Y-m-d');
+            if (!isset($studyCalendarDays[$dateKey])) {
+                $studyCalendarDays[$dateKey] = [];
+            }
+            if ($log->sense && $log->sense->word) {
+                $studyCalendarDays[$dateKey][] = [
+                    'id' => $log->sense->id,
+                    'word' => $log->sense->word->clean_word ?: $log->sense->word->headword,
+                    'meaning' => $log->sense->meaning_id,
+                    'pos' => $log->sense->pos,
+                    'cefr' => $log->sense->cefr,
+                ];
+            }
+        }
+
+        $studyCalendar = [
+            'month' => now()->format('Y-m'),
+            'year' => (int) now()->format('Y'),
+            'monthIndex' => (int) now()->format('n') - 1,
+            'monthName' => now()->translatedFormat('F Y'),
+            'activeDaysCount' => count($studyCalendarDays),
+            'totalWordsThisMonth' => $monthlyStudyLogs->count(),
+            'days' => $studyCalendarDays,
+        ];
+
         return Inertia::render('Dashboard', [
             'stats' => [
                 'xp' => $currentXp,
@@ -128,6 +166,7 @@ class DashboardController extends Controller
             'cefrStats' => $cefrStats,
             'tierStats' => $tierStats,
             'recommendedWords' => $recommendedWords,
+            'studyCalendar' => $studyCalendar,
         ]);
     }
 }
