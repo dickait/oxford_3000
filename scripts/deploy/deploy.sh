@@ -58,9 +58,9 @@ git pull origin "$BRANCH"
 echo ""
 echo "📦 [3/8] Menginstal Dependensi Composer..."
 if [ "$ENVIRONMENT" = "production" ]; then
-    composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+    composer install
 else
-    composer install --no-interaction --prefer-dist --optimize-autoloader
+    composer install
 fi
 
 # ── 5. Database Migration ──
