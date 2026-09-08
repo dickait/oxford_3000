@@ -55,7 +55,11 @@ const getCefrColor = (level) => {
 </script>
 
 <template>
-    <Head title="Dashboard Belajar" />
+    <Head title="Dashboard Belajar">
+        <meta head-key="description" name="description" content="Pantau aktivitas belajar kosakata harian, pencapaian level CEFR, perolehan XP, dan rekor streak Anda." />
+        <meta head-key="og:title" property="og:title" content="Dashboard Belajar — VOCAB" />
+        <meta head-key="og:description" property="og:description" content="Pantau aktivitas belajar kosakata harian, pencapaian level CEFR, perolehan XP, dan rekor streak Anda." />
+    </Head>
 
     <AuthenticatedLayout>
         <div class="space-y-4 sm:space-y-8 pb-8 sm:pb-4">

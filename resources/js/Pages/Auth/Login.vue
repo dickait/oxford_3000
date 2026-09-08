@@ -44,7 +44,10 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Masuk" />
+        <Head title="Masuk">
+            <meta head-key="description" name="description" content="Masuk ke akun VOCAB Anda untuk melanjutkan progres penguasaan kosakata bahasa Inggris dan pertahankan daily streak Anda." />
+            <meta head-key="og:title" property="og:title" content="Masuk — VOCAB" />
+        </Head>
 
         <div class="mb-6 text-center">
             <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">

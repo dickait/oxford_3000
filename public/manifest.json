@@ -1,13 +1,15 @@
 {
-  "name": "VOCAB - Oxford 3000™ & 5000™ Vocabulary Master",
+  "name": "VOCAB - Platform Penguasaan Kosakata Bahasa Inggris",
   "short_name": "VOCAB",
-  "description": "Platform Gamifikasi Penguasaan Kosakata Oxford 3000 & 5000",
+  "description": "Platform Gamifikasi Penguasaan Kosakata Bahasa Inggris Berbasis Standar CEFR (A1–C2)",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#020617",
   "theme_color": "#020617",
+  "lang": "id",
+  "categories": ["education", "games", "productivity"],
   "icons": [
     {
       "src": "/assets/images/logo.webp",
@@ -23,3 +25,4 @@
     }
   ]
 }
+

@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /profile
+Disallow: /audio/
+Disallow: /captcha/
+
+Sitemap: /sitemap.xml
+

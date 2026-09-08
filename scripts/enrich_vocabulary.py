@@ -241,6 +241,8 @@ def save_consolidated_output(enriched_dict):
         json.dump(sorted_items, f, ensure_ascii=False, indent=2)
 
 def main():
+    global INPUT_FILE, OUTPUT_FILE, CHECKPOINTS_DIR
+
     # Reconfigure output to utf-8 if supported
     if hasattr(sys.stdout, "reconfigure"):
         try:
@@ -249,6 +251,9 @@ def main():
             pass
 
     parser = argparse.ArgumentParser(description="Enrich dataset Oxford 3000 dengan terjemahan dan contoh kalimat.")
+    parser.add_argument("--input", type=str, default=None, help=f"Path ke file JSON input ekstraksi (default: {INPUT_FILE}).")
+    parser.add_argument("--output", type=str, default=None, help=f"Path ke file JSON output hasil enrich (default: {OUTPUT_FILE}).")
+    parser.add_argument("--checkpoint-dir", type=str, default=None, help=f"Direktori checkpoint batch (default: {CHECKPOINTS_DIR}).")
     parser.add_argument("--provider", choices=["auto", "ollama", "gemini", "openai", "groq", "openrouter", "mock"], default="auto",
                         help="Provider AI yang digunakan. Default: auto (otomatis deteksi).")
     parser.add_argument("--model", type=str, default=None, help="Nama model LLM spesifik (misal: qwen2.5:7b, gemma2:2b, llama3.1:8b).")
@@ -260,6 +265,13 @@ def main():
     parser.add_argument("--force", action="store_true", help="Proses ulang meskipun sudah ada di checkpoint.")
     
     args = parser.parse_args()
+
+    if args.input:
+        INPUT_FILE = os.path.abspath(args.input) if not os.path.isabs(args.input) else args.input
+    if args.output:
+        OUTPUT_FILE = os.path.abspath(args.output) if not os.path.isabs(args.output) else args.output
+    if args.checkpoint_dir:
+        CHECKPOINTS_DIR = os.path.abspath(args.checkpoint_dir) if not os.path.isabs(args.checkpoint_dir) else args.checkpoint_dir
     
     # 1. Tentukan Provider
     provider = args.provider
@@ -269,7 +281,7 @@ def main():
     
     # 2. Baca file ekstraksi input
     if not os.path.exists(INPUT_FILE):
-        print(f"Error: File input {INPUT_FILE} tidak ditemukan. Jalankan scripts/extract_oxford.py terlebih dahulu!")
+        print(f"Error: File input {INPUT_FILE} tidak ditemukan.")
         sys.exit(1)
         
     with open(INPUT_FILE, "r", encoding="utf-8") as f:

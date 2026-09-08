@@ -640,6 +640,13 @@ const startGame = () => {
     initiateGameStart();
 };
 
+// WebKit / Safari environment detection for canvas emoji metric calibration
+const isWebKit = typeof navigator !== 'undefined' && (
+    (/AppleWebKit/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent)) ||
+    /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+    (typeof navigator.vendor === 'string' && navigator.vendor.includes('Apple'))
+);
+
 // Spawn Falling Items (Letter or Power-up Bubble)
 const spawnBubble = (forcedLetter = null, isTarget = false) => {
     if (!canvasRef.value) return;
@@ -656,12 +663,12 @@ const spawnBubble = (forcedLetter = null, isTarget = false) => {
         if (activeConfig.value.mode === 'time') types.push('time');
         const powerType = types[Math.floor(Math.random() * types.length)];
 
-        let icon = '❄️';
+        let icon = '❄';
         let borderColor = '#38bdf8';
         let bgColor = 'rgba(14, 165, 233, 0.4)';
 
         if (powerType === 'shield') {
-            icon = '🛡️';
+            icon = '🛡';
             borderColor = '#fbbf24';
             bgColor = 'rgba(245, 158, 11, 0.4)';
         } else if (powerType === 'multiplier') {
@@ -673,7 +680,7 @@ const spawnBubble = (forcedLetter = null, isTarget = false) => {
             borderColor = '#ef4444';
             bgColor = 'rgba(239, 68, 68, 0.4)';
         } else if (powerType === 'time') {
-            icon = '⏱️';
+            icon = '⏱';
             borderColor = '#34d399';
             bgColor = 'rgba(16, 185, 129, 0.4)';
         }
@@ -1262,12 +1269,18 @@ const updateAndDraw = (now) => {
             ctx.strokeStyle = b.color.border;
             ctx.stroke();
 
-            // Draw Icon (Dead-Center with emoji font stack)
+            // Draw Icon (Dead-Center with cross-browser emoji & Safari metric calibration)
             ctx.shadowBlur = 0;
-            ctx.font = `${Math.round(b.radius * 1.05)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            const iconFontSize = Math.round(b.radius * 1.08);
+            ctx.font = `${iconFontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(b.icon, drawX, b.y);
+
+            // Safari/WebKit renders Apple Color Emoji significantly lower than Latin textBaseline middle;
+            // apply a calibrated -14% radius vertical offset to achieve true visual dead-center.
+            const cleanIcon = (b.icon || '').replace(/\uFE0F/g, '');
+            const yOffset = isWebKit ? -Math.round(b.radius * 0.14) : 0;
+            ctx.fillText(cleanIcon, Math.round(drawX), Math.round(b.y + yOffset));
         } else {
             // Normal Letter Bubble Styling
             ctx.shadowColor = b.color.border;
@@ -1366,7 +1379,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Spell Blaster Game" />
+    <Head title="Spell Blaster — Game Kosakata">
+        <meta head-key="description" name="description" content="Uji kecepatan dan ketangkasan mengeja kosakata bahasa Inggris dengan meletuskan balon huruf. Kumpulkan power-up, raih combo tertinggi, dan menangkan XP!" />
+        <meta head-key="og:title" property="og:title" content="Spell Blaster — Game Kosakata — VOCAB" />
+        <meta head-key="og:description" property="og:description" content="Uji kecepatan dan ketangkasan mengeja kosakata bahasa Inggris dengan meletuskan balon huruf. Kumpulkan power-up, raih combo tertinggi, dan menangkan XP!" />
+    </Head>
 
     <AuthenticatedLayout :hide-navigation="gameState === 'playing'">
         <div :class="gameState === 'playing' ? 'h-full max-h-[100dvh] flex flex-col p-1.5 sm:p-4 max-w-4xl mx-auto w-full overflow-hidden' : 'max-w-5xl mx-auto space-y-4 sm:space-y-6 pb-12'">

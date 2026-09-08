@@ -193,7 +193,11 @@ const getStatusBadge = (word) => {
 </script>
 
 <template>
-    <Head title="Pokédex Kosakata" />
+    <Head title="Pokédex Kosakata">
+        <meta head-key="description" name="description" content="Jelajahi dan cari ribuan kosakata bahasa Inggris dari level CEFR A1 hingga C2 lengkap dengan arti bahasa Indonesia, definisi, dan audio native." />
+        <meta head-key="og:title" property="og:title" content="Pokédex Kosakata — VOCAB" />
+        <meta head-key="og:description" property="og:description" content="Jelajahi dan cari ribuan kosakata bahasa Inggris dari level CEFR A1 hingga C2 lengkap dengan arti bahasa Indonesia, definisi, dan audio native." />
+    </Head>
 
     <AuthenticatedLayout>
         <div class="space-y-4 sm:space-y-6">

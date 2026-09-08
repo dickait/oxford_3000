@@ -764,7 +764,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Pelajari Kata Baru" />
+    <Head title="Pelajari Kata Baru">
+        <meta head-key="description" name="description" content="Kuasai kosakata bahasa Inggris baru dengan flashcard interaktif Spaced Repetition (SRS), contoh kalimat kontekstual, dan audio pengucapan asli." />
+        <meta head-key="og:title" property="og:title" content="Pelajari Kata Baru — VOCAB" />
+        <meta head-key="og:description" property="og:description" content="Kuasai kosakata bahasa Inggris baru dengan flashcard interaktif Spaced Repetition (SRS), contoh kalimat kontekstual, dan audio pengucapan asli." />
+    </Head>
 
     <AuthenticatedLayout>
         <div class="max-w-2xl mx-auto space-y-4 sm:space-y-6 pb-20 sm:pb-8">

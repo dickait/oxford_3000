@@ -81,7 +81,9 @@ const sampleWord = 'achievement';
 </script>
 
 <template>
-    <Head title="Profil Pengguna" />
+    <Head title="Profil Pengguna">
+        <meta head-key="description" name="description" content="Kelola informasi akun VOCAB, target belajar harian, dan preferensi penguasaan kosakata bahasa Inggris Anda." />
+    </Head>
 
     <AuthenticatedLayout>
         <div class="space-y-4 sm:space-y-6 pb-20 sm:pb-8 max-w-5xl mx-auto">

@@ -42,14 +42,17 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Daftar Akun Baru" />
+        <Head title="Daftar Akun Baru">
+            <meta head-key="description" name="description" content="Daftar akun VOCAB gratis sekarang. Kuasai ribuan kosakata bahasa Inggris level A1–C2 melalui metode gamifikasi dan Spaced Repetition." />
+            <meta head-key="og:title" property="og:title" content="Daftar Akun Baru — VOCAB" />
+        </Head>
 
         <div class="mb-6 text-center">
             <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">
                 Mulai Petualanganmu ✨
             </h1>
             <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                Kuasai 5000+ kosakata Oxford dengan cara interaktif
+                Kuasai ribuan kosakata bahasa Inggris dengan cara interaktif
             </p>
         </div>
 
