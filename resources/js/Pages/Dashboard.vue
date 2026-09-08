@@ -207,6 +207,36 @@ const getCefrColor = (level) => {
                                 </span>
                             </div>
                         </Link>
+
+                        <!-- Action 4: Vocab Adventure Tower of Words (Full Width Banner) -->
+                        <Link
+                            :href="route('adventure.index')"
+                            class="sm:col-span-2 relative group overflow-hidden rounded-2xl bg-gradient-to-br from-violet-950/60 via-slate-900 to-amber-950/30 border border-violet-500/30 p-4 sm:p-5 flex flex-col justify-between hover:border-amber-400/40 hover:scale-[1.005] transition-all duration-200 shadow-xl shadow-violet-950/30"
+                        >
+                            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-amber-500/10 blur-3xl pointer-events-none group-hover:bg-amber-500/15 transition-colors"></div>
+                            <div class="absolute -left-8 -bottom-8 w-40 h-40 rounded-full bg-violet-600/10 blur-3xl pointer-events-none"></div>
+                            <div class="relative z-10 space-y-1.5 sm:space-y-2">
+                                <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-violet-500/20 text-violet-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                                    🏰 RPG 3D Adventure
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-amber-300 transition-colors">Vocab Adventure: Tower of Words</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed max-w-xl">
+                                    Jelajahi dunia 3D isometrik, kunjungi toko ramuan, tempa senjata di pandai besi, dan taklukkan 100 lantai menara dungeon dengan kekuatan kosakata!
+                                </p>
+                            </div>
+                            <div class="relative z-10 mt-3 sm:mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between">
+                                <div class="flex items-center space-x-3 text-xs text-slate-400">
+                                    <span>🧪 Ramuan</span>
+                                    <span>⚒️ Tempa</span>
+                                    <span>📚 Meditasi</span>
+                                    <span>🚪 100 Lantai</span>
+                                </div>
+                                <span class="inline-flex items-center space-x-1 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-amber-600 group-hover:from-violet-500 group-hover:to-amber-500 text-white font-semibold text-xs transition-all shadow-lg shadow-violet-600/30">
+                                    <span>Masuk Kota</span>
+                                    <span>➔</span>
+                                </span>
+                            </div>
+                        </Link>
                     </div>
                 </div>
 

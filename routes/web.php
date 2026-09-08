@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdventureController;
 use App\Http\Controllers\AudioProxyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GameController;
@@ -57,6 +58,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/games/spell-blaster', [GameController::class, 'spellBlaster'])->name('games.spell-blaster');
     Route::get('/games/spell-blaster/words', [GameController::class, 'fetchWords'])->name('games.spell-blaster.words');
     Route::post('/games/spell-blaster/complete', [GameController::class, 'completeSession'])->name('games.spell-blaster.complete');
+
+    // Vocab Adventure: Tower of Words (3D RPG)
+    Route::get('/adventure', [AdventureController::class, 'index'])->name('adventure.index');
+    Route::get('/adventure/floors/{floor}', [AdventureController::class, 'getFloorData'])->name('adventure.floor-data');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
