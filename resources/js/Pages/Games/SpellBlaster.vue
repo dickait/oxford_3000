@@ -123,6 +123,7 @@ const doubleScoreTimeRemaining = ref(0);
 
 // Canvas Refs & Objects
 const canvasRef = ref(null);
+let resizeObserver = null;
 let animationFrameId = null;
 let timerInterval = null;
 let powerupInterval = null;
@@ -132,21 +133,71 @@ let floatingTexts = [];
 let lastSpawnTime = 0;
 let screenShake = 0;
 
+const getLogicalDimensions = () => {
+    if (!canvasRef.value) return { width: 400, height: 500 };
+    return {
+        width: parseFloat(canvasRef.value.style.width) || canvasRef.value.width,
+        height: parseFloat(canvasRef.value.style.height) || canvasRef.value.height,
+    };
+};
+
 // Word Pool & Asynchronous Background Prefetching
-const wordPool = ref([...(props.words || [])]);
+// Utility Shuffle Array (Fisher-Yates)
+const shuffleArray = (array) => {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+};
+
+// Word Pool & Asynchronous Background Prefetching
+const wordPool = ref(shuffleArray(props.words || []));
+const playedWordIds = ref(new Set());
 const isFetchingMore = ref(false);
 
-// Background Prefetch Kata saat tersisa 10% (Index >= 90% dari daftar kata aktif)
+// Rotasi dan kocok kata agar setiap sesi "Main Lagi" selalu menyajikan kosakata baru
+const shuffleAndRotatePool = () => {
+    // Catat ID kata yang sedang aktif dan yang sudah diselesaikan
+    if (currentWord.value?.id) {
+        playedWordIds.value.add(currentWord.value.id);
+    }
+    if (completedWords.value && completedWords.value.length > 0) {
+        completedWords.value.forEach(w => {
+            if (w.id) playedWordIds.value.add(w.id);
+        });
+    }
+
+    const currentList = wordPool.value || [];
+    const unplayed = currentList.filter(w => !playedWordIds.value.has(w.id));
+    const played = currentList.filter(w => playedWordIds.value.has(w.id));
+
+    // Jika kata unplayed masih ada, kocok dan tempatkan di depan
+    if (unplayed.length > 0) {
+        wordPool.value = [...shuffleArray(unplayed), ...shuffleArray(played)];
+    } else {
+        // Jika semua kata dalam sesi ini sudah pernah dimainkan, reset tracker dan kocok ulang seluruhnya
+        playedWordIds.value.clear();
+        wordPool.value = shuffleArray(currentList);
+    }
+
+    // Prefetch kata baru jika sisa kata yang belum dimainkan menipis
+    checkPrefetchNextWords();
+};
+
+// Background Prefetch Kata saat tersisa sedikit
 const checkPrefetchNextWords = async () => {
     const list = filteredWords.value;
     if (list.length === 0) return;
 
-    // Trigger prefetch saat mencapai index ke-90% kata (sisa 10% kata)
+    const unplayedCount = list.filter(w => !playedWordIds.value.has(w.id)).length;
     const threshold = Math.max(5, Math.floor(list.length * 0.9));
-    if (currentWordIndex.value >= threshold && !isFetchingMore.value) {
+
+    if ((currentWordIndex.value >= threshold || unplayedCount < 25) && !isFetchingMore.value) {
         isFetchingMore.value = true;
         try {
-            const excludeIds = wordPool.value.map(w => w.id).slice(-400);
+            const excludeIds = Array.from(playedWordIds.value).slice(-400);
             const res = await axios.get(route('games.spell-blaster.words'), {
                 params: {
                     tier: activeConfig.value.tier || 'all',
@@ -159,8 +210,7 @@ const checkPrefetchNextWords = async () => {
                 if (newUniqueWords.length > 0) {
                     wordPool.value.push(...newUniqueWords);
                 } else {
-                    // Jika seluruh database kata pada tier telah termuat, lakukan re-shuffle acak
-                    const reShuffled = [...res.data.words].sort(() => Math.random() - 0.5);
+                    const reShuffled = shuffleArray(res.data.words);
                     wordPool.value.push(...reShuffled);
                 }
             }
@@ -249,6 +299,37 @@ const customDesc = computed(() => {
     return `${modeText} · ${customSpeedLabel.value} · ${customTierLabel.value}`;
 });
 
+const customBadge = computed(() => {
+    const modeText = customConfig.value.mode === 'survival'
+        ? `${customConfig.value.lives || 3} HP`
+        : `${customConfig.value.duration}s`;
+    return `${modeText} · ${customSpeedLabel.value}`;
+});
+
+// CEFR and POS Badge Color Mappings
+const getCefrBadgeClass = (level) => {
+    switch (level?.toUpperCase()) {
+        case 'A1': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-emerald-500/10';
+        case 'A2': return 'bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sky-500/10';
+        case 'B1': return 'bg-purple-500/20 text-purple-300 border-purple-500/40 shadow-purple-500/10';
+        case 'B2': return 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-amber-500/10';
+        case 'C1': return 'bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-rose-500/10';
+        default: return 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40 shadow-indigo-500/10';
+    }
+};
+
+const getPosBadgeClass = (pos) => {
+    switch (pos?.toLowerCase()) {
+        case 'noun': return 'bg-blue-500/20 text-blue-300 border-blue-500/40';
+        case 'verb': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        case 'adjective': return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+        case 'adverb': return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+        case 'pronoun': return 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
+        case 'preposition': return 'bg-teal-500/20 text-teal-300 border-teal-500/40';
+        default: return 'bg-slate-800/90 text-slate-300 border-slate-700/70';
+    }
+};
+
 // Apply Preset
 const applyPreset = (preset) => {
     selectedPresetId.value = preset.id;
@@ -329,9 +410,70 @@ const playMissSound = () => {
     playTone(140, 'sawtooth', 0.25, 0.15);
 };
 
+// Mobile Virtual Keyboard Controller
+const isKeyboardEnabled = ref(false);
+const mobileInputRef = ref(null);
+let isTogglingKeyboard = false;
+
+const toggleMobileKeyboard = () => {
+    isKeyboardEnabled.value = !isKeyboardEnabled.value;
+    if (isKeyboardEnabled.value) {
+        if (mobileInputRef.value) {
+            mobileInputRef.value.focus({ preventScroll: true });
+        }
+    } else {
+        if (mobileInputRef.value) {
+            mobileInputRef.value.blur();
+        }
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+        }
+    }
+};
+
+const onMobileInputBlur = () => {
+    setTimeout(() => {
+        if (document.activeElement !== mobileInputRef.value) {
+            isKeyboardEnabled.value = false;
+        }
+    }, 120);
+};
+
+const handleMobileInput = (event) => {
+    if (gameState.value !== 'playing') return;
+    const value = event.target.value;
+    if (!value) return;
+
+    const char = value.slice(-1);
+    if (/^[a-zA-Z]$/.test(char)) {
+        shootLetter(char);
+    } else if (char === ' ') {
+        triggerSpacePowerup();
+    }
+    event.target.value = '';
+};
+
+const handleMobileInputKeyDown = (event) => {
+    if (event.key === ' ' || event.code === 'Space') {
+        event.preventDefault();
+        triggerSpacePowerup();
+    }
+};
+
 // Start Game
 const startGame = () => {
     initAudio();
+    if (mobileInputRef.value) {
+        mobileInputRef.value.blur();
+    }
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+    }
+    isKeyboardEnabled.value = false;
+
+    // Rotasi dan ganti kosakata baru agar sesi "Main Lagi" tidak mengulang kata yang sama
+    shuffleAndRotatePool();
+
     gameState.value = 'playing';
     timeLeft.value = activeConfig.value.duration || 60;
     lives.value = maxLives.value;
@@ -362,6 +504,15 @@ const startGame = () => {
     nextTick(() => {
         resizeCanvas();
         startLoops();
+        setTimeout(resizeCanvas, 60);
+
+        if (canvasRef.value?.parentElement && 'ResizeObserver' in window) {
+            if (resizeObserver) resizeObserver.disconnect();
+            resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+            });
+            resizeObserver.observe(canvasRef.value.parentElement);
+        }
     });
 };
 
@@ -369,8 +520,9 @@ const startGame = () => {
 const spawnBubble = (forcedLetter = null, isTarget = false) => {
     if (!canvasRef.value) return;
     const canvas = canvasRef.value;
-    const radius = Math.max(22, Math.min(32, canvas.width / 16));
-    const x = radius + Math.random() * (canvas.width - radius * 2);
+    const width = parseFloat(canvas.style.width) || canvas.width;
+    const radius = Math.max(20, Math.min(28, width / 14));
+    const x = radius + 6 + Math.random() * Math.max(10, width - radius * 2 - 12);
     const y = -radius - 10;
 
     // 12% Chance to spawn a special Power-up item if not forced
@@ -566,16 +718,21 @@ const handleWordCompleted = () => {
 
     if (currentWord.value) {
         completedWords.value.push({
+            id: currentWord.value.id,
             word: currentWord.value.word,
             meaning: currentWord.value.meaning,
             cefr: currentWord.value.cefr,
             pos: currentWord.value.pos,
         });
+        if (currentWord.value.id) {
+            playedWordIds.value.add(currentWord.value.id);
+        }
     }
 
     if (canvasRef.value) {
-        const cx = canvasRef.value.width / 2;
-        const cy = canvasRef.value.height / 3;
+        const { width: w, height: h } = getLogicalDimensions();
+        const cx = w / 2;
+        const cy = h / 3;
         createExplosion(cx, cy, '#fbbf24', 36);
         const cefrBadge = currentWord.value?.cefr ? ` (${currentWord.value.cefr})` : '';
         createFloatingText(`WORD BONUS +${wordBonus}!${cefrBadge} 🔥`, cx, cy, '#fbbf24');
@@ -605,8 +762,9 @@ const handleMiss = (hitBubble = null) => {
     // Check Shield Protection
     if (shieldCount.value > 0) {
         shieldCount.value--;
-        const px = hitBubble ? hitBubble.x : (canvasRef.value ? canvasRef.value.width / 2 : 200);
-        const py = hitBubble ? hitBubble.y : (canvasRef.value ? canvasRef.value.height / 2 : 200);
+        const { width: w, height: h } = getLogicalDimensions();
+        const px = hitBubble ? hitBubble.x : w / 2;
+        const py = hitBubble ? hitBubble.y : h / 2;
         createExplosion(px, py, '#fbbf24', 18);
         createFloatingText('🛡️ SHIELD PROTECTED!', px, py, '#fbbf24');
         return;
@@ -620,9 +778,8 @@ const handleMiss = (hitBubble = null) => {
         createExplosion(hitBubble.x, hitBubble.y, '#f87171', 14);
         createFloatingText('MISS!', hitBubble.x, hitBubble.y, '#f87171');
     } else if (canvasRef.value) {
-        const cx = canvasRef.value.width / 2;
-        const cy = canvasRef.value.height / 2;
-        createFloatingText('COMBO RESET!', cx, cy, '#f87171');
+        const { width: w, height: h } = getLogicalDimensions();
+        createFloatingText('COMBO RESET!', w / 2, h / 2, '#f87171');
     }
 
     // Handle Survival Mode Life Deduction
@@ -661,9 +818,10 @@ const shootLetter = (letterChar, sourceBubble = null) => {
                 if (idx !== -1) bubbles.splice(idx, 1);
                 handleCorrectHit(targetB);
             } else {
+                const { width: w, height: h } = getLogicalDimensions();
                 const fakePos = {
-                    x: canvasRef.value ? canvasRef.value.width / 2 : 200,
-                    y: canvasRef.value ? canvasRef.value.height / 2 : 200,
+                    x: w / 2,
+                    y: h / 2,
                 };
                 handleCorrectHit(fakePos);
             }
@@ -685,21 +843,26 @@ const handleCanvasPointer = (event) => {
     const canvas = canvasRef.value;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
+    if (event.cancelable) {
+        event.preventDefault();
+    }
 
-    const clientX = event.clientX || (event.touches && event.touches[0]?.clientX);
-    const clientY = event.clientY || (event.touches && event.touches[0]?.clientY);
+    const rect = canvas.getBoundingClientRect();
+    const clientX = event.clientX ?? (event.touches && event.touches[0]?.clientX);
+    const clientY = event.clientY ?? (event.touches && event.touches[0]?.clientY);
     if (clientX === undefined || clientY === undefined) return;
 
-    const clickX = (clientX - rect.left) * scaleX;
-    const clickY = (clientY - rect.top) * scaleY;
+    // Direct CSS pixel coordinate within canvas
+    const clickX = clientX - rect.left;
+    const clickY = clientY - rect.top;
 
     for (let i = bubbles.length - 1; i >= 0; i--) {
         const b = bubbles[i];
-        const dist = Math.hypot(b.x - clickX, b.y - clickY);
-        if (dist <= b.radius * 1.3) {
+        const currentX = b.x + Math.sin(b.wobble) * 4;
+        const dist = Math.hypot(currentX - clickX, b.y - clickY);
+        // Minimum 30px touch hit radius for comfortable mobile tapping
+        const hitRadius = Math.max(b.radius * 1.35, 30);
+        if (dist <= hitRadius) {
             if (b.type === 'powerup') {
                 shootLetter('', b);
             } else {
@@ -710,32 +873,53 @@ const handleCanvasPointer = (event) => {
     }
 };
 
+// Spacebar Powerup Action
+const triggerSpacePowerup = () => {
+    const powerupBubbles = bubbles.filter(b => b.type === 'powerup');
+    if (powerupBubbles.length > 0) {
+        // Urutkan dari yang paling bawah (y terbesar)
+        powerupBubbles.sort((a, b) => b.y - a.y);
+        const targetPowerup = powerupBubbles[0];
+        const idx = bubbles.indexOf(targetPowerup);
+        if (idx !== -1) bubbles.splice(idx, 1);
+        triggerPowerup(targetPowerup);
+    }
+};
+
 // Keyboard Handler
 const handleKeyDown = (event) => {
     if (gameState.value !== 'playing') return;
 
+    // Abaikan jika fokus di form input lain di luar game
+    if (event.target && event.target !== mobileInputRef.value && (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA')) {
+        return;
+    }
+
     // Spacebar untuk mengklaim Power-up terdekat (paling bawah di arena)
     if (event.code === 'Space' || event.key === ' ') {
         event.preventDefault();
-        const powerupBubbles = bubbles.filter(b => b.type === 'powerup');
-        if (powerupBubbles.length > 0) {
-            // Urutkan dari yang paling bawah (y terbesar)
-            powerupBubbles.sort((a, b) => b.y - a.y);
-            const targetPowerup = powerupBubbles[0];
-            const idx = bubbles.indexOf(targetPowerup);
-            if (idx !== -1) bubbles.splice(idx, 1);
-            triggerPowerup(targetPowerup);
-        }
+        triggerSpacePowerup();
         return;
     }
 
     if ((event.key >= 'a' && event.key <= 'z') || (event.key >= 'A' && event.key <= 'Z')) {
+        // Jika mobileInputRef sedang fokus, handleMobileInput yang memproses agar tidak dobel
+        if (event.target === mobileInputRef.value) {
+            return;
+        }
         shootLetter(event.key);
     }
 };
 
 // Game Over & API Submission
 const endGame = async () => {
+    if (mobileInputRef.value) {
+        mobileInputRef.value.blur();
+    }
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+    }
+    isKeyboardEnabled.value = false;
     gameState.value = 'gameover';
     clearInterval(timerInterval);
     clearInterval(powerupInterval);
@@ -781,14 +965,17 @@ const resizeCanvas = () => {
 
     const dpr = window.devicePixelRatio || 1;
     const width = parent.clientWidth;
-    const height = Math.min(520, Math.max(380, window.innerHeight * 0.52));
+    const height = parent.clientHeight || Math.min(560, Math.max(360, window.innerHeight * 0.55));
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    if (width === 0 || height === 0) return;
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
 
     const ctx = canvas.getContext('2d');
+    ctx.resetTransform();
     ctx.scale(dpr, dpr);
 };
 
@@ -1009,6 +1196,12 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+    if (mobileInputRef.value) {
+        mobileInputRef.value.blur();
+    }
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+    }
     window.removeEventListener('keydown', handleKeyDown);
     window.removeEventListener('resize', resizeCanvas);
     clearInterval(timerInterval);
@@ -1023,8 +1216,8 @@ onUnmounted(() => {
 <template>
     <Head title="Spell Blaster Game" />
 
-    <AuthenticatedLayout>
-        <div class="max-w-5xl mx-auto space-y-4 sm:space-y-6 pb-12">
+    <AuthenticatedLayout :hide-navigation="gameState === 'playing'">
+        <div :class="gameState === 'playing' ? 'h-full max-h-[100dvh] flex flex-col p-1.5 sm:p-4 max-w-4xl mx-auto w-full overflow-hidden' : 'max-w-5xl mx-auto space-y-4 sm:space-y-6 pb-12'">
             <!-- 1. Lobby & Preset Selector Screen -->
             <div
                 v-if="gameState === 'ready'"
@@ -1052,8 +1245,8 @@ onUnmounted(() => {
                         <span class="hidden sm:inline text-[11px] text-slate-500 font-medium">Klik card untuk memilih mode atau sesuaikan konfigurasi</span>
                     </div>
 
-                    <!-- 2 Columns on Mobile (2x2 grid), 3 on Laptop, 5 on Desktop -->
-                    <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2 sm:gap-2.5">
+                    <!-- 2 Columns on Mobile & Tablet (2x2 grid + 1 full-width card), 5 on Desktop -->
+                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2.5">
                         <!-- 4 Preset Cards (Forms 2x2 Grid on Mobile) -->
                         <div
                             v-for="p in presets"
@@ -1098,53 +1291,50 @@ onUnmounted(() => {
                             </div>
                         </div>
 
-                        <!-- 5th Card: Custom Game Card (Spans full 2 columns on Mobile beneath 2x2 grid) -->
+                        <!-- 5th Card: Custom Game Card (Spans 2 columns on Mobile, 1 column on Desktop) -->
                         <div
                             @click="selectCustomMode(false)"
-                            class="col-span-2 sm:col-span-1 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer flex flex-col justify-between group"
+                            class="col-span-2 lg:col-span-1 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer flex flex-col justify-between group"
                             :class="selectedPresetId === 'custom'
                                 ? 'bg-indigo-950/80 border-indigo-500 shadow-lg shadow-indigo-600/30 ring-1 ring-indigo-400/40 scale-[1.01]'
                                 : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'"
                         >
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <div class="flex items-center space-x-1.5">
-                                        <span class="text-xl sm:text-2xl">🛠️</span>
-                                        <span
-                                            v-if="selectedPresetId === 'custom'"
-                                            class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[10px] font-black"
-                                        >
-                                            ✓
-                                        </span>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        @click.stop="isCustomModalOpen = true"
-                                        class="px-2 py-0.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-[10px] sm:text-xs font-bold border border-indigo-500/30 transition-colors cursor-pointer flex items-center space-x-1"
-                                        title="Ubah Konfigurasi Kustom"
+                                    <span class="text-xl sm:text-2xl">🛠️</span>
+                                    <span
+                                        v-if="selectedPresetId === 'custom'"
+                                        class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[10px] font-black"
                                     >
-                                        <span>⚙️</span>
-                                        <span>Atur Kustom</span>
-                                    </button>
+                                        ✓
+                                    </span>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-white text-xs sm:text-sm leading-tight">Custom Game</h4>
-                                    <p class="text-[10px] sm:text-[11px] text-indigo-200/90 leading-snug mt-1 line-clamp-2">
-                                        {{ customDesc }}
-                                    </p>
+                                    <div class="mt-1 flex flex-wrap gap-1">
+                                        <span class="inline-block px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-semibold border bg-purple-500/20 text-purple-300 border-purple-500/30">
+                                            {{ customBadge }}
+                                        </span>
+                                    </div>
                                 </div>
+                                <p class="text-[10px] sm:text-[11px] text-slate-400 leading-snug line-clamp-2">
+                                    {{ customDesc }}
+                                </p>
                             </div>
                             <div
                                 class="mt-2.5 pt-1.5 sm:pt-2 border-t border-slate-800/80 text-[10px] sm:text-[11px] font-semibold flex items-center justify-between"
                                 :class="selectedPresetId === 'custom' ? 'text-indigo-400' : 'text-slate-500'"
                             >
                                 <span>{{ selectedPresetId === 'custom' ? 'Mode Aktif' : 'Pilih Kustom' }}</span>
-                                <span
+                                <button
+                                    type="button"
                                     @click.stop="isCustomModalOpen = true"
-                                    class="text-indigo-300 hover:text-white underline cursor-pointer text-[10px]"
+                                    class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded-md bg-indigo-500/20 hover:bg-indigo-500/40 text-indigo-300 hover:text-white border border-indigo-500/30 text-[10px] font-bold transition-colors cursor-pointer"
+                                    title="Ubah Konfigurasi Kustom"
                                 >
-                                    Ubah ⚙️
-                                </span>
+                                    <span>⚙️</span>
+                                    <span>Atur</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1210,16 +1400,16 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <!-- 2. Active Game Arena -->
-            <div v-else class="space-y-3 sm:space-y-4">
+            <!-- 2. Active Game Arena (Full dynamic viewport, no scrolling) -->
+            <div v-else class="flex-1 flex flex-col min-h-0 gap-1.5 sm:gap-2.5 overflow-hidden">
                 <!-- Top HUD Row (Timer / Lives, Score, Combo Multiplier & Exit) -->
-                <div class="grid grid-cols-3 items-center gap-2 p-3 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-md">
+                <div class="shrink-0 grid grid-cols-3 items-center gap-1.5 p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/90 border border-slate-800 backdrop-blur-md">
                     <!-- Left: Timer or Survival Lives -->
-                    <div class="flex items-center space-x-2 sm:space-x-3">
+                    <div class="flex items-center space-x-1.5 sm:space-x-2">
                         <!-- Mode Time -->
                         <template v-if="activeConfig.mode === 'time'">
                             <div
-                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-black text-base sm:text-lg border transition-all"
+                                class="w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl flex items-center justify-center font-black text-sm sm:text-base border transition-all shrink-0"
                                 :class="timeLeft <= 10
                                     ? 'bg-rose-500/20 border-rose-500 text-rose-400 animate-pulse'
                                     : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'"
@@ -1227,23 +1417,18 @@ onUnmounted(() => {
                                 {{ timeLeft }}s
                             </div>
                             <div class="hidden sm:block text-left">
-                                <div class="text-[10px] uppercase font-bold text-slate-400">Waktu</div>
+                                <div class="text-[9px] uppercase font-bold text-slate-400">Waktu</div>
                                 <div class="text-xs text-slate-200 font-medium">Sisa {{ timeLeft }}s</div>
                             </div>
                         </template>
 
                         <!-- Mode Survival (Dynamic Lives / HP up to 10) -->
                         <template v-else>
-                            <div class="flex items-center space-x-1.5 bg-slate-950/60 border border-slate-800 px-3 py-1.5 rounded-xl">
-                                <div class="text-[10px] uppercase font-bold text-slate-400">HP:</div>
-                                <div class="flex items-center space-x-1 text-sm sm:text-base font-black text-rose-400">
+                            <div class="flex items-center space-x-1 bg-slate-950/60 border border-slate-800 px-2.5 py-1 rounded-lg sm:rounded-xl">
+                                <div class="text-[9px] uppercase font-bold text-slate-400">HP:</div>
+                                <div class="flex items-center space-x-1 text-xs sm:text-sm font-black text-rose-400">
                                     <span>❤️</span>
-                                    <span>{{ lives }} / {{ maxLives }}</span>
-                                </div>
-                                <div v-if="maxLives <= 6" class="hidden sm:flex items-center space-x-0.5 ml-1">
-                                    <span v-for="i in maxLives" :key="i" class="text-xs transition-transform" :class="i <= lives ? 'scale-100' : 'opacity-25 scale-90'">
-                                        {{ i <= lives ? '❤️' : '🖤' }}
-                                    </span>
+                                    <span>{{ lives }}/{{ maxLives }}</span>
                                 </div>
                             </div>
                         </template>
@@ -1251,31 +1436,31 @@ onUnmounted(() => {
 
                     <!-- Score Center -->
                     <div class="text-center">
-                        <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Score</div>
-                        <div class="text-xl sm:text-3xl font-black text-white tracking-tight">
+                        <div class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Score</div>
+                        <div class="text-lg sm:text-2xl font-black text-white tracking-tight">
                             {{ score.toLocaleString() }}
                         </div>
                     </div>
 
                     <!-- Combo Multiplier & Exit -->
-                    <div class="flex items-center justify-end space-x-2 sm:space-x-3">
+                    <div class="flex items-center justify-end space-x-1.5 sm:space-x-2">
                         <div
-                            class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border text-right transition-all"
+                            class="px-2 py-1 rounded-lg sm:rounded-xl border text-right transition-all"
                             :class="combo >= 3
                                 ? 'bg-orange-500/20 border-orange-500/50 text-orange-300 shadow-md shadow-orange-500/20 scale-105'
                                 : 'bg-slate-950/60 border-slate-800 text-slate-400'"
                         >
-                            <div class="text-[9px] sm:text-[10px] uppercase font-bold">
-                                {{ combo > 0 ? `🔥 Streak x${combo}` : 'Streak' }}
+                            <div class="text-[8px] sm:text-[9px] uppercase font-bold">
+                                {{ combo > 0 ? `🔥 x${combo}` : 'Streak' }}
                             </div>
-                            <div class="text-xs sm:text-sm font-black text-amber-400">
-                                {{ comboMultiplier }}x Multiplier
+                            <div class="text-[11px] sm:text-xs font-black text-amber-400">
+                                {{ comboMultiplier }}x
                             </div>
                         </div>
                         <button
                             type="button"
                             @click="endGame"
-                            class="p-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 text-xs font-bold transition-colors cursor-pointer"
+                            class="h-8 w-8 rounded-lg sm:rounded-xl bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center shrink-0"
                             title="Selesai / Keluar"
                         >
                             ✕
@@ -1283,74 +1468,103 @@ onUnmounted(() => {
                     </div>
                 </div>
 
-                <!-- Clue Header Card (Indonesian Meaning, POS, CEFR, IPA & Audio) -->
+                <!-- Clue Header & Word Slots (Unified Compact Card) -->
                 <div
                     v-if="currentWord"
-                    class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/30 text-center space-y-2 shadow-lg"
+                    class="shrink-0 px-3 py-2 sm:p-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/50 to-slate-900 border border-indigo-500/30 text-center space-y-1 shadow-lg"
                 >
-                    <div class="flex items-center justify-center space-x-2">
-                        <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] font-bold uppercase tracking-wider border border-indigo-500/30">
+                    <div class="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2 text-center">
+                        <!-- CEFR Level Badge -->
+                        <span
+                            class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider border shadow-sm"
+                            :class="getCefrBadgeClass(currentWord.cefr)"
+                        >
                             {{ currentWord.cefr }}
                         </span>
-                        <span class="text-slate-400 text-xs italic font-medium">
+
+                        <!-- Part of Speech (POS) Badge -->
+                        <span
+                            v-if="currentWord.pos"
+                            class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold capitalize border shadow-sm"
+                            :class="getPosBadgeClass(currentWord.pos)"
+                        >
                             {{ currentWord.pos }}
                         </span>
-                        <AudioButton :word="currentWord.word" size="sm" />
+
+                        <!-- Phonetic IPA Badge -->
+                        <span
+                            v-if="currentWord.ipa"
+                            class="px-2.5 py-0.5 rounded-full bg-slate-950/70 border border-slate-700/60 font-mono text-[10px] sm:text-xs text-indigo-300/90 shadow-sm"
+                        >
+                            {{ currentWord.ipa }}
+                        </span>
                     </div>
 
                     <!-- Clue: Meaning / Definition based on config -->
-                    <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+                    <h2 class="text-sm sm:text-lg font-black text-white tracking-tight leading-tight line-clamp-1">
                         {{ activeConfig.clueType === 'definition' && currentWord.definition ? currentWord.definition : currentWord.meaning }}
                     </h2>
 
-                    <!-- Phonetic IPA -->
-                    <div v-if="currentWord.ipa" class="text-xs font-mono text-indigo-300/80">
-                        {{ currentWord.ipa }}
+                    <!-- Word Slots Progress (e.g. [ A ] [ B ] [ ? ] [ _ ]) -->
+                    <div class="flex items-center justify-center flex-wrap gap-1 sm:gap-2 pt-0.5 max-w-full">
+                        <template v-for="(char, idx) in targetWordStr" :key="idx">
+                            <div
+                                class="w-6 h-7 sm:w-8 sm:h-10 md:w-9 md:h-11 rounded-md sm:rounded-lg flex items-center justify-center font-black text-xs sm:text-sm md:text-base transition-all duration-150 shrink-0"
+                                :class="[
+                                    idx < currentLetterIndex
+                                        ? 'bg-emerald-500/25 border-2 border-emerald-400 text-emerald-300 shadow-md shadow-emerald-500/20'
+                                        : idx === currentLetterIndex
+                                            ? 'bg-indigo-600/30 border-2 border-sky-400 text-white animate-pulse shadow-lg shadow-sky-400/30 scale-105'
+                                            : 'bg-slate-900/90 border border-slate-700/60 text-slate-500'
+                                ]"
+                            >
+                                {{ idx < currentLetterIndex ? char : (idx === currentLetterIndex ? '?' : '_') }}
+                            </div>
+                        </template>
                     </div>
                 </div>
 
-                <!-- Word Slots Progress (e.g. [ A ] [ B ] [ _ ] [ _ ]) -->
-                <div class="flex items-center justify-center flex-wrap gap-1 sm:gap-2.5 py-1 max-w-full px-2">
-                    <template v-for="(char, idx) in targetWordStr" :key="idx">
-                        <div
-                            class="w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 rounded-lg sm:rounded-xl flex items-center justify-center font-black text-sm sm:text-lg md:text-xl transition-all duration-150 shrink-0"
-                            :class="[
-                                idx < currentLetterIndex
-                                    ? 'bg-emerald-500/25 border-2 border-emerald-400 text-emerald-300 shadow-md shadow-emerald-500/20'
-                                    : idx === currentLetterIndex
-                                        ? 'bg-indigo-600/30 border-2 border-sky-400 text-white animate-pulse shadow-lg shadow-sky-400/30 scale-105'
-                                        : 'bg-slate-900/90 border border-slate-700/60 text-slate-500'
-                            ]"
-                        >
-                            {{ idx < currentLetterIndex ? char : (idx === currentLetterIndex ? '?' : '_') }}
-                        </div>
-                    </template>
-                </div>
+                <!-- Canvas Game Arena with Floating Power-Up HUD Overlay (Dynamic Flex Fill) -->
+                <div class="flex-1 min-h-0 relative w-full rounded-xl sm:rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl touch-none select-none">
+                    <!-- Invisible Input for Mobile Virtual Keyboard -->
+                    <input
+                        ref="mobileInputRef"
+                        type="text"
+                        autocapitalize="none"
+                        autocomplete="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                        inputmode="text"
+                        class="absolute top-0 left-0 w-px h-px opacity-0 pointer-events-none -z-10"
+                        tabindex="-1"
+                        aria-hidden="true"
+                        @input="handleMobileInput"
+                        @keydown="handleMobileInputKeyDown"
+                        @blur="onMobileInputBlur"
+                    />
 
-                <!-- Canvas Game Arena with Floating Power-Up HUD Overlay -->
-                <div class="relative w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl touch-none">
                     <!-- Floating Power-Up Badges Overlay (Top-Right, Zero Layout Shift) -->
                     <div
                         v-if="isFreezeActive || isDoubleScoreActive || shieldCount > 0"
-                        class="absolute top-3 right-3 z-10 flex flex-col items-end gap-1.5 pointer-events-none"
+                        class="absolute top-2.5 right-2.5 z-10 flex flex-col items-end gap-1 pointer-events-none"
                     >
                         <div
                             v-if="isFreezeActive"
-                            class="px-2.5 py-1 rounded-full bg-sky-950/80 border border-sky-400 text-sky-200 text-[11px] sm:text-xs font-bold shadow-lg backdrop-blur-md animate-pulse flex items-center space-x-1.5"
+                            class="px-2 py-0.5 rounded-full bg-sky-950/80 border border-sky-400 text-sky-200 text-[10px] sm:text-xs font-bold shadow-lg backdrop-blur-md animate-pulse flex items-center space-x-1"
                         >
                             <span>❄️ FREEZE</span>
                             <span class="text-white font-mono">({{ freezeTimeRemaining }}s)</span>
                         </div>
                         <div
                             v-if="isDoubleScoreActive"
-                            class="px-2.5 py-1 rounded-full bg-pink-950/80 border border-pink-400 text-pink-200 text-[11px] sm:text-xs font-bold shadow-lg backdrop-blur-md animate-pulse flex items-center space-x-1.5"
+                            class="px-2 py-0.5 rounded-full bg-pink-950/80 border border-pink-400 text-pink-200 text-[10px] sm:text-xs font-bold shadow-lg backdrop-blur-md animate-pulse flex items-center space-x-1"
                         >
                             <span>✨ 2x SCORE</span>
                             <span class="text-white font-mono">({{ doubleScoreTimeRemaining }}s)</span>
                         </div>
                         <div
                             v-if="shieldCount > 0"
-                            class="px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-400 text-amber-200 text-[11px] sm:text-xs font-bold shadow-lg backdrop-blur-md flex items-center space-x-1.5"
+                            class="px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-400 text-amber-200 text-[10px] sm:text-xs font-bold shadow-lg backdrop-blur-md flex items-center space-x-1"
                         >
                             <span>🛡️ SHIELD</span>
                             <span class="text-white font-mono">({{ shieldCount }})</span>
@@ -1359,15 +1573,48 @@ onUnmounted(() => {
 
                     <canvas
                         ref="canvasRef"
-                        class="w-full cursor-crosshair block"
-                        @mousedown="handleCanvasPointer"
-                        @touchstart.passive="handleCanvasPointer"
+                        class="w-full h-full cursor-crosshair block touch-none select-none"
+                        @pointerdown.stop.prevent="handleCanvasPointer"
                     ></canvas>
 
-                    <!-- Bottom Power-Up / Spacebar Quick Hint Overlay -->
-                    <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 pointer-events-none flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-950/80 border border-slate-700/60 backdrop-blur-md shadow-lg text-[10px] sm:text-[11px] text-slate-300">
-                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono font-black text-[9px] sm:text-[10px] border border-amber-500/30">SPASI</span>
-                        <span>Ambil Power-Up terdekat 🚀</span>
+                    <!-- Bottom Power-Up / Spacebar Quick Hint Overlay (Left Side) -->
+                    <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 pointer-events-none flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 border border-slate-700/60 backdrop-blur-md shadow-lg text-[9px] sm:text-[10px] text-slate-300">
+                        <span class="hidden sm:inline px-1 py-0.2 rounded bg-slate-800 text-amber-300 font-mono font-bold text-[8px] sm:text-[9px] border border-amber-500/30">SPASI</span>
+                        <span>{{ isKeyboardEnabled ? 'Ketik huruf di keyboard ⌨️' : 'Tap bubble di layar 🚀' }}</span>
+                    </div>
+
+                    <!-- Action Controls in Bottom-Right Corner (Keyboard Toggle & Audio FAB) -->
+                    <div
+                        class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center space-x-2"
+                        @pointerdown.stop
+                        @click.stop
+                    >
+                        <!-- Pure Icon Keyboard Toggle Button (No text, no slider) -->
+                        <button
+                            type="button"
+                            @pointerdown.prevent
+                            @click.stop="toggleMobileKeyboard"
+                            :title="isKeyboardEnabled ? 'Matikan Keyboard Virtual' : 'Aktifkan Keyboard Virtual'"
+                            :aria-label="isKeyboardEnabled ? 'Matikan keyboard virtual' : 'Aktifkan keyboard virtual'"
+                            class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 border-2 shadow-xl active:scale-90 cursor-pointer select-none"
+                            :class="isKeyboardEnabled
+                                ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-400/30 shadow-amber-500/40'
+                                : 'bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-white border-slate-700/80 ring-2 ring-slate-700/20 shadow-black/40'"
+                        >
+                            <!-- Keyboard Icon SVG -->
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-4-8v8m8-8v8M6 6h12a3 3 0 013 3v6a3 3 0 01-3 3H6a3 3 0 01-3-3V9a3 3 0 013-3z" />
+                            </svg>
+                        </button>
+
+                        <!-- Audio Button -->
+                        <AudioButton
+                            v-if="currentWord"
+                            :word="currentWord.word"
+                            size="lg"
+                            title="Dengarkan pengucapan kata"
+                            class="!w-11 !h-11 sm:!w-12 sm:!h-12 !bg-indigo-600 hover:!bg-indigo-500 !text-white shadow-xl shadow-indigo-600/50 border-2 border-indigo-300/40 ring-4 ring-indigo-500/20 active:scale-90 transition-all cursor-pointer"
+                        />
                     </div>
                 </div>
             </div>

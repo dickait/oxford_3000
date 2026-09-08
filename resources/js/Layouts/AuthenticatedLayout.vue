@@ -7,6 +7,13 @@ import InstallGuideModal from '@/Components/InstallGuideModal.vue';
 import { useFullscreen } from '@/composables/useFullscreen';
 import { Link, usePage } from '@inertiajs/vue3';
 
+const props = defineProps({
+    hideNavigation: {
+        type: Boolean,
+        default: false,
+    },
+});
+
 const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
 const isDonationModalOpen = ref(false);
@@ -14,9 +21,15 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
 </script>
 
 <template>
-    <div class="min-h-[100dvh] bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white flex flex-col">
+    <div
+        class="min-h-[100dvh] bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white flex flex-col"
+        :class="{ 'h-[100dvh] max-h-[100dvh] overflow-hidden': hideNavigation }"
+    >
         <!-- 1. Top Navigation Bar (Desktop & Mobile Header) -->
-        <nav class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md">
+        <nav
+            v-if="!hideNavigation"
+            class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md"
+        >
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <div class="flex h-14 sm:h-16 justify-between items-center">
                     <!-- Brand Logo Section -->
@@ -115,21 +128,32 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
         </nav>
 
         <!-- Page Heading if provided -->
-        <header v-if="$slots.header" class="bg-slate-900/40 border-b border-slate-800/40 py-3 sm:py-6">
+        <header v-if="!hideNavigation && $slots.header" class="bg-slate-900/40 border-b border-slate-800/40 py-3 sm:py-6">
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <slot name="header" />
             </div>
         </header>
 
-        <!-- Main Page Content with ample bottom padding to clear the bottom navigation bar comfortably -->
-        <main class="flex-1 pt-3.5 sm:pt-6 pb-28 md:pb-12">
-            <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <!-- Main Page Content -->
+        <main
+            :class="hideNavigation
+                ? 'flex-1 flex flex-col min-h-0 overflow-hidden p-0'
+                : 'flex-1 pt-3.5 sm:pt-6 pb-28 md:pb-12'"
+        >
+            <div
+                :class="hideNavigation
+                    ? 'h-full w-full flex flex-col min-h-0'
+                    : 'mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8'"
+            >
                 <slot />
             </div>
         </main>
 
         <!-- 2. Mobile App Bottom Navigation Bar (Visible on mobile/tablet < md) -->
-        <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-4 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.5)]">
+        <div
+            v-if="!hideNavigation"
+            class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-4 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.5)]"
+        >
             <!-- Dashboard Tab -->
             <Link
                 :href="route('dashboard')"
