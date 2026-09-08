@@ -154,3 +154,21 @@ test('dashboard filters chart data based on query range preset and custom range'
     );
 });
 
+test('dashboard executes minimal queries with static cache and consolidated aggregations', function () {
+    $user = User::factory()->create();
+
+    // Populate cache on first request or test warm request
+    $this->actingAs($user)->get(route('dashboard'));
+
+    \Illuminate\Support\Facades\DB::flushQueryLog();
+    \Illuminate\Support\Facades\DB::enableQueryLog();
+
+    $response = $this->actingAs($user)->get(route('dashboard'));
+    $response->assertOk();
+
+    $queries = \Illuminate\Support\Facades\DB::getQueryLog();
+
+    // From previously ~33 queries down to ~5 queries on warm cache
+    expect(count($queries))->toBeLessThanOrEqual(6);
+});
+

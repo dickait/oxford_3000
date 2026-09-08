@@ -7,6 +7,7 @@ use App\Models\UserWordProgress;
 use App\Models\Word;
 use App\Models\WordSense;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -27,35 +28,53 @@ class DashboardController extends Controller
         $levelProgressPercentage = min(100, max(0, (int) round(($xpInLevel / $xpLevelDiff) * 100)));
         $rankDetails = $user->rank_details;
 
-        // SRS Due Review Count
-        $dueReviewCount = UserWordProgress::where('user_id', $user->id)
-            ->dueForReview()
-            ->count();
+        // Data statis kamus dicache (TTL 24 jam)
+        $staticDictionaryStats = Cache::remember('dictionary_static_stats', now()->addDay(), function () {
+            return [
+                'totalWords' => Word::count(),
+                'sensesPerCefr' => WordSense::whereNotNull('cefr')
+                    ->selectRaw('cefr, count(*) as total')
+                    ->groupBy('cefr')
+                    ->pluck('total', 'cefr')
+                    ->toArray(),
+            ];
+        });
+        $totalWordsInApp = $staticDictionaryStats['totalWords'];
+        $sensesPerCefr = $staticDictionaryStats['sensesPerCefr'];
 
-        // Total kata berdasarkan status
-        $masteredCount = UserWordProgress::where('user_id', $user->id)
-            ->mastered()
-            ->count();
+        // Agregasi status SRS user dalam 1 query
+        $progressCounts = UserWordProgress::where('user_id', $user->id)
+            ->selectRaw("
+                SUM(CASE WHEN next_review_at <= ? THEN 1 ELSE 0 END) as due_review_count,
+                SUM(CASE WHEN status = 'mastered' THEN 1 ELSE 0 END) as mastered_count,
+                SUM(CASE WHEN status = 'learning' THEN 1 ELSE 0 END) as learning_count,
+                SUM(CASE WHEN status = 'weak' THEN 1 ELSE 0 END) as weak_count
+            ", [now()])
+            ->first();
 
-        $learningCount = UserWordProgress::where('user_id', $user->id)
-            ->learning()
-            ->count();
+        $dueReviewCount = (int) ($progressCounts->due_review_count ?? 0);
+        $masteredCount = (int) ($progressCounts->mastered_count ?? 0);
+        $learningCount = (int) ($progressCounts->learning_count ?? 0);
+        $weakCount = (int) ($progressCounts->weak_count ?? 0);
 
-        $weakCount = UserWordProgress::where('user_id', $user->id)
-            ->weak()
-            ->count();
-
-        $totalWordsInApp = Word::count();
+        // Agregasi progres kata user per level CEFR dalam 1 query JOIN
+        $userSenseCounts = UserWordProgress::where('user_word_progress.user_id', $user->id)
+            ->join('word_senses', 'user_word_progress.word_sense_id', '=', 'word_senses.id')
+            ->selectRaw("
+                word_senses.cefr,
+                COUNT(*) as total_seen,
+                SUM(CASE WHEN user_word_progress.status = 'mastered' THEN 1 ELSE 0 END) as total_mastered
+            ")
+            ->groupBy('word_senses.cefr')
+            ->get()
+            ->keyBy('cefr');
 
         // Progres per level CEFR
         $cefrStats = [];
         $levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
         foreach ($levels as $lvl) {
-            $totalInLevel = WordSense::where('cefr', $lvl)->count();
-            $masteredInLevel = UserWordProgress::where('user_id', $user->id)
-                ->where('status', 'mastered')
-                ->whereHas('sense', fn ($q) => $q->where('cefr', $lvl))
-                ->count();
+            $totalInLevel = (int) ($sensesPerCefr[$lvl] ?? 0);
+            $masteredInLevel = (int) ($userSenseCounts[$lvl]->total_mastered ?? 0);
 
             $cefrStats[$lvl] = [
                 'level' => $lvl,
@@ -83,7 +102,7 @@ class DashboardController extends Controller
                 'example' => $sense->example_en,
             ]);
 
-        // Statistik kata per difficulty tier untuk modal pemilihan level
+        // Statistik kata per difficulty tier untuk modal pemilihan level (dihitung dari data CEFR tanpa query database)
         $tierDefinitions = [
             'beginner' => ['A1', 'A2'],
             'intermediate' => ['B1', 'B2'],
@@ -93,17 +112,20 @@ class DashboardController extends Controller
 
         $tierStats = [];
         foreach ($tierDefinitions as $tierKey => $tierCefrs) {
-            $totalInTier = WordSense::whereIn('cefr', $tierCefrs)->count();
-            $unseenInTier = WordSense::whereIn('cefr', $tierCefrs)
-                ->whereDoesntHave('progress', fn ($q) => $q->where('user_id', $user->id))
-                ->count();
+            $totalInTier = 0;
+            $seenInTier = 0;
+            $masteredInTier = 0;
+
+            foreach ($tierCefrs as $lvl) {
+                $totalInTier += (int) ($sensesPerCefr[$lvl] ?? 0);
+                $seenInTier += (int) ($userSenseCounts[$lvl]->total_seen ?? 0);
+                $masteredInTier += (int) ($userSenseCounts[$lvl]->total_mastered ?? 0);
+            }
 
             $tierStats[$tierKey] = [
                 'total' => $totalInTier,
-                'unseen' => $unseenInTier,
-                'mastered' => WordSense::whereIn('cefr', $tierCefrs)
-                    ->whereHas('progress', fn ($q) => $q->where('user_id', $user->id)->where('status', 'mastered'))
-                    ->count(),
+                'unseen' => max(0, $totalInTier - $seenInTier),
+                'mastered' => $masteredInTier,
             ];
         }
 
