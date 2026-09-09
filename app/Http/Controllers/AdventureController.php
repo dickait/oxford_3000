@@ -170,4 +170,111 @@ class AdventureController extends Controller
             'words' => $words,
         ]);
     }
+
+    /**
+     * Render halaman dungeon 3D untuk lantai tertentu (Inertia page).
+     */
+    public function enterFloor(Request $request, int $floor): Response
+    {
+        if ($floor < 1 || $floor > 100) {
+            abort(404);
+        }
+
+        $user = $request->user();
+        $currentLevel = $user->level ?? 1;
+        $currentXp = $user->xp ?? 0;
+
+        $player = [
+            'name' => $user->name,
+            'level' => $currentLevel,
+            'xp' => $currentXp,
+            'hp' => 100,
+            'max_hp' => 100,
+            'atk' => 25 + ($currentLevel * 2),
+            'def' => 10 + $currentLevel,
+            'coins' => (int) round($currentXp * 0.4) + 150,
+            'quick_slots' => [
+                ['id' => 1, 'code' => 'potion_hp', 'name' => 'Health Potion', 'icon' => '❤️', 'count' => 3, 'effect' => '+50 HP'],
+                ['id' => 2, 'code' => 'scroll_freeze', 'name' => 'Time Freeze', 'icon' => '❄️', 'count' => 1, 'effect' => 'Freeze 5s'],
+                ['id' => 3, 'code' => 'rune_clue', 'name' => 'Rune of Clue', 'icon' => '🔎', 'count' => 2, 'effect' => 'Reveal 2 letters'],
+            ],
+        ];
+
+        // CEFR tier by floor
+        $cefr = 'A1';
+        if ($floor > 75) {
+            $cefr = 'C1';
+        } elseif ($floor > 50) {
+            $cefr = 'B2';
+        } elseif ($floor > 20) {
+            $cefr = 'B1';
+        } elseif ($floor > 10) {
+            $cefr = 'A2';
+        }
+
+        $campsCount = min(8, max(4, (int) round(4 + ($floor / 20))));
+
+        // Boss configuration per tier
+        $bosses = [
+            'A1' => ['name' => 'Slime King', 'hp' => 300, 'atk' => 12, 'atb_interval' => 8],
+            'A2' => ['name' => 'Forest Guardian', 'hp' => 500, 'atk' => 18, 'atb_interval' => 7],
+            'B1' => ['name' => 'Goblin Chieftain', 'hp' => 800, 'atk' => 25, 'atb_interval' => 6],
+            'B2' => ['name' => 'Lexicon Golem', 'hp' => 1200, 'atk' => 35, 'atb_interval' => 5],
+            'C1' => ['name' => 'Void Stalker', 'hp' => 1800, 'atk' => 45, 'atb_interval' => 4],
+        ];
+
+        $boss = $bosses[$cefr] ?? $bosses['A1'];
+
+        // Monster types per tier
+        $monsterPool = [
+            'A1' => ['Slime', 'Bat', 'Rat', 'Beetle'],
+            'A2' => ['Wolf', 'Spider', 'Snake', 'Imp'],
+            'B1' => ['Goblin', 'Skeleton', 'Wraith', 'Troll'],
+            'B2' => ['Golem', 'Drake', 'Shade', 'Chimera'],
+            'C1' => ['Fiend', 'Lich', 'Wyvern', 'Revenant'],
+        ];
+        $monsters = $monsterPool[$cefr] ?? $monsterPool['A1'];
+
+        // Generate camp configs
+        $camps = [];
+        for ($i = 1; $i <= $campsCount; $i++) {
+            $camps[] = [
+                'id' => "camp_{$i}",
+                'monster_name' => $monsters[($i - 1) % count($monsters)],
+                'monster_hp' => 80 + ($floor * 3) + ($i * 10),
+                'monster_atk' => 8 + ($floor / 5) + $i,
+                'atb_interval' => max(4, 10 - ($floor / 20)),
+                'is_boss_key_holder' => $i === $campsCount,
+                'cleared' => false,
+            ];
+        }
+
+        // Vocabulary words for this floor
+        $words = WordSense::with('word')
+            ->where('cefr', $cefr)
+            ->inRandomOrder()
+            ->take($campsCount * 3 + 5)
+            ->get()
+            ->filter(fn ($s) => !empty($s->word?->clean_word) && strlen(trim($s->word->clean_word)) >= 3)
+            ->map(fn ($s) => [
+                'id' => $s->id,
+                'word' => strtoupper(trim($s->word->clean_word)),
+                'headword' => $s->word->headword,
+                'cefr' => $s->cefr,
+                'pos' => $s->pos,
+                'meaning' => $s->meaning_id,
+                'definition' => $s->definition_id,
+            ])
+            ->values();
+
+        return Inertia::render('Adventure/Dungeon', [
+            'floor' => $floor,
+            'cefr' => $cefr,
+            'player' => $player,
+            'camps' => $camps,
+            'boss' => $boss,
+            'words' => $words,
+            'totalCamps' => $campsCount,
+        ]);
+    }
 }

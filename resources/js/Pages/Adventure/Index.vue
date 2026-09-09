@@ -801,6 +801,10 @@ function closeFacilityDialog() {
     gameState.value = 'EXPLORING';
 }
 
+function enterDungeon(floor) {
+    router.visit(route('adventure.enter-floor', { floor }));
+}
+
 // ─── Mobile D-Pad ───────────────────────────────────────────
 function startTouch(dir) { touchActive[dir] = true; }
 function endTouch(dir) { touchActive[dir] = false; }
@@ -1079,6 +1083,7 @@ onUnmounted(() => {
                             class="floor-checkpoint-card"
                             :class="{ 'floor-locked': !cp.is_unlocked, 'floor-unlocked': cp.is_unlocked }"
                             :disabled="!cp.is_unlocked"
+                            @click="cp.is_unlocked && enterDungeon(cp.floor)"
                         >
                             <div class="floor-cp-floor">Lantai {{ cp.floor }}</div>
                             <div class="floor-cp-name">{{ cp.name }}</div>

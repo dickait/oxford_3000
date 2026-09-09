@@ -62,6 +62,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Vocab Adventure: Tower of Words (3D RPG)
     Route::get('/adventure', [AdventureController::class, 'index'])->name('adventure.index');
     Route::get('/adventure/floors/{floor}', [AdventureController::class, 'getFloorData'])->name('adventure.floor-data');
+    Route::get('/adventure/dungeon/{floor}', [AdventureController::class, 'enterFloor'])->name('adventure.enter-floor');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
