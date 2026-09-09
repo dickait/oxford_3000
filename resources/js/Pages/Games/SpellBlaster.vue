@@ -647,8 +647,55 @@ const isWebKit = typeof navigator !== 'undefined' && (
     (typeof navigator.vendor === 'string' && navigator.vendor.includes('Apple'))
 );
 
+// Target Word Bubble Tracking Helpers
+// Cek apakah slot index tertentu dari kata target saat ini ada di dalam canvas
+const isTargetSlotOnCanvas = (slotIdx) => {
+    if (!currentWord.value || slotIdx === null || slotIdx === undefined) return false;
+    return bubbles.some(b =>
+        b.type === 'letter' &&
+        b.isTarget &&
+        b.targetWordId === currentWord.value.id &&
+        b.targetSlotIndex === slotIdx
+    );
+};
+
+// Dapatkan slot target berikutnya yang eligible untuk di-spawn
+// Aturan: slot k belum ada di canvas.
+// Jika k === currentLetterIndex, selalu eligible agar alur game lancar.
+// Jika k > currentLetterIndex, eligible HANYA jika huruf sebelumnya (k - 1) SUDAH ada di dalam canvas.
+const getNextEligibleTargetSlot = () => {
+    if (!targetWordStr.value || gameState.value !== 'playing') return null;
+    const len = targetWordStr.value.length;
+    const currentIdx = currentLetterIndex.value;
+
+    for (let k = currentIdx; k < len; k++) {
+        if (isTargetSlotOnCanvas(k)) {
+            continue;
+        }
+        if (k === currentIdx) {
+            return k;
+        } else {
+            if (isTargetSlotOnCanvas(k - 1)) {
+                return k;
+            } else {
+                break;
+            }
+        }
+    }
+    return null;
+};
+
+// Helper khusus untuk men-spawn huruf target berdasarkan slot index
+const spawnTargetBubble = (slotIndex) => {
+    if (!canvasRef.value || !targetWordStr.value || !currentWord.value) return;
+    if (slotIndex < 0 || slotIndex >= targetWordStr.value.length) return;
+
+    const letter = targetWordStr.value[slotIndex];
+    spawnBubble(letter, true, slotIndex);
+};
+
 // Spawn Falling Items (Letter or Power-up Bubble)
-const spawnBubble = (forcedLetter = null, isTarget = false) => {
+const spawnBubble = (forcedLetter = null, isTarget = false, targetSlotIndex = null) => {
     if (!canvasRef.value) return;
     const canvas = canvasRef.value;
     const width = parseFloat(canvas.style.width) || canvas.width;
@@ -700,16 +747,29 @@ const spawnBubble = (forcedLetter = null, isTarget = false) => {
         return;
     }
 
-    // Spawn Normal Letter
+    // Spawn Normal Letter or Target Letter
     let letter = forcedLetter;
     if (!letter) {
-        if (Math.random() < 0.45 && nextTargetLetter.value) {
-            letter = nextTargetLetter.value;
+        const eligibleSlot = getNextEligibleTargetSlot();
+        if (eligibleSlot !== null && Math.random() < 0.60) {
+            letter = targetWordStr.value[eligibleSlot];
             isTarget = true;
+            targetSlotIndex = eligibleSlot;
         } else {
             const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
             letter = alphabet[Math.floor(Math.random() * alphabet.length)];
-            isTarget = letter === nextTargetLetter.value;
+            isTarget = false;
+            targetSlotIndex = null;
+        }
+    } else if (isTarget && targetSlotIndex === null && targetWordStr.value) {
+        for (let i = currentLetterIndex.value; i < targetWordStr.value.length; i++) {
+            if (targetWordStr.value[i] === letter && !isTargetSlotOnCanvas(i)) {
+                targetSlotIndex = i;
+                break;
+            }
+        }
+        if (targetSlotIndex === null) {
+            targetSlotIndex = currentLetterIndex.value;
         }
     }
 
@@ -731,6 +791,8 @@ const spawnBubble = (forcedLetter = null, isTarget = false) => {
         radius,
         letter,
         isTarget,
+        targetSlotIndex: isTarget ? targetSlotIndex : null,
+        targetWordId: isTarget && currentWord.value ? currentWord.value.id : null,
         speed,
         color,
         wobble: Math.random() * Math.PI * 2,
@@ -779,10 +841,9 @@ const triggerPowerup = (hitBubble) => {
         freezeTimeRemaining.value = 4;
         playFreezeSound();
         createFloatingText('❄️ FREEZE! (-50% Speed)', x, y, '#38bdf8');
-        // Instantly drop a target letter if not already on screen
-        const hasTargetOnScreen = bubbles.some(b => b.type === 'letter' && b.letter === nextTargetLetter.value);
-        if (!hasTargetOnScreen && nextTargetLetter.value) {
-            spawnBubble(nextTargetLetter.value, true);
+        // Instantly drop current target letter if not already on screen
+        if (!isTargetSlotOnCanvas(currentLetterIndex.value) && nextTargetLetter.value) {
+            spawnTargetBubble(currentLetterIndex.value);
         }
     } else if (powerType === 'shield') {
         shieldCount.value = Math.min(3, shieldCount.value + 1);
@@ -795,10 +856,10 @@ const triggerPowerup = (hitBubble) => {
         playBombSound();
         screenShake = 14;
         createFloatingText('💣 SMART BOMB BLAST!', x, y, '#ef4444');
-        // Clear all distractor bubbles
+        // Clear all distractor bubbles, keeping active target bubbles safe
         for (let i = bubbles.length - 1; i >= 0; i--) {
             const b = bubbles[i];
-            if (b.type === 'letter' && b.letter !== nextTargetLetter.value) {
+            if (b.type === 'letter' && (!b.isTarget || b.targetWordId !== currentWord.value?.id)) {
                 createExplosion(b.x, b.y, '#ef4444', 8);
                 bubbles.splice(i, 1);
             }
@@ -887,6 +948,15 @@ const handleWordCompleted = () => {
         } catch (e) {}
     }
 
+    // Untag leftover target bubbles so they transition to neutral distractor bubbles for the next word
+    for (const b of bubbles) {
+        if (b.isTarget) {
+            b.isTarget = false;
+            b.targetSlotIndex = null;
+            b.targetWordId = null;
+        }
+    }
+
     currentWordIndex.value++;
     currentLetterIndex.value = 0;
     checkPrefetchNextWords();
@@ -950,7 +1020,13 @@ const shootLetter = (letterChar, sourceBubble = null) => {
         } else {
             const matchingBubbles = bubbles.filter(b => b.type === 'letter' && b.letter === charUpper);
             if (matchingBubbles.length > 0) {
-                matchingBubbles.sort((a, b) => b.y - a.y);
+                // Utamakan bubble target untuk slot yang sedang aktif, atau yang posisinya paling bawah
+                matchingBubbles.sort((a, b) => {
+                    const aIsCurrent = (a.isTarget && a.targetSlotIndex === currentLetterIndex.value) ? 1 : 0;
+                    const bIsCurrent = (b.isTarget && b.targetSlotIndex === currentLetterIndex.value) ? 1 : 0;
+                    if (aIsCurrent !== bIsCurrent) return bIsCurrent - aIsCurrent;
+                    return b.y - a.y;
+                });
                 const targetB = matchingBubbles[0];
                 const idx = bubbles.indexOf(targetB);
                 if (idx !== -1) bubbles.splice(idx, 1);
@@ -1240,9 +1316,9 @@ const updateAndDraw = (now) => {
     const spawnInterval = baseSpawnRate * (activeConfig.value.speedMultiplier ? (1 / Math.max(0.5, activeConfig.value.speedMultiplier)) : 1);
     if (now - lastSpawnTime > spawnInterval) {
         spawnBubble();
-        const hasTargetOnScreen = bubbles.some(b => b.type === 'letter' && b.letter === nextTargetLetter.value);
-        if (!hasTargetOnScreen && nextTargetLetter.value) {
-            spawnBubble(nextTargetLetter.value, true);
+        // Pastikan huruf target aktif (currentLetterIndex) selalu ada di canvas agar pemain tidak buntu
+        if (!isTargetSlotOnCanvas(currentLetterIndex.value) && nextTargetLetter.value) {
+            spawnTargetBubble(currentLetterIndex.value);
         }
         lastSpawnTime = now;
     }
@@ -1798,18 +1874,24 @@ onUnmounted(() => {
                         @pointerdown.stop.prevent="handleCanvasPointer"
                     ></canvas>
 
-                    <!-- Bottom Power-Up / Spacebar Quick Hint Overlay (Left Side) -->
-                    <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 pointer-events-none flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 border border-slate-700/60 backdrop-blur-md shadow-lg text-[9px] sm:text-[10px] text-slate-300">
-                        <span class="hidden sm:inline px-1 py-0.2 rounded bg-slate-800 text-amber-300 font-mono font-bold text-[8px] sm:text-[9px] border border-amber-500/30">SPASI</span>
-                        <span>{{ isKeyboardEnabled ? 'Ketik huruf di keyboard ⌨️' : 'Tap bubble di layar 🚀' }}</span>
-                    </div>
-
-                    <!-- Action Controls in Bottom-Right Corner (Keyboard Toggle & Audio FAB) -->
+                    <!-- Bottom-Right Controls & Hints: [spasi: tap power up] [ketik: tap bubble] -->
                     <div
-                        class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center space-x-2"
+                        class="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2"
                         @pointerdown.stop
                         @click.stop
                     >
+                        <!-- Quick Hint Badges: [spasi: tap power up] [ketik: tap bubble] -->
+                        <div class="pointer-events-none flex items-center space-x-1 sm:space-x-1.5">
+                            <div class="flex items-center space-x-1 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-950/90 border border-slate-700/70 backdrop-blur-md shadow-md text-[8px] sm:text-xs text-slate-300">
+                                <span class="px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[7px] sm:text-[9.5px] border border-amber-500/40 leading-none">SPASI:</span>
+                                <span class="font-medium whitespace-nowrap text-slate-200 leading-none">tap power up</span>
+                            </div>
+                            <div class="flex items-center space-x-1 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-950/90 border border-slate-700/70 backdrop-blur-md shadow-md text-[8px] sm:text-xs text-slate-300">
+                                <span class="px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold text-[7px] sm:text-[9.5px] border border-indigo-500/40 leading-none">KETIK:</span>
+                                <span class="font-medium whitespace-nowrap text-slate-200 leading-none">tap bubble</span>
+                            </div>
+                        </div>
+
                         <!-- Pure Icon Keyboard Toggle Button (No text, no slider) -->
                         <button
                             type="button"
@@ -1817,13 +1899,13 @@ onUnmounted(() => {
                             @click.stop="toggleMobileKeyboard"
                             :title="isKeyboardEnabled ? 'Matikan Keyboard Virtual' : 'Aktifkan Keyboard Virtual'"
                             :aria-label="isKeyboardEnabled ? 'Matikan keyboard virtual' : 'Aktifkan keyboard virtual'"
-                            class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 border-2 shadow-xl active:scale-90 cursor-pointer select-none"
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 border-2 shadow-xl active:scale-90 cursor-pointer select-none shrink-0"
                             :class="isKeyboardEnabled
                                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-400/30 shadow-amber-500/40'
                                 : 'bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-white border-slate-700/80 ring-2 ring-slate-700/20 shadow-black/40'"
                         >
                             <!-- Keyboard Icon SVG -->
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-4-8v8m8-8v8M6 6h12a3 3 0 013 3v6a3 3 0 01-3 3H6a3 3 0 01-3-3V9a3 3 0 013-3z" />
                             </svg>
                         </button>
@@ -1834,7 +1916,7 @@ onUnmounted(() => {
                             :word="currentWord.word"
                             size="lg"
                             title="Dengarkan pengucapan kata"
-                            class="!w-11 !h-11 sm:!w-12 sm:!h-12 !bg-indigo-600 hover:!bg-indigo-500 !text-white shadow-xl shadow-indigo-600/50 border-2 border-indigo-300/40 ring-4 ring-indigo-500/20 active:scale-90 transition-all cursor-pointer"
+                            class="!w-10 !h-10 sm:!w-12 sm:!h-12 !bg-indigo-600 hover:!bg-indigo-500 !text-white shadow-xl shadow-indigo-600/50 border-2 border-indigo-300/40 ring-4 ring-indigo-500/20 active:scale-90 transition-all cursor-pointer shrink-0"
                         />
                     </div>
                 </div>
