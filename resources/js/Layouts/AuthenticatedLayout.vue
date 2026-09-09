@@ -152,48 +152,76 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
         <!-- 2. Mobile App Bottom Navigation Bar (Visible on mobile/tablet < md) -->
         <div
             v-if="!hideNavigation"
-            class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-4 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.5)]"
+            class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-1.5 sm:px-3 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-1 shadow-[0_-8px_25px_rgba(0,0,0,0.5)]"
         >
             <!-- Dashboard Tab -->
             <Link
                 :href="route('dashboard')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
                     route().current('dashboard')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
-                <span class="text-lg">📊</span>
-                <span class="text-[10px] mt-0.5 font-medium tracking-tight">Dashboard</span>
+                <span class="text-base sm:text-lg">📊</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Dashboard</span>
+            </Link>
+
+            <!-- Learn Tab -->
+            <Link
+                :href="route('learn.index')"
+                :class="[
+                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
+                    route().current('learn.*')
+                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
+                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ]"
+            >
+                <span class="text-base sm:text-lg">📖</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Learn</span>
+            </Link>
+
+            <!-- Spell Blaster Tab -->
+            <Link
+                :href="route('games.spell-blaster')"
+                :class="[
+                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
+                    route().current('games.*')
+                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
+                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ]"
+            >
+                <span class="text-base sm:text-lg">⚡</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Spell Blaster</span>
             </Link>
 
             <!-- Pokédex Tab -->
             <Link
                 :href="route('pokedex')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
                     route().current('pokedex')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
-                <span class="text-lg">📚</span>
-                <span class="text-[10px] mt-0.5 font-medium tracking-tight">Pokédex</span>
+                <span class="text-base sm:text-lg">📚</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Pokédex</span>
             </Link>
 
             <!-- Profile Tab -->
             <Link
                 :href="route('profile.edit')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
                     route().current('profile.edit')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
-                <span class="text-lg">👤</span>
-                <span class="text-[10px] mt-0.5 font-medium tracking-tight">Profil</span>
+                <span class="text-base sm:text-lg">👤</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Profil</span>
             </Link>
         </div>
 
