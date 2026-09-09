@@ -31,6 +31,7 @@ data/* copy.*
 /storage/app/private/audio/*
 !/storage/app/private/audio/.gitkeep
 *.log
+*.zip
 .DS_Store
 .env
 .env.backup
