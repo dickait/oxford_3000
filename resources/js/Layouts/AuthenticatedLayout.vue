@@ -52,46 +52,6 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                                 </span>
                             </div>
                         </Link>
-
-                        <!-- Desktop Main Navigation Menu -->
-                        <div class="hidden lg:flex items-center space-x-1 ml-6 pl-6 border-l border-slate-800/80 text-xs font-semibold">
-                            <Link
-                                :href="route('dashboard')"
-                                class="px-2.5 py-1.5 rounded-lg transition-colors"
-                                :class="route().current('dashboard') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
-                            >
-                                Dashboard
-                            </Link>
-                            <Link
-                                :href="route('learn.index')"
-                                class="px-2.5 py-1.5 rounded-lg transition-colors"
-                                :class="route().current('learn.*') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
-                            >
-                                Learn
-                            </Link>
-                            <Link
-                                :href="route('games.spell-blaster')"
-                                class="px-2.5 py-1.5 rounded-lg transition-colors"
-                                :class="route().current('games.*') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
-                            >
-                                Spell Blaster
-                            </Link>
-                            <Link
-                                :href="route('pokedex')"
-                                class="px-2.5 py-1.5 rounded-lg transition-colors"
-                                :class="route().current('pokedex') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
-                            >
-                                Pokédex
-                            </Link>
-                            <Link
-                                :href="route('journals.index')"
-                                class="px-2.5 py-1.5 rounded-lg transition-colors flex items-center space-x-1"
-                                :class="route().current('journals.*') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
-                            >
-                                <span>📝</span>
-                                <span>Jurnal</span>
-                            </Link>
-                        </div>
                     </div>
 
                     <!-- Right Side: Gamification Stats & Actions -->
