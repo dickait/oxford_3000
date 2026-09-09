@@ -25,6 +25,7 @@ from tqdm.asyncio import tqdm_asyncio
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OXFORD_3000_FILE = os.path.join(BASE_DIR, "data", "oxford_3000_enriched.json")
 OXFORD_5000_FILE = os.path.join(BASE_DIR, "data", "oxford_5000_enriched.json")
+OXFORD_C2_FILE = os.path.join(BASE_DIR, "data", "c2_enriched.json")
 OUTPUT_AUDIO_DIR = os.path.join(BASE_DIR, "storage", "app", "private", "audio")
 
 VOICES = {
@@ -61,6 +62,12 @@ def collect_items(dataset_choice="all", type_choice="all"):
             files_to_read.append(OXFORD_5000_FILE)
         elif os.path.exists(os.path.join(BASE_DIR, "data", "oxford_5000_extracted.json")):
             files_to_read.append(os.path.join(BASE_DIR, "data", "oxford_5000_extracted.json"))
+
+    if dataset_choice in ["c2", "all"]:
+        if os.path.exists(OXFORD_C2_FILE):
+            files_to_read.append(OXFORD_C2_FILE)
+        elif os.path.exists(os.path.join(BASE_DIR, "data", "c2_extracted.json")):
+            files_to_read.append(os.path.join(BASE_DIR, "data", "c2_extracted.json"))
             
     for fpath in files_to_read:
         try:
@@ -150,8 +157,8 @@ def main():
             pass
 
     parser = argparse.ArgumentParser(description="Generate offline audio pronunciation files for Oxford vocabulary and example sentences.")
-    parser.add_argument("--dataset", choices=["3000", "5000", "all"], default="all",
-                        help="Pilih dataset: '3000' (Oxford 3000), '5000' (Oxford 5000), atau 'all' (semua). Default: all.")
+    parser.add_argument("--dataset", choices=["3000", "5000", "c2", "all"], default="all",
+                        help="Pilih dataset: '3000' (Oxford 3000), '5000' (Oxford 5000), 'c2' (Oxford C2), atau 'all' (semua). Default: all.")
     parser.add_argument("--type", choices=["words", "sentences", "all"], default="all",
                         help="Pilih tipe konten: 'words' (kata saja), 'sentences' (kalimat contoh saja), atau 'all' (keduanya). Default: all.")
     parser.add_argument("--accent", choices=["us", "uk", "both"], default="both",

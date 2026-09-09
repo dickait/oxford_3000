@@ -8,7 +8,7 @@ use Symfony\Component\Process\Process;
 class PregenerateAudioCommand extends Command
 {
     protected $signature = 'audio:pregenerate 
-                            {--dataset=all : Dataset yang akan di-generate (3000, 5000, atau all)}
+                            {--dataset=all : Dataset yang akan di-generate (3000, 5000, c2, atau all)}
                             {--type=all : Tipe audio yang di-generate (words, sentences, atau all)}
                             {--accent=both : Pilihan aksen (us, uk, atau both)}
                             {--concurrency=25 : Jumlah koneksi paralel concurrent}
