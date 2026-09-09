@@ -124,6 +124,11 @@ class User extends Authenticatable
         return $this->hasMany(GameSession::class);
     }
 
+    public function journals(): HasMany
+    {
+        return $this->hasMany(Journal::class);
+    }
+
     public function achievements(): BelongsToMany
     {
         return $this->belongsToMany(Achievement::class, 'user_achievements')

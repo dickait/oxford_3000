@@ -52,6 +52,46 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                                 </span>
                             </div>
                         </Link>
+
+                        <!-- Desktop Main Navigation Menu -->
+                        <div class="hidden lg:flex items-center space-x-1 ml-6 pl-6 border-l border-slate-800/80 text-xs font-semibold">
+                            <Link
+                                :href="route('dashboard')"
+                                class="px-2.5 py-1.5 rounded-lg transition-colors"
+                                :class="route().current('dashboard') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+                            >
+                                Dashboard
+                            </Link>
+                            <Link
+                                :href="route('learn.index')"
+                                class="px-2.5 py-1.5 rounded-lg transition-colors"
+                                :class="route().current('learn.*') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+                            >
+                                Learn
+                            </Link>
+                            <Link
+                                :href="route('games.spell-blaster')"
+                                class="px-2.5 py-1.5 rounded-lg transition-colors"
+                                :class="route().current('games.*') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+                            >
+                                Spell Blaster
+                            </Link>
+                            <Link
+                                :href="route('pokedex')"
+                                class="px-2.5 py-1.5 rounded-lg transition-colors"
+                                :class="route().current('pokedex') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+                            >
+                                Pokédex
+                            </Link>
+                            <Link
+                                :href="route('journals.index')"
+                                class="px-2.5 py-1.5 rounded-lg transition-colors flex items-center space-x-1"
+                                :class="route().current('journals.*') ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+                            >
+                                <span>📝</span>
+                                <span>Jurnal</span>
+                            </Link>
+                        </div>
                     </div>
 
                     <!-- Right Side: Gamification Stats & Actions -->
@@ -155,6 +195,7 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                                     >
                                         👥 Kelola Pengguna
                                     </DropdownLink>
+                                    <DropdownLink :href="route('journals.index')"> 📝 Jurnal Harian </DropdownLink>
                                     <DropdownLink :href="route('profile.edit')"> Profil Saya </DropdownLink>
                                     <DropdownLink :href="route('logout')" method="post" as="button"> Keluar </DropdownLink>
                                 </template>
@@ -190,27 +231,27 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
         <!-- 2. Mobile App Bottom Navigation Bar (Visible on mobile/tablet < md) -->
         <div
             v-if="!hideNavigation"
-            class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-1.5 sm:px-3 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-1 shadow-[0_-8px_25px_rgba(0,0,0,0.5)]"
+            class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-1 sm:px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-6 gap-0.5 sm:gap-1 shadow-[0_-8px_25px_rgba(0,0,0,0.5)]"
         >
             <!-- Dashboard Tab -->
             <Link
                 :href="route('dashboard')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('dashboard')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
                 <span class="text-base sm:text-lg">📊</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Dashboard</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Dash</span>
             </Link>
 
             <!-- Learn Tab -->
             <Link
                 :href="route('learn.index')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('learn.*')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -224,21 +265,21 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
             <Link
                 :href="route('games.spell-blaster')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('games.*')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
                 <span class="text-base sm:text-lg">⚡</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Spell Blaster</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Spell</span>
             </Link>
 
             <!-- Pokédex Tab -->
             <Link
                 :href="route('pokedex')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('pokedex')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -248,11 +289,25 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                 <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Pokédex</span>
             </Link>
 
+            <!-- Jurnal Tab -->
+            <Link
+                :href="route('journals.index')"
+                :class="[
+                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
+                    route().current('journals.*')
+                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
+                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ]"
+            >
+                <span class="text-base sm:text-lg">📝</span>
+                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Jurnal</span>
+            </Link>
+
             <!-- Profile Tab -->
             <Link
                 :href="route('profile.edit')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('profile.edit')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
