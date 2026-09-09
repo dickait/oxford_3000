@@ -28,9 +28,16 @@ class User extends Authenticatable
         'Apa nama jalan tempat tinggal masa kecilmu?',
     ];
 
+    public const ROLE_SUPER_ADMIN = 'super_admin';
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_USER = 'user';
+
     protected $fillable = [
         'name',
         'email',
+        'role',
+        'is_active',
+        'last_login_at',
         'password',
         'security_question',
         'security_answer',
@@ -48,18 +55,54 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $attributes = [
+        'role' => self::ROLE_USER,
+        'is_active' => true,
+    ];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'last_study_date' => 'date',
+            'last_login_at' => 'datetime',
+            'is_active' => 'boolean',
             'xp' => 'integer',
             'level' => 'integer',
             'streak_count' => 'integer',
             'best_streak' => 'integer',
             'streak_freeze_count' => 'integer',
         ];
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function canManageUsers(): bool
+    {
+        return $this->isSuperAdmin() || $this->isAdmin();
+    }
+
+    public function isMasterSuperAdmin(): bool
+    {
+        return $this->email === 'dickaariptian@gmail.com';
+    }
+
+    public function hasRole(string|array $roles): bool
+    {
+        if (is_array($roles)) {
+            return in_array($this->role, $roles, true);
+        }
+
+        return $this->role === $roles;
     }
 
     protected $appends = [

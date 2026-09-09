@@ -101,6 +101,32 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                             <span>Lv. {{ user.level || 1 }}</span>
                         </div>
 
+                        <!-- Super Admin / Admin Button (Desktop & Mobile) -->
+                        <Link
+                            v-if="user.role === 'super_admin' || user.role === 'admin'"
+                            :href="route('admin.users.index')"
+                            class="hidden sm:flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all shrink-0"
+                            :class="route().current('admin.*')
+                                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30 border border-purple-400'
+                                : 'bg-purple-500/15 border border-purple-500/30 text-purple-300 hover:bg-purple-500/25 hover:text-white'"
+                            title="Panel Manajemen Akun & Pengguna"
+                        >
+                            <span>👑</span>
+                            <span>Kelola Akun</span>
+                        </Link>
+
+                        <Link
+                            v-if="user.role === 'super_admin' || user.role === 'admin'"
+                            :href="route('admin.users.index')"
+                            class="flex sm:hidden items-center justify-center h-7 w-7 rounded-full text-xs shrink-0 transition-all"
+                            :class="route().current('admin.*')
+                                ? 'bg-purple-600 text-white shadow-md border border-purple-400'
+                                : 'bg-purple-500/20 border border-purple-500/40 text-purple-300'"
+                            title="Kelola Akun"
+                        >
+                            <span>👑</span>
+                        </Link>
+
                         <!-- Desktop Profile Dropdown -->
                         <div class="hidden md:block relative ms-1.5">
                             <Dropdown align="right" width="48">
@@ -117,6 +143,18 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                                 </template>
 
                                 <template #content>
+                                    <div
+                                        v-if="user.role === 'super_admin' || user.role === 'admin'"
+                                        class="px-4 py-1.5 border-b border-slate-700/60 text-[10px] font-bold uppercase tracking-wider text-purple-400"
+                                    >
+                                        {{ user.role === 'super_admin' ? '👑 Super Admin' : '🛡️ Admin' }}
+                                    </div>
+                                    <DropdownLink
+                                        v-if="user.role === 'super_admin' || user.role === 'admin'"
+                                        :href="route('admin.users.index')"
+                                    >
+                                        👥 Kelola Pengguna
+                                    </DropdownLink>
                                     <DropdownLink :href="route('profile.edit')"> Profil Saya </DropdownLink>
                                     <DropdownLink :href="route('logout')" method="post" as="button"> Keluar </DropdownLink>
                                 </template>

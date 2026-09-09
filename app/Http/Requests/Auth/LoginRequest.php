@@ -69,6 +69,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (! Auth::user()->is_active) {
+            Auth::guard('web')->logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Akun Anda telah dinonaktifkan oleh administrator. Silakan hubungi dukungan.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

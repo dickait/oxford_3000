@@ -131,6 +131,19 @@ const sampleWord = 'achievement';
                             </p>
 
                             <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] sm:text-xs text-slate-400">
+                                <span
+                                    v-if="user.role === 'super_admin'"
+                                    class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold text-[10px] uppercase"
+                                >
+                                    👑 Super Admin
+                                </span>
+                                <span
+                                    v-else-if="user.role === 'admin'"
+                                    class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-bold text-[10px] uppercase"
+                                >
+                                    🛡️ Admin
+                                </span>
+
                                 <button
                                     type="button"
                                     @click="isLevelModalOpen = true"
@@ -186,6 +199,35 @@ const sampleWord = 'achievement';
                         </Link>
                     </div>
                 </div>
+            </div>
+
+            <!-- Admin Management Banner if user is Admin/Super Admin -->
+            <div
+                v-if="user.role === 'super_admin' || user.role === 'admin'"
+                class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-950/40 via-indigo-950/30 to-slate-900/80 border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg shadow-purple-900/10 backdrop-blur-md"
+            >
+                <div class="flex items-center space-x-3.5">
+                    <span class="text-2xl p-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 shrink-0">👑</span>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h3 class="text-sm sm:text-base font-bold text-white">Panel Manajemen Pengguna & Akun</h3>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/35 uppercase">
+                                {{ user.role === 'super_admin' ? 'Super Admin' : 'Admin' }}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Kelola seluruh pengguna, hak akses peran (roles), status aktif akun, dan reset kata sandi.
+                        </p>
+                    </div>
+                </div>
+
+                <Link
+                    :href="route('admin.users.index')"
+                    class="inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-xs transition-all shadow-md shadow-purple-600/20 active:scale-95 shrink-0 border border-purple-400/30"
+                >
+                    <span>Buka Panel Manajemen</span>
+                    <span>→</span>
+                </Link>
             </div>
 
             <!-- 2. Gamified Stats Grid (2 Cols on Mobile, 4 Cols on Desktop) -->
