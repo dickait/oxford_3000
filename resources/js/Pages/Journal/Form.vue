@@ -7,6 +7,7 @@ import InputError from '@/Components/InputError.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 import AudioButton from '@/Components/AudioButton.vue';
+import CalendarInput from '@/Components/CalendarInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 
@@ -173,23 +174,21 @@ const submitForm = () => {
             <!-- 1. General Journal Meta (Date & Mood) -->
             <div class="p-4 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-md backdrop-blur-md space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Date Input -->
+                    <!-- Date Input with Interactive Calendar Picker -->
                     <div>
-                        <InputLabel for="entry_date" value="Tanggal Jurnal" class="text-slate-300 text-xs font-semibold" />
-                        <input
+                        <CalendarInput
                             id="entry_date"
-                            type="date"
                             v-model="form.entry_date"
-                            class="mt-1 block w-full bg-slate-950 border-slate-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 focus:border-indigo-500 focus:ring-indigo-500"
+                            label="Tanggal Jurnal"
+                            :error="form.errors.entry_date"
                             required
                         />
-                        <InputError :message="form.errors.entry_date" class="mt-1" />
                     </div>
 
                     <!-- Mood Selection -->
                     <div>
                         <InputLabel value="Mood / Suasana Hari Ini" class="text-slate-300 text-xs font-semibold" />
-                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mt-1">
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mt-1.5">
                             <button
                                 v-for="m in moods"
                                 :key="m.value"
@@ -216,7 +215,7 @@ const submitForm = () => {
                         id="title"
                         type="text"
                         v-model="form.title"
-                        class="mt-1 block w-full bg-slate-950 border-slate-800 text-slate-100 focus:border-indigo-500 focus:ring-indigo-500"
+                        class="mt-1 block w-full bg-slate-950 border-slate-800 text-slate-100 focus:border-indigo-500 focus:ring-indigo-500 text-xs sm:text-sm"
                         placeholder="Contoh: Menyelesaikan tugas modul auth & review kosakata C2"
                         required
                     />
@@ -225,13 +224,19 @@ const submitForm = () => {
 
                 <!-- Journal Notes / Content Textarea -->
                 <div>
-                    <InputLabel for="content" value="Catatan Kegiatan & Refleksi Manual" class="text-slate-300 text-xs font-semibold" />
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <InputLabel for="content" value="Catatan Kegiatan & Refleksi Manual" class="text-slate-300 text-xs font-semibold" />
+                        <span class="text-[11px] text-indigo-300/90 flex items-center space-x-1">
+                            <span>💡</span>
+                            <span>Seputar apa yang kamu pelajari dan pengalamanmu hari ini secara manual</span>
+                        </span>
+                    </div>
                     <textarea
                         id="content"
                         v-model="form.content"
-                        rows="5"
-                        class="mt-1 block w-full bg-slate-950 border-slate-800 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:ring-indigo-500 font-sans leading-relaxed"
-                        placeholder="Ketik apa yang kamu kerjakan, hal baru yang kamu temui, atau pengalamanmu hari ini secara manual..."
+                        rows="6"
+                        class="mt-1.5 block w-full bg-slate-950 border-slate-800 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:ring-indigo-500 font-sans leading-relaxed"
+                        placeholder="Ketik apa yang kamu pelajari, apa yang kamu kerjakan, hal baru yang kamu temui, atau pengalaman belajarmu hari ini secara manual..."
                         required
                     ></textarea>
                     <InputError :message="form.errors.content" class="mt-1" />
