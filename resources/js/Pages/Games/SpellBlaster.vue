@@ -1874,38 +1874,38 @@ onUnmounted(() => {
                         @pointerdown.stop.prevent="handleCanvasPointer"
                     ></canvas>
 
-                    <!-- Bottom-Right Controls & Hints: [spasi: tap power up] [ketik: tap bubble] -->
+                    <!-- Bottom-Left Vertical Badges: [spasi: tap power up] (atas) & [ketik: tap bubble] (bawah) -->
+                    <div class="absolute bottom-2.5 left-2.5 sm:bottom-4 sm:left-4 z-20 pointer-events-none flex flex-col items-start space-y-1 sm:space-y-1.5">
+                        <div class="flex items-center space-x-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-950/90 border border-slate-700/70 backdrop-blur-md shadow-md text-[11px] sm:text-xs text-slate-200">
+                            <span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[9.5px] sm:text-[10px] border border-amber-500/40 leading-tight">SPASI:</span>
+                            <span class="font-medium whitespace-nowrap leading-tight">tap power up</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-950/90 border border-slate-700/70 backdrop-blur-md shadow-md text-[11px] sm:text-xs text-slate-200">
+                            <span class="px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold text-[9.5px] sm:text-[10px] border border-indigo-500/40 leading-tight">KETIK:</span>
+                            <span class="font-medium whitespace-nowrap leading-tight">tap bubble</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Right Action Controls (Keyboard Toggle for Mobile & Audio FAB) -->
                     <div
                         class="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2"
                         @pointerdown.stop
                         @click.stop
                     >
-                        <!-- Quick Hint Badges: [spasi: tap power up] [ketik: tap bubble] -->
-                        <div class="pointer-events-none flex items-center space-x-1 sm:space-x-1.5">
-                            <div class="flex items-center space-x-1 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-950/90 border border-slate-700/70 backdrop-blur-md shadow-md text-[8px] sm:text-xs text-slate-300">
-                                <span class="px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[7px] sm:text-[9.5px] border border-amber-500/40 leading-none">SPASI:</span>
-                                <span class="font-medium whitespace-nowrap text-slate-200 leading-none">tap power up</span>
-                            </div>
-                            <div class="flex items-center space-x-1 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-950/90 border border-slate-700/70 backdrop-blur-md shadow-md text-[8px] sm:text-xs text-slate-300">
-                                <span class="px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold text-[7px] sm:text-[9.5px] border border-indigo-500/40 leading-none">KETIK:</span>
-                                <span class="font-medium whitespace-nowrap text-slate-200 leading-none">tap bubble</span>
-                            </div>
-                        </div>
-
-                        <!-- Pure Icon Keyboard Toggle Button (No text, no slider) -->
+                        <!-- Pure Icon Keyboard Toggle Button (Hanya tampil di Mobile View, disembunyikan di Desktop) -->
                         <button
                             type="button"
                             @pointerdown.prevent
                             @click.stop="toggleMobileKeyboard"
                             :title="isKeyboardEnabled ? 'Matikan Keyboard Virtual' : 'Aktifkan Keyboard Virtual'"
                             :aria-label="isKeyboardEnabled ? 'Matikan keyboard virtual' : 'Aktifkan keyboard virtual'"
-                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 border-2 shadow-xl active:scale-90 cursor-pointer select-none shrink-0"
+                            class="flex sm:hidden w-10 h-10 rounded-full items-center justify-center transition-all duration-200 border-2 shadow-xl active:scale-90 cursor-pointer select-none shrink-0"
                             :class="isKeyboardEnabled
                                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-400/30 shadow-amber-500/40'
                                 : 'bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-white border-slate-700/80 ring-2 ring-slate-700/20 shadow-black/40'"
                         >
                             <!-- Keyboard Icon SVG -->
-                            <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-4-8v8m8-8v8M6 6h12a3 3 0 013 3v6a3 3 0 01-3 3H6a3 3 0 01-3-3V9a3 3 0 013-3z" />
                             </svg>
                         </button>
