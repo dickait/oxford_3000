@@ -35,30 +35,45 @@
       "stage_id": 1,
       "number": "01",
       "icon": "🧩",
-      "title": "Anatomi Kata (Parts of Speech)",
-      "subtitle": "Mengenal 4 peran pokok kata dalam kalimat",
-      "problem": "Kenapa banyak sekali istilah grammar? Apa sebenarnya fungsi kata benda, kata kerja, kata sifat, dan kata keterangan?",
-      "concept": "Setiap kata memiliki 'posisi pemain' di dalam tim. Ada yang bertugas menjadi pemain (Noun), penggerak aksi (Verb), penghias warna (Adjective), atau penjelas cara dan waktu (Adverb). Mengetahui perannya membuat kita tahu di mana meletakkannya.",
+      "title": "Anatomi Kata & Ciri Akhiran (Parts of Speech & Suffixes)",
+      "subtitle": "7 Keluarga Kata Pokok dan Rahasia Akhiran (-ment, -tion, -ous, -ly, -ize)",
+      "problem": "Kenapa banyak sekali istilah grammar? Bagaimana cara membedakan kata benda, kata kerja, kata sifat, dan kata keterangan tanpa harus terus-menerus membuka kamus?",
+      "concept": "Setiap kata memiliki peran pemain di tim kalimat (Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction). Menariknya, Anda tidak perlu menghafal ribuan kata satu per satu; cukup perhatikan 'ekornya' (akhiran kata/suffix) untuk mengenali jenis katanya secara instan!",
       "pattern": [
         {
           "label": "Noun (Benda)",
-          "role": "Orang / Tempat / Benda / Ide",
+          "role": "Orang / Benda / Ide (-ment, -tion, -ness)",
           "color": "amber"
         },
         {
+          "label": "Pronoun (Ganti)",
+          "role": "Pengganti Benda (he, she, it, they, we)",
+          "color": "blue"
+        },
+        {
           "label": "Verb (Kerja)",
-          "role": "Aksi Fisik atau Keadaan",
+          "role": "Aksi Fisik / Keadaan (-ize, -en, -ify)",
           "color": "emerald"
         },
         {
           "label": "Adjective (Sifat)",
-          "role": "Menerangkan Kata Benda",
+          "role": "Menerangkan Benda (-ous, -ful, -able)",
           "color": "purple"
         },
         {
           "label": "Adverb (Keterangan)",
-          "role": "Menerangkan Cara / Waktu",
+          "role": "Menerangkan Aksi / Derajat (-ly, -ward)",
           "color": "cyan"
+        },
+        {
+          "label": "Preposition (Depan)",
+          "role": "Penunjuk Posisi / Arah (in, on, at, under)",
+          "color": "rose"
+        },
+        {
+          "label": "Conjunction (Hubung)",
+          "role": "Jembatan Dua Ide (and, but, because)",
+          "color": "slate"
         }
       ],
       "examples": [
@@ -67,14 +82,28 @@
           "correct": "The happy dog runs quickly.",
           "translation": "Anjing yang bahagia itu berlari dengan cepat.",
           "audio_text": "The happy dog runs quickly.",
-          "note": "'Quickly' (Adverb) menerangkan cara berlari 'runs'."
+          "note": "'Quickly' (Adverb dengan akhiran -ly) menerangkan cara berlari 'runs'."
         },
         {
           "wrong": "She is a beautifully girl.",
           "correct": "She is a beautiful girl.",
           "translation": "Dia adalah gadis yang cantik.",
           "audio_text": "She is a beautiful girl.",
-          "note": "'Beautiful' (Adjective) menerangkan kata benda 'girl'."
+          "note": "'Beautiful' (Adjective dengan akhiran -ful) menerangkan kata benda 'girl'."
+        },
+        {
+          "wrong": "The country showed great develop last year.",
+          "correct": "The country showed great development last year.",
+          "translation": "Negara itu menunjukkan perkembangan yang luar biasa tahun lalu.",
+          "audio_text": "The country showed great development last year.",
+          "note": "Akhiran -ment membentuk kata benda 'development' setelah kata sifat 'great'."
+        },
+        {
+          "wrong": "Driving fast on a rainy night is danger.",
+          "correct": "Driving fast on a rainy night is dangerous.",
+          "translation": "Menyetir cepat di malam hujan itu berbahaya.",
+          "audio_text": "Driving fast on a rainy night is dangerous.",
+          "note": "Akhiran -ous membentuk kata sifat 'dangerous' setelah kata kerja To Be 'is'."
         }
       ],
       "quiz": {
@@ -83,15 +112,15 @@
         "options": [
           {
             "id": "A",
-            "text": "Adjective (Kata Sifat)",
-            "correct": false,
-            "feedback": "Kurang tepat! Akhiran -ly di sini menerangkan cara menyetir (kata kerja), jadi merupakan Adverb."
+            "text": "Adverb (Kata Keterangan)",
+            "correct": true,
+            "feedback": "Tepat sekali! Akhiran -ly di sini menerangkan cara menyetir 'drives', jadi merupakan Adverb."
           },
           {
             "id": "B",
-            "text": "Adverb (Kata Keterangan)",
-            "correct": true,
-            "feedback": "Tepat sekali! 'Carefully' menerangkan kata kerja 'drives' (menyetir dengan hati-hati)."
+            "text": "Adjective (Kata Sifat)",
+            "correct": false,
+            "feedback": "Kurang tepat! Kata sifat menerangkan kata benda, sedangkan di sini menerangkan cara aksi 'drives'."
           }
         ]
       },
@@ -101,7 +130,15 @@
         "verb",
         "adjective",
         "adverb",
-        "anatomi kata"
+        "pronoun",
+        "preposition",
+        "conjunction",
+        "suffixes",
+        "akhiran kata",
+        "-ment",
+        "-tion",
+        "-ous",
+        "-ly"
       ],
       "quizzes": [
         {
@@ -110,51 +147,145 @@
           "options": [
             {
               "id": "A",
-              "text": "Adjective (Kata Sifat)",
-              "correct": false,
-              "feedback": "Kurang tepat! Akhiran -ly di sini menerangkan cara menyetir (kata kerja), jadi merupakan Adverb."
+              "text": "Adverb (Kata Keterangan)",
+              "correct": true,
+              "feedback": "Tepat sekali! Akhiran -ly di sini menerangkan cara menyetir 'drives', jadi merupakan Adverb."
             },
             {
               "id": "B",
-              "text": "Adverb (Kata Keterangan)",
-              "correct": true,
-              "feedback": "Tepat sekali! 'Carefully' menerangkan kata kerja 'drives' (menyetir dengan hati-hati)."
+              "text": "Adjective (Kata Sifat)",
+              "correct": false,
+              "feedback": "Kurang tepat! Kata sifat menerangkan kata benda, sedangkan di sini menerangkan cara aksi 'drives'."
             }
           ]
         },
         {
           "id": 2,
-          "question": "Dalam kalimat 'The delicious food is ready', kata 'delicious' berperan sebagai apa?",
+          "question": "Kata yang berakhiran '-ment' seperti 'development' dan 'agreement' umumnya tergolong kelas kata apa?",
           "options": [
             {
               "id": "A",
-              "text": "Adjective (Kata Sifat)",
+              "text": "Noun (Kata Benda)",
               "correct": true,
-              "feedback": "Tepat! 'Delicious' menerangkan kualitas dan sifat dari kata benda 'food'."
+              "feedback": "Tepat! Akhiran -ment adalah ciri khas pembentuk kata benda (Noun) dari kata kerja (develop -> development)."
             },
             {
               "id": "B",
-              "text": "Noun (Kata Benda)",
+              "text": "Verb (Kata Kerja)",
               "correct": false,
-              "feedback": "Kurang tepat. 'Food' adalah kata benda, sedangkan 'delicious' adalah kata sifatnya."
+              "feedback": "Kurang tepat. Kata kerjanya adalah 'develop', sedangkan 'development' adalah bentuk bendanya."
             }
           ]
         },
         {
           "id": 3,
-          "question": "Manakah kata di bawah ini yang tergolong Verb (Kata Kerja)?",
+          "question": "Manakah kata di bawah ini yang tergolong Adjective (Kata Sifat)?",
           "options": [
             {
               "id": "A",
-              "text": "Beautiful",
-              "correct": false,
-              "feedback": "'Beautiful' adalah Adjective (kata sifat), bukan kata kerja."
+              "text": "Dangerous",
+              "correct": true,
+              "feedback": "Benar sekali! Akhiran -ous (seperti dangerous, famous, delicious) adalah penanda khas Kata Sifat."
             },
             {
               "id": "B",
-              "text": "Create",
-              "correct": true,
-              "feedback": "Benar! 'Create' (menciptakan) adalah kata kerja yang menyatakan aksi."
+              "text": "Danger",
+              "correct": false,
+              "feedback": "'Danger' adalah kata benda (bahaya). Bentuk sifatnya adalah 'dangerous' (berbahaya)."
+            }
+          ]
+        }
+      ],
+      "suffixes": [
+        {
+          "pos": "Noun (Kata Benda)",
+          "color": "amber",
+          "list": [
+            {
+              "suffix": "-ment",
+              "examples": "development, government, agreement"
+            },
+            {
+              "suffix": "-tion / -sion",
+              "examples": "action, education, decision"
+            },
+            {
+              "suffix": "-ness",
+              "examples": "happiness, sadness, darkness"
+            },
+            {
+              "suffix": "-ity",
+              "examples": "activity, reality, ability"
+            },
+            {
+              "suffix": "-er / -or",
+              "examples": "teacher, driver, actor (pelaku)"
+            }
+          ]
+        },
+        {
+          "pos": "Adjective (Kata Sifat)",
+          "color": "purple",
+          "list": [
+            {
+              "suffix": "-ous / -ious",
+              "examples": "dangerous, famous, delicious"
+            },
+            {
+              "suffix": "-ful",
+              "examples": "careful, helpful, beautiful"
+            },
+            {
+              "suffix": "-less",
+              "examples": "hopeless, careless, painless"
+            },
+            {
+              "suffix": "-ive",
+              "examples": "creative, active, expensive"
+            },
+            {
+              "suffix": "-able / -ible",
+              "examples": "comfortable, flexible, visible"
+            }
+          ]
+        },
+        {
+          "pos": "Verb (Kata Kerja)",
+          "color": "emerald",
+          "list": [
+            {
+              "suffix": "-ize / -ise",
+              "examples": "realize, modernize, organize"
+            },
+            {
+              "suffix": "-en",
+              "examples": "strengthen, widen, sharpen"
+            },
+            {
+              "suffix": "-ify",
+              "examples": "simplify, clarify, purify"
+            },
+            {
+              "suffix": "-ate",
+              "examples": "activate, create, motivate"
+            }
+          ]
+        },
+        {
+          "pos": "Adverb (Keterangan)",
+          "color": "cyan",
+          "list": [
+            {
+              "suffix": "-ly",
+              "examples": "quickly, slowly, carefully"
+            },
+            {
+              "suffix": "-ward",
+              "examples": "forward, backward, toward"
+            },
+            {
+              "suffix": "⚠️ Jebakan",
+              "examples": "friendly, lovely adalah Kata Sifat!"
             }
           ]
         }

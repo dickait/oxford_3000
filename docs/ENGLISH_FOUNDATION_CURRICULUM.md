@@ -138,15 +138,23 @@ Setiap komunikasi manusia hanya terbagi dalam 4 kerangka:
 
 ## 🔍 Rincian Modul Pembelajaran per Bab
 
-### Bab 1: 🧩 Anatomi Kata (Parts of Speech)
-* **Masalah Pembelajar:** *"Kenapa banyak sekali istilah grammar? Apa gunanya tahu kata benda atau kata sifat?"*
-* **Konsep:** Setiap kata memiliki "pekerjaan" di dalam kalimat, sama seperti peran pemain di tim sepak bola (Kiper, Bek, Striker).
-* **Materi:**
-  * **Noun (Benda):** Nama orang, tempat, benda, ide (*cat, Jakarta, happiness*).
-  * **Verb (Kerja):** Aksi atau keadaan (*run, sleep, is*).
-  * **Adjective (Sifat):** Menjelaskan benda (*smart, red, fast*).
-  * **Adverb (Keterangan):** Menjelaskan cara, tempat, waktu (*quickly, here, yesterday*).
-* **Mini Practice:** Mengidentifikasi kelas kata dalam kalimat sederhana: *"The happy dog runs fast."*
+### Bab 1: 🧩 Anatomi Kata & Ciri Akhiran (Parts of Speech & Suffixes)
+* **Masalah Pembelajar:** *"Kenapa banyak sekali istilah grammar? Bagaimana cara membedakan kata benda, kata kerja, kata sifat, dan kata keterangan tanpa harus terus-menerus membuka kamus?"*
+* **Konsep:** Setiap kata memiliki peran pemain di tim kalimat (7 Keluarga Pokok):
+  1. **Noun (Kata Benda):** Menamai orang, tempat, benda, konsep (*doctor, development, happiness*).
+  2. **Pronoun (Kata Ganti):** Pengganti benda agar tidak berulang (*he, she, it, they, us*).
+  3. **Verb (Kata Kerja):** Penggerak aksi fisik atau keadaan (*run, create, is, have*).
+  4. **Adjective (Kata Sifat):** Menerangkan kualitas kata benda (*dangerous, creative, beautiful*).
+  5. **Adverb (Kata Keterangan):** Menerangkan cara, tempat, waktu, atau derajat (*quickly, diligently, very*).
+  6. **Preposition (Kata Depan):** Penunjuk posisi ruang, waktu, atau arah (*in, on, at, under*).
+  7. **Conjunction (Kata Hubung):** Jembatan penyambung ide (*and, but, because, although*).
+* **Katalog Ciri Akhiran Kata (Suffixes Cheat Sheet):**
+  * **Noun Suffixes:** `-ment` (*development*), `-tion/-sion` (*education, decision*), `-ness` (*happiness*), `-ity` (*activity*), `-er/-or` (*teacher, actor*).
+  * **Adjective Suffixes:** `-ous` (*dangerous*), `-ful` (*careful*), `-less` (*careless*), `-ive` (*creative*), `-able/-ible` (*comfortable*).
+  * **Verb Suffixes:** `-ize/-ise` (*realize*), `-en` (*widen*), `-ify` (*simplify*), `-ate` (*activate*).
+  * **Adverb Suffixes:** `-ly` (*quickly, carefully*), `-ward` (*forward*).
+  * **⚠️ Jebakan Suffix:** Noun + *-ly* = Adjective (*friendly, lovely, costly*).
+* **Mini Practice:** Mengidentifikasi kelas kata dan menebak arti dari akhiran (*development, dangerous, carefully*).
 
 ---
 

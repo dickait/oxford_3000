@@ -229,6 +229,8 @@ const patternColorClass = (color) => {
             return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
         case 'blue':
             return 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+        case 'slate':
+            return 'bg-slate-700/30 text-slate-300 border-slate-600/40';
         default:
             return 'bg-slate-800 text-slate-200 border-slate-700';
     }
@@ -544,6 +546,7 @@ const patternColorClass = (color) => {
                                     </div>
                                     <div :class="[
                                         'grid gap-2.5',
+                                        chapter.pattern.length >= 7 ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7' :
                                         chapter.pattern.length === 5 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' :
                                         chapter.pattern.length === 4 ? 'grid-cols-2 sm:grid-cols-4' :
                                         chapter.pattern.length === 3 ? 'grid-cols-1 sm:grid-cols-3' :
@@ -559,6 +562,38 @@ const patternColorClass = (color) => {
                                         >
                                             <span class="font-bold text-sm tracking-wide">{{ pat.label }}</span>
                                             <span class="text-xs opacity-80 mt-1 leading-snug">{{ formatText(pat.role) }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Section 3B: Suffixes & Karakteristik Kata (Jika Ada) -->
+                                <div v-if="chapter.suffixes && chapter.suffixes.length > 0" class="space-y-3">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                                        <span>🔍</span>
+                                        <span>Karakteristik & Ciri Akhiran Kata (Suffixes Cheat Sheet)</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                        <div
+                                            v-for="(grp, gIdx) in chapter.suffixes"
+                                            :key="gIdx"
+                                            :class="[
+                                                'p-4 rounded-xl border space-y-3 transition-all',
+                                                patternColorClass(grp.color)
+                                            ]"
+                                        >
+                                            <div class="font-bold text-xs uppercase tracking-wider border-b pb-2 border-current/20 flex items-center justify-between">
+                                                <span>{{ grp.pos }}</span>
+                                            </div>
+                                            <div class="space-y-2.5 text-xs">
+                                                <div v-for="(item, iIdx) in grp.list" :key="iIdx" class="space-y-0.5">
+                                                    <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-black/25 text-white inline-block text-[11px]">
+                                                        {{ item.suffix }}
+                                                    </span>
+                                                    <p class="opacity-90 text-[11px] leading-snug">
+                                                        {{ item.examples }}
+                                                    </p>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
