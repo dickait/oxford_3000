@@ -1,0 +1,577 @@
+{
+  "section": "structure",
+  "section_title": "Section 2: Structure & Written Expression Practice Engine",
+  "description": "Latihan drilling terfokus untuk Part A (Sentence Completion) dan Part B (Written Expression / Error Identification) dengan analisis eliminasi instan.",
+  "questions": [
+    {
+      "id": 1,
+      "type": "part_a",
+      "cluster_id": 1,
+      "module_code": "MOD-1.2",
+      "sentence": "The ancient manuscripts _______ by a team of archaeologists in the remote cave yesterday.",
+      "options": [
+        {
+          "id": "A",
+          "text": "discovered"
+        },
+        {
+          "id": "B",
+          "text": "were discovered"
+        },
+        {
+          "id": "C",
+          "text": "they were discovered"
+        },
+        {
+          "id": "D",
+          "text": "were discovering"
+        }
+      ],
+      "correct": "B",
+      "trap_type": "Passive Voice & Missing Verb",
+      "explanation": "Subjek 'The ancient manuscripts' adalah benda mati jamak yang menerima aksi penemuan (pasif) di masa lampau ('yesterday'). Opsi (B) 'were discovered' melengkapi kalimat dengan To Be lampau jamak + V3.\n\nEliminasi:\n- (A) 'discovered' adalah bentuk aktif lampau (manuskrip tidak menemukan dirinya sendiri).\n- (C) 'they were discovered' menciptakan Double Subject (manuscripts + they).\n- (D) 'were discovering' adalah bentuk aktif past continuous."
+    },
+    {
+      "id": 2,
+      "type": "part_a",
+      "cluster_id": 2,
+      "module_code": "MOD-2.2",
+      "sentence": "With his research team in the university laboratory, _______ a groundbreaking antibiotic compound.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Dr. Aris discovered"
+        },
+        {
+          "id": "B",
+          "text": "the discovery of"
+        },
+        {
+          "id": "C",
+          "text": "discovered"
+        },
+        {
+          "id": "D",
+          "text": "was discovered"
+        }
+      ],
+      "correct": "A",
+      "trap_type": "Objects of Prepositions & Missing Subject",
+      "explanation": "Frasa 'With his research team in the university laboratory' di awal kalimat adalah dua frasa preposisi berturut-turut. Objek preposisi tidak bisa menjadi Subject. Kalimat ini belum memiliki Subject dan Verb utama.\n\nEliminasi:\n- (A) Benar karena menyediakan Subject ('Dr. Aris') dan Verb ('discovered').\n- (B) 'the discovery of' hanya frasa kata benda tanpa kata kerja.\n- (C) & (D) hanya menyediakan kata kerja tanpa subjek pelaku."
+    },
+    {
+      "id": 3,
+      "type": "part_a",
+      "cluster_id": 3,
+      "module_code": "MOD-3.2",
+      "sentence": "The international flight was canceled _______ severe turbulence in the upper atmosphere.",
+      "options": [
+        {
+          "id": "A",
+          "text": "because"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "since"
+        },
+        {
+          "id": "D",
+          "text": "as"
+        }
+      ],
+      "correct": "B",
+      "trap_type": "Connector vs Preposition",
+      "explanation": "'severe turbulence in the upper atmosphere' adalah frasa kata benda (Noun Phrase) tanpa ada kata kerja (Verb). Oleh karena itu, kita membutuhkan PREPOSISI ('because of'), bukan kata hubung klausa.\n\nEliminasi:\n- (A), (C), (D) adalah Connectors (kata hubung klausa) yang wajib diikuti Subject + Verb."
+    },
+    {
+      "id": 4,
+      "type": "part_a",
+      "cluster_id": 4,
+      "module_code": "MOD-4.1",
+      "sentence": "Rarely _______ such extreme temperature fluctuations in this tropical archipelago.",
+      "options": [
+        {
+          "id": "A",
+          "text": "meteorologists record"
+        },
+        {
+          "id": "B",
+          "text": "do meteorologists record"
+        },
+        {
+          "id": "C",
+          "text": "have recorded meteorologists"
+        },
+        {
+          "id": "D",
+          "text": "meteorologists have recorded"
+        }
+      ],
+      "correct": "B",
+      "trap_type": "Negative Adverb Inversion",
+      "explanation": "Kata keterangan bernada negatif 'Rarely' diletakkan di awal kalimat, memicu inversi: Auxiliary + Subject + Main Verb.\n\nEliminasi:\n- (B) 'do (Aux) + meteorologists (S) + record (V)' adalah susunan inversi yang tepat.\n- (A) & (D) menggunakan urutan normal tanpa inversi.\n- (C) salah karena membalikkan kata kerja utama bersama kata bantu sekaligus."
+    },
+    {
+      "id": 5,
+      "type": "part_a",
+      "cluster_id": 2,
+      "module_code": "MOD-2.5",
+      "sentence": "The number of endangered bird species in the national park _______ steadily over the past five years.",
+      "options": [
+        {
+          "id": "A",
+          "text": "have increased"
+        },
+        {
+          "id": "B",
+          "text": "has increased"
+        },
+        {
+          "id": "C",
+          "text": "are increasing"
+        },
+        {
+          "id": "D",
+          "text": "increasing"
+        }
+      ],
+      "correct": "B",
+      "trap_type": "The Number of vs A Number of",
+      "explanation": "Frasa 'The number of + plural noun' berarti angka total (tunggal) dan wajib berpasangan dengan SINGULAR VERB ('has increased'). Waktu 'over the past five years' menunjukkan Present Perfect.\n\nEliminasi:\n- (A) & (C) menggunakan kata kerja jamak (have, are).\n- (D) 'increasing' bukanlah kata kerja lengkap tanpa To Be."
+    },
+    {
+      "id": 6,
+      "type": "part_a",
+      "cluster_id": 1,
+      "module_code": "MOD-1.5",
+      "sentence": "The safety committee strongly recommended that every factory worker _______ safety goggles at all times.",
+      "options": [
+        {
+          "id": "A",
+          "text": "wears"
+        },
+        {
+          "id": "B",
+          "text": "wear"
+        },
+        {
+          "id": "C",
+          "text": "is wearing"
+        },
+        {
+          "id": "D",
+          "text": "must wear"
+        }
+      ],
+      "correct": "B",
+      "trap_type": "Subjunctive Mood",
+      "explanation": "Setelah kata kerja rekomendasi/desakan ('recommended that...'), klausa subordinat wajib menggunakan kata kerja bentuk dasar (Bare Infinitive V1) tanpa akhiran -s, meskipun subjeknya tunggal ('every factory worker').\n\nEliminasi:\n- (A) 'wears' salah karena menambahkan -s pada modus subjungtif.\n- (C) & (D) menambahkan modal/To Be yang tidak baku dalam konstruksi subjungtif formal."
+    },
+    {
+      "id": 7,
+      "type": "part_a",
+      "cluster_id": 5,
+      "module_code": "MOD-5.1",
+      "sentence": "The power lines _______ by the violent typhoon caused widespread electricity blackouts across the province.",
+      "options": [
+        {
+          "id": "A",
+          "text": "damaged"
+        },
+        {
+          "id": "B",
+          "text": "they were damaged"
+        },
+        {
+          "id": "C",
+          "text": "were damaged"
+        },
+        {
+          "id": "D",
+          "text": "damaging"
+        }
+      ],
+      "correct": "A",
+      "trap_type": "Reduced Adjective Clause (Past Participle)",
+      "explanation": "Kalimat sudah memiliki Main Verb yaitu 'caused'. Maka bagian rumpang berfungsi sebagai modifier penjelas 'The power lines' (hasil reduksi dari 'which were damaged').\n\nEliminasi:\n- (A) 'damaged' (V3 pasif) tepat menerangkan kabel listrik yang dirusak badai.\n- (B) menciptakan Double Subject ('they').\n- (C) 'were damaged' menciptakan Double Verb ('were damaged' dan 'caused' tanpa conjunction).\n- (D) 'damaging' (aktif) salah secara logika karena kabel tidak merusak dirinya sendiri."
+    },
+    {
+      "id": 8,
+      "type": "part_a",
+      "cluster_id": 3,
+      "module_code": "MOD-3.1",
+      "sentence": "_______ the temperature dropped below freezing, the delicate citrus crops survived without severe damage.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Although"
+        },
+        {
+          "id": "B",
+          "text": "Despite"
+        },
+        {
+          "id": "C",
+          "text": "Because of"
+        },
+        {
+          "id": "D",
+          "text": "In spite of"
+        }
+      ],
+      "correct": "A",
+      "trap_type": "Adverb Clause Connector of Concession",
+      "explanation": "'the temperature dropped below freezing' adalah klausa lengkap (Subject + Verb). Untuk menyatakan hubungan pertentangan dengan klausa lengkap, gunakan connector 'Although'.\n\nEliminasi:\n- (B), (C), (D) adalah preposisi yang hanya boleh diikuti kata benda."
+    },
+    {
+      "id": 9,
+      "type": "part_a",
+      "cluster_id": 4,
+      "module_code": "MOD-4.3",
+      "sentence": "_______ the warning sirens earlier, the residents could have evacuated the coastal area safely.",
+      "options": [
+        {
+          "id": "A",
+          "text": "If they heard"
+        },
+        {
+          "id": "B",
+          "text": "Had they heard"
+        },
+        {
+          "id": "C",
+          "text": "They had heard"
+        },
+        {
+          "id": "D",
+          "text": "Did they hear"
+        }
+      ],
+      "correct": "B",
+      "trap_type": "Conditional Inversion (Omission of 'If')",
+      "explanation": "Klausa hasil menggunakan 'could have evacuated' (Conditional Type 3). Inversi bentuk lampau bersyarat dengan menghilangkan 'if' adalah 'Had + Subject + V3'.\n\nEliminasi:\n- (B) 'Had they heard' (= If they had heard) adalah pola inversi kondisional yang tepat.\n- (A) 'If they heard' adalah Type 2 (lampau sederhana), tidak cocok dengan 'could have evacuated'.\n- (C) adalah pernyataan tanpa kata hubung kondisional.\n- (D) 'Did they hear' adalah kalimat tanya masa lalu."
+    },
+    {
+      "id": 10,
+      "type": "part_a",
+      "cluster_id": 6,
+      "module_code": "MOD-6.1",
+      "sentence": "The modern architecture program emphasizes creative innovation, technical precision, and _______ in building design.",
+      "options": [
+        {
+          "id": "A",
+          "text": "environmental sustainability"
+        },
+        {
+          "id": "B",
+          "text": "sustainable environment"
+        },
+        {
+          "id": "C",
+          "text": "to sustain the environment"
+        },
+        {
+          "id": "D",
+          "text": "sustainably"
+        }
+      ],
+      "correct": "A",
+      "trap_type": "Parallel Structure",
+      "explanation": "Unsur yang dihubungkan dengan 'and' harus sejajar: 'creative innovation' (Adjective + Noun), 'technical precision' (Adjective + Noun), dan 'environmental sustainability' (Adjective + Noun).\n\nEliminasi:\n- (A) sejajar membentuk Adjective + Noun.\n- (C) adalah to-infinitive (tidak sejajar).\n- (D) adalah adverb tunggal (tidak sejajar)."
+    },
+    {
+      "id": 11,
+      "type": "part_b",
+      "cluster_id": 6,
+      "module_code": "MOD-6.3",
+      "sentence": "The economic {recovery} (A) in the post-war era {developed} (B) {rapid} (C) due to widespread {industrialization} (D).",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "recovery"
+        },
+        {
+          "id": "B",
+          "text": "developed"
+        },
+        {
+          "id": "C",
+          "text": "rapid"
+        },
+        {
+          "id": "D",
+          "text": "industrialization"
+        }
+      ],
+      "correct": "C",
+      "fix": "rapidly",
+      "trap_type": "Adjective vs Adverb",
+      "explanation": "Kata 'rapid' (Adjective) salah karena terletak setelah kata kerja 'developed'. Kata yang menerangkan kata kerja (Verb) wajib berbentuk ADVERB ('rapidly').\n\nAnalisis:\n- (A) 'recovery' (Noun) tepat sebagai subjek.\n- (B) 'developed' (V2) tepat untuk konteks era pascaperang.\n- (C) SALAH ──► harus diperbaiki menjadi 'rapidly'.\n- (D) 'industrialization' (Noun) tepat setelah preposisi 'due to'."
+    },
+    {
+      "id": 12,
+      "type": "part_b",
+      "cluster_id": 6,
+      "module_code": "MOD-6.2",
+      "sentence": "The {scholarship committee} (A) evaluated {both} (B) the applicant's academic {credentials} (C) {as well as} (D) her leadership experience.",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "scholarship committee"
+        },
+        {
+          "id": "B",
+          "text": "both"
+        },
+        {
+          "id": "C",
+          "text": "credentials"
+        },
+        {
+          "id": "D",
+          "text": "as well as"
+        }
+      ],
+      "correct": "D",
+      "fix": "and",
+      "trap_type": "Paired Conjunction Trap",
+      "explanation": "Kata hubung berpasangan untuk 'both' adalah 'and' (Both X and Y), BUKAN 'as well as'.\n\nAnalisis:\n- (D) SALAH ──► ganti 'as well as' menjadi 'and' agar berpasangan serasi dengan 'both' pada (B)."
+    },
+    {
+      "id": 13,
+      "type": "part_b",
+      "cluster_id": 2,
+      "module_code": "MOD-2.5",
+      "sentence": "Each of the {participants} (A) in the annual mathematics {competition} (B) {were} (C) given a certificate of {excellence} (D).",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "participants"
+        },
+        {
+          "id": "B",
+          "text": "competition"
+        },
+        {
+          "id": "C",
+          "text": "were"
+        },
+        {
+          "id": "D",
+          "text": "excellence"
+        }
+      ],
+      "correct": "C",
+      "fix": "was",
+      "trap_type": "Subject-Verb Agreement (Indefinite Pronoun)",
+      "explanation": "Subjek sejati kalimat ini adalah kata ganti tunggal 'Each' (bukan 'participants' yang merupakan objek preposisi 'of'). Oleh karena itu, kata kerja harus berbentuk TUNGGAL ('was', bukan 'were').\n\nAnalisis:\n- (C) SALAH ──► harus diperbaiki menjadi 'was'."
+    },
+    {
+      "id": 14,
+      "type": "part_b",
+      "cluster_id": 1,
+      "module_code": "MOD-1.3",
+      "sentence": "All candidates {applying} (A) for the managerial role {must} (B) {to submit} (C) three letters of {recommendation} (D).",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "applying"
+        },
+        {
+          "id": "B",
+          "text": "must"
+        },
+        {
+          "id": "C",
+          "text": "to submit"
+        },
+        {
+          "id": "D",
+          "text": "recommendation"
+        }
+      ],
+      "correct": "C",
+      "fix": "submit",
+      "trap_type": "Modal Auxiliary Follower",
+      "explanation": "Kata kerja bantu modal ('must', 'can', 'should', dll.) WAJIB langsung diikuti oleh kata kerja bentuk dasar (Bare Infinitive) tanpa awalan 'to'.\n\nAnalisis:\n- (C) SALAH ──► buang 'to', gunakan bentuk dasar 'submit'."
+    },
+    {
+      "id": 15,
+      "type": "part_b",
+      "cluster_id": 3,
+      "module_code": "MOD-3.4",
+      "sentence": "The scientific {theory} (A) {which} (B) the professor discussed {it} (C) during the lecture {remains} (D) controversial.",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "theory"
+        },
+        {
+          "id": "B",
+          "text": "which"
+        },
+        {
+          "id": "C",
+          "text": "it"
+        },
+        {
+          "id": "D",
+          "text": "remains"
+        }
+      ],
+      "correct": "C",
+      "fix": "[dihilangkan]",
+      "trap_type": "Redundant Pronoun in Adjective Clause",
+      "explanation": "Kata penghubung klausa 'which' sudah mewakili dan menggantikan objek 'theory'. Menyisipkan kata ganti 'it' di dalam klausa adalah kesalahan redundansi (kembar).\n\nAnalisis:\n- (C) SALAH ──► kata 'it' harus dihapus sepenuhnya."
+    },
+    {
+      "id": 16,
+      "type": "part_b",
+      "cluster_id": 6,
+      "module_code": "MOD-6.1",
+      "sentence": "The laboratory {technician} (A) is responsible for {cleaning} (B) the glassware, {calibrating} (C) the equipment, and {to record} (D) the test results.",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "technician"
+        },
+        {
+          "id": "B",
+          "text": "cleaning"
+        },
+        {
+          "id": "C",
+          "text": "calibrating"
+        },
+        {
+          "id": "D",
+          "text": "to record"
+        }
+      ],
+      "correct": "D",
+      "fix": "recording",
+      "trap_type": "Parallel Structure with Gerunds",
+      "explanation": "Unsur-unsur yang disambung dengan koma dan 'and' harus setara. Bagian sebelumnya menggunakan bentuk Gerund ('cleaning', 'calibrating'), maka unsur ketiga juga harus berupa GERUND ('recording').\n\nAnalisis:\n- (D) SALAH ──► ganti 'to record' menjadi 'recording' agar sejajar."
+    },
+    {
+      "id": 17,
+      "type": "part_b",
+      "cluster_id": 1,
+      "module_code": "MOD-1.4",
+      "sentence": "The department {head} (A) {made} (B) all new employees {to attend} (C) the mandatory orientation {session} (D).",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "head"
+        },
+        {
+          "id": "B",
+          "text": "made"
+        },
+        {
+          "id": "C",
+          "text": "to attend"
+        },
+        {
+          "id": "D",
+          "text": "session"
+        }
+      ],
+      "correct": "C",
+      "fix": "attend",
+      "trap_type": "Causative Verb Rule",
+      "explanation": "Kata kerja kausatif 'make' (bentuk lampau: 'made') yang menyuruh seseorang melakukan aksi wajib diikuti Bare Infinitive tanpa 'to'.\n\nAnalisis:\n- (C) SALAH ──► buang 'to', gunakan 'attend' (made all new employees attend)."
+    },
+    {
+      "id": 18,
+      "type": "part_b",
+      "cluster_id": 3,
+      "module_code": "MOD-3.2",
+      "sentence": "{Despite} (A) the team {trained} (B) intensely for several months, they {failed} (C) to qualify for the final {tournament} (D).",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "Despite"
+        },
+        {
+          "id": "B",
+          "text": "trained"
+        },
+        {
+          "id": "C",
+          "text": "failed"
+        },
+        {
+          "id": "D",
+          "text": "tournament"
+        }
+      ],
+      "correct": "A",
+      "fix": "Although",
+      "trap_type": "Preposition vs Conjunction",
+      "explanation": "'the team trained intensely' adalah klausa lengkap yang memiliki Subject ('the team') dan Verb ('trained'). Preposisi 'Despite' dilarang diikuti klausa lengkap. Gunakan kata hubung konsesif 'Although'.\n\nAnalisis:\n- (A) SALAH ──► harus diganti menjadi 'Although'."
+    },
+    {
+      "id": 19,
+      "type": "part_b",
+      "cluster_id": 6,
+      "module_code": "MOD-6.3",
+      "sentence": "The {discovery} (A) of penicillin was one of the most {significance} (B) medical {breakthroughs} (C) of the twentieth {century} (D).",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "discovery"
+        },
+        {
+          "id": "B",
+          "text": "significance"
+        },
+        {
+          "id": "C",
+          "text": "breakthroughs"
+        },
+        {
+          "id": "D",
+          "text": "century"
+        }
+      ],
+      "correct": "B",
+      "fix": "significant",
+      "trap_type": "Noun vs Adjective Form",
+      "explanation": "Kata benda jamak 'medical breakthroughs' membutuhkan kata sifat (Adjective) di depannya untuk menerangkan tingkat kepentingannya, bukan kata benda abstrak ('significance').\n\nAnalisis:\n- (B) SALAH ──► akhiran -ance menandai Noun; harus diganti menjadi kata sifat berakhiran -ant: 'significant'."
+    },
+    {
+      "id": 20,
+      "type": "part_b",
+      "cluster_id": 2,
+      "module_code": "MOD-2.1",
+      "sentence": "The {solar panels} (A) {installed} (B) on the roof of the library {they} (C) generate enough electricity to power the entire {facility} (D).",
+      "underlines": [
+        {
+          "id": "A",
+          "text": "solar panels"
+        },
+        {
+          "id": "B",
+          "text": "installed"
+        },
+        {
+          "id": "C",
+          "text": "they"
+        },
+        {
+          "id": "D",
+          "text": "facility"
+        }
+      ],
+      "correct": "C",
+      "fix": "[dihilangkan]",
+      "trap_type": "Double Subject",
+      "explanation": "Subjek kalimat adalah 'The solar panels'. Frasa 'installed on the roof of the library' adalah modifier penjelas. Menyisipkan kata ganti 'they' tepat sebelum kata kerja 'generate' adalah kesalahan Subjek Ganda (Double Subject).\n\nAnalisis:\n- (C) SALAH ──► kata 'they' harus dihapus sepenuhnya."
+    }
+  ]
+}

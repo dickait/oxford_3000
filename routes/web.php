@@ -9,6 +9,7 @@ use App\Http\Controllers\JournalController;
 use App\Http\Controllers\LearnController;
 use App\Http\Controllers\PokedexController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ToeflController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -32,6 +33,8 @@ Route::get('/sitemap.xml', function () {
         ['loc' => $baseUrl.'/dashboard', 'priority' => '0.9', 'changefreq' => 'daily'],
         ['loc' => $baseUrl.'/pokedex', 'priority' => '0.9', 'changefreq' => 'weekly'],
         ['loc' => $baseUrl.'/foundations', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl.'/toefl/theory', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl.'/toefl/practice', 'priority' => '0.9', 'changefreq' => 'weekly'],
         ['loc' => $baseUrl.'/learn', 'priority' => '0.9', 'changefreq' => 'daily'],
         ['loc' => $baseUrl.'/games/spell-blaster', 'priority' => '0.9', 'changefreq' => 'weekly'],
     ];
@@ -57,6 +60,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Fondasi Bahasa Inggris (Mental Models & 18 Chapters)
     Route::get('/foundations', [FoundationController::class, 'index'])->name('foundations.index');
+
+    // TOEFL ITP: Theory Codex & Practice Engine
+    Route::get('/toefl/theory', [ToeflController::class, 'theory'])->name('toefl.theory');
+    Route::get('/toefl/practice', [ToeflController::class, 'practice'])->name('toefl.practice');
 
     Route::get('/learn', [LearnController::class, 'index'])->name('learn.index');
     Route::post('/learn/complete', [LearnController::class, 'complete'])->name('learn.complete');

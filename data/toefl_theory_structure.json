@@ -1,0 +1,537 @@
+{
+  "section": "structure",
+  "section_title": "Section 2: Structure & Written Expression",
+  "description": "Penguasaan 6 Klaster Rumus Kritis & Strategi Eliminasi Sistematis untuk menaklukkan Part A (Sentence Completion) dan Part B (Error Identification) dengan skor target 550 - 677.",
+  "clusters": [
+    {
+      "id": 1,
+      "title": "Klaster 1: Verb Mastery (Mesin Kata Kerja)",
+      "icon": "⚡",
+      "badge": "Modul 1.1 – 1.5",
+      "description": "Menguasai 8 tenses prioritas, kalimat pasif, kata kerja modal, kausatif, dan modus subjungtif.",
+      "modules": [
+        {
+          "code": "MOD-1.1",
+          "title": "The 8 High-Yield TOEFL Tenses",
+          "subtitle": "Past vs Present Perfect vs Past Perfect",
+          "formula": "Since/For ──► Have/Has + V3 | By the time + V2 ──► Had + V3",
+          "trap": "Menggunakan Simple Past saat ada 'since'/'already', atau lupa urutan kejadian terdahulu (Past Perfect).",
+          "triggers": [
+            "since",
+            "for 10 years",
+            "already",
+            "by the time",
+            "recently"
+          ],
+          "examples": [
+            {
+              "wrong": "She lived in New York since 2015.",
+              "correct": "She has lived in New York since 2015.",
+              "explanation": "Penanda 'since 2015' mewajibkan Present Perfect (has lived), bukan Simple Past."
+            },
+            {
+              "wrong": "By the time the train arrived, they left the station.",
+              "correct": "By the time the train arrived, they had left the station.",
+              "explanation": "Aksi meninggalkan stasiun terjadi LEBIH DULU sebelum kereta tiba, sehingga wajib Past Perfect (had left)."
+            }
+          ],
+          "elimination": "1. Cari penanda waktu di akhir kalimat.\n2. Jika ada 'since/for', langsung eliminasi opsi tanpa have/has.\n3. Jika ada dua peristiwa lampau beruntun dengan 'by the time', peristiwa pertama wajib 'had + V3'."
+        },
+        {
+          "code": "MOD-1.2",
+          "title": "Passive Voice Traps",
+          "subtitle": "Kapan benda mati membutuhkan Be + V3",
+          "formula": "Subject (Benda/Penerima) + [ Be + V3 ] + (by Agent)",
+          "trap": "Benda mati (contoh: 'The book') diletakkan sebelum kata kerja aktif seolah-olah ia bisa melakukan aksi.",
+          "triggers": [
+            "by",
+            "was/were + V3",
+            "is/are + V3",
+            "has been + V3"
+          ],
+          "examples": [
+            {
+              "wrong": "The ancient manuscript discovered by archaeologists yesterday.",
+              "correct": "The ancient manuscript was discovered by archaeologists yesterday.",
+              "explanation": "Naskah kuno tidak menemukan dirinya sendiri; wajib ada To Be lampau 'was' sebelum V3 'discovered'."
+            }
+          ],
+          "elimination": "1. Cek apakah subjek adalah pelaku aktif atau benda penerima aksi.\n2. Jika ada 'by + agent' atau subjek benda mati, pilih bentuk Be + V3."
+        },
+        {
+          "code": "MOD-1.3",
+          "title": "Modal Auxiliaries",
+          "subtitle": "Modal wajib langsung diikuti kata kerja bentuk dasar (Bare Infinitive)",
+          "formula": "Modal (can, will, should, must, may, might) + V1 (Murni tanpa to/-s/-ed/-ing)",
+          "trap": "Menyelipkan 'to' atau akhiran '-s'/'-ing' setelah modal verb.",
+          "triggers": [
+            "can",
+            "could",
+            "will",
+            "would",
+            "shall",
+            "should",
+            "must",
+            "may",
+            "might"
+          ],
+          "examples": [
+            {
+              "wrong": "Applicants must to submit their portfolio before Friday.",
+              "correct": "Applicants must submit their portfolio before Friday.",
+              "explanation": "Setelah modal 'must', dilarang menggunakan 'to submit'; gunakan V1 murni 'submit'."
+            }
+          ],
+          "elimination": "Segera eliminasi opsi yang memiliki 'to + V1', 'V-ing', atau 'V-s' tepat setelah kata bantu modal."
+        },
+        {
+          "code": "MOD-1.4",
+          "title": "Causative Verbs",
+          "subtitle": "Aturan kata kerja menyuruh: Have/Make/Let vs Get",
+          "formula": "Have/Make/Let + Orang + V1 (Murni) | Get + Orang + To-V1",
+          "trap": "Memakai 'to' setelah make/have, atau menghilangkan 'to' setelah get.",
+          "triggers": [
+            "make someone do",
+            "have someone do",
+            "let someone do",
+            "get someone to do"
+          ],
+          "examples": [
+            {
+              "wrong": "The professor made the students to rewrite their essays.",
+              "correct": "The professor made the students rewrite their essays.",
+              "explanation": "Kata kerja 'make' menyuruh orang diikuti bare infinitive 'rewrite' tanpa 'to'."
+            },
+            {
+              "wrong": "She got her assistant finish the report.",
+              "correct": "She got her assistant to finish the report.",
+              "explanation": "Berbeda dengan make/have, kata kerja kausatif 'get' wajib diikuti 'to + V1'."
+            }
+          ],
+          "elimination": "Hafalkan pola: Make/Have/Let ──► V1 murni. Get ──► To-V1."
+        },
+        {
+          "code": "MOD-1.5",
+          "title": "The Subjunctive Mood",
+          "subtitle": "Kata kerja desakan wajib diikuti klausa that + V1 murni",
+          "formula": "S + [demand / suggest / insist / recommend / require] + THAT + S + V1 (Murni)",
+          "trap": "Menambahkan akhiran '-s' atau memakai modal 'should' setelah subjek orang ketiga.",
+          "triggers": [
+            "suggest that",
+            "demand that",
+            "insist that",
+            "recommend that",
+            "vital that",
+            "essential that"
+          ],
+          "examples": [
+            {
+              "wrong": "The doctor recommended that he stops smoking immediately.",
+              "correct": "The doctor recommended that he stop smoking immediately.",
+              "explanation": "Setelah 'recommended that', subjek 'he' tetap wajib menggunakan V1 murni 'stop' tanpa akhiran -s."
+            }
+          ],
+          "elimination": "Jika menemukan kata kerja perintah/saran diikuti 'that', pilih kata kerja bentuk V1 murni tanpa mempedulikan subjeknya tunggal atau jamak."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Klaster 2: Sentence Essentials & Agreement (Kerangka Kalimat)",
+      "icon": "🏗️",
+      "badge": "Modul 2.1 – 2.5",
+      "description": "Mengidentifikasi subjek dan kata kerja utama serta membuang pengecoh preposisi dan aposisi.",
+      "modules": [
+        {
+          "code": "MOD-2.1",
+          "title": "Missing Subject & Missing Verb Trap",
+          "subtitle": "Kalimat wajib memiliki minimal satu Subject dan satu Main Verb",
+          "formula": "Subject + Verb (Setiap klausa independen wajib 1 S dan 1 V)",
+          "trap": "Kalimat tanpa kata kerja (hanya berisi participle -ing) atau memiliki Double Subject.",
+          "triggers": [
+            "Kalimat panjang yang kata kerjanya hilang",
+            "Subjek ganda: 'The car it was...'"
+          ],
+          "examples": [
+            {
+              "wrong": "The new legislation passed by congress last month.",
+              "correct": "The new legislation was passed by congress last month.",
+              "explanation": "'Passed' di sini adalah modifier pasif; kalimat kehilangan kata kerja utama yang lengkap 'was passed'."
+            }
+          ],
+          "elimination": "Pindai kalimat: Tentukan mana Subject dan mana Verb utamanya. Jika Verb belum ada, pilih opsi yang menyediakan Verb."
+        },
+        {
+          "code": "MOD-2.2",
+          "title": "Objects of Prepositions Trap",
+          "subtitle": "Kata benda setelah preposisi TIDAK PERNAH bisa menjadi Subject",
+          "formula": "Preposition (in, on, at, with, of, by) + NOUN (Ini adalah Objek Preposisi, BUKAN Subject!)",
+          "trap": "Mengira kata benda di dalam frasa preposisi adalah subjek kalimat.",
+          "triggers": [
+            "With...",
+            "In the...",
+            "Of the...",
+            "During..."
+          ],
+          "examples": [
+            {
+              "wrong": "With his colleagues in the laboratory conducted several experiments.",
+              "correct": "With his colleagues in the laboratory, Dr. Smith conducted several experiments.",
+              "explanation": "'colleagues' dan 'laboratory' adalah objek preposisi. Kalimat ini awalnya tidak memiliki Subjek utama."
+            }
+          ],
+          "elimination": "Coret seluruh frasa preposisi di awal kalimat (misal: 'With his colleagues...'). Kata setelahnya barulah Subject yang dicari."
+        },
+        {
+          "code": "MOD-2.3",
+          "title": "Appositive Traps",
+          "subtitle": "Keterangan penjelas di antara dua koma bukanlah subjek kalimat",
+          "formula": "Subject, [ an appositive ], Verb | [ An appositive ], Subject + Verb",
+          "trap": "Memasukkan kata kerja di dalam frasa aposisi sehingga menciptakan kekacauan klausa.",
+          "triggers": [
+            "Koma ganda: , ... ,",
+            "Gelar atau deskripsi di depan nama"
+          ],
+          "examples": [
+            {
+              "wrong": "Sarah, was an excellent pianist, played at the concert.",
+              "correct": "Sarah, an excellent pianist, played at the concert.",
+              "explanation": "Frasa di antara dua koma adalah aposisi penjelas Sarah, tidak boleh memiliki kata kerja 'was'."
+            }
+          ],
+          "elimination": "Tutup bagian di antara dua tanda koma dengan jari Anda. Kalimat di luar tanda koma harus membentuk S + V yang utuh."
+        },
+        {
+          "code": "MOD-2.4",
+          "title": "Participles as Adjectives (-ing vs -ed)",
+          "subtitle": "Present Participle (Aktif) vs Past Participle (Pasif) tanpa To Be",
+          "formula": "Noun + V-ing (Aktif melakukan) | Noun + V-ed/V3 (Pasif dikenai aksi)",
+          "trap": "Mengira -ing atau -ed yang berdiri sendiri tanpa To Be adalah kata kerja utama kalimat.",
+          "triggers": [
+            "The man speaking...",
+            "The letter written..."
+          ],
+          "examples": [
+            {
+              "wrong": "The students taking the test they were nervous.",
+              "correct": "The students taking the test were nervous.",
+              "explanation": "'taking the test' adalah modifier sifat; kata 'they' redundan (Double Subject)."
+            }
+          ],
+          "elimination": "Ingat bahwa V-ing dan V3 tidak bisa menjadi kata kerja utama sendirian tanpa To Be (is/was/has been)."
+        },
+        {
+          "code": "MOD-2.5",
+          "title": "Subject-Verb Agreement Traps",
+          "subtitle": "A number of vs The number of dan jebakan pemisah panjang",
+          "formula": "A number of + Plural Noun ──► Plural Verb | The number of + Plural Noun ──► Singular Verb",
+          "trap": "Menyesuaikan kata kerja dengan kata benda terdekat, bukan subjek asli di depan.",
+          "triggers": [
+            "A number of",
+            "The number of",
+            "together with",
+            "along with",
+            "as well as"
+          ],
+          "examples": [
+            {
+              "wrong": "The number of applicants are increasing every year.",
+              "correct": "The number of applicants is increasing every year.",
+              "explanation": "'The number' berarti angka total (tunggal), wajib menggunakan kata kerja tunggal 'is'."
+            },
+            {
+              "wrong": "A number of students is absent today.",
+              "correct": "A number of students are absent today.",
+              "explanation": "'A number of' berarti banyak (sejumlah), wajib menggunakan kata kerja jamak 'are'."
+            }
+          ],
+          "elimination": "'A number of' = Banyak (Verb Jamak). 'The number of' = Angka (Verb Tunggal)."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Klaster 3: Advanced Clauses & Connectors (Klausa Kompleks)",
+      "icon": "🔗",
+      "badge": "Modul 3.1 – 3.5",
+      "description": "Menyambung klausa adverbia, nomina, dan adjektiva dengan jumlah kata hubung yang tepat.",
+      "modules": [
+        {
+          "code": "MOD-3.1",
+          "title": "Clause Mathematics Rule",
+          "subtitle": "Jumlah Kata Hubung (Connectors) selalu N - 1 dari Jumlah Klausa",
+          "formula": "Jumlah Connector = (Jumlah Subject-Verb Clauses) - 1",
+          "trap": "Memiliki 2 klausa (2 SV) tanpa penghubung (Run-on), atau 1 klausa tetapi diberi penghubung.",
+          "triggers": [
+            "2 Subjek dan 2 Verb dalam satu kalimat"
+          ],
+          "examples": [
+            {
+              "wrong": "The sun was shining bright it was quite cold.",
+              "correct": "The sun was shining bright, but it was quite cold.",
+              "explanation": "Ada 2 klausa (S1+V1 dan S2+V2), wajib ada 1 kata hubung penyeimbang 'but'."
+            }
+          ],
+          "elimination": "Hitung jumlah SV dalam soal. Jika ada 2 pasang SV, cari opsi yang menyediakan tepat 1 kata hubung."
+        },
+        {
+          "code": "MOD-3.2",
+          "title": "Connector vs Preposition Traps",
+          "subtitle": "Because vs Because of, Although vs Despite/In spite of",
+          "formula": "Connector (Because, Although, While) + S + V | Preposition (Because of, Despite, During) + NOUN",
+          "trap": "Memasang 'Because' di depan kata benda murni, atau memasang 'Because of' di depan klausa lengkap.",
+          "triggers": [
+            "Because vs Because of",
+            "Although vs Despite",
+            "While vs During"
+          ],
+          "examples": [
+            {
+              "wrong": "The flight was delayed because of the weather was severe.",
+              "correct": "The flight was delayed because the weather was severe.",
+              "explanation": "'the weather was severe' memiliki Subject dan Verb, sehingga wajib memakai connector 'because'."
+            },
+            {
+              "wrong": "Despite he was exhausted, he completed the project.",
+              "correct": "Although he was exhausted, he completed the project.",
+              "explanation": "'he was exhausted' adalah klausa lengkap (S+V), bukan kata benda; gunakan 'Although'."
+            }
+          ],
+          "elimination": "Periksa apa yang ada setelah kata tersebut: jika ada S + V ──► Connector. Jika hanya Noun/Frasa ──► Preposition."
+        },
+        {
+          "code": "MOD-3.3",
+          "title": "Noun Clause Connectors",
+          "subtitle": "What, That, Whether sebagai subjek atau objek kalimat",
+          "formula": "Connector + S + V dapat berperan sebagai satu kesatuan Subjek atau Objek",
+          "trap": "Menggandakan subjek setelah noun clause atau menghilangkan kata penghubung 'that/what'.",
+          "triggers": [
+            "What he said...",
+            "That the Earth revolves...",
+            "Whether she will come..."
+          ],
+          "examples": [
+            {
+              "wrong": "What the speaker mentioned it surprised the whole audience.",
+              "correct": "What the speaker mentioned surprised the whole audience.",
+              "explanation": "Seluruh klausa 'What the speaker mentioned' sudah menjadi Subject; 'it' harus dibuang."
+            }
+          ],
+          "elimination": "Jika Noun Clause berada di depan kalimat sebagai Subjek, pastikan tidak ada kata ganti 'it' ganda sebelum kata kerja."
+        },
+        {
+          "code": "MOD-3.4",
+          "title": "Adjective Clause Connectors",
+          "subtitle": "Who, Whom, Which, That, Whose",
+          "formula": "Noun (Orang) + WHO + Verb | Noun (Orang) + WHOM + S + V | Noun (Benda) + WHICH/THAT + V",
+          "trap": "Menyisipkan kembali kata ganti objek di dalam klausa adjektiva (Redundant Pronoun).",
+          "triggers": [
+            "who",
+            "whom",
+            "which",
+            "whose",
+            "in which"
+          ],
+          "examples": [
+            {
+              "wrong": "The research paper which she published it won an award.",
+              "correct": "The research paper which she published won an award.",
+              "explanation": "Kata 'which' sudah menggantikan 'the research paper', sehingga kata 'it' di akhir klausa adalah kesalahan redundan."
+            }
+          ],
+          "elimination": "Cari kata ganti sisa (it, them, him) di dalam relative clause; jika ada, itu adalah jebakan Part B."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Klaster 4: Inversions & Emphasis (Pola Inversi Sungsang)",
+      "icon": "🔄",
+      "badge": "Modul 4.1 – 4.3",
+      "description": "Memahami pola pembalikan posisi kata bantu sebelum subjek pada ekspresi negatif dan tempat.",
+      "modules": [
+        {
+          "code": "MOD-4.1",
+          "title": "Negative Expressions Inversion",
+          "subtitle": "Pembalikan urutan: Negative Adverb + Auxiliary + Subject + Main Verb",
+          "formula": "Negative Word (Never, Rarely, Seldom, Not only, Hardly) + AUXILIARY + S + V",
+          "trap": "Menyusun kalimat dengan urutan normal (Subject + Verb) setelah kata negatif di awal kalimat.",
+          "triggers": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Hardly",
+            "Scarcely",
+            "Not only",
+            "Only after"
+          ],
+          "examples": [
+            {
+              "wrong": "Rarely she has seen such a stunning celestial phenomenon.",
+              "correct": "Rarely has she seen such a stunning celestial phenomenon.",
+              "explanation": "Ketika kata negatif 'Rarely' mengawali kalimat, kata bantu 'has' wajib mendahului subjek 'she'."
+            }
+          ],
+          "elimination": "Jika kalimat diawali kata keterangan bernada negatif, cari opsi jawaban yang berformat kata tanya: Auxiliary + Subject + Verb."
+        },
+        {
+          "code": "MOD-4.2",
+          "title": "Inversion with Place Expressions",
+          "subtitle": "Frasa tempat di awal kalimat langsung diikuti kata kerja utama",
+          "formula": "Place Expression (In the valley / On the hill) + VERB + SUBJECT",
+          "trap": "Memasukkan kata bantu (auxiliary) yang tidak perlu, atau tetap memakai urutan S + V.",
+          "triggers": [
+            "In the corner...",
+            "Beyond the mountains...",
+            "Here...",
+            "There..."
+          ],
+          "examples": [
+            {
+              "wrong": "In the cave the ancient drawings were found.",
+              "correct": "In the cave were found the ancient drawings.",
+              "explanation": "Frasa penunjuk tempat spesifik di awal kalimat memicu inversi langsung Verb mendahului Subject."
+            }
+          ],
+          "elimination": "Pastikan Subjek dan Kata Kerja tetap seimbang secara tunggal/jamak meski posisinya dibalik."
+        },
+        {
+          "code": "MOD-4.3",
+          "title": "Inversion in Conditionals (Omission of 'If')",
+          "subtitle": "Penghapusan 'If' dengan memajukan Had, Should, atau Were",
+          "formula": "Had + S + V3 (= If S had V3) | Should + S + V1 (= If S should V1) | Were + S (= If S were)",
+          "trap": "Mengira kalimat inversi pengandaian adalah kalimat tanya.",
+          "triggers": [
+            "Had he known...",
+            "Should you require...",
+            "Were they available..."
+          ],
+          "examples": [
+            {
+              "wrong": "If had he studied harder, he would have passed.",
+              "correct": "Had he studied harder, he would have passed.",
+              "explanation": "Jika 'had' dimajukan ke depan, kata 'if' wajib dihilangkan sepenuhnya."
+            }
+          ],
+          "elimination": "Bentuk 'Had S V3' di awal klausa tanpa tanda tanya selalu berarti pengandaian bersyarat (Conditional Type 3)."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Klaster 5: Reduced Clauses & Modifiers (Reduksi Klausa)",
+      "icon": "✂️",
+      "badge": "Modul 5.1 – 5.2",
+      "description": "Menyederhanakan klausa menjadi frasa partisipel dan menghindari kesalahan Dangling Modifier.",
+      "modules": [
+        {
+          "code": "MOD-5.1",
+          "title": "Reduced Adjective Clauses",
+          "subtitle": "Penghilangan connector dan To Be pada relative clause",
+          "formula": "The man who is speaking ──► The man speaking | The bridge which was built ──► The bridge built",
+          "trap": "Menyisakan kata hubung tanpa To Be, atau menyisakan To Be tanpa kata hubung.",
+          "triggers": [
+            "Pilihan antara V-ing (aktif) atau V3 (pasif) tepat setelah kata benda"
+          ],
+          "examples": [
+            {
+              "wrong": "The equipment using in the experiment was state-of-the-art.",
+              "correct": "The equipment used in the experiment was state-of-the-art.",
+              "explanation": "Peralatan digunakan (pasif), bukan menggunakan; reduksi klausa pasif wajib menggunakan V3 'used'."
+            }
+          ],
+          "elimination": "Tentukan maknanya: Jika subjek benda dikenai aksi ──► pilih V3. Jika subjek aktif melakukan ──► pilih V-ing."
+        },
+        {
+          "code": "MOD-5.2",
+          "title": "Dangling Modifiers Trap",
+          "subtitle": "Pelaku pada frasa pembuka harus tepat sama dengan subjek utama",
+          "formula": "[ Having finished the lab report ], DR. SMITH submitted it immediately.",
+          "trap": "Subjek setelah tanda koma bukan pelaku dari aksi pada frasa pembuka.",
+          "triggers": [
+            "Walking down the street,...",
+            "Having completed the test,...",
+            "Born in 1890,..."
+          ],
+          "examples": [
+            {
+              "wrong": "Walking through the forest, the trees were magnificent.",
+              "correct": "Walking through the forest, the hikers admired the magnificent trees.",
+              "explanation": "Pohon tidak bisa berjalan menembus hutan. Pelaku aksi 'Walking' haruslah 'the hikers' yang diletakkan persis setelah koma."
+            }
+          ],
+          "elimination": "Lihat kata kerja pada frasa pembuka (-ing/-ed), lalu tanyakan: 'Siapa yang melakukan ini?'. Jawaban tersebut wajib menjadi kata pertama setelah koma."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Klaster 6: Word Form & Parallelism Traps (Bentuk Kata & Kesejajaran)",
+      "icon": "⚖️",
+      "badge": "Modul 6.1 – 6.3",
+      "description": "Menemukan kesalahan kelas kata, kata hubung berpasangan, dan kesetaraan bentuk di Part B.",
+      "modules": [
+        {
+          "code": "MOD-6.1",
+          "title": "Parallel Structure",
+          "subtitle": "Unsur-unsur yang dihubungkan kata hubung wajib setara secara gramatikal",
+          "formula": "Noun and Noun | Adjective and Adjective | Gerund and Gerund | Infinitive and Infinitive",
+          "trap": "Menggabungkan kelas kata yang berbeda dalam satu deret (contoh: Noun, Noun, and Adjective).",
+          "triggers": [
+            "and",
+            "or",
+            "but",
+            "as well as"
+          ],
+          "examples": [
+            {
+              "wrong": "The position requires dedication, patience, and being honest.",
+              "correct": "The position requires dedication, patience, and honesty.",
+              "explanation": "'dedication' (Noun) dan 'patience' (Noun) harus sejajar dengan kata benda 'honesty', bukan gerund/phrase."
+            }
+          ],
+          "elimination": "Identifikasi kata penghubung 'and' / 'or'. Samakan bentuk kata sebelum dan sesudahnya."
+        },
+        {
+          "code": "MOD-6.2",
+          "title": "Paired Conjunctions Traps",
+          "subtitle": "Both...and, Either...or, Neither...nor, Not only...but also",
+          "formula": "Both X and Y | Either X or Y | Neither X nor Y | Not only X but also Y",
+          "trap": "Menukar pasangan baku (contoh: *Neither...or*, *Both...as well as*).",
+          "triggers": [
+            "both...and",
+            "either...or",
+            "neither...nor",
+            "not only...but also"
+          ],
+          "examples": [
+            {
+              "wrong": "The university offers neither scholarships or housing assistance.",
+              "correct": "The university offers neither scholarships nor housing assistance.",
+              "explanation": "Pasangan baku 'neither' selalu berpasangan dengan 'nor', bukan 'or'."
+            }
+          ],
+          "elimination": "Hafalkan pasangan mutlak: Both-And, Either-Or, Neither-Nor, Not only-But also."
+        },
+        {
+          "code": "MOD-6.3",
+          "title": "Word Form Traps (Part B Written Expression)",
+          "subtitle": "Kekeliruan meletakkan Adjective vs Adverb, Noun vs Verb",
+          "formula": "Adjective menerangkan Noun | Adverb menerangkan Verb / Adjective / Adverb",
+          "trap": "Kata sifat dipakai untuk menerangkan kata kerja, atau kata keterangan dipakai sebelum kata benda.",
+          "triggers": [
+            "Akhiran -ly, -ment, -tion, -ous pada soal Part B"
+          ],
+          "examples": [
+            {
+              "wrong": "The economic indicators developed rapid during the fourth quarter.",
+              "correct": "The economic indicators developed rapidly during the fourth quarter.",
+              "explanation": "'rapid' (Adjective) keliru; harus diubah menjadi 'rapidly' (Adverb) karena menerangkan kata kerja 'developed'."
+            }
+          ],
+          "elimination": "Pada soal Part B, curigai kata bergaris bawah yang memiliki akhiran -ly atau kata sifat sebelum kata kerja."
+        }
+      ]
+    }
+  ]
+}
