@@ -67,6 +67,15 @@ const navGroups = computed(() => [
         label: 'Pilar Learn',
         items: [
             {
+                name: 'Fondasi Bahasa Inggris',
+                route: 'foundations.index',
+                active: route().current('foundations.*'),
+                icon: '🌱',
+                description: '18 Bab pola dasar bahasa Inggris',
+                badge: 'Baru',
+                badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+            },
+            {
                 name: 'Belajar Kosakata',
                 route: 'learn.index',
                 active: route().current('learn.*'),
@@ -86,15 +95,6 @@ const navGroups = computed(() => [
                 active: route().current('journals.*'),
                 icon: '📝',
                 description: 'Catatan kalimat harian',
-            },
-            {
-                name: 'Fondasi Bahasa Inggris',
-                route: null,
-                active: false,
-                icon: '🌱',
-                description: '18 Bab pola dasar bahasa Inggris',
-                badge: 'Segera',
-                badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
             },
         ],
     },

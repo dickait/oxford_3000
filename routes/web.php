@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AudioProxyController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FoundationController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\LearnController;
@@ -30,6 +31,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => $baseUrl.'/register', 'priority' => '0.8', 'changefreq' => 'monthly'],
         ['loc' => $baseUrl.'/dashboard', 'priority' => '0.9', 'changefreq' => 'daily'],
         ['loc' => $baseUrl.'/pokedex', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl.'/foundations', 'priority' => '0.9', 'changefreq' => 'weekly'],
         ['loc' => $baseUrl.'/learn', 'priority' => '0.9', 'changefreq' => 'daily'],
         ['loc' => $baseUrl.'/games/spell-blaster', 'priority' => '0.9', 'changefreq' => 'weekly'],
     ];
@@ -52,6 +54,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/pokedex', [PokedexController::class, 'index'])->name('pokedex');
     Route::get('/audio/pronounce', [AudioProxyController::class, 'pronounce'])->name('audio.pronounce');
+
+    // Fondasi Bahasa Inggris (Mental Models & 18 Chapters)
+    Route::get('/foundations', [FoundationController::class, 'index'])->name('foundations.index');
 
     Route::get('/learn', [LearnController::class, 'index'])->name('learn.index');
     Route::post('/learn/complete', [LearnController::class, 'complete'])->name('learn.complete');
