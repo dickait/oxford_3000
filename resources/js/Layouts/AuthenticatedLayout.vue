@@ -1,11 +1,11 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted } from 'vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import DonationModal from '@/Components/DonationModal.vue';
 import InstallGuideModal from '@/Components/InstallGuideModal.vue';
 import { useFullscreen } from '@/composables/useFullscreen';
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link, usePage, router } from '@inertiajs/vue3';
 
 const props = defineProps({
     hideNavigation: {
@@ -18,6 +18,125 @@ const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
 const isDonationModalOpen = ref(false);
 const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFullscreen();
+
+// Sidebar State (Desktop Collapsible)
+const isSidebarCollapsed = ref(false);
+// Mobile Slide-Over Drawer State (< md)
+const isMobileDrawerOpen = ref(false);
+
+onMounted(() => {
+    try {
+        const saved = localStorage.getItem('vocab_sidebar_collapsed');
+        if (saved !== null) {
+            isSidebarCollapsed.value = saved === 'true';
+        }
+    } catch (e) {
+        // Safe fallback jika localStorage diblokir browser
+    }
+});
+
+const toggleSidebar = () => {
+    isSidebarCollapsed.value = !isSidebarCollapsed.value;
+    try {
+        localStorage.setItem('vocab_sidebar_collapsed', isSidebarCollapsed.value ? 'true' : 'false');
+    } catch (e) {}
+};
+
+// Menutup drawer mobile secara otomatis saat berpindah halaman
+router.on('finish', () => {
+    isMobileDrawerOpen.value = false;
+});
+
+// Daftar Menu Navigasi Berdasarkan Tiga Pilar Brand VOCAB
+const navGroups = computed(() => [
+    {
+        id: 'main',
+        label: 'Utama',
+        items: [
+            {
+                name: 'Dashboard',
+                route: 'dashboard',
+                active: route().current('dashboard'),
+                icon: '📊',
+                description: 'Ringkasan belajar & streak',
+            },
+        ],
+    },
+    {
+        id: 'learn',
+        label: 'Pilar Learn',
+        items: [
+            {
+                name: 'Belajar Kosakata',
+                route: 'learn.index',
+                active: route().current('learn.*'),
+                icon: '📖',
+                description: 'Flashcard 3D & SRS Leitner',
+            },
+            {
+                name: 'Pokédex',
+                route: 'pokedex',
+                active: route().current('pokedex'),
+                icon: '📚',
+                description: 'Koleksi penguasaan kata',
+            },
+            {
+                name: 'Jurnal Praktik',
+                route: 'journals.index',
+                active: route().current('journals.*'),
+                icon: '📝',
+                description: 'Catatan kalimat harian',
+            },
+        ],
+    },
+    {
+        id: 'play',
+        label: 'Pilar Play',
+        items: [
+            {
+                name: 'Spell Blaster',
+                route: 'games.spell-blaster',
+                active: route().current('games.*'),
+                icon: '⚡',
+                description: 'Arcade tebak huruf cepat',
+                badge: 'Arcade',
+                badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+            },
+        ],
+    },
+    {
+        id: 'master',
+        label: 'Pilar Master',
+        items: [
+            {
+                name: 'TOEFL Theory Codex',
+                route: null,
+                active: false,
+                icon: '🏛️',
+                description: 'Rumus & strategi tata bahasa',
+                badge: 'Segera',
+                badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+            },
+        ],
+    },
+    ...(user.value.role === 'super_admin' || user.value.role === 'admin' ? [
+        {
+            id: 'admin',
+            label: 'Manajemen',
+            items: [
+                {
+                    name: 'Kelola Pengguna',
+                    route: 'admin.users.index',
+                    active: route().current('admin.*'),
+                    icon: '👥',
+                    description: 'Access control & akun',
+                    badge: user.value.role === 'super_admin' ? 'Super' : 'Admin',
+                    badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+                },
+            ],
+        }
+    ] : []),
+]);
 </script>
 
 <template>
@@ -25,38 +144,237 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
         class="min-h-[100dvh] bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white flex flex-col"
         :class="{ 'h-[100dvh] max-h-[100dvh] overflow-hidden': hideNavigation }"
     >
-        <!-- 1. Top Navigation Bar (Desktop & Mobile Header) -->
+        <!-- ================================================================= -->
+        <!-- 1. DESKTOP COLLAPSIBLE SIDEBAR (Tampil di layar >= md)            -->
+        <!-- ================================================================= -->
+        <aside
+            v-if="!hideNavigation"
+            class="hidden md:flex fixed inset-y-0 left-0 z-40 flex-col bg-slate-900/95 border-r border-slate-800/80 backdrop-blur-xl transition-all duration-300 ease-in-out shadow-2xl shadow-black/40 select-none"
+            :class="isSidebarCollapsed ? 'w-20' : 'w-64'"
+        >
+            <!-- Sidebar Header: Brand Logo & Toggle Button -->
+            <div class="h-16 flex items-center px-4 border-b border-slate-800/80 justify-between shrink-0">
+                <Link
+                    :href="route('dashboard')"
+                    class="flex items-center space-x-3 group overflow-hidden focus:outline-none"
+                    :title="isSidebarCollapsed ? 'VOCAB — Learn • Play • Master' : ''"
+                >
+                    <img
+                        src="/assets/images/logo.webp"
+                        alt="VOCAB Logo"
+                        class="w-9 h-9 object-contain shrink-0 group-hover:scale-105 transition-transform duration-300 drop-shadow-md"
+                    />
+
+                    <!-- Brand Text (Otomatis tersembunyi saat collapsed) -->
+                    <div
+                        v-show="!isSidebarCollapsed"
+                        class="flex flex-col whitespace-nowrap transition-opacity duration-200"
+                    >
+                        <span class="font-black text-lg tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400 leading-none">
+                            VOCAB
+                        </span>
+                        <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 mt-0.5">
+                            Learn • Play • Master
+                        </span>
+                    </div>
+                </Link>
+
+                <!-- Tombol Collapse di Header (Saat Expanded) -->
+                <button
+                    v-if="!isSidebarCollapsed"
+                    type="button"
+                    @click="toggleSidebar"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors focus:outline-none cursor-pointer"
+                    title="Kecilkan Menu Sidebar"
+                    aria-label="Collapse Sidebar"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation Body (Scrollable) -->
+            <div class="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-5 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
+                <div v-for="group in navGroups" :key="group.id" class="space-y-1">
+                    <!-- Group Header Label -->
+                    <div
+                        v-if="!isSidebarCollapsed"
+                        class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-3 pt-1 pb-0.5"
+                    >
+                        {{ group.label }}
+                    </div>
+                    <!-- Garis pembatas halus saat collapsed -->
+                    <div v-else class="h-px bg-slate-800/60 my-2 mx-2" />
+
+                    <!-- Group Menu Items -->
+                    <div class="space-y-1">
+                        <template v-for="item in group.items" :key="item.name">
+                            <!-- Link Aktif / Navigable -->
+                            <Link
+                                v-if="item.route"
+                                :href="route(item.route)"
+                                class="flex items-center rounded-xl transition-all duration-200 group relative"
+                                :class="[
+                                    isSidebarCollapsed ? 'justify-center p-2.5' : 'px-3 py-2 space-x-3',
+                                    item.active
+                                        ? 'bg-gradient-to-r from-indigo-600/25 via-purple-600/20 to-transparent border-l-2 border-indigo-400 text-white font-bold shadow-sm shadow-indigo-500/10'
+                                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 border-l-2 border-transparent font-medium'
+                                ]"
+                                :title="isSidebarCollapsed ? `${item.name} — ${item.description || ''}` : ''"
+                            >
+                                <span class="text-lg shrink-0 group-hover:scale-110 transition-transform duration-200">
+                                    {{ item.icon }}
+                                </span>
+
+                                <div v-show="!isSidebarCollapsed" class="flex-1 min-w-0 flex items-center justify-between">
+                                    <span class="text-xs truncate">{{ item.name }}</span>
+                                    <span
+                                        v-if="item.badge"
+                                        class="text-[9px] px-1.5 py-0.2 rounded-full border font-bold uppercase tracking-wider"
+                                        :class="item.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+                                    >
+                                        {{ item.badge }}
+                                    </span>
+                                </div>
+                            </Link>
+
+                            <!-- Item Non-Aktif / Segera Datang -->
+                            <div
+                                v-else
+                                class="flex items-center rounded-xl opacity-60 cursor-not-allowed group relative"
+                                :class="isSidebarCollapsed ? 'justify-center p-2.5' : 'px-3 py-2 space-x-3 text-slate-500'"
+                                :title="`${item.name} (${item.badge || 'Segera Datang'})`"
+                            >
+                                <span class="text-lg shrink-0">{{ item.icon }}</span>
+                                <div v-show="!isSidebarCollapsed" class="flex-1 min-w-0 flex items-center justify-between">
+                                    <span class="text-xs truncate text-slate-400">{{ item.name }}</span>
+                                    <span
+                                        v-if="item.badge"
+                                        class="text-[9px] px-1.5 py-0.2 rounded-full border font-bold uppercase tracking-wider"
+                                        :class="item.badgeColor || 'bg-slate-800 text-slate-400 border-slate-700'"
+                                    >
+                                        {{ item.badge }}
+                                    </span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer: Profile Snippet & Expand/Collapse Trigger -->
+            <div class="p-3 border-t border-slate-800/80 shrink-0 bg-slate-900/60">
+                <!-- Mode Expanded: Info Profil & Tombol Collapse -->
+                <div v-if="!isSidebarCollapsed" class="flex items-center justify-between">
+                    <Link
+                        :href="route('profile.edit')"
+                        class="flex items-center space-x-2.5 min-w-0 flex-1 hover:bg-slate-800/60 p-1.5 rounded-xl transition-colors group"
+                        title="Lihat & Ubah Profil"
+                    >
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 via-purple-500 to-pink-500 p-0.5 shrink-0 shadow-sm">
+                            <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center text-xs font-bold text-white">
+                                {{ (user.name || 'U').charAt(0).toUpperCase() }}
+                            </div>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span class="text-xs font-semibold text-white truncate group-hover:text-cyan-300 transition-colors">
+                                {{ user.name || 'Pengguna' }}
+                            </span>
+                            <span class="text-[10px] text-slate-400 truncate">
+                                Lv. {{ user.level || 1 }} • {{ (user.xp || 0).toLocaleString() }} XP
+                            </span>
+                        </div>
+                    </Link>
+
+                    <button
+                        type="button"
+                        @click="toggleSidebar"
+                        class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0 ms-1"
+                        title="Kecilkan Menu Sidebar"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mode Collapsed: Tombol Expand Cepat & Profil Icon -->
+                <div v-else class="flex flex-col items-center space-y-2">
+                    <Link
+                        :href="route('profile.edit')"
+                        class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 via-purple-500 to-pink-500 p-0.5 hover:scale-105 transition-transform"
+                        title="Profil Saya"
+                    >
+                        <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center text-xs font-bold text-white">
+                            {{ (user.name || 'U').charAt(0).toUpperCase() }}
+                        </div>
+                    </Link>
+
+                    <button
+                        type="button"
+                        @click="toggleSidebar"
+                        class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                        title="Lebarkan Menu Sidebar"
+                    >
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================================================================= -->
+        <!-- 2. TOPBAR HEADER (Menyesuaikan margin dengan Desktop Sidebar)     -->
+        <!-- ================================================================= -->
         <nav
             v-if="!hideNavigation"
-            class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md"
+            class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md transition-all duration-300 ease-in-out"
+            :class="isSidebarCollapsed ? 'md:pl-20' : 'md:pl-64'"
         >
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <div class="flex h-14 sm:h-16 justify-between items-center">
-                    <!-- Brand Logo Section -->
-                    <div class="flex items-center">
-                        <Link :href="route('dashboard')" class="flex items-center space-x-2.5 sm:space-x-3 group shrink-0">
-                            <!-- Logo Icon (Direct Image without Border) -->
-                            <img
-                                src="/assets/images/logo.webp"
-                                alt="VOCAB Logo"
-                                class="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform duration-300 shrink-0 drop-shadow-md"
-                            />
+                    <!-- Left Side: Mobile Hamburger & Desktop Toggle Indicator -->
+                    <div class="flex items-center space-x-2 sm:space-x-3">
+                        <!-- Mobile Hamburger Button (< md) -->
+                        <button
+                            type="button"
+                            @click="isMobileDrawerOpen = true"
+                            class="md:hidden flex items-center justify-center h-9 w-9 rounded-xl bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-700 active:scale-95 transition-all cursor-pointer"
+                            aria-label="Buka Menu Samping"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
 
-                            <!-- Brand Name & Tagline -->
-                            <div class="flex flex-col">
-                                <span class="font-black text-base sm:text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400 leading-none">
-                                    VOCAB
-                                </span>
-                                <span class="text-[8px] sm:text-[10px] uppercase font-bold tracking-wider text-slate-400 mt-0.5">
-                                    Learn • Play • Master
-                                </span>
-                            </div>
+                        <!-- Mobile Brand Logo (Hanya di layar sempit < md) -->
+                        <Link :href="route('dashboard')" class="md:hidden flex items-center space-x-2">
+                            <img src="/assets/images/logo.webp" alt="VOCAB Logo" class="w-7 h-7 object-contain drop-shadow" />
+                            <span class="font-black text-base tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400">
+                                VOCAB
+                            </span>
                         </Link>
+
+                        <!-- Desktop Collapse Toggle Trigger Button (Hanya jika sedang collapsed) -->
+                        <button
+                            v-if="isSidebarCollapsed"
+                            type="button"
+                            @click="toggleSidebar"
+                            class="hidden md:flex items-center space-x-2 px-2.5 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/60 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-all cursor-pointer"
+                            title="Lebarkan Sidebar Navigasi"
+                        >
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                            <span>Buka Menu</span>
+                        </button>
                     </div>
 
-                    <!-- Right Side: Gamification Stats & Actions -->
+                    <!-- Right Side: Gamification Badges & Actions -->
                     <div class="flex items-center space-x-1.5 sm:space-x-2.5">
-                        <!-- Fullscreen Toggle Button (Always visible) -->
+                        <!-- Fullscreen Toggle Button -->
                         <button
                             type="button"
                             @click="toggleFullscreen"
@@ -95,48 +413,22 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                             <span>{{ (user.xp || 0).toLocaleString() }}<span class="hidden sm:inline"> XP</span></span>
                         </div>
 
-                        <!-- Level Badge (Desktop only) -->
-                        <div class="hidden lg:flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold shrink-0" title="Level Pengguna">
+                        <!-- Level Badge -->
+                        <div class="hidden sm:flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold shrink-0" title="Level Pengguna">
                             <span>🛡️</span>
                             <span>Lv. {{ user.level || 1 }}</span>
                         </div>
 
-                        <!-- Super Admin / Admin Button (Desktop & Mobile) -->
-                        <Link
-                            v-if="user.role === 'super_admin' || user.role === 'admin'"
-                            :href="route('admin.users.index')"
-                            class="hidden sm:flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all shrink-0"
-                            :class="route().current('admin.*')
-                                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30 border border-purple-400'
-                                : 'bg-purple-500/15 border border-purple-500/30 text-purple-300 hover:bg-purple-500/25 hover:text-white'"
-                            title="Panel Manajemen Akun & Pengguna"
-                        >
-                            <span>👑</span>
-                            <span>Kelola Akun</span>
-                        </Link>
-
-                        <Link
-                            v-if="user.role === 'super_admin' || user.role === 'admin'"
-                            :href="route('admin.users.index')"
-                            class="flex sm:hidden items-center justify-center h-7 w-7 rounded-full text-xs shrink-0 transition-all"
-                            :class="route().current('admin.*')
-                                ? 'bg-purple-600 text-white shadow-md border border-purple-400'
-                                : 'bg-purple-500/20 border border-purple-500/40 text-purple-300'"
-                            title="Kelola Akun"
-                        >
-                            <span>👑</span>
-                        </Link>
-
-                        <!-- Desktop Profile Dropdown -->
-                        <div class="hidden md:block relative ms-1.5">
+                        <!-- Profile Dropdown (Desktop) -->
+                        <div class="hidden md:block relative ms-1">
                             <Dropdown align="right" width="48">
                                 <template #trigger>
                                     <button
                                         type="button"
-                                        class="inline-flex items-center rounded-lg border border-slate-700/60 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white focus:outline-none"
+                                        class="inline-flex items-center rounded-lg border border-slate-700/60 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white focus:outline-none cursor-pointer"
                                     >
-                                        {{ user.name || 'Pengguna' }}
-                                        <svg class="-me-0.5 ms-1.5 h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                                        <span class="max-w-[100px] truncate">{{ user.name || 'Pengguna' }}</span>
+                                        <svg class="-me-0.5 ms-1.5 h-3.5 w-3.5 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
                                             <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
                                         </svg>
                                     </button>
@@ -149,15 +441,22 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
                                     >
                                         {{ user.role === 'super_admin' ? '👑 Super Admin' : '🛡️ Admin' }}
                                     </div>
+                                    <DropdownLink :href="route('profile.edit')">
+                                        👤 Profil Saya
+                                    </DropdownLink>
+                                    <DropdownLink :href="route('journals.index')">
+                                        📝 Jurnal Harian
+                                    </DropdownLink>
                                     <DropdownLink
                                         v-if="user.role === 'super_admin' || user.role === 'admin'"
                                         :href="route('admin.users.index')"
                                     >
                                         👥 Kelola Pengguna
                                     </DropdownLink>
-                                    <DropdownLink :href="route('journals.index')"> 📝 Jurnal Harian </DropdownLink>
-                                    <DropdownLink :href="route('profile.edit')"> Profil Saya </DropdownLink>
-                                    <DropdownLink :href="route('logout')" method="post" as="button"> Keluar </DropdownLink>
+                                    <div class="border-t border-slate-700/60 my-1"></div>
+                                    <DropdownLink :href="route('logout')" method="post" as="button" class="text-rose-400 hover:text-rose-300">
+                                        🚪 Keluar
+                                    </DropdownLink>
                                 </template>
                             </Dropdown>
                         </div>
@@ -166,18 +465,30 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
             </div>
         </nav>
 
-        <!-- Page Heading if provided -->
-        <header v-if="!hideNavigation && $slots.header" class="bg-slate-900/40 border-b border-slate-800/40 py-3 sm:py-6">
+        <!-- Optional Page Header Slot -->
+        <header
+            v-if="!hideNavigation && $slots.header"
+            class="bg-slate-900/40 border-b border-slate-800/40 py-3 sm:py-5 transition-all duration-300 ease-in-out"
+            :class="isSidebarCollapsed ? 'md:pl-20' : 'md:pl-64'"
+        >
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <slot name="header" />
             </div>
         </header>
 
-        <!-- Main Page Content -->
+        <!-- ================================================================= -->
+        <!-- 3. MAIN PAGE CONTENT AREA                                         -->
+        <!-- ================================================================= -->
         <main
-            :class="hideNavigation
-                ? 'flex-1 flex flex-col min-h-0 overflow-hidden p-0'
-                : 'flex-1 pt-3.5 sm:pt-6 pb-28 md:pb-12'"
+            class="transition-all duration-300 ease-in-out"
+            :class="[
+                hideNavigation
+                    ? 'flex-1 flex flex-col min-h-0 overflow-hidden p-0'
+                    : [
+                        'flex-1 pt-3.5 sm:pt-6 pb-28 md:pb-12',
+                        isSidebarCollapsed ? 'md:pl-20' : 'md:pl-64'
+                    ]
+            ]"
         >
             <div
                 :class="hideNavigation
@@ -188,94 +499,231 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
             </div>
         </main>
 
-        <!-- 2. Mobile App Bottom Navigation Bar (Visible on mobile/tablet < md) -->
+        <!-- ================================================================= -->
+        <!-- 4. MOBILE SLIDE-OVER DRAWER (< md)                                -->
+        <!-- ================================================================= -->
+        <Teleport to="body">
+            <!-- Backdrop Overlay -->
+            <transition
+                enter-active-class="transition-opacity ease-out duration-300"
+                enter-from-class="opacity-0"
+                enter-to-class="opacity-100"
+                leave-active-class="transition-opacity ease-in duration-200"
+                leave-from-class="opacity-100"
+                leave-to-class="opacity-0"
+            >
+                <div
+                    v-if="!hideNavigation && isMobileDrawerOpen"
+                    class="md:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm"
+                    @click="isMobileDrawerOpen = false"
+                />
+            </transition>
+
+            <!-- Drawer Container -->
+            <transition
+                enter-active-class="transition-transform ease-out duration-300"
+                enter-from-class="-translate-x-full"
+                enter-to-class="translate-x-0"
+                leave-active-class="transition-transform ease-in duration-200"
+                leave-from-class="translate-x-0"
+                leave-to-class="-translate-x-full"
+            >
+                <aside
+                    v-if="!hideNavigation && isMobileDrawerOpen"
+                    class="md:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-slate-900 border-r border-slate-800/90 flex flex-col shadow-2xl"
+                >
+                    <!-- Drawer Header -->
+                    <div class="h-16 flex items-center justify-between px-4 border-b border-slate-800 shrink-0">
+                        <Link :href="route('dashboard')" class="flex items-center space-x-2.5" @click="isMobileDrawerOpen = false">
+                            <img src="/assets/images/logo.webp" alt="VOCAB Logo" class="w-8 h-8 object-contain drop-shadow" />
+                            <div class="flex flex-col">
+                                <span class="font-black text-base tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400">
+                                    VOCAB
+                                </span>
+                                <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400">
+                                    Learn • Play • Master
+                                </span>
+                            </div>
+                        </Link>
+
+                        <button
+                            type="button"
+                            @click="isMobileDrawerOpen = false"
+                            class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                            aria-label="Tutup Menu"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Drawer Nav Items (Scrollable) -->
+                    <div class="flex-1 overflow-y-auto p-3 space-y-4">
+                        <div v-for="group in navGroups" :key="group.id" class="space-y-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-3 pt-1">
+                                {{ group.label }}
+                            </div>
+
+                            <div class="space-y-1">
+                                <template v-for="item in group.items" :key="item.name">
+                                    <Link
+                                        v-if="item.route"
+                                        :href="route(item.route)"
+                                        @click="isMobileDrawerOpen = false"
+                                        class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-all"
+                                        :class="item.active
+                                            ? 'bg-gradient-to-r from-indigo-600/25 via-purple-600/20 to-transparent border-l-2 border-indigo-400 text-white font-bold'
+                                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-l-2 border-transparent font-medium'"
+                                    >
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-lg">{{ item.icon }}</span>
+                                            <span>{{ item.name }}</span>
+                                        </div>
+                                        <span
+                                            v-if="item.badge"
+                                            class="text-[9px] px-1.5 py-0.5 rounded-full border font-bold uppercase"
+                                            :class="item.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+                                        >
+                                            {{ item.badge }}
+                                        </span>
+                                    </Link>
+
+                                    <div
+                                        v-else
+                                        class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs text-slate-500 opacity-60 cursor-not-allowed"
+                                    >
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-lg">{{ item.icon }}</span>
+                                            <span>{{ item.name }}</span>
+                                        </div>
+                                        <span
+                                            v-if="item.badge"
+                                            class="text-[9px] px-1.5 py-0.5 rounded-full border font-bold uppercase"
+                                            :class="item.badgeColor || 'bg-slate-800 text-slate-400 border-slate-700'"
+                                        >
+                                            {{ item.badge }}
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drawer Footer (User Info & Logout) -->
+                    <div class="p-4 border-t border-slate-800 shrink-0 bg-slate-900/80 space-y-3">
+                        <Link
+                            :href="route('profile.edit')"
+                            @click="isMobileDrawerOpen = false"
+                            class="flex items-center space-x-3 p-2 rounded-xl bg-slate-800/60 border border-slate-700/60"
+                        >
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 to-pink-500 p-0.5 shrink-0">
+                                <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center text-xs font-bold text-white">
+                                    {{ (user.name || 'U').charAt(0).toUpperCase() }}
+                                </div>
+                            </div>
+                            <div class="flex flex-col min-w-0 flex-1">
+                                <span class="text-xs font-bold text-white truncate">{{ user.name || 'Pengguna' }}</span>
+                                <span class="text-[10px] text-slate-400">Lv. {{ user.level || 1 }} • {{ (user.xp || 0).toLocaleString() }} XP</span>
+                            </div>
+                        </Link>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <button
+                                type="button"
+                                @click="isDonationModalOpen = true; isMobileDrawerOpen = false"
+                                class="text-xs text-pink-400 hover:text-pink-300 font-semibold flex items-center space-x-1"
+                            >
+                                <span>💖</span>
+                                <span>Dukung VOCAB</span>
+                            </button>
+
+                            <Link
+                                :href="route('logout')"
+                                method="post"
+                                as="button"
+                                class="text-xs text-rose-400 hover:text-rose-300 font-semibold"
+                            >
+                                🚪 Keluar
+                            </Link>
+                        </div>
+                    </div>
+                </aside>
+            </transition>
+        </Teleport>
+
+        <!-- ================================================================= -->
+        <!-- 5. MOBILE CLEAN 5-TAB BOTTOM BAR (< md)                           -->
+        <!-- ================================================================= -->
         <div
             v-if="!hideNavigation"
-            class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-1 sm:px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-6 gap-0.5 sm:gap-1 shadow-[0_-8px_25px_rgba(0,0,0,0.5)]"
+            class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-1 shadow-[0_-8px_25px_rgba(0,0,0,0.5)]"
         >
-            <!-- Dashboard Tab -->
+            <!-- 1. Dashboard Tab -->
             <Link
                 :href="route('dashboard')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('dashboard')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
-                <span class="text-base sm:text-lg">📊</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Dash</span>
+                <span class="text-lg">📊</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Dash</span>
             </Link>
 
-            <!-- Learn Tab -->
+            <!-- 2. Learn Tab -->
             <Link
                 :href="route('learn.index')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('learn.*')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
-                <span class="text-base sm:text-lg">📖</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Learn</span>
+                <span class="text-lg">📖</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Learn</span>
             </Link>
 
-            <!-- Spell Blaster Tab -->
+            <!-- 3. Spell Blaster Tab -->
             <Link
                 :href="route('games.spell-blaster')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('games.*')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
-                <span class="text-base sm:text-lg">⚡</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Spell</span>
+                <span class="text-lg">⚡</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Spell</span>
             </Link>
 
-            <!-- Pokédex Tab -->
+            <!-- 4. Pokédex Tab -->
             <Link
                 :href="route('pokedex')"
                 :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
+                    'flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all duration-200 active:scale-95',
                     route().current('pokedex')
                         ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 ]"
             >
-                <span class="text-base sm:text-lg">📚</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Pokédex</span>
+                <span class="text-lg">📚</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Pokédex</span>
             </Link>
 
-            <!-- Jurnal Tab -->
-            <Link
-                :href="route('journals.index')"
-                :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
-                    route().current('journals.*')
-                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
-                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                ]"
+            <!-- 5. Menu / More Drawer Tab -->
+            <button
+                type="button"
+                @click="isMobileDrawerOpen = true"
+                class="flex flex-col items-center justify-center py-1 px-1 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent active:scale-95 transition-all cursor-pointer"
             >
-                <span class="text-base sm:text-lg">📝</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Jurnal</span>
-            </Link>
-
-            <!-- Profile Tab -->
-            <Link
-                :href="route('profile.edit')"
-                :class="[
-                    'flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 active:scale-95',
-                    route().current('profile.edit')
-                        ? 'bg-indigo-600/20 border border-indigo-500/35 text-indigo-400 font-bold'
-                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                ]"
-            >
-                <span class="text-base sm:text-lg">👤</span>
-                <span class="text-[9px] sm:text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Profil</span>
-            </Link>
+                <span class="text-lg">☰</span>
+                <span class="text-[10px] mt-0.5 font-medium tracking-tight truncate max-w-full text-center">Menu</span>
+            </button>
         </div>
 
         <!-- Donation Modal Component -->
@@ -285,4 +733,3 @@ const { isFullscreen, isSupported, showInstallGuide, toggleFullscreen } = useFul
         <InstallGuideModal :show="showInstallGuide" @close="showInstallGuide = false" />
     </div>
 </template>
-
