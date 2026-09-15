@@ -56,19 +56,55 @@ const toggleChapterCompleted = (chapterId) => {
     localStorage.setItem(STORAGE_COMPLETED_KEY, JSON.stringify(completedChapterIds.value));
 };
 
-// Handle quiz selection
-const selectQuizOption = (chapterId, option) => {
-    quizAnswers.value[chapterId] = {
+// Handle quiz selection with multi-question support
+const getChapterQuizzes = (chapter) => {
+    if (Array.isArray(chapter.quizzes) && chapter.quizzes.length > 0) {
+        return chapter.quizzes;
+    }
+    if (chapter.quiz) {
+        return [chapter.quiz];
+    }
+    return [];
+};
+
+const getQuizKey = (chapterId, qIdx) => `${chapterId}_${qIdx}`;
+
+const getQuizAnswer = (chapterId, qIdx) => {
+    const key = getQuizKey(chapterId, qIdx);
+    if (quizAnswers.value[key]) return quizAnswers.value[key];
+    if (qIdx === 0 && quizAnswers.value[chapterId]) return quizAnswers.value[chapterId];
+    return null;
+};
+
+const selectQuizOption = (chapterId, qIdx, option) => {
+    const key = getQuizKey(chapterId, qIdx);
+    quizAnswers.value[key] = {
         selectedId: option.id,
         isCorrect: Boolean(option.correct),
         feedback: option.feedback,
     };
+    if (qIdx === 0) {
+        quizAnswers.value[chapterId] = quizAnswers.value[key];
+    }
     localStorage.setItem(STORAGE_QUIZ_KEY, JSON.stringify(quizAnswers.value));
 };
 
-const resetQuizOption = (chapterId) => {
-    delete quizAnswers.value[chapterId];
+const resetQuizOption = (chapterId, qIdx) => {
+    const key = getQuizKey(chapterId, qIdx);
+    delete quizAnswers.value[key];
+    if (qIdx === 0) {
+        delete quizAnswers.value[chapterId];
+    }
     localStorage.setItem(STORAGE_QUIZ_KEY, JSON.stringify(quizAnswers.value));
+};
+
+const getChapterScore = (chapterId) => {
+    let score = 0;
+    for (let i = 0; i < 3; i++) {
+        const ans = getQuizAnswer(chapterId, i);
+        if (ans && ans.isCorrect) score++;
+    }
+    return score;
 };
 
 // Accordion toggle
@@ -573,76 +609,112 @@ const patternColorClass = (color) => {
                                     </div>
                                 </div>
 
-                                <!-- Section 5: Mini Reflex Check (Quiz) -->
-                                <div v-if="chapter.quiz" class="p-4 sm:p-5 rounded-2xl border border-slate-800 bg-slate-950/80 space-y-4">
-                                    <div class="flex items-center justify-between">
-                                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400">
-                                            <span>🎯</span>
-                                            <span>Tes Refleks Cepat</span>
-                                        </div>
-                                        <span v-if="quizAnswers[chapter.id]" class="text-xs text-slate-400">
-                                            Status:
-                                            <span v-if="quizAnswers[chapter.id].isCorrect" class="text-emerald-400 font-bold">Terjawab Benar ✓</span>
-                                            <span v-else class="text-rose-400 font-bold">Perlu Review ✕</span>
-                                        </span>
-                                    </div>
-
-                                    <p class="text-sm font-medium text-slate-200">
-                                        {{ chapter.quiz.question }}
-                                    </p>
-
-                                    <!-- Option buttons -->
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                        <button
-                                            v-for="opt in chapter.quiz.options"
-                                            :key="opt.id"
-                                            @click="selectQuizOption(chapter.id, opt)"
-                                            :class="[
-                                                'p-3 rounded-xl text-left text-xs sm:text-sm font-medium border transition-all flex items-center justify-between gap-3',
-                                                quizAnswers[chapter.id]?.selectedId === opt.id
-                                                    ? opt.correct
-                                                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500 ring-1 ring-emerald-500'
-                                                        : 'bg-rose-500/20 text-rose-300 border-rose-500 ring-1 ring-rose-500'
-                                                    : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-850'
-                                            ]"
-                                        >
-                                            <div class="flex items-center gap-2.5">
-                                                <span class="w-6 h-6 rounded-lg bg-slate-800 text-xs font-mono font-bold flex items-center justify-center shrink-0">
-                                                    {{ opt.id }}
-                                                </span>
-                                                <span>{{ opt.text }}</span>
-                                            </div>
-                                            <span v-if="quizAnswers[chapter.id]?.selectedId === opt.id">
-                                                {{ opt.correct ? '✅' : '❌' }}
+                                <!-- Section 5: Mini Reflex Check (3 Quizzes per chapter) -->
+                                <div v-if="getChapterQuizzes(chapter).length > 0" class="p-4 sm:p-5 rounded-2xl border border-slate-800 bg-slate-950/80 space-y-4">
+                                    <div class="flex items-center justify-between pb-2 border-b border-slate-800/80">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-base">🎯</span>
+                                            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-400">
+                                                Tes Refleks Cepat ({{ getChapterQuizzes(chapter).length }} Latihan Mandiri)
                                             </span>
-                                        </button>
+                                        </div>
+                                        <div class="flex items-center gap-2 text-xs">
+                                            <span class="text-slate-400 hidden xs:inline">Skor Refleks:</span>
+                                            <span
+                                                :class="[
+                                                    'font-mono font-bold px-2.5 py-0.5 rounded-full border text-xs',
+                                                    getChapterScore(chapter.id) === getChapterQuizzes(chapter).length
+                                                        ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                                                        : getChapterScore(chapter.id) > 0
+                                                        ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30'
+                                                        : 'bg-slate-800 text-slate-400 border-slate-700'
+                                                ]"
+                                            >
+                                                {{ getChapterScore(chapter.id) }} / {{ getChapterQuizzes(chapter).length }} Benar
+                                            </span>
+                                        </div>
                                     </div>
 
-                                    <!-- Instant Feedback Banner -->
-                                    <div
-                                        v-if="quizAnswers[chapter.id]"
-                                        :class="[
-                                            'p-3.5 rounded-xl border text-xs sm:text-sm flex items-start justify-between gap-3',
-                                            quizAnswers[chapter.id].isCorrect
-                                                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                                                : 'bg-rose-500/10 border-rose-500/30 text-rose-200'
-                                        ]"
-                                    >
-                                        <div class="space-y-1">
-                                            <div class="font-bold flex items-center gap-1.5">
-                                                <span>{{ quizAnswers[chapter.id].isCorrect ? '🎉 Tepat Sekali!' : '💡 Pikirkan Lagi!' }}</span>
-                                            </div>
-                                            <p class="leading-relaxed opacity-90">
-                                                {{ quizAnswers[chapter.id].feedback }}
-                                            </p>
-                                        </div>
-                                        <button
-                                            v-if="!quizAnswers[chapter.id].isCorrect"
-                                            @click="resetQuizOption(chapter.id)"
-                                            class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-medium text-slate-300 hover:text-white"
+                                    <!-- Stacked 3 Reflex Questions -->
+                                    <div class="space-y-4">
+                                        <div
+                                            v-for="(quizItem, qIdx) in getChapterQuizzes(chapter)"
+                                            :key="qIdx"
+                                            class="p-4 rounded-xl border border-slate-800/90 bg-slate-900/50 space-y-3"
                                         >
-                                            Coba Lagi
-                                        </button>
+                                            <div class="flex items-start justify-between gap-3">
+                                                <div class="flex items-start gap-2.5">
+                                                    <span class="shrink-0 w-6 h-6 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold flex items-center justify-center">
+                                                        {{ qIdx + 1 }}
+                                                    </span>
+                                                    <p class="text-xs sm:text-sm font-medium text-slate-200 leading-snug pt-0.5">
+                                                        {{ formatText(quizItem.question) }}
+                                                    </p>
+                                                </div>
+                                                <span v-if="getQuizAnswer(chapter.id, qIdx)" class="shrink-0 text-xs font-semibold">
+                                                    <span v-if="getQuizAnswer(chapter.id, qIdx).isCorrect" class="text-emerald-400 flex items-center gap-1">
+                                                        <span>✓ Benar</span>
+                                                    </span>
+                                                    <span v-else class="text-rose-400 flex items-center gap-1">
+                                                        <span>✕ Evaluasi</span>
+                                                    </span>
+                                                </span>
+                                            </div>
+
+                                            <!-- Option buttons -->
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                                <button
+                                                    v-for="opt in quizItem.options"
+                                                    :key="opt.id"
+                                                    @click="selectQuizOption(chapter.id, qIdx, opt)"
+                                                    :class="[
+                                                        'p-3 rounded-xl text-left text-xs sm:text-sm font-medium border transition-all flex items-center justify-between gap-2.5',
+                                                        getQuizAnswer(chapter.id, qIdx)?.selectedId === opt.id
+                                                            ? opt.correct
+                                                                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500 ring-1 ring-emerald-500'
+                                                                : 'bg-rose-500/20 text-rose-300 border-rose-500 ring-1 ring-rose-500'
+                                                            : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-850'
+                                                    ]"
+                                                >
+                                                    <div class="flex items-center gap-2.5 min-w-0">
+                                                        <span class="w-5 h-5 rounded-md bg-slate-800 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+                                                            {{ opt.id }}
+                                                        </span>
+                                                        <span class="leading-snug">{{ opt.text }}</span>
+                                                    </div>
+                                                    <span v-if="getQuizAnswer(chapter.id, qIdx)?.selectedId === opt.id" class="shrink-0 text-xs">
+                                                        {{ opt.correct ? '✅' : '❌' }}
+                                                    </span>
+                                                </button>
+                                            </div>
+
+                                            <!-- Instant Feedback Banner -->
+                                            <div
+                                                v-if="getQuizAnswer(chapter.id, qIdx)"
+                                                :class="[
+                                                    'p-3 rounded-xl border text-xs sm:text-sm flex items-start justify-between gap-3',
+                                                    getQuizAnswer(chapter.id, qIdx).isCorrect
+                                                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                                                        : 'bg-rose-500/10 border-rose-500/30 text-rose-200'
+                                                ]"
+                                            >
+                                                <div class="space-y-1">
+                                                    <div class="font-bold flex items-center gap-1.5">
+                                                        <span>{{ getQuizAnswer(chapter.id, qIdx).isCorrect ? '🎉 Tepat Sekali!' : '💡 Pikirkan Lagi!' }}</span>
+                                                    </div>
+                                                    <p class="leading-relaxed opacity-90">
+                                                        {{ formatText(getQuizAnswer(chapter.id, qIdx).feedback) }}
+                                                    </p>
+                                                </div>
+                                                <button
+                                                    v-if="!getQuizAnswer(chapter.id, qIdx).isCorrect"
+                                                    @click="resetQuizOption(chapter.id, qIdx)"
+                                                    class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-medium text-slate-300 hover:text-white"
+                                                >
+                                                    Coba Lagi
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 

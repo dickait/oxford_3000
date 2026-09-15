@@ -35,5 +35,25 @@ test('foundations data contains necessary pedagogical fields', function () {
         ->has('chapters.0.concept')
         ->has('chapters.0.examples')
         ->has('chapters.0.quiz')
+        ->has('chapters.0.quizzes', 3)
     );
+});
+
+test('all eighteen chapters have exactly three reflex quiz questions', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->get(route('foundations.index'));
+
+    $response->assertStatus(200);
+    $response->assertInertia(function ($page) {
+        $chapters = $page->toArray()['props']['chapters'];
+        expect($chapters)->toHaveCount(18);
+        foreach ($chapters as $chapter) {
+            expect($chapter['quizzes'])->toHaveCount(3);
+            foreach ($chapter['quizzes'] as $q) {
+                expect($q)->toHaveKeys(['question', 'options']);
+                expect($q['options'])->toHaveCount(2);
+            }
+        }
+    });
 });

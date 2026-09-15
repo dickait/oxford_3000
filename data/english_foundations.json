@@ -40,10 +40,26 @@
       "problem": "Kenapa banyak sekali istilah grammar? Apa sebenarnya fungsi kata benda, kata kerja, kata sifat, dan kata keterangan?",
       "concept": "Setiap kata memiliki 'posisi pemain' di dalam tim. Ada yang bertugas menjadi pemain (Noun), penggerak aksi (Verb), penghias warna (Adjective), atau penjelas cara dan waktu (Adverb). Mengetahui perannya membuat kita tahu di mana meletakkannya.",
       "pattern": [
-        { "label": "Noun (Benda)", "role": "Orang / Tempat / Benda / Ide", "color": "amber" },
-        { "label": "Verb (Kerja)", "role": "Aksi Fisik atau Keadaan", "color": "emerald" },
-        { "label": "Adjective (Sifat)", "role": "Menerangkan Kata Benda", "color": "purple" },
-        { "label": "Adverb (Keterangan)", "role": "Menerangkan Cara / Waktu", "color": "cyan" }
+        {
+          "label": "Noun (Benda)",
+          "role": "Orang / Tempat / Benda / Ide",
+          "color": "amber"
+        },
+        {
+          "label": "Verb (Kerja)",
+          "role": "Aksi Fisik atau Keadaan",
+          "color": "emerald"
+        },
+        {
+          "label": "Adjective (Sifat)",
+          "role": "Menerangkan Kata Benda",
+          "color": "purple"
+        },
+        {
+          "label": "Adverb (Keterangan)",
+          "role": "Menerangkan Cara / Waktu",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -62,13 +78,87 @@
         }
       ],
       "quiz": {
+        "id": 1,
         "question": "Kata 'carefully' dalam kalimat 'He drives carefully' berperan sebagai apa?",
         "options": [
-          { "id": "A", "text": "Adjective (Kata Sifat)", "correct": false, "feedback": "Kurang tepat! Akhiran -ly di sini menerangkan cara menyetir (kata kerja), jadi merupakan Adverb." },
-          { "id": "B", "text": "Adverb (Kata Keterangan)", "correct": true, "feedback": "Tepat sekali! 'Carefully' menerangkan kata kerja 'drives' (menyetir dengan hati-hati)." }
+          {
+            "id": "A",
+            "text": "Adjective (Kata Sifat)",
+            "correct": false,
+            "feedback": "Kurang tepat! Akhiran -ly di sini menerangkan cara menyetir (kata kerja), jadi merupakan Adverb."
+          },
+          {
+            "id": "B",
+            "text": "Adverb (Kata Keterangan)",
+            "correct": true,
+            "feedback": "Tepat sekali! 'Carefully' menerangkan kata kerja 'drives' (menyetir dengan hati-hati)."
+          }
         ]
       },
-      "keywords": ["parts of speech", "noun", "verb", "adjective", "adverb", "anatomi kata"]
+      "keywords": [
+        "parts of speech",
+        "noun",
+        "verb",
+        "adjective",
+        "adverb",
+        "anatomi kata"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Kata 'carefully' dalam kalimat 'He drives carefully' berperan sebagai apa?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Adjective (Kata Sifat)",
+              "correct": false,
+              "feedback": "Kurang tepat! Akhiran -ly di sini menerangkan cara menyetir (kata kerja), jadi merupakan Adverb."
+            },
+            {
+              "id": "B",
+              "text": "Adverb (Kata Keterangan)",
+              "correct": true,
+              "feedback": "Tepat sekali! 'Carefully' menerangkan kata kerja 'drives' (menyetir dengan hati-hati)."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Dalam kalimat 'The delicious food is ready', kata 'delicious' berperan sebagai apa?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Adjective (Kata Sifat)",
+              "correct": true,
+              "feedback": "Tepat! 'Delicious' menerangkan kualitas dan sifat dari kata benda 'food'."
+            },
+            {
+              "id": "B",
+              "text": "Noun (Kata Benda)",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Food' adalah kata benda, sedangkan 'delicious' adalah kata sifatnya."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Manakah kata di bawah ini yang tergolong Verb (Kata Kerja)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Beautiful",
+              "correct": false,
+              "feedback": "'Beautiful' adalah Adjective (kata sifat), bukan kata kerja."
+            },
+            {
+              "id": "B",
+              "text": "Create",
+              "correct": true,
+              "feedback": "Benar! 'Create' (menciptakan) adalah kata kerja yang menyatakan aksi."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 2,
@@ -80,9 +170,21 @@
       "problem": "Saya punya banyak kosakata bahasa Inggris, tapi saat merangkainya menjadi kalimat, rasanya kaku dan sering terbalik.",
       "concept": "Kalimat bahasa Inggris itu tertib: selalu dimulai dari Pelaku (Subject), diikuti Tindakan (Verb), lalu Penerima (Object). Bahasa Inggris 'haram' tidak memiliki kata kerja. Jika tidak ada aksi fisik, harus ada kata kerja penghubung (To Be).",
       "pattern": [
-        { "label": "Subject", "role": "Pelaku (Siapa)", "color": "amber" },
-        { "label": "+ Verb", "role": "Tindakan / Keadaan", "color": "emerald" },
-        { "label": "+ Object", "role": "Penerima (Apa / Siapa)", "color": "purple" }
+        {
+          "label": "Subject",
+          "role": "Pelaku (Siapa)",
+          "color": "amber"
+        },
+        {
+          "label": "+ Verb",
+          "role": "Tindakan / Keadaan",
+          "color": "emerald"
+        },
+        {
+          "label": "+ Object",
+          "role": "Penerima (Apa / Siapa)",
+          "color": "purple"
+        }
       ],
       "examples": [
         {
@@ -101,13 +203,87 @@
         }
       ],
       "quiz": {
-        "question": "Mana kalimat yang memiliki struktur lengkap dan benar?",
+        "id": 1,
+        "question": "Manakah susunan kalimat bahasa Inggris yang strukturnya benar?",
         "options": [
-          { "id": "A", "text": "She coffee every morning.", "correct": false, "feedback": "Salah, kalimat ini kehilangan kata kerja (Verb) seperti 'drinks'." },
-          { "id": "B", "text": "She drinks coffee every morning.", "correct": true, "feedback": "Luar biasa! Ada Subject (She), Verb (drinks), dan Object (coffee)." }
+          {
+            "id": "A",
+            "text": "Rian kicked the ball.",
+            "correct": true,
+            "feedback": "Tepat! Urutan baku bahasa Inggris: Subject (Rian) + Verb (kicked) + Object (the ball)."
+          },
+          {
+            "id": "B",
+            "text": "Rian the ball kicked.",
+            "correct": false,
+            "feedback": "Kurang tepat. Kata kerja bahasa Inggris tidak boleh diletakkan di akhir kalimat setelah objek."
+          }
         ]
       },
-      "keywords": ["sentence", "subject", "verb", "object", "kalimat", "svo"]
+      "keywords": [
+        "sentence",
+        "subject",
+        "verb",
+        "object",
+        "kalimat",
+        "svo"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Manakah susunan kalimat bahasa Inggris yang strukturnya benar?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Rian kicked the ball.",
+              "correct": true,
+              "feedback": "Tepat! Urutan baku bahasa Inggris: Subject (Rian) + Verb (kicked) + Object (the ball)."
+            },
+            {
+              "id": "B",
+              "text": "Rian the ball kicked.",
+              "correct": false,
+              "feedback": "Kurang tepat. Kata kerja bahasa Inggris tidak boleh diletakkan di akhir kalimat setelah objek."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Mengapa kalimat 'My brother very tall' dianggap tidak lengkap dalam bahasa Inggris?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Kurang kata kerja penghubung (is)",
+              "correct": true,
+              "feedback": "Tepat! Bahasa Inggris wajib memiliki kata kerja. Jika tidak ada aksi fisik, wajib dipasang To Be (is)."
+            },
+            {
+              "id": "B",
+              "text": "Tidak ada objek penderita",
+              "correct": false,
+              "feedback": "Kalimat ini menerangkan sifat subjek, yang hilang adalah kata kerja penghubungnya (is)."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Dalam kalimat 'Sinta sent me an email', siapakah yang berposisi sebagai Subject (pelaku)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sinta",
+              "correct": true,
+              "feedback": "Tepat sekali! 'Sinta' adalah pelaku aksi yang mengawali kalimat."
+            },
+            {
+              "id": "B",
+              "text": "An email",
+              "correct": false,
+              "feedback": "'An email' adalah objek penderita yang dikirimkan, bukan pelaku aksi."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 3,
@@ -119,9 +295,21 @@
       "problem": "Kapan kita harus pakai 'I', 'me', dan 'my'? Kenapa ungkapan 'He invited me and John' terkadang membuat bingung?",
       "concept": "Kata ganti berubah wujud tergantung posisinya: di depan kalimat sebagai Pelaku (Subject), di belakang kata kerja atau preposisi sebagai Korban (Object), dan menempel di depan benda sebagai tanda Pemilik (Possessive Adjective).",
       "pattern": [
-        { "label": "Subject", "role": "I / You / He / She / It / We / They", "color": "amber" },
-        { "label": "Object", "role": "me / you / him / her / it / us / them", "color": "emerald" },
-        { "label": "Possessive", "role": "my / your / his / her / our / their + Noun", "color": "cyan" }
+        {
+          "label": "Subject",
+          "role": "I / You / He / She / It / We / They",
+          "color": "amber"
+        },
+        {
+          "label": "Object",
+          "role": "me / you / him / her / it / us / them",
+          "color": "emerald"
+        },
+        {
+          "label": "Possessive",
+          "role": "my / your / his / her / our / their + Noun",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -140,13 +328,86 @@
         }
       ],
       "quiz": {
-        "question": "Lengkapi kalimat: 'Between you and ____, the test was quite difficult.'",
+        "id": 1,
+        "question": "He gave the birthday gift to ____. Kata ganti yang tepat adalah:",
         "options": [
-          { "id": "A", "text": "me", "correct": true, "feedback": "Tepat! 'Between' adalah preposisi, jadi kata ganti setelahnya wajib berbentuk objek (me)." },
-          { "id": "B", "text": "I", "correct": false, "feedback": "Kurang tepat. 'I' adalah bentuk subjek di awal kalimat, bukan setelah kata depan." }
+          {
+            "id": "A",
+            "text": "me",
+            "correct": true,
+            "feedback": "Tepat! Setelah kata depan (preposisi 'to'), wajib menggunakan bentuk Object Pronoun 'me'."
+          },
+          {
+            "id": "B",
+            "text": "I",
+            "correct": false,
+            "feedback": "Kurang tepat. 'I' hanya digunakan sebagai subjek pelaku di depan kalimat."
+          }
         ]
       },
-      "keywords": ["pronoun", "kata ganti", "subject pronoun", "object pronoun", "possessive"]
+      "keywords": [
+        "pronoun",
+        "kata ganti",
+        "subject pronoun",
+        "object pronoun",
+        "possessive"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "He gave the birthday gift to ____. Kata ganti yang tepat adalah:",
+          "options": [
+            {
+              "id": "A",
+              "text": "me",
+              "correct": true,
+              "feedback": "Tepat! Setelah kata depan (preposisi 'to'), wajib menggunakan bentuk Object Pronoun 'me'."
+            },
+            {
+              "id": "B",
+              "text": "I",
+              "correct": false,
+              "feedback": "Kurang tepat. 'I' hanya digunakan sebagai subjek pelaku di depan kalimat."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "This is my jacket, and that one is ____.",
+          "options": [
+            {
+              "id": "A",
+              "text": "your",
+              "correct": false,
+              "feedback": "'Your' adalah possessive adjective yang harus menempel pada benda (your jacket)."
+            },
+            {
+              "id": "B",
+              "text": "yours",
+              "correct": true,
+              "feedback": "Benar! 'Yours' adalah possessive pronoun yang berdiri sendiri tanpa perlu kata benda lagi."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Manakah penggunaan kata ganti subjek bersama yang benar?",
+          "options": [
+            {
+              "id": "A",
+              "text": "She and I went to the bookstore.",
+              "correct": true,
+              "feedback": "Tepat sekali! Keduanya berposisi sebagai subjek pelaku, jadi gunakan bentuk Subject Pronoun (She and I)."
+            },
+            {
+              "id": "B",
+              "text": "Her and I went to the bookstore.",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Her' adalah bentuk objek, tidak boleh menjadi subjek di awal kalimat."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 4,
@@ -158,9 +419,21 @@
       "problem": "Kenapa banyak orang sering salah bilang 'I am agree' atau 'She is work'?",
       "concept": "To Be adalah jembatan penghubung yang hanya dipakai jika kalimat TIDAK memiliki kata kerja aksi. Jika kamu ingin menyambungkan subjek dengan kata sifat, status kata benda, atau keterangan tempat, To Be wajib hadir. Tetapi jika sudah ada kata kerja aksi sederhana, To Be dilarang ikut campur!",
       "pattern": [
-        { "label": "Subject", "role": "I / He / She / They", "color": "amber" },
-        { "label": "+ TO BE", "role": "am / is / are / was / were", "color": "emerald" },
-        { "label": "+ Non-Verb", "role": "Adjective / Noun / Place Phrase", "color": "purple" }
+        {
+          "label": "Subject",
+          "role": "I / He / She / They",
+          "color": "amber"
+        },
+        {
+          "label": "+ TO BE",
+          "role": "am / is / are / was / were",
+          "color": "emerald"
+        },
+        {
+          "label": "+ Non-Verb",
+          "role": "Adjective / Noun / Place Phrase",
+          "color": "purple"
+        }
       ],
       "examples": [
         {
@@ -179,13 +452,88 @@
         }
       ],
       "quiz": {
-        "question": "Pilih kalimat yang benar saat ingin menyatakan 'Saya lelah':",
+        "id": 1,
+        "question": "Manakah kalimat yang tepat saat ingin mengatakan 'Saya setuju dengan pendapatmu'?",
         "options": [
-          { "id": "A", "text": "I am tired.", "correct": true, "feedback": "Tepat! 'Tired' adalah kata sifat (Adjective), jadi wajib dijembatani oleh 'am'." },
-          { "id": "B", "text": "I tired.", "correct": false, "feedback": "Salah, kalimat ini tidak memiliki kata kerja atau To Be sama sekali." }
+          {
+            "id": "A",
+            "text": "I agree with you.",
+            "correct": true,
+            "feedback": "Tepat! 'Agree' sudah merupakan kata kerja aksi, dilarang disisipi To Be 'am'."
+          },
+          {
+            "id": "B",
+            "text": "I am agree with you.",
+            "correct": false,
+            "feedback": "Kurang tepat! 'Agree' adalah kata kerja, menambahkan 'am' adalah kesalahan double verb."
+          }
         ]
       },
-      "keywords": ["to be", "is", "am", "are", "was", "were", "nominal sentence"]
+      "keywords": [
+        "to be",
+        "is",
+        "am",
+        "are",
+        "was",
+        "were",
+        "nominal sentence"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Manakah kalimat yang tepat saat ingin mengatakan 'Saya setuju dengan pendapatmu'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I agree with you.",
+              "correct": true,
+              "feedback": "Tepat! 'Agree' sudah merupakan kata kerja aksi, dilarang disisipi To Be 'am'."
+            },
+            {
+              "id": "B",
+              "text": "I am agree with you.",
+              "correct": false,
+              "feedback": "Kurang tepat! 'Agree' adalah kata kerja, menambahkan 'am' adalah kesalahan double verb."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Kapan To Be (am/is/are/was/were) WAJIB dipasang dalam sebuah kalimat?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Saat predikat berupa kata sifat, kata benda, atau keterangan tempat",
+              "correct": true,
+              "feedback": "Benar! Contoh: She is smart (sifat), They are doctors (benda), We are here (tempat)."
+            },
+            {
+              "id": "B",
+              "text": "Di setiap kalimat bahasa Inggris tanpa terkecuali",
+              "correct": false,
+              "feedback": "Kurang tepat. Jika kalimat sudah memiliki kata kerja aksi seperti run atau study, To Be dilarang hadir."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "The students ____ in the laboratory right now.",
+          "options": [
+            {
+              "id": "A",
+              "text": "are",
+              "correct": true,
+              "feedback": "Tepat! Subjek 'The students' adalah jamak (plural), pasangannya adalah 'are'."
+            },
+            {
+              "id": "B",
+              "text": "is",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Is' hanya untuk subjek tunggal (he, she, it)."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 5,
@@ -197,11 +545,31 @@
       "problem": "Kenapa kata kerja bisa berubah wujud jadi berakhiran -ed, -ing, atau bahkan berubah total seperti go/went/gone?",
       "concept": "Tense bukan sekadar nama teori hafalan. Tense adalah perpaduan antara dimensi waktu dan wujud fisik kata kerja. Kuasai 5 wujud fisiknya dulu, maka seluruh pola tenses akan terbuka secara otomatis.",
       "pattern": [
-        { "label": "V1", "role": "Asli: go, study", "color": "amber" },
-        { "label": "V-s", "role": "Tunggal: goes, studies", "color": "rose" },
-        { "label": "V2", "role": "Lampau: went, studied", "color": "emerald" },
-        { "label": "V3", "role": "Tuntas: gone, studied", "color": "purple" },
-        { "label": "V-ing", "role": "Sedang: going, studying", "color": "cyan" }
+        {
+          "label": "V1",
+          "role": "Asli: go, study",
+          "color": "amber"
+        },
+        {
+          "label": "V-s",
+          "role": "Tunggal: goes, studies",
+          "color": "rose"
+        },
+        {
+          "label": "V2",
+          "role": "Lampau: went, studied",
+          "color": "emerald"
+        },
+        {
+          "label": "V3",
+          "role": "Tuntas: gone, studied",
+          "color": "purple"
+        },
+        {
+          "label": "V-ing",
+          "role": "Sedang: going, studying",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -227,13 +595,87 @@
         }
       ],
       "quiz": {
+        "id": 1,
         "question": "Wujud kata kerja apakah yang digunakan bersama 'is/are' untuk menyatakan aksi yang sedang berlangsung?",
         "options": [
-          { "id": "A", "text": "V-ing (misal: running)", "correct": true, "feedback": "Benar sekali! Kombinasi To Be + V-ing membentuk arti 'sedang melakukan sesuatu'." },
-          { "id": "B", "text": "V2 (misal: ran)", "correct": false, "feedback": "Kurang tepat. V2 berdiri sendiri untuk waktu lampau tanpa To Be." }
+          {
+            "id": "A",
+            "text": "V-ing (misal: running)",
+            "correct": true,
+            "feedback": "Benar sekali! Kombinasi To Be + V-ing membentuk arti 'sedang melakukan sesuatu'."
+          },
+          {
+            "id": "B",
+            "text": "V2 (misal: ran)",
+            "correct": false,
+            "feedback": "Kurang tepat. V2 berdiri sendiri untuk waktu lampau tanpa To Be."
+          }
         ]
       },
-      "keywords": ["verb forms", "v1", "v2", "v3", "irregular verbs", "kata kerja"]
+      "keywords": [
+        "verb forms",
+        "v1",
+        "v2",
+        "v3",
+        "irregular verbs",
+        "kata kerja"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Wujud kata kerja apakah yang digunakan bersama 'is/are' untuk menyatakan aksi yang sedang berlangsung?",
+          "options": [
+            {
+              "id": "A",
+              "text": "V-ing (misal: running)",
+              "correct": true,
+              "feedback": "Benar sekali! Kombinasi To Be + V-ing membentuk arti 'sedang melakukan sesuatu'."
+            },
+            {
+              "id": "B",
+              "text": "V2 (misal: ran)",
+              "correct": false,
+              "feedback": "Kurang tepat. V2 berdiri sendiri untuk waktu lampau tanpa To Be."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Dina always ____ her teeth before going to bed.",
+          "options": [
+            {
+              "id": "A",
+              "text": "brushes",
+              "correct": true,
+              "feedback": "Benar! 'Dina' adalah subjek tunggal orang ketiga, jadi menggunakan wujud V-s 'brushes'."
+            },
+            {
+              "id": "B",
+              "text": "brush",
+              "correct": false,
+              "feedback": "Kurang tepat. Subjek tunggal 'Dina' mewajibkan wujud kata kerja V-s/es."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "They have ____ that beautiful song three times.",
+          "options": [
+            {
+              "id": "A",
+              "text": "sung",
+              "correct": true,
+              "feedback": "Tepat! Setelah kata bantu 'have/has', wajib menggunakan wujud V3 'sung' (sing - sang - sung)."
+            },
+            {
+              "id": "B",
+              "text": "sang",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Sang' adalah wujud V2 lampau sederhana."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 6,
@@ -245,9 +687,21 @@
       "problem": "Banyak orang merasa tertekan saat disuruh menghafal 16 rumus tenses sekaligus.",
       "concept": "Di dunia nyata, waktu hanya ada 3: Kemarin (Lampau / V2), Hari ini / Rutinitas (Sekarang / V1), dan Besok (Masa Depan / Will + V1). Jangan hafalkan rumus matematika yang rumit; kenali saja penanda waktu di ujung kalimatnya.",
       "pattern": [
-        { "label": "Past (Kemarin)", "role": "Yesterday / Ago ──► Pakai V2", "color": "amber" },
-        { "label": "Present (Rutinitas)", "role": "Every day / Usually ──► Pakai V1 / V-s", "color": "emerald" },
-        { "label": "Future (Besok)", "role": "Tomorrow / Next week ──► Will + V1", "color": "cyan" }
+        {
+          "label": "Past (Kemarin)",
+          "role": "Yesterday / Ago ──► Pakai V2",
+          "color": "amber"
+        },
+        {
+          "label": "Present (Rutinitas)",
+          "role": "Every day / Usually ──► Pakai V1 / V-s",
+          "color": "emerald"
+        },
+        {
+          "label": "Future (Besok)",
+          "role": "Tomorrow / Next week ──► Will + V1",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -266,13 +720,87 @@
         }
       ],
       "quiz": {
-        "question": "Manakah kalimat yang tepat untuk menyatakan rutinitas setiap pagi?",
+        "id": 1,
+        "question": "Two days ago, we ____ our grandparents in Yogyakarta.",
         "options": [
-          { "id": "A", "text": "He drinks tea every morning.", "correct": true, "feedback": "Tepat! Untuk kebiasaan rutin (every morning), gunakan V-s 'drinks'." },
-          { "id": "B", "text": "He drank tea every morning.", "correct": false, "feedback": "Kurang tepat, 'drank' (V2) menandakan kebiasaan lampau yang sudah tidak dilakukan lagi." }
+          {
+            "id": "A",
+            "text": "visited",
+            "correct": true,
+            "feedback": "Tepat! 'Two days ago' (2 hari lalu) adalah penanda waktu lampau tuntas, wajib pakai wujud V2."
+          },
+          {
+            "id": "B",
+            "text": "visit",
+            "correct": false,
+            "feedback": "Kurang tepat. 'Visit' (V1) digunakan untuk rutinitas saat ini, bukan kejadian masa lalu."
+          }
         ]
       },
-      "keywords": ["tenses", "present", "past", "future", "simple present", "simple past"]
+      "keywords": [
+        "tenses",
+        "present",
+        "past",
+        "future",
+        "simple present",
+        "simple past"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Two days ago, we ____ our grandparents in Yogyakarta.",
+          "options": [
+            {
+              "id": "A",
+              "text": "visited",
+              "correct": true,
+              "feedback": "Tepat! 'Two days ago' (2 hari lalu) adalah penanda waktu lampau tuntas, wajib pakai wujud V2."
+            },
+            {
+              "id": "B",
+              "text": "visit",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Visit' (V1) digunakan untuk rutinitas saat ini, bukan kejadian masa lalu."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Jika Anda ingin menyatakan kebiasaan rutin setiap hari Senin, bentuk apa yang digunakan?",
+          "options": [
+            {
+              "id": "A",
+              "text": "V1 atau V-s (Simple Present)",
+              "correct": true,
+              "feedback": "Benar! Fakta rutin selalu menggunakan wujud V1/V-s."
+            },
+            {
+              "id": "B",
+              "text": "Will + V1 (Future)",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Will' menyatakan niat masa depan, bukan rutinitas."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Don't worry, I ____ you with your homework tonight.",
+          "options": [
+            {
+              "id": "A",
+              "text": "will help",
+              "correct": true,
+              "feedback": "Tepat! Penanda waktu 'tonight' (malam nanti) menyatakan masa depan, pakai 'will + V1'."
+            },
+            {
+              "id": "B",
+              "text": "helped",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Helped' adalah wujud lampau yang sudah selesai."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 7,
@@ -284,8 +812,16 @@
       "problem": "Kenapa kalau mau tanya harus ada kata 'Do you' padahal artinya tidak ada? Kenapa 'She doesn't likes' salah?",
       "concept": "Kata kerja aksi tidak bisa bertanya atau menolak sendirian. Mereka memanggil mesin pembantu bernama DO, DOES, atau DID. Mesin ini memiliki sifat 'magnet': begitu mesin bekerja, semua imbuhan (-s atau -ed) disedot kembali ke wujud kata kerja murni (V1).",
       "pattern": [
-        { "label": "Tanya", "role": "DO / DOES / DID + Subject + V1 murni?", "color": "amber" },
-        { "label": "Negatif", "role": "Subject + DON'T / DOESN'T / DIDN'T + V1 murni", "color": "emerald" }
+        {
+          "label": "Tanya",
+          "role": "DO / DOES / DID + Subject + V1 murni?",
+          "color": "amber"
+        },
+        {
+          "label": "Negatif",
+          "role": "Subject + DON'T / DOESN'T / DIDN'T + V1 murni",
+          "color": "emerald"
+        }
       ],
       "examples": [
         {
@@ -304,13 +840,87 @@
         }
       ],
       "quiz": {
-        "question": "Pilih pertanyaan yang benar secara tata bahasa:",
+        "id": 1,
+        "question": "Manakah kalimat tanya yang benar untuk menanyakan 'Apakah kamu tinggal di sini?'",
         "options": [
-          { "id": "A", "text": "Where did you buy that shirt?", "correct": true, "feedback": "Sempurna! Setelah mesin 'did', kata kerja kembali ke bentuk murni 'buy'." },
-          { "id": "B", "text": "Where did you bought that shirt?", "correct": false, "feedback": "Salah, 'bought' adalah V2. Tidak boleh ada dua penanda lampau (did + bought) bersamaan!" }
+          {
+            "id": "A",
+            "text": "Do you live here?",
+            "correct": true,
+            "feedback": "Tepat! Mesin bantu 'Do' memanggil subjek 'you' dan kata kerja V1 murni 'live'."
+          },
+          {
+            "id": "B",
+            "text": "Are you live here?",
+            "correct": false,
+            "feedback": "Kurang tepat. Dilarang memakai To Be 'Are' jika kalimatnya memiliki kata kerja aksi 'live'."
+          }
         ]
       },
-      "keywords": ["do", "does", "did", "negative", "question", "auxiliary"]
+      "keywords": [
+        "do",
+        "does",
+        "did",
+        "negative",
+        "question",
+        "auxiliary"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Manakah kalimat tanya yang benar untuk menanyakan 'Apakah kamu tinggal di sini?'",
+          "options": [
+            {
+              "id": "A",
+              "text": "Do you live here?",
+              "correct": true,
+              "feedback": "Tepat! Mesin bantu 'Do' memanggil subjek 'you' dan kata kerja V1 murni 'live'."
+            },
+            {
+              "id": "B",
+              "text": "Are you live here?",
+              "correct": false,
+              "feedback": "Kurang tepat. Dilarang memakai To Be 'Are' jika kalimatnya memiliki kata kerja aksi 'live'."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Apa yang terjadi pada kata kerja utama saat mesin bantu 'Does' atau 'Did' hadir?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Kata kerja utama kembali ke wujud asli V1 murni tanpa imbuhan",
+              "correct": true,
+              "feedback": "Benar! Sifat mesin bantu adalah 'menyedot' imbuhan (-s atau -ed) dari kata kerja utama."
+            },
+            {
+              "id": "B",
+              "text": "Kata kerja utama tetap ditambah akhiran -s atau -ed",
+              "correct": false,
+              "feedback": "Kurang tepat. Imbuhan -s atau tanda lampau sudah disedot oleh Does/Did."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Manakah kalimat negatif yang benar di bawah ini?",
+          "options": [
+            {
+              "id": "A",
+              "text": "She doesn't like spicy food.",
+              "correct": true,
+              "feedback": "Tepat sekali! Setelah 'doesn't', kata kerja kembali ke V1 murni 'like'."
+            },
+            {
+              "id": "B",
+              "text": "She doesn't likes spicy food.",
+              "correct": false,
+              "feedback": "Kurang tepat. Akhiran -s pada 'likes' keliru karena sudah disedot oleh 'does'."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 8,
@@ -322,8 +932,16 @@
       "problem": "Kenapa kita bilang 'A beautiful small wooden house' dan bukan 'A wooden small beautiful house'?",
       "concept": "Bahasa Inggris memiliki hierarki urutan yang ketat. Keterangan sifat memiliki urutan baku (Opini → Ukuran → Bentuk → Usia → Warna → Asal → Bahan). Keterangan cara dan tempat juga memiliki posisi paten.",
       "pattern": [
-        { "label": "Urutan Sifat", "role": "Opini ──► Ukuran ──► Warna ──► Bahan + Noun", "color": "amber" },
-        { "label": "Urutan Keterangan", "role": "Cara (How) ──► Tempat (Where) ──► Waktu (When)", "color": "cyan" }
+        {
+          "label": "Urutan Sifat",
+          "role": "Opini ──► Ukuran ──► Warna ──► Bahan + Noun",
+          "color": "amber"
+        },
+        {
+          "label": "Urutan Keterangan",
+          "role": "Cara (How) ──► Tempat (Where) ──► Waktu (When)",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -342,13 +960,85 @@
         }
       ],
       "quiz": {
+        "id": 1,
         "question": "Mana urutan frasa kata benda yang terdengar alami bagi penutur asli?",
         "options": [
-          { "id": "A", "text": "An old Italian car", "correct": true, "feedback": "Tepat! Usia (old) diletakkan sebelum asal negara (Italian)." },
-          { "id": "B", "text": "An Italian old car", "correct": false, "feedback": "Kurang alami, asal negara seharusnya berada paling dekat dengan kata bendanya." }
+          {
+            "id": "A",
+            "text": "An old Italian car",
+            "correct": true,
+            "feedback": "Tepat! Usia (old) diletakkan sebelum asal negara (Italian)."
+          },
+          {
+            "id": "B",
+            "text": "An Italian old car",
+            "correct": false,
+            "feedback": "Kurang alami, asal negara seharusnya berada paling dekat dengan kata bendanya."
+          }
         ]
       },
-      "keywords": ["word order", "adjective order", "manner place time", "urutan kata"]
+      "keywords": [
+        "word order",
+        "adjective order",
+        "manner place time",
+        "urutan kata"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Mana urutan frasa kata benda yang terdengar alami bagi penutur asli?",
+          "options": [
+            {
+              "id": "A",
+              "text": "An old Italian car",
+              "correct": true,
+              "feedback": "Tepat! Usia (old) diletakkan sebelum asal negara (Italian)."
+            },
+            {
+              "id": "B",
+              "text": "An Italian old car",
+              "correct": false,
+              "feedback": "Kurang alami, asal negara seharusnya berada paling dekat dengan kata bendanya."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Di mana posisi yang tepat untuk kata frekuensi 'always' dalam kalimat 'She is happy'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "She is always happy.",
+              "correct": true,
+              "feedback": "Tepat! Adverb frekuensi diletakkan SETELAH kata kerja To Be (is/am/are)."
+            },
+            {
+              "id": "B",
+              "text": "She always is happy.",
+              "correct": false,
+              "feedback": "Kurang tepat, adverb frekuensi harus setelah To Be."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Manakah urutan keterangan (Cara - Tempat - Waktu) yang benar?",
+          "options": [
+            {
+              "id": "A",
+              "text": "He worked diligently at home yesterday.",
+              "correct": true,
+              "feedback": "Tepat! Urutan baku: Cara (diligently) → Tempat (at home) → Waktu (yesterday)."
+            },
+            {
+              "id": "B",
+              "text": "He worked yesterday at home diligently.",
+              "correct": false,
+              "feedback": "Kurang tepat. Keterangan waktu (yesterday) diletakkan paling belakang."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 9,
@@ -360,9 +1050,21 @@
       "problem": "Kenapa ada yang ditambah -s, ada yang ditambah -es, dan ada yang berubah total seperti child jadi children?",
       "concept": "Sebagian besar benda hanya perlu ditambah '-s'. Namun jika berakhiran bunyi desis (-ch, -sh, -s, -x, -z), tambahkan '-es' agar bisa diucapkan lidah. Selain itu, ada beberapa kata warisan sejarah kuno yang berubah vokal di dalamnya.",
       "pattern": [
-        { "label": "Umum (-s)", "role": "book ──► books | car ──► cars", "color": "amber" },
-        { "label": "Desis (-es)", "role": "box ──► boxes | watch ──► watches", "color": "emerald" },
-        { "label": "Tak Beraturan", "role": "man ──► men | child ──► children", "color": "purple" }
+        {
+          "label": "Umum (-s)",
+          "role": "book ──► books | car ──► cars",
+          "color": "amber"
+        },
+        {
+          "label": "Desis (-es)",
+          "role": "box ──► boxes | watch ──► watches",
+          "color": "emerald"
+        },
+        {
+          "label": "Tak Beraturan",
+          "role": "man ──► men | child ──► children",
+          "color": "purple"
+        }
       ],
       "examples": [
         {
@@ -381,13 +1083,86 @@
         }
       ],
       "quiz": {
-        "question": "Bentuk jamak dari kata 'city' adalah:",
+        "id": 1,
+        "question": "Manakah bentuk jamak yang benar untuk kata 'child'?",
         "options": [
-          { "id": "A", "text": "cities", "correct": true, "feedback": "Tepat! Huruf 'y' setelah huruf mati berubah menjadi '-ies'." },
-          { "id": "B", "text": "citys", "correct": false, "feedback": "Kurang tepat. Akhiran '-ys' hanya dipakai jika huruf sebelum 'y' adalah huruf vokal (seperti day ➔ days)." }
+          {
+            "id": "A",
+            "text": "Children",
+            "correct": true,
+            "feedback": "Benar! 'Child' adalah irregular noun, bentuk jamaknya adalah 'children' tanpa akhiran -s."
+          },
+          {
+            "id": "B",
+            "text": "Childs",
+            "correct": false,
+            "feedback": "Kurang tepat. 'Child' tidak beraturan, bentuk 'childs' tidak ada dalam bahasa Inggris."
+          }
         ]
       },
-      "keywords": ["singular", "plural", "jamak", "tunggal", "noun plural"]
+      "keywords": [
+        "singular",
+        "plural",
+        "jamak",
+        "tunggal",
+        "noun plural"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Manakah bentuk jamak yang benar untuk kata 'child'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Children",
+              "correct": true,
+              "feedback": "Benar! 'Child' adalah irregular noun, bentuk jamaknya adalah 'children' tanpa akhiran -s."
+            },
+            {
+              "id": "B",
+              "text": "Childs",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Child' tidak beraturan, bentuk 'childs' tidak ada dalam bahasa Inggris."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Kata benda manakah yang berakhiran -es saat dijadikan jamak?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Box (menjadi boxes)",
+              "correct": true,
+              "feedback": "Tepat! Kata yang berakhiran bunyi desis (-x, -ch, -sh, -s) ditambah akhiran -es: 'boxes'."
+            },
+            {
+              "id": "B",
+              "text": "Book (menjadi bookes)",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Book' cukup ditambah -s menjadi 'books'."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Look! There are three ____ walking across the street.",
+          "options": [
+            {
+              "id": "A",
+              "text": "people",
+              "correct": true,
+              "feedback": "Tepat sekali! 'People' adalah bentuk jamak dari 'person'."
+            },
+            {
+              "id": "B",
+              "text": "person",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Person' adalah bentuk tunggal untuk satu orang."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 10,
@@ -399,9 +1174,21 @@
       "problem": "Kenapa dalam bahasa Indonesia kita bisa bilang 'dua air' tapi di bahasa Inggris tidak boleh?",
       "concept": "Bahasa Inggris membedakan benda berwujud utuh satuan (Countable) dan benda yang berupa zat cair, butiran halus, gas, atau konsep abstrak (Uncountable). Benda tak terhitung tidak pernah berakhiran -s dan butuh wadah satuan jika ingin dihitung.",
       "pattern": [
-        { "label": "Countable", "role": "Bisa dihitung: a pen, three chairs", "color": "amber" },
-        { "label": "Uncountable", "role": "Zat / Abstrak: water, sugar, advice, money", "color": "cyan" },
-        { "label": "Satuan Takaran", "role": "a bottle of water, a piece of advice", "color": "purple" }
+        {
+          "label": "Countable",
+          "role": "Bisa dihitung: a pen, three chairs",
+          "color": "amber"
+        },
+        {
+          "label": "Uncountable",
+          "role": "Zat / Abstrak: water, sugar, advice, money",
+          "color": "cyan"
+        },
+        {
+          "label": "Satuan Takaran",
+          "role": "a bottle of water, a piece of advice",
+          "color": "purple"
+        }
       ],
       "examples": [
         {
@@ -420,13 +1207,86 @@
         }
       ],
       "quiz": {
-        "question": "Manakah kata benda berikut yang TIDAK BISA ditambah akhiran -s?",
+        "id": 1,
+        "question": "Manakah kalimat yang tepat saat ingin meminta air minum?",
         "options": [
-          { "id": "A", "text": "Information", "correct": true, "feedback": "Hebat! 'Information' adalah uncountable noun dan tidak pernah berakhiran -s." },
-          { "id": "B", "text": "Document", "correct": false, "feedback": "Salah, 'document' dapat dihitung dan bisa menjadi 'documents'." }
+          {
+            "id": "A",
+            "text": "Can I have two glasses of water, please?",
+            "correct": true,
+            "feedback": "Tepat! Gunakan wadah takaran 'two glasses of water' untuk benda tak terhitung."
+          },
+          {
+            "id": "B",
+            "text": "Can I have two waters, please?",
+            "correct": false,
+            "feedback": "Kurang tepat. Air (water) adalah zat cair dan uncountable, tidak boleh diberi angka jamak langsung."
+          }
         ]
       },
-      "keywords": ["countable", "uncountable", "advice", "information", "furniture"]
+      "keywords": [
+        "countable",
+        "uncountable",
+        "advice",
+        "information",
+        "furniture"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Manakah kalimat yang tepat saat ingin meminta air minum?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Can I have two glasses of water, please?",
+              "correct": true,
+              "feedback": "Tepat! Gunakan wadah takaran 'two glasses of water' untuk benda tak terhitung."
+            },
+            {
+              "id": "B",
+              "text": "Can I have two waters, please?",
+              "correct": false,
+              "feedback": "Kurang tepat. Air (water) adalah zat cair dan uncountable, tidak boleh diberi angka jamak langsung."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Kata benda manakah di bawah ini yang tergolong Uncountable (tidak bisa dihitung satuan)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Information",
+              "correct": true,
+              "feedback": "Benar! Informasi adalah konsep abstrak tak terhitung, tidak pernah ada bentuk jamak 'informations'."
+            },
+            {
+              "id": "B",
+              "text": "Laptop",
+              "correct": false,
+              "feedback": "Laptop adalah benda fisik satuan yang bisa dihitung (one laptop, two laptops)."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Manakah ungkapan yang benar saat ingin memberikan saran?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Let me give you a piece of advice.",
+              "correct": true,
+              "feedback": "Tepat! 'Advice' adalah uncountable noun, gunakan wadah satuan 'a piece of advice'."
+            },
+            {
+              "id": "B",
+              "text": "Let me give you an advice.",
+              "correct": false,
+              "feedback": "Kurang tepat. Kata benda tak terhitung tidak boleh diawali artikel 'an'."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 11,
@@ -438,9 +1298,21 @@
       "problem": "Kapan harus pakai 'the', kapan pakai 'a/an', dan kapan tidak usah pakai sama sekali?",
       "concept": "Gunakan 'a/an' jika benda itu umum dan baru pertama kali disebut. Gunakan 'the' jika kamu dan lawan bicara sudah sama-sama tahu benda spesifik mana yang dimaksud. Jangan pakai artikel jika berbicara tentang konsep jamak umum di dunia.",
       "pattern": [
-        { "label": "A / An", "role": "Baru disebut / Umum (sebuah / seekor)", "color": "amber" },
-        { "label": "The", "role": "Spesifik / Sudah diketahui bersama", "color": "emerald" },
-        { "label": "Zero Article", "role": "Benda jamak atau konsep umum dunia", "color": "purple" }
+        {
+          "label": "A / An",
+          "role": "Baru disebut / Umum (sebuah / seekor)",
+          "color": "amber"
+        },
+        {
+          "label": "The",
+          "role": "Spesifik / Sudah diketahui bersama",
+          "color": "emerald"
+        },
+        {
+          "label": "Zero Article",
+          "role": "Benda jamak atau konsep umum dunia",
+          "color": "purple"
+        }
       ],
       "examples": [
         {
@@ -459,13 +1331,86 @@
         }
       ],
       "quiz": {
-        "question": "Artikel mana yang digunakan sebelum kata 'university'?",
+        "id": 1,
+        "question": "I bought ____ apple yesterday. ____ apple was very sweet.",
         "options": [
-          { "id": "A", "text": "A university", "correct": true, "feedback": "Tepat! 'University' diawali bunyi konsonan /juː/, sehingga menggunakan 'A', bukan 'An'." },
-          { "id": "B", "text": "An university", "correct": false, "feedback": "Kurang tepat. 'An' hanya digunakan untuk kata yang berbunyi vokal pertama (seperti an hour)." }
+          {
+            "id": "A",
+            "text": "an / The",
+            "correct": true,
+            "feedback": "Tepat! Pertama kali disebut pakai 'an' (bunyi vokal), penyebutan kedua sudah spesifik jadi pakai 'The'."
+          },
+          {
+            "id": "B",
+            "text": "a / An",
+            "correct": false,
+            "feedback": "Kurang tepat. 'Apple' berawalan bunyi vokal sehingga wajib 'an', dan rujukan kedua harus 'The'."
+          }
         ]
       },
-      "keywords": ["articles", "a", "an", "the", "zero article"]
+      "keywords": [
+        "articles",
+        "a",
+        "an",
+        "the",
+        "zero article"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "I bought ____ apple yesterday. ____ apple was very sweet.",
+          "options": [
+            {
+              "id": "A",
+              "text": "an / The",
+              "correct": true,
+              "feedback": "Tepat! Pertama kali disebut pakai 'an' (bunyi vokal), penyebutan kedua sudah spesifik jadi pakai 'The'."
+            },
+            {
+              "id": "B",
+              "text": "a / An",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Apple' berawalan bunyi vokal sehingga wajib 'an', dan rujukan kedua harus 'The'."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Mengapa kalimat 'The cats are cute' kurang tepat jika maksudnya adalah menyukai SEMUA kucing di dunia?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Karena generalisasi seluruh spesies kucing menggunakan Zero Article: 'Cats are cute'",
+              "correct": true,
+              "feedback": "Benar! Penambahan 'The' mengkhususkan ke sekelompok kucing tertentu di depan mata."
+            },
+            {
+              "id": "B",
+              "text": "Karena kata jamak tidak boleh menggunakan artikel dalam situasi apapun",
+              "correct": false,
+              "feedback": "Jika kucingnya spesifik, tentu boleh memakai 'The'."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Artikel manakah yang tepat sebelum kata 'university'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A university",
+              "correct": true,
+              "feedback": "Tepat! Penentuan 'a' atau 'an' didasarkan pada bunyi pengucapan awal (/ju:/ = konsonan), bukan huruf tulisan."
+            },
+            {
+              "id": "B",
+              "text": "An university",
+              "correct": false,
+              "feedback": "Kurang tepat. Walaupun berawalan huruf 'u', bunyinya adalah bunyi konsonan /ju:/."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 12,
@@ -477,9 +1422,21 @@
       "problem": "Apa beda 'few' dan 'a few'? Kenapa kalimat tanya sering pakai 'any' bukan 'some'?",
       "concept": "Some dipakai untuk kalimat positif, sedangkan Any untuk kalimat negatif dan tanya. Untuk jumlah sedikit: jika ada huruf 'A' (a few / a little) artinya masih cukup/positif; jika tanpa 'A' (few / little) artinya hampir habis atau bernada kecewa.",
       "pattern": [
-        { "label": "Many / Few", "role": "Untuk benda terhitung (Countable Plural)", "color": "amber" },
-        { "label": "Much / Little", "role": "Untuk benda tak terhitung (Uncountable)", "color": "cyan" },
-        { "label": "A few vs Few", "role": "A few = punya sedikit | Few = hampir tidak ada", "color": "purple" }
+        {
+          "label": "Many / Few",
+          "role": "Untuk benda terhitung (Countable Plural)",
+          "color": "amber"
+        },
+        {
+          "label": "Much / Little",
+          "role": "Untuk benda tak terhitung (Uncountable)",
+          "color": "cyan"
+        },
+        {
+          "label": "A few vs Few",
+          "role": "A few = punya sedikit | Few = hampir tidak ada",
+          "color": "purple"
+        }
       ],
       "examples": [
         {
@@ -498,13 +1455,88 @@
         }
       ],
       "quiz": {
-        "question": "Kalimat mana yang berarti 'Saya sedih karena hampir tidak punya teman'?",
+        "id": 1,
+        "question": "Do you have ____ questions before we finish the meeting?",
         "options": [
-          { "id": "A", "text": "I have few friends.", "correct": true, "feedback": "Tepat! 'Few' tanpa huruf 'A' memiliki konotasi negatif (hampir tidak punya teman)." },
-          { "id": "B", "text": "I have a few friends.", "correct": false, "feedback": "Salah, 'a few friends' bermakna positif (punya beberapa teman yang cukup baik)." }
+          {
+            "id": "A",
+            "text": "any",
+            "correct": true,
+            "feedback": "Tepat! Pada kalimat tanya atau kalimat negatif, gunakan 'any'."
+          },
+          {
+            "id": "B",
+            "text": "some",
+            "correct": false,
+            "feedback": "Kurang tepat. 'Some' umumnya digunakan pada kalimat pernyataan positif."
+          }
         ]
       },
-      "keywords": ["quantifiers", "some", "any", "many", "much", "few", "little"]
+      "keywords": [
+        "quantifiers",
+        "some",
+        "any",
+        "many",
+        "much",
+        "few",
+        "little"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Do you have ____ questions before we finish the meeting?",
+          "options": [
+            {
+              "id": "A",
+              "text": "any",
+              "correct": true,
+              "feedback": "Tepat! Pada kalimat tanya atau kalimat negatif, gunakan 'any'."
+            },
+            {
+              "id": "B",
+              "text": "some",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Some' umumnya digunakan pada kalimat pernyataan positif."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Manakah pasangan yang tepat untuk benda tak terhitung (seperti waktu atau uang)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "How much time do we have?",
+              "correct": true,
+              "feedback": "Benar! 'Much' digunakan untuk benda tak terhitung seperti time/money."
+            },
+            {
+              "id": "B",
+              "text": "How many time do we have?",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Many' hanya digunakan untuk benda yang bisa dihitung (countable)."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Apa perbedaan makna antara 'I have a few friends' dan 'I have few friends'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "'A few' bernuansa positif (cukup punya teman), 'few' bernuansa negatif (hampir tidak punya teman)",
+              "correct": true,
+              "feedback": "Tepat sekali! Ada atau tidaknya artikel 'a' mengubah rasa bahasa secara mendasar."
+            },
+            {
+              "id": "B",
+              "text": "Keduanya bermakna persis sama tanpa ada perbedaan rasa bahasa",
+              "correct": false,
+              "feedback": "Penutur asli membedakan rasa kecukupan menggunakan artikel 'a'."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 13,
@@ -516,9 +1548,21 @@
       "problem": "Kapan pakai 'in the morning' tapi 'at night'? Kapan pakai 'on Sunday' tapi 'in July'?",
       "concept": "Bayangkan sebuah piramida terbalik: IN berada di bagian paling atas (paling luas: abad, tahun, bulan, kota besar), ON di tengah (lebih sempit: nama hari, tanggal, nama jalan), dan AT di ujung paling bawah yang runcing (sangat presisi: jam tertentu dan nomor rumah).",
       "pattern": [
-        { "label": "IN (Luas)", "role": "in 2026, in June, in Jakarta, in the room", "color": "amber" },
-        { "label": "ON (Menengah)", "role": "on Monday, on May 15th, on the table", "color": "emerald" },
-        { "label": "AT (Presisi)", "role": "at 7:00 AM, at midnight, at Jl. Sudirman No. 5", "color": "purple" }
+        {
+          "label": "IN (Luas)",
+          "role": "in 2026, in June, in Jakarta, in the room",
+          "color": "amber"
+        },
+        {
+          "label": "ON (Menengah)",
+          "role": "on Monday, on May 15th, on the table",
+          "color": "emerald"
+        },
+        {
+          "label": "AT (Presisi)",
+          "role": "at 7:00 AM, at midnight, at Jl. Sudirman No. 5",
+          "color": "purple"
+        }
       ],
       "examples": [
         {
@@ -537,13 +1581,87 @@
         }
       ],
       "quiz": {
-        "question": "Preposisi mana yang benar: 'I was born ____ 1998.'",
+        "id": 1,
+        "question": "Preposisi manakah yang digunakan untuk jam spesifik ('____ 7:00 AM')?",
         "options": [
-          { "id": "A", "text": "in", "correct": true, "feedback": "Tepat sekali! Tahun adalah periode waktu yang luas, jadi menggunakan 'in'." },
-          { "id": "B", "text": "at", "correct": false, "feedback": "Kurang tepat. 'At' khusus untuk waktu jam atau titik lokasi yang sangat presisi." }
+          {
+            "id": "A",
+            "text": "At",
+            "correct": true,
+            "feedback": "Tepat! 'At' berada di puncak piramida untuk waktu dan titik paling presisi."
+          },
+          {
+            "id": "B",
+            "text": "In",
+            "correct": false,
+            "feedback": "Kurang tepat. 'In' digunakan untuk rentang waktu luas seperti bulan atau tahun."
+          }
         ]
       },
-      "keywords": ["preposition", "in", "on", "at", "preposisi waktu", "preposisi tempat"]
+      "keywords": [
+        "preposition",
+        "in",
+        "on",
+        "at",
+        "preposisi waktu",
+        "preposisi tempat"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Preposisi manakah yang digunakan untuk jam spesifik ('____ 7:00 AM')?",
+          "options": [
+            {
+              "id": "A",
+              "text": "At",
+              "correct": true,
+              "feedback": "Tepat! 'At' berada di puncak piramida untuk waktu dan titik paling presisi."
+            },
+            {
+              "id": "B",
+              "text": "In",
+              "correct": false,
+              "feedback": "Kurang tepat. 'In' digunakan untuk rentang waktu luas seperti bulan atau tahun."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "My birthday is ____ October 15th.",
+          "options": [
+            {
+              "id": "A",
+              "text": "on",
+              "correct": true,
+              "feedback": "Benar! Untuk hari dan tanggal spesifik, selalu gunakan 'on' (on Monday, on October 15th)."
+            },
+            {
+              "id": "B",
+              "text": "in",
+              "correct": false,
+              "feedback": "Kurang tepat. Jika tanggalnya sudah spesifik, jangan gunakan 'in'."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "She lives ____ Jakarta, ____ Sudirman Street.",
+          "options": [
+            {
+              "id": "A",
+              "text": "in / on",
+              "correct": true,
+              "feedback": "Tepat! Nama kota luas menggunakan 'in', sedangkan nama jalanan menggunakan 'on'."
+            },
+            {
+              "id": "B",
+              "text": "on / at",
+              "correct": false,
+              "feedback": "Kurang tepat. Kota terlalu luas untuk 'on', dan nama jalan tanpa nomor rumah memakai 'on'."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 14,
@@ -555,8 +1673,16 @@
       "problem": "Kenapa kita bilang 'He is a slow driver' tapi 'He drives slowly'?",
       "concept": "Adjective bertugas mendeskripsikan kata benda (orang, benda). Adverb (biasanya berakhiran -ly) bertugas mendeskripsikan cara sebuah tindakan dilakukan (kata kerja). Jika kamu ingin memuji seseorang, pakai Adjective; jika kamu ingin memuji tindakannya, pakai Adverb.",
       "pattern": [
-        { "label": "Adjective", "role": "Menerangkan Noun: a quick response", "color": "amber" },
-        { "label": "Adverb (-ly)", "role": "Menerangkan Verb: respond quickly", "color": "cyan" }
+        {
+          "label": "Adjective",
+          "role": "Menerangkan Noun: a quick response",
+          "color": "amber"
+        },
+        {
+          "label": "Adverb (-ly)",
+          "role": "Menerangkan Verb: respond quickly",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -575,13 +1701,86 @@
         }
       ],
       "quiz": {
-        "question": "Lengkapi kalimat: 'She speaks English very ____.'",
+        "id": 1,
+        "question": "He is a ____ runner, so he runs very ____.",
         "options": [
-          { "id": "A", "text": "fluently", "correct": true, "feedback": "Tepat! 'Fluently' (Adverb) menerangkan kata kerja berbicara 'speaks'." },
-          { "id": "B", "text": "fluent", "correct": false, "feedback": "Kurang tepat. 'Fluent' adalah Adjective yang hanya boleh menerangkan kata benda (seperti: fluent speaker)." }
+          {
+            "id": "A",
+            "text": "fast / fast",
+            "correct": true,
+            "feedback": "Tepat! 'Fast' adalah kata khusus yang bentuknya tetap sama baik sebagai Adjective maupun Adverb (tidak ada 'fastly')."
+          },
+          {
+            "id": "B",
+            "text": "fast / fastly",
+            "correct": false,
+            "feedback": "Kurang tepat. Bentuk 'fastly' tidak ada dalam bahasa Inggris standar."
+          }
         ]
       },
-      "keywords": ["adjective", "adverb", "kata sifat", "kata keterangan", "quickly"]
+      "keywords": [
+        "adjective",
+        "adverb",
+        "kata sifat",
+        "kata keterangan",
+        "quickly"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "He is a ____ runner, so he runs very ____.",
+          "options": [
+            {
+              "id": "A",
+              "text": "fast / fast",
+              "correct": true,
+              "feedback": "Tepat! 'Fast' adalah kata khusus yang bentuknya tetap sama baik sebagai Adjective maupun Adverb (tidak ada 'fastly')."
+            },
+            {
+              "id": "B",
+              "text": "fast / fastly",
+              "correct": false,
+              "feedback": "Kurang tepat. Bentuk 'fastly' tidak ada dalam bahasa Inggris standar."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "She sang so ____ that everyone in the hall clapped.",
+          "options": [
+            {
+              "id": "A",
+              "text": "beautifully",
+              "correct": true,
+              "feedback": "Benar! 'Beautifully' (Adverb) menerangkan cara bernyanyi (kata kerja 'sang')."
+            },
+            {
+              "id": "B",
+              "text": "beautiful",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Beautiful' adalah kata sifat untuk kata benda, bukan untuk kata kerja 'sang'."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Manakah kalimat yang tepat saat ingin mengatakan Anda bisa berbahasa Inggris dengan baik?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I speak English well.",
+              "correct": true,
+              "feedback": "Tepat sekali! 'Well' adalah Adverb yang menerangkan cara berbicara (kata kerja 'speak')."
+            },
+            {
+              "id": "B",
+              "text": "I speak English good.",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Good' adalah Adjective. Untuk menerangkan kata kerja, gunakan Adverb 'well'."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 15,
@@ -593,9 +1792,21 @@
       "problem": "Bagaimana cara membuat tulisan bahasa Inggris yang tidak terputus-putus pendek seperti kalimat anak kecil?",
       "concept": "Gunakan kata sambung (Conjunctions). Ada kata sambung untuk menambahkan informasi (and), mempertentangkan (but, although), menyatakan alasan (because), atau menyatakan kondisi syarat (if).",
       "pattern": [
-        { "label": "Penambahan", "role": "and, also, furthermore", "color": "amber" },
-        { "label": "Kontras", "role": "but, although, however", "color": "purple" },
-        { "label": "Sebab-Akibat", "role": "because, so, therefore", "color": "emerald" }
+        {
+          "label": "Penambahan",
+          "role": "and, also, furthermore",
+          "color": "amber"
+        },
+        {
+          "label": "Kontras",
+          "role": "but, although, however",
+          "color": "purple"
+        },
+        {
+          "label": "Sebab-Akibat",
+          "role": "because, so, therefore",
+          "color": "emerald"
+        }
       ],
       "examples": [
         {
@@ -614,13 +1825,88 @@
         }
       ],
       "quiz": {
-        "question": "Pilih kata sambung yang tepat: 'I wanted to buy the laptop, ____ it was too expensive.'",
+        "id": 1,
+        "question": "I wanted to go for a run, ____ it started to rain heavily.",
         "options": [
-          { "id": "A", "text": "but", "correct": true, "feedback": "Benar! 'But' menyatakan pertentangan antara keinginan membeli dan harganya yang mahal." },
-          { "id": "B", "text": "so", "correct": false, "feedback": "Kurang tepat. 'So' menyatakan akibat." }
+          {
+            "id": "A",
+            "text": "but",
+            "correct": true,
+            "feedback": "Tepat! 'But' menunjukkan pertentangan kontras antara keinginan berlari dan halangan hujan."
+          },
+          {
+            "id": "B",
+            "text": "and",
+            "correct": false,
+            "feedback": "Kurang tepat. 'And' digunakan untuk penambahan ide yang searah, bukan pertentangan."
+          }
         ]
       },
-      "keywords": ["conjunctions", "and", "but", "because", "although", "so", "kata sambung"]
+      "keywords": [
+        "conjunctions",
+        "and",
+        "but",
+        "because",
+        "although",
+        "so",
+        "kata sambung"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "I wanted to go for a run, ____ it started to rain heavily.",
+          "options": [
+            {
+              "id": "A",
+              "text": "but",
+              "correct": true,
+              "feedback": "Tepat! 'But' menunjukkan pertentangan kontras antara keinginan berlari dan halangan hujan."
+            },
+            {
+              "id": "B",
+              "text": "and",
+              "correct": false,
+              "feedback": "Kurang tepat. 'And' digunakan untuk penambahan ide yang searah, bukan pertentangan."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "He passed the examination ____ he studied seriously every single day.",
+          "options": [
+            {
+              "id": "A",
+              "text": "because",
+              "correct": true,
+              "feedback": "Tepat! Menunjukkan hubungan sebab-akibat yang logis (karena rajin belajar)."
+            },
+            {
+              "id": "B",
+              "text": "although",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Although' (meskipun) dipakai saat ada kontradiksi hasil."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "____ it was raining hard, the children continued playing football.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Although",
+              "correct": true,
+              "feedback": "Benar! 'Although' (meskipun) digunakan untuk menghubungkan dua klausa yang bertentangan hasilnya."
+            },
+            {
+              "id": "B",
+              "text": "Because",
+              "correct": false,
+              "feedback": "Kurang logis jika hujan lebat menjadi alasan anak-anak bermain bola."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 16,
@@ -632,8 +1918,16 @@
       "problem": "Kenapa kita bilang 'I enjoy swimming' tapi tidak boleh 'I enjoy to swim'? Kapan pakai to-V1 dan kapan -ing?",
       "concept": "Gunakan Gerund (-ing) untuk kegiatan nyata yang sudah sedang kamu lakukan atau nikmati (seperti hobi: enjoy, finish, avoid). Gunakan Infinitive (to-V1) untuk hal yang merupakan rencana masa depan, niat, atau tujuan yang belum terjadi (seperti: want, hope, plan, decide).",
       "pattern": [
-        { "label": "Gerund (-ing)", "role": "Aktivitas nyata / dinikmati: enjoy, avoid, finish", "color": "amber" },
-        { "label": "Infinitive (to-V1)", "role": "Rencana masa depan: want, hope, decide, plan", "color": "cyan" }
+        {
+          "label": "Gerund (-ing)",
+          "role": "Aktivitas nyata / dinikmati: enjoy, avoid, finish",
+          "color": "amber"
+        },
+        {
+          "label": "Infinitive (to-V1)",
+          "role": "Rencana masa depan: want, hope, decide, plan",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -652,13 +1946,87 @@
         }
       ],
       "quiz": {
-        "question": "Lengkapi kalimat: 'They decided ____ a new house.'",
+        "id": 1,
+        "question": "I really enjoy ____ novels on Sunday afternoon.",
         "options": [
-          { "id": "A", "text": "to buy", "correct": true, "feedback": "Tepat! Keputusan masa depan (decide) wajib dipadukan dengan to-infinitive (to buy)." },
-          { "id": "B", "text": "buying", "correct": false, "feedback": "Kurang tepat. 'Decide' tidak berpasangan dengan gerund." }
+          {
+            "id": "A",
+            "text": "reading",
+            "correct": true,
+            "feedback": "Tepat! Kata kerja 'enjoy' (menikmati hal yang nyata dialami) wajib diikuti Gerund (V-ing)."
+          },
+          {
+            "id": "B",
+            "text": "to read",
+            "correct": false,
+            "feedback": "Kurang tepat. 'Enjoy' tidak pernah berpasangan dengan To-Infinitive."
+          }
         ]
       },
-      "keywords": ["gerund", "infinitive", "to v1", "v ing", "enjoy", "want"]
+      "keywords": [
+        "gerund",
+        "infinitive",
+        "to v1",
+        "v ing",
+        "enjoy",
+        "want"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "I really enjoy ____ novels on Sunday afternoon.",
+          "options": [
+            {
+              "id": "A",
+              "text": "reading",
+              "correct": true,
+              "feedback": "Tepat! Kata kerja 'enjoy' (menikmati hal yang nyata dialami) wajib diikuti Gerund (V-ing)."
+            },
+            {
+              "id": "B",
+              "text": "to read",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Enjoy' tidak pernah berpasangan dengan To-Infinitive."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "She decided ____ abroad to pursue her master degree.",
+          "options": [
+            {
+              "id": "A",
+              "text": "to study",
+              "correct": true,
+              "feedback": "Benar! Kata kerja 'decide' (rencana/niat masa depan) berpasangan dengan Infinitive (to-V1)."
+            },
+            {
+              "id": "B",
+              "text": "studying",
+              "correct": false,
+              "feedback": "Kurang tepat. Rencana niat masa depan umumnya menggunakan To-V1."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Manakah perbedaan makna antara 'I stopped smoking' dan 'I stopped to smoke'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "'Stopped smoking' berarti berhenti total merokok, sedangkan 'stopped to smoke' berhenti sejenak untuk merokok",
+              "correct": true,
+              "feedback": "Tepat sekali! Pilihan -ing vs to-V1 mengubah makna secara fundamental."
+            },
+            {
+              "id": "B",
+              "text": "Keduanya memiliki arti yang persis sama",
+              "correct": false,
+              "feedback": "Kurang tepat. Gerund menghentikan aktivitasnya, Infinitive menghentikan hal lain demi tujuan tersebut."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 17,
@@ -670,10 +2038,26 @@
       "problem": "Bagaimana cara melatih kelancaran berpikir agar kalimat kita bisa fleksibel berubah bentuk?",
       "concept": "Kuasai satu kalimat inti, lalu pelajari cara mengubahnya ke dalam 4 variasi komunikasi sehari-hari: Menyatakan (Statement), Bertanya (Question), Menolak (Negative), dan Menginstruksikan (Command).",
       "pattern": [
-        { "label": "1. Statement", "role": "You study English.", "color": "amber" },
-        { "label": "2. Question", "role": "Do you study English?", "color": "emerald" },
-        { "label": "3. Negative", "role": "You don't study English.", "color": "purple" },
-        { "label": "4. Command", "role": "Study English every day!", "color": "cyan" }
+        {
+          "label": "1. Statement",
+          "role": "You study English.",
+          "color": "amber"
+        },
+        {
+          "label": "2. Question",
+          "role": "Do you study English?",
+          "color": "emerald"
+        },
+        {
+          "label": "3. Negative",
+          "role": "You don't study English.",
+          "color": "purple"
+        },
+        {
+          "label": "4. Command",
+          "role": "Study English every day!",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -692,13 +2076,86 @@
         }
       ],
       "quiz": {
-        "question": "Manakah bentuk kalimat perintah yang benar untuk meminta seseorang duduk?",
+        "id": 1,
+        "question": "Bagaimana cara mengubah pernyataan 'You clean your bedroom' menjadi kalimat perintah (command)?",
         "options": [
-          { "id": "A", "text": "Please sit down.", "correct": true, "feedback": "Tepat! Kalimat perintah sopan dimulai dari 'Please' diikuti kata kerja murni V1." },
-          { "id": "B", "text": "You please sitting down.", "correct": false, "feedback": "Kurang tepat untuk format kalimat instruksi atau perintah." }
+          {
+            "id": "A",
+            "text": "Clean your bedroom!",
+            "correct": true,
+            "feedback": "Tepat! Kalimat perintah dimulai langsung dengan wujud V1 murni tanpa subjek."
+          },
+          {
+            "id": "B",
+            "text": "Do you clean your bedroom!",
+            "correct": false,
+            "feedback": "Kurang tepat. 'Do you...' adalah bentuk kalimat tanya, bukan perintah."
+          }
         ]
       },
-      "keywords": ["sentence types", "command", "statement", "question", "negative"]
+      "keywords": [
+        "sentence types",
+        "command",
+        "statement",
+        "question",
+        "negative"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Bagaimana cara mengubah pernyataan 'You clean your bedroom' menjadi kalimat perintah (command)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Clean your bedroom!",
+              "correct": true,
+              "feedback": "Tepat! Kalimat perintah dimulai langsung dengan wujud V1 murni tanpa subjek."
+            },
+            {
+              "id": "B",
+              "text": "Do you clean your bedroom!",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Do you...' adalah bentuk kalimat tanya, bukan perintah."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Bentuk negatif yang benar dari kalimat 'He works at a bank' adalah:",
+          "options": [
+            {
+              "id": "A",
+              "text": "He does not work at a bank.",
+              "correct": true,
+              "feedback": "Benar! Pasang mesin bantu 'does not', dan kata kerja kembali ke wujud V1 murni 'work'."
+            },
+            {
+              "id": "B",
+              "text": "He not work at a bank.",
+              "correct": false,
+              "feedback": "Kurang tepat. Kalimat penolakan bahasa Inggris wajib menggunakan kata bantu auxiliary (does not)."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Kalimat tanya manakah yang benar saat menanyakan kemampuan seseorang berenang?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Can you swim?",
+              "correct": true,
+              "feedback": "Tepat sekali! Panggil modal auxiliary 'Can' ke depan subjek 'you' diikuti V1 'swim'."
+            },
+            {
+              "id": "B",
+              "text": "Do you can swim?",
+              "correct": false,
+              "feedback": "Kurang tepat. Dilarang menggabungkan dua kata bantu 'Do' dan 'Can' secara bersamaan."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 18,
@@ -710,9 +2167,21 @@
       "problem": "Kenapa orang asing bilang 'take a shower' dan bukan 'bath with water'? Kenapa 'make a mistake' bukan 'do mistake'?",
       "concept": "Penutur asli tidak merangkai kata satu per satu dari kamus; mereka menggunakan blok frasa alami yang berpasangan (Collocations). Berhentilah menerjemahkan kata demi kata dari bahasa Indonesia. Tangkap konsep maknanya, lalu gunakan ungkapan alami bahasa Inggrisnya.",
       "pattern": [
-        { "label": "Konsep Alami", "role": "Make a decision (membuat keputusan)", "color": "amber" },
-        { "label": "Bukan Harfiah", "role": "Do a decision ❌ ──► Make a decision ✔️", "color": "emerald" },
-        { "label": "Ungkapan Sehari-hari", "role": "Heavy rain (hujan lebat, bukan big rain)", "color": "cyan" }
+        {
+          "label": "Konsep Alami",
+          "role": "Make a decision (membuat keputusan)",
+          "color": "amber"
+        },
+        {
+          "label": "Bukan Harfiah",
+          "role": "Do a decision ❌ ──► Make a decision ✔️",
+          "color": "emerald"
+        },
+        {
+          "label": "Ungkapan Sehari-hari",
+          "role": "Heavy rain (hujan lebat, bukan big rain)",
+          "color": "cyan"
+        }
       ],
       "examples": [
         {
@@ -731,13 +2200,86 @@
         }
       ],
       "quiz": {
-        "question": "Ungkapan alami manakah yang digunakan saat ingin menyatakan 'mandi dengan shower'?",
+        "id": 1,
+        "question": "Manakah ungkapan alami penutur asli untuk mengatakan 'Saya mandi'?",
         "options": [
-          { "id": "A", "text": "Take a shower", "correct": true, "feedback": "Luar biasa! 'Take a shower' adalah kolokasi alami yang digunakan penutur asli di seluruh dunia." },
-          { "id": "B", "text": "Bath using shower", "correct": false, "feedback": "Salah, itu adalah hasil terjemahan kaku kata-per-kata yang tidak alami." }
+          {
+            "id": "A",
+            "text": "I take a shower.",
+            "correct": true,
+            "feedback": "Tepat! Kolokasi alami penutur asli adalah 'take a shower' atau 'have a bath', bukan terjemahan harfiah."
+          },
+          {
+            "id": "B",
+            "text": "I bath with water.",
+            "correct": false,
+            "feedback": "Kurang alami. Terjemahan kata-per-kata yang terdengar sangat kaku."
+          }
         ]
       },
-      "keywords": ["meaning vs translation", "collocations", "natural english", "heavy rain", "take a shower"]
+      "keywords": [
+        "meaning vs translation",
+        "collocations",
+        "natural english",
+        "heavy rain",
+        "take a shower"
+      ],
+      "quizzes": [
+        {
+          "id": 1,
+          "question": "Manakah ungkapan alami penutur asli untuk mengatakan 'Saya mandi'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I take a shower.",
+              "correct": true,
+              "feedback": "Tepat! Kolokasi alami penutur asli adalah 'take a shower' atau 'have a bath', bukan terjemahan harfiah."
+            },
+            {
+              "id": "B",
+              "text": "I bath with water.",
+              "correct": false,
+              "feedback": "Kurang alami. Terjemahan kata-per-kata yang terdengar sangat kaku."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Saat ingin mengatakan 'Hujan lebat / deras', kolokasi bahasa Inggris yang benar adalah:",
+          "options": [
+            {
+              "id": "A",
+              "text": "Heavy rain",
+              "correct": true,
+              "feedback": "Benar! 'Heavy' adalah pasangan alami untuk hujan lebat, bukan 'big' atau 'hard'."
+            },
+            {
+              "id": "B",
+              "text": "Big rain",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Big rain' adalah terjemahan harfiah bahasa Indonesia yang tidak lazim."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Bagaimana penutur asli mengungkapkan 'Saya melakukan kesalahan'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I made a mistake.",
+              "correct": true,
+              "feedback": "Tepat sekali! Kata benda 'mistake' berkolokasi dengan kata kerja 'make' (make a mistake), bukan 'do'."
+            },
+            {
+              "id": "B",
+              "text": "I did a mistake.",
+              "correct": false,
+              "feedback": "Kurang tepat. 'Did a mistake' adalah kekeliruan umum pembelajar karena menerjemahkan 'melakukan' secara harfiah."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
