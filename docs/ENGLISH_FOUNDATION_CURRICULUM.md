@@ -9,9 +9,10 @@
 Kurikulum **English Foundation** di platform **VOCAB** dirancang untuk memecahkan masalah terbesar pembelajar bahasa Inggris di Indonesia: **terlalu dini dibebani hafalan nama tenses dan aturan grammar yang kaku tanpa memahami logika dasar cara kerja bahasa Inggris**.
 
 ### Prinsip Utama Pembelajaran:
-1. **Mental Model, Bukan Hafalan Mati**: Membangun intuisi berpikir dalam bahasa Inggris (*Concept $\rightarrow$ English*, bukan *Bahasa Indonesia $\rightarrow$ Terjemahan Harfiah $\rightarrow$ Bahasa Inggris*).
+1. **Mental Model, Bukan Hafalan Mati**: Membangun intuisi berpikir dalam bahasa Inggris (*Concept → English*, bukan *Bahasa Indonesia → Terjemahan Harfiah → Bahasa Inggris*).
 2. **The Atomic Lesson Pattern**: Setiap unit pelajaran disajikan dalam alur mikro interaktif:
    $$\mathbf{😵 \text{ Problem}} \;\longrightarrow\; \mathbf{💡 \text{ Concept}} \;\longrightarrow\; \mathbf{🧩 \text{ Pattern}} \;\longrightarrow\; \mathbf{💬 \text{ Examples}} \;\longrightarrow\; \mathbf{🎯 \text{ Mini Practice}} \;\longrightarrow\; \mathbf{🔓 \text{ Unlock}}$$
+   *(😵 Problem → 💡 Concept → 🧩 Pattern → 💬 Examples → 🎯 Mini Practice → 🔓 Unlock)*
 3. **Batu Loncatan ke TOEFL & IELTS**: 18 bab fondasi ini adalah prasyarat mutlak sebelum pembelajar melangkah ke materi tingkat tinggi di [docs/TOEFL_THEORY_CODEX.md](file:///d:/Coding/Project/oxford_3000/docs/TOEFL_THEORY_CODEX.md).
 
 ---
@@ -47,17 +48,15 @@ $$\mathbf{\text{Subject}} + \mathbf{\text{Verb}} + \mathbf{\text{Object}} + \mat
 ### Pilar 2: The Helping Verb System (Auxiliary Verbs)
 Di sekolah sering diajarkan aturan terpisah-pisah. Di VOCAB, kita sederhanakan menjadi **Sistem 4 Mesin Bantu**:
 
-$$\begin{aligned}
-\mathbf{BE} &\quad\longrightarrow\quad \text{am, is, are, was, were} && \text{(Menyatakan keadaan \& aksi 'sedang')} \\
-\mathbf{DO} &\quad\longrightarrow\quad \text{do, does, did} && \text{(Mesin pembuat kalimat tanya \& penolakan)} \\
-\mathbf{HAVE} &\quad\longrightarrow\quad \text{have, has, had} && \text{(Menyatakan peristiwa 'sudah tuntas')} \\
-\mathbf{MODAL} &\quad\longrightarrow\quad \text{can, will, should, must} && \text{(Menyatakan kemampuan, niat, saran)}
-\end{aligned}$$
+* **BE** → *am, is, are, was, were* (Menyatakan keadaan & aksi 'sedang')
+* **DO** → *do, does, did* (Mesin pembuat kalimat tanya & penolakan)
+* **HAVE** → *have, has, had* (Menyatakan peristiwa 'sudah tuntas')
+* **MODAL** → *can, will, should, must* (Menyatakan kemampuan, niat, saran)
 
 * **Aturan Emas Mesin Bantu DO:**
   * Mesin *DO/DOES/DID* menyedot imbuhan kata kerja utama kembali ke wujud aslinya ($V_1$ murni):
-    * ❌ *She doesn't likes coffee.* $\rightarrow$ ✔️ *She doesn't **like** coffee.* (Imbuhan *-s* sudah disedot oleh *does*).
-    * ❌ *Did you went there?* $\rightarrow$ ✔️ *Did you **go** there?* (Bentuk lampau sudah disedot oleh *did*).
+    * ❌ *She doesn't likes coffee.* → ✔️ *She doesn't **like** coffee.* (Imbuhan *-s* sudah disedot oleh *does*).
+    * ❌ *Did you went there?* → ✔️ *Did you **go** there?* (Bentuk lampau sudah disedot oleh *did*).
 
 ---
 
@@ -74,10 +73,10 @@ Jangan mulai dengan nama menyeramkan seperti *"Past Continuous"* atau *"Present 
 
 * **Formula Tense Sederhana:**
   $$\text{Tense} = \text{Bentuk Waktu} + \text{Wujud Verb}$$
-  * *I **go**.* ($V_1 \rightarrow$ Rutinitas sekarang)
-  * *I **went**.* ($V_2 \rightarrow$ Kejadian lampau)
-  * *I am **going**.* ($\text{Be} + V_{\text{-ing}} \rightarrow$ Sedang berjalan sekarang)
-  * *I have **gone**.* ($\text{Have} + V_3 \rightarrow$ Sudah selesai terjadi)
+  * *I **go**.* ($V_1$ → Rutinitas sekarang)
+  * *I **went**.* ($V_2$ → Kejadian lampau)
+  * *I am **going**.* ($\text{Be} + V_{\text{-ing}}$ → Sedang berjalan sekarang)
+  * *I have **gone**.* ($\text{Have} + V_3$ → Sudah selesai terjadi)
 
 ---
 
@@ -90,12 +89,12 @@ Setiap komunikasi manusia hanya terbagi dalam 4 kerangka:
 
 ---
 
-### Pilar 5: Meaning vs Translation (Konsep $\rightarrow$ Bahasa Inggris)
+### Pilar 5: Meaning vs Translation (Konsep → Bahasa Inggris)
 * **Kasus 1:** *"Saya lapar."*
-  * Pola pikir harfiah Indonesia: *Saya (I) + lapar (hungry)* $\rightarrow$ ❌ *I hungry.*
-  * Pola pikir bahasa Inggris: *Hungry* adalah kata sifat, kata sifat butuh jembatan penghubung (*To Be*) $\rightarrow$ ✔️ *I **am** hungry.*
+  * Pola pikir harfiah Indonesia: *Saya (I) + lapar (hungry)* → ❌ *I hungry.*
+  * Pola pikir bahasa Inggris: *Hungry* adalah kata sifat, kata sifat butuh jembatan penghubung (*To Be*) → ✔️ *I **am** hungry.*
 * **Kasus 2:** *"Saya punya sebuah mobil."*
-  * Bukan sekadar terjemahan kata, melainkan fungsi kepemilikan (*possession*) $\rightarrow$ *I have a car.*
+  * Bukan sekadar terjemahan kata, melainkan fungsi kepemilikan (*possession*) → *I have a car.*
 * **Kasus 3:** *"It depends."*
   * Secara harfiah artinya *"Itu tergantung"*, tetapi fungsinya adalah ungkapan spontan saat kondisi belum pasti.
 
@@ -165,11 +164,11 @@ Setiap komunikasi manusia hanya terbagi dalam 4 kerangka:
 ### Bab 3: 👤 Kata Ganti (Pronouns: I, Me, My, Mine, Myself)
 * **Masalah Pembelajar:** *"Kapan pakai 'I', 'me', dan 'my'? Kenapa 'Me and my friend' kadang dianggap salah?"*
 * **Tabel Mental Model Pronoun:**
-  * Pelaku di depan $\rightarrow$ **Subject** (*I, You, He, She, It, We, They*).
-  * Korban di belakang $\rightarrow$ **Object** (*me, you, him, her, it, us, them*).
-  * Menempel di depan benda $\rightarrow$ **Possessive Adjective** (*my book, your car, his phone*).
-  * Berdiri sendiri tanpa benda $\rightarrow$ **Possessive Pronoun** (*This book is mine*).
-* **Jebakan:** *"He gave the gift to **I** ❌"* $\rightarrow$ *to **me** ✔️* (setelah kata depan wajib Object).
+  * Pelaku di depan → **Subject** (*I, You, He, She, It, We, They*).
+  * Korban di belakang → **Object** (*me, you, him, her, it, us, them*).
+  * Menempel di depan benda → **Possessive Adjective** (*my book, your car, his phone*).
+  * Berdiri sendiri tanpa benda → **Possessive Pronoun** (*This book is mine*).
+* **Jebakan:** *"He gave the gift to **I** ❌"* → *to **me** ✔️* (setelah kata depan wajib Object).
 
 ---
 
@@ -182,15 +181,20 @@ Setiap komunikasi manusia hanya terbagi dalam 4 kerangka:
   4. Bersama **Aksi Sedang Berlangsung (-ing)**: *He **is** sleeping.*
 * **Kapan To Be DILARANG Hadir?**
   * Di depan kata kerja aksi sederhana:
-  * ❌ *I am agree with you.* $\rightarrow$ ✔️ *I **agree** with you.*
-  * ❌ *She is work every day.* $\rightarrow$ ✔️ *She **works** every day.*
+  * ❌ *I am agree with you.* → ✔️ *I **agree** with you.*
+  * ❌ *She is work every day.* → ✔️ *She **works** every day.*
 
 ---
 
 ### Bab 5: ⚙️ 5 Wujud Kata Kerja (The 5 Verb Forms)
 * **Masalah Pembelajar:** *"Kenapa 'study' bisa berubah jadi 'studies', 'studied', atau 'studying'? Kapan pakainya?"*
-* **Pola:** Menghubungkan 5 wujud fisik kata kerja dengan fungsinya tanpa pusing nama tenses.
-  * Regular (-ed) vs Irregular (*see $\rightarrow$ saw $\rightarrow$ seen*).
+* **Pola 5 Wujud Fisik Kata Kerja:**
+  1. **$V_1$ (Base Form):** Bentuk asli / jamak (*go, study*).
+  2. **$V_{\text{-s/es}}$ (Singular Present):** Subjek tunggal he/she/it (*goes, studies*).
+  3. **$V_2$ (Simple Past):** Aksi lampau tuntas (*went, studied*).
+  4. **$V_3$ (Past Participle):** Selesai / pasif (*gone, studied*).
+  5. **$V_{\text{-ing}}$ (Present Participle):** Sedang berlangsung (*going, studying*).
+* **Aturan Perubahan:** Regular (-ed) vs Irregular (*see → saw → seen*).
 * **Kuis Visual:** Mencocokkan pasangan kata kerja tak beraturan (*Irregular Verb Matcher*).
 
 ---
@@ -221,7 +225,7 @@ Setiap komunikasi manusia hanya terbagi dalam 4 kerangka:
 ### Bab 8: 🧭 Urutan Kata Baku (Word Order Rules)
 * **Masalah Pembelajar:** *"Kenapa 'Red big car' terdengar aneh dan harus 'Big red car'?"*
 * **Pola Urutan Sifat (DOSASCOMP Singkat):**
-  * Ukuran $\rightarrow$ Warna $\rightarrow$ Benda (*A big red apple*).
+  * Ukuran → Warna → Benda (*A big red apple*).
 * **Posisi Adverb Frekuensi:**
   * Sebelum kata kerja aksi: *She **always** smiles.*
   * Setelah kata kerja To Be: *She is **always** happy.*
@@ -230,9 +234,9 @@ Setiap komunikasi manusia hanya terbagi dalam 4 kerangka:
 
 ### Bab 9: 🧱 Benda Tunggal & Jamak (Singular & Plural)
 * **Masalah:** *"Kapan tambah -s, -es, atau tidak sama sekali?"*
-* **Pola Tambahan:** *car $\rightarrow$ cars*, *box $\rightarrow$ boxes*, *city $\rightarrow$ cities*.
+* **Pola Tambahan:** *car → cars*, *box → boxes*, *city → cities*.
 * **Bentuk Tak Beraturan (Irregular Plurals):**
-  * *child $\rightarrow$ children*, *man $\rightarrow$ men*, *woman $\rightarrow$ women*, *tooth $\rightarrow$ teeth*, *foot $\rightarrow$ feet*, *person $\rightarrow$ people*.
+  * *child → children*, *man → men*, *woman → women*, *tooth → teeth*, *foot → feet*, *person → people*.
 
 ---
 
@@ -274,7 +278,7 @@ Setiap komunikasi manusia hanya terbagi dalam 4 kerangka:
 * **Pola:**
   * Adjective menjelaskan kata benda: *He is a **careful** driver.*
   * Adverb menjelaskan kata kerja: *He drives **carefully**.*
-* **Jebakan Pengecualian:** *fast $\rightarrow$ fast* (bukan *fastly*), *good $\rightarrow$ well*.
+* **Jebakan Pengecualian:** *fast → fast* (bukan *fastly*), *good → well*.
 
 ---
 
@@ -335,7 +339,7 @@ Bagaimana 18 bab fondasi ini menghubungkan pembelajar ke [docs/TOEFL_THEORY_CODE
 
 1. **Sidebar Navigation:**
    * Ditambahkan pada Pilar **LEARN** di [AuthenticatedLayout.vue](file:///d:/Coding/Project/oxford_3000/resources/js/Layouts/AuthenticatedLayout.vue):
-     `🌱 Fondasi Bahasa Inggris` $\rightarrow$ rute `/foundations`.
+     `🌱 Fondasi Bahasa Inggris` → rute `/foundations`.
 2. **Format Halaman Pembelajaran (`/foundations`):**
    * Visualisasi 18 kartu modul dengan ilustrasi ikon, contoh masalah, dan status kemajuan (*Beginner Progress Bar*).
-   * Mode belajar interaktif dengan pola: **Problem $\rightarrow$ Concept $\rightarrow$ Pattern $\rightarrow$ Mini Practice $\rightarrow$ Unlock**.
+   * Mode belajar interaktif dengan pola: **Problem → Concept → Pattern → Mini Practice → Unlock**.

@@ -198,11 +198,19 @@
       "concept": "Tense bukan sekadar nama teori hafalan. Tense adalah perpaduan antara dimensi waktu dan wujud fisik kata kerja. Kuasai 5 wujud fisiknya dulu, maka seluruh pola tenses akan terbuka secara otomatis.",
       "pattern": [
         { "label": "V1", "role": "Asli: go, study", "color": "amber" },
+        { "label": "V-s", "role": "Tunggal: goes, studies", "color": "rose" },
         { "label": "V2", "role": "Lampau: went, studied", "color": "emerald" },
         { "label": "V3", "role": "Tuntas: gone, studied", "color": "purple" },
         { "label": "V-ing", "role": "Sedang: going, studying", "color": "cyan" }
       ],
       "examples": [
+        {
+          "wrong": "She study English every night.",
+          "correct": "She studies English every night.",
+          "translation": "Dia belajar bahasa Inggris setiap malam.",
+          "audio_text": "She studies English every night.",
+          "note": "Wujud V-s 'studies' wajib untuk subjek tunggal (she/he/it)."
+        },
         {
           "wrong": "Yesterday I go to the market.",
           "correct": "Yesterday I went to the market.",
@@ -312,7 +320,7 @@
       "title": "Urutan Kata Baku (Word Order Rules)",
       "subtitle": "Mengapa urutan kata dalam bahasa Inggris sangat kaku",
       "problem": "Kenapa kita bilang 'A beautiful small wooden house' dan bukan 'A wooden small beautiful house'?",
-      "concept": "Bahasa Inggris memiliki hierarki urutan yang ketat. Keterangan sifat memiliki urutan baku (Opini $\\rightarrow$ Ukuran $\\rightarrow$ Bentuk $\\rightarrow$ Usia $\\rightarrow$ Warna $\\rightarrow$ Asal $\\rightarrow$ Bahan). Keterangan cara dan tempat juga memiliki posisi paten.",
+      "concept": "Bahasa Inggris memiliki hierarki urutan yang ketat. Keterangan sifat memiliki urutan baku (Opini → Ukuran → Bentuk → Usia → Warna → Asal → Bahan). Keterangan cara dan tempat juga memiliki posisi paten.",
       "pattern": [
         { "label": "Urutan Sifat", "role": "Opini ──► Ukuran ──► Warna ──► Bahan + Noun", "color": "amber" },
         { "label": "Urutan Keterangan", "role": "Cara (How) ──► Tempat (Where) ──► Waktu (When)", "color": "cyan" }
@@ -330,7 +338,7 @@
           "correct": "He worked diligently at home yesterday.",
           "translation": "Dia bekerja dengan rajin di rumah kemarin.",
           "audio_text": "He worked diligently at home yesterday.",
-          "note": "Urutan keterangan: Cara (diligently) $\\rightarrow$ Tempat (at home) $\\rightarrow$ Waktu (yesterday)."
+          "note": "Urutan keterangan: Cara (diligently) → Tempat (at home) → Waktu (yesterday)."
         }
       ],
       "quiz": {

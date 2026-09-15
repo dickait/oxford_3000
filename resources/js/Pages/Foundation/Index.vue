@@ -172,6 +172,13 @@ const progressBadge = computed(() => {
     return { label: '🌱 Tahap Awal', class: 'text-indigo-300 border-indigo-500/40 bg-indigo-500/10' };
 });
 
+const formatText = (val) => {
+    if (!val || typeof val !== 'string') return val;
+    return val
+        .replace(/\\?\$?\\(rightarrow|longrightarrow)\$?|-->/g, '→')
+        .replace(/──►/g, '→');
+};
+
 const patternColorClass = (color) => {
     switch (color) {
         case 'amber':
@@ -478,7 +485,7 @@ const patternColorClass = (color) => {
                                         <span>Masalah Nyata yang Sering Dialami</span>
                                     </div>
                                     <p class="text-sm text-slate-200 leading-relaxed">
-                                        {{ chapter.problem }}
+                                        {{ formatText(chapter.problem) }}
                                     </p>
                                 </div>
 
@@ -489,7 +496,7 @@ const patternColorClass = (color) => {
                                         <span>Logika & Intuisi Bahasa (Mental Model)</span>
                                     </div>
                                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
-                                        {{ chapter.concept }}
+                                        {{ formatText(chapter.concept) }}
                                     </p>
                                 </div>
 
@@ -499,7 +506,13 @@ const patternColorClass = (color) => {
                                         <span>🧩</span>
                                         <span>Pola Rumus Intuitif</span>
                                     </div>
-                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                    <div :class="[
+                                        'grid gap-2.5',
+                                        chapter.pattern.length === 5 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' :
+                                        chapter.pattern.length === 4 ? 'grid-cols-2 sm:grid-cols-4' :
+                                        chapter.pattern.length === 3 ? 'grid-cols-1 sm:grid-cols-3' :
+                                        'grid-cols-1 sm:grid-cols-2'
+                                    ]">
                                         <div
                                             v-for="(pat, pIdx) in chapter.pattern"
                                             :key="pIdx"
@@ -509,7 +522,7 @@ const patternColorClass = (color) => {
                                             ]"
                                         >
                                             <span class="font-bold text-sm tracking-wide">{{ pat.label }}</span>
-                                            <span class="text-xs opacity-80 mt-1 leading-snug">{{ pat.role }}</span>
+                                            <span class="text-xs opacity-80 mt-1 leading-snug">{{ formatText(pat.role) }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -554,7 +567,7 @@ const patternColorClass = (color) => {
                                             <!-- Note / Logic rationale -->
                                             <div v-if="ex.note" class="text-xs text-slate-400 border-t border-slate-800/80 pt-2 flex items-start gap-1.5">
                                                 <span class="text-emerald-400">☞</span>
-                                                <span>{{ ex.note }}</span>
+                                                <span>{{ formatText(ex.note) }}</span>
                                             </div>
                                         </div>
                                     </div>
