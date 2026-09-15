@@ -1,0 +1,365 @@
+Iya. Kalau **“Fondasi Bahasa Inggris”** ini diposisikan sebagai **Pilar LEARN untuk pemula**, saya justru akan **memisahkannya tegas dari TOEFL Theory Codex**.
+
+Tujuannya bukan membuat orang hafal grammar, tetapi membuat mereka punya **mental model tentang cara kerja bahasa Inggris**.
+
+Enam bab yang kamu punya sudah bagus. Saya akan mengembangkannya menjadi sekitar **15–18 bab**, tetapi tetap dengan bahasa sederhana.
+
+## Apa yang sebaiknya ada di "Fondasi Bahasa Inggris"?
+
+| #      | Bab Fondasi                           | Masalah pemula yang dipecahkan                                                           |
+| ------ | ------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **1**  | 🧩 **Anatomi Kata (Parts of Speech)** | Apa bedanya noun, verb, adjective, adverb, pronoun, preposition, conjunction?            |
+| **2**  | 🏗️ **Membangun Kalimat Pertama**     | Memahami `S + V + O`, subject, object, dan bagaimana sebuah kalimat terbentuk            |
+| **3**  | 👤 **Kata Ganti (Pronouns)**          | Kapan pakai *I/me/my/mine/myself*, *he/him/his*, dll.                                    |
+| **4**  | ⏰ **Waktu dalam Bahasa Inggris**      | Konsep Present, Past, Future tanpa langsung dibebani 12 tenses                           |
+| **5**  | 📍 **Preposisi Santai**               | *in/on/at*, *to/from*, *for/since*, *by/until*                                           |
+| **6**  | ❓ **Kalimat Tanya & Penyangkalan**    | Kenapa ada *do/does/did*, tetapi kadang langsung *is/are/was/were*?                      |
+| **7**  | 🔧 **To Be**                          | Memahami *am/is/are/was/were* dan kapan harus menggunakannya                             |
+| **8**  | ⚙️ **Kata Kerja & Perubahannya**      | *go → goes → went → gone → going*, kenapa verb bisa berubah?                             |
+| **9**  | 🎯 **Object & Complement**            | Kenapa *I am a programmer* berbeda dengan *I am a programmer who...*?                    |
+| **10** | 🧱 **Singular & Plural**              | *book/books*, *child/children*, serta kenapa verb ikut berubah                           |
+| **11** | 🔢 **Countable & Uncountable**        | Kenapa *a book* benar tetapi *a water* biasanya salah?                                   |
+| **12** | 📰 **A, An, The**                     | Kapan menggunakan artikel dan kenapa *the* tidak selalu bisa diterjemahkan menjadi "itu" |
+| **13** | 📦 **Determiners & Quantity**         | *some, any, much, many, few, little, each, every, another, other*                        |
+| **14** | 🔗 **Menggabungkan Ide**              | *and, but, because, so, although, if, when* untuk membuat kalimat lebih panjang          |
+| **15** | 🧠 **Gerund & Infinitive**            | Kenapa *I like swimming* tetapi *I want to swim*?                                        |
+| **16** | 🪄 **Adjective vs Adverb**            | *quick/quickly*, *beautiful/beautifully*, dan posisi keduanya                            |
+| **17** | 🧭 **Word Order**                     | Kenapa bahasa Inggris punya urutan kata yang relatif ketat: *I really like this book*?   |
+| **18** | 💬 **English in Real Life**           | Ungkapan sehari-hari yang tidak bisa diterjemahkan kata per kata                         |
+
+Menurut saya, **18 bab ini sudah menjadi fondasi yang sangat solid**.
+
+---
+
+# Tapi ada 5 fondasi yang menurut saya sangat penting
+
+Yang sering dilupakan dalam kursus English pemula adalah bukan grammar, melainkan **cara berpikir tentang bahasa**.
+
+### 1. Word Order
+
+Ini harus mendapat porsi besar.
+
+Bahasa Indonesia:
+
+> Saya sudah makan.
+
+Bahasa Inggris:
+
+> **I have eaten.**
+
+Pemula sering berpikir:
+
+> saya = I
+> sudah = ?
+> makan = eat
+
+lalu mencoba menerjemahkan satu per satu.
+
+Padahal English bekerja berdasarkan **struktur**.
+
+Misalnya:
+
+> **I eat rice.**
+> **I am eating rice.**
+> **I have eaten rice.**
+> **I ate rice.**
+
+Bukan sekadar vocabulary.
+
+Jadi sebaiknya ada konsep:
+
+> **English = Words + Order + Function**
+
+---
+
+# 2. Auxiliary Verb
+
+Ini menurut saya **wajib masuk fondasi**.
+
+Pemula sering bingung:
+
+> Do you like coffee?
+
+Kenapa ada **do**?
+
+Kemudian:
+
+> I don't like coffee.
+
+Kenapa bukan:
+
+> I not like coffee. ❌
+
+Lalu:
+
+> Did you go there?
+
+Kenapa bukan:
+
+> Did you went there? ❌
+
+Kemudian:
+
+> She doesn't like it.
+
+Kenapa:
+
+> She doesn't likes it. ❌
+
+Ini bisa dibuat satu bab:
+
+### 🔧 The Helping Verb System
+
+```text
+BE
+am / is / are
+was / were
+
+DO
+do / does
+did
+
+HAVE
+have / has
+had
+
+MODAL
+can / could
+will / would
+should
+must
+may / might
+```
+
+Ini akan menjadi **jembatan dari beginner → intermediate grammar**.
+
+---
+
+# 3. Verb Forms
+
+Sebaiknya jangan langsung memperkenalkan "12 tenses".
+
+Kenalkan dulu:
+
+```text
+V1
+go
+
+V2
+went
+
+V3
+gone
+
+V-ing
+going
+
+V-s
+goes
+```
+
+Lalu baru tunjukkan bahwa kombinasi ini membentuk grammar:
+
+```text
+I go.
+I went.
+I have gone.
+I am going.
+She goes.
+```
+
+Dengan demikian pemula memahami:
+
+> **Tense bukan sekadar nama. Tense adalah pola waktu + bentuk verb.**
+
+Ini mental model yang jauh lebih bagus.
+
+---
+
+# 4. Sentence Types
+
+Saya akan menambahkan satu bab khusus:
+
+### 🏠 4 jenis kalimat dasar
+
+**Statement**
+
+> I work here.
+
+**Question**
+
+> Do you work here?
+
+**Negative**
+
+> I don't work here.
+
+**Command**
+
+> Work here.
+
+Lalu berkembang:
+
+> I don't know.
+
+> Don't go.
+
+> Why don't you go?
+
+Pemula akan mulai melihat hubungan antarstruktur.
+
+---
+
+# 5. Meaning vs Translation
+
+Ini menurut saya **sangat cocok untuk brand VOCAB**.
+
+Ada satu bab yang mengajarkan:
+
+> **Don't translate everything literally.**
+
+Contoh:
+
+**I am hungry.**
+
+Bukan:
+
+> Saya adalah lapar. ❌
+
+Tetapi:
+
+> Saya lapar. ✅
+
+---
+
+**I have a car.**
+
+Bukan:
+
+> Saya memiliki sebuah mobil.
+
+Terjemahan itu boleh, tetapi konsepnya:
+
+> **have = possession**
+
+---
+
+**It depends.**
+
+Bukan:
+
+> Itu tergantung. secara kata-per-kata memang bisa, tapi yang penting memahami fungsi ekspresinya.
+
+---
+
+**What do you mean?**
+
+Bukan:
+
+> Apa yang kamu maksud? ← benar secara makna, bukan hasil menerjemahkan setiap kata secara mekanis.
+
+Ini membantu pengguna keluar dari pola:
+
+> **Bahasa Indonesia → translate → English**
+
+menuju:
+
+> **Concept → English**
+
+---
+
+# Saya akan membuat arsitektur LEARN seperti ini
+
+Bukan:
+
+```text
+LEARN
+└── Grammar
+```
+
+Tetapi:
+
+```text
+LEARN
+│
+├── 🌱 FOUNDATION
+│   │
+│   ├── 01 Parts of Speech
+│   ├── 02 Sentence Building
+│   ├── 03 Pronouns
+│   ├── 04 To Be
+│   ├── 05 Verb Forms
+│   ├── 06 Time Concept
+│   ├── 07 Questions & Negatives
+│   ├── 08 Word Order
+│   ├── 09 Singular & Plural
+│   ├── 10 Countable & Uncountable
+│   ├── 11 Articles
+│   ├── 12 Determiners
+│   ├── 13 Prepositions
+│   ├── 14 Adjective & Adverb
+│   ├── 15 Connecting Ideas
+│   ├── 16 Gerund & Infinitive
+│   ├── 17 Sentence Types
+│   └── 18 Meaning vs Translation
+│
+├── 📚 GRAMMAR
+│   └── TOEFL THEORY CODEX
+│
+├── 🧠 VOCABULARY
+│   ├── Word Families
+│   ├── Synonym
+│   ├── Antonym
+│   ├── Context
+│   └── Academic Vocabulary
+│
+├── 👂 LISTENING
+│
+├── 📖 READING
+│
+├── ✍️ WRITING
+│
+└── 🗣️ SPEAKING
+```
+
+### Dan ada satu prinsip penting
+
+**Fondasi jangan terlalu luas.**
+
+Jangan sampai pemula melihat:
+
+> "18 bab + 150 subbab + 2.000 rules"
+
+lalu langsung kabur. 😄
+
+Fondasi sebaiknya terasa seperti **"unlocking how English works"**, bukan textbook grammar.
+
+Setiap lesson bisa menggunakan pola:
+
+> **😵 Problem → 💡 Concept → 🧩 Pattern → 💬 Examples → 🎯 Mini Practice → 🔓 Unlock**
+
+Contohnya:
+
+**Lesson: Why "She is beautiful" but not "She is beautifully"?**
+
+```text
+She = subject
+is = linking verb
+beautiful = adjective
+
+S + BE + ADJECTIVE
+```
+
+Lalu:
+
+> She sings beautifully.
+
+```text
+She = subject
+sings = verb
+beautifully = adverb
+```
+
+Sehingga pengguna **menemukan pola**, bukan menghafalkan definisi.
+
+Menurut saya, kalau **18 bab fondasi + TOEFL Theory Codex 6 modul** ini digabung dengan Vocabulary, Listening, Reading, Writing, dan Speaking, VOCAB sudah punya struktur **English-learning system**, bukan sekadar aplikasi hafalan vocabulary.
