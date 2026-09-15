@@ -33,8 +33,8 @@ Route::get('/sitemap.xml', function () {
         ['loc' => $baseUrl.'/dashboard', 'priority' => '0.9', 'changefreq' => 'daily'],
         ['loc' => $baseUrl.'/pokedex', 'priority' => '0.9', 'changefreq' => 'weekly'],
         ['loc' => $baseUrl.'/foundations', 'priority' => '0.9', 'changefreq' => 'weekly'],
-        ['loc' => $baseUrl.'/toefl/theory', 'priority' => '0.9', 'changefreq' => 'weekly'],
-        ['loc' => $baseUrl.'/toefl/practice', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl.'/toefl/theory/structure', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl.'/toefl/practice/structure', 'priority' => '0.9', 'changefreq' => 'weekly'],
         ['loc' => $baseUrl.'/learn', 'priority' => '0.9', 'changefreq' => 'daily'],
         ['loc' => $baseUrl.'/games/spell-blaster', 'priority' => '0.9', 'changefreq' => 'weekly'],
     ];
@@ -61,9 +61,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Fondasi Bahasa Inggris (Mental Models & 18 Chapters)
     Route::get('/foundations', [FoundationController::class, 'index'])->name('foundations.index');
 
-    // TOEFL ITP: Theory Codex & Practice Engine
+    // TOEFL ITP: Theory Codex & Practice Engine (Specific Section Routes)
     Route::get('/toefl/theory', [ToeflController::class, 'theory'])->name('toefl.theory');
+    Route::get('/toefl/theory/structure', [ToeflController::class, 'theoryStructure'])->name('toefl.theory.structure');
+
     Route::get('/toefl/practice', [ToeflController::class, 'practice'])->name('toefl.practice');
+    Route::get('/toefl/practice/structure', [ToeflController::class, 'practiceStructure'])->name('toefl.practice.structure');
+    Route::get('/toefl/practice/structure/play', [ToeflController::class, 'practiceStructurePlay'])->name('toefl.practice.structure.play');
+    Route::get('/toefl/practice/structure/history', [ToeflController::class, 'practiceStructureHistory'])->name('toefl.practice.structure.history');
+
+    // TOEFL Interactive Engine & AI Drill APIs
+    Route::prefix('toefl/api')->name('toefl.api.')->group(function () {
+        Route::get('/questions', [ToeflController::class, 'getQuestions'])->name('questions');
+        Route::post('/practice/submit', [ToeflController::class, 'submitPractice'])->name('practice.submit');
+        Route::get('/practice/sessions/{id}', [ToeflController::class, 'getSessionReview'])->name('practice.session');
+        Route::get('/llm/models', [ToeflController::class, 'getOllamaModels'])->name('llm.models');
+        Route::post('/llm/generate-drill', [ToeflController::class, 'generateAiDrill'])->name('llm.generate');
+    });
 
     Route::get('/learn', [LearnController::class, 'index'])->name('learn.index');
     Route::post('/learn/complete', [LearnController::class, 'complete'])->name('learn.complete');

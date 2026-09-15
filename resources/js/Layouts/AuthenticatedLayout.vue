@@ -47,8 +47,8 @@ router.on('finish', () => {
     isMobileDrawerOpen.value = false;
 });
 
-// Submenu accordion state (e.g. TOEFL ITP Level 1 -> Level 2)
-const openSubmenus = ref(new Set(['TOEFL ITP']));
+// Submenu accordion state (e.g. TOEFL ITP Level 1 -> Level 2 -> Level 3)
+const openSubmenus = ref(new Set(['TOEFL ITP', 'Theory Codex', 'Latihan Soal']));
 
 const toggleSubmenu = (name) => {
     if (openSubmenus.value.has(name)) {
@@ -58,11 +58,38 @@ const toggleSubmenu = (name) => {
     }
 };
 
+const currentUrl = computed(() => page.url || '');
+
+const isUrlActive = (routeName, pathPrefix = null) => {
+    const url = currentUrl.value;
+    if (pathPrefix && (url === pathPrefix || url.startsWith(pathPrefix + '?') || url.startsWith(pathPrefix + '/'))) {
+        return true;
+    }
+    try {
+        return route().current(routeName);
+    } catch (e) {
+        return false;
+    }
+};
+
+const isLevelActive = (item) => {
+    if (!item) return false;
+    if (item.active) return true;
+    if (item.children && Array.isArray(item.children)) {
+        return item.children.some(child => isLevelActive(child));
+    }
+    return false;
+};
+
 watch(
-    () => route().current(),
-    () => {
-        if (route().current('toefl.*')) {
+    () => currentUrl.value,
+    (url) => {
+        if (url.startsWith('/toefl/theory')) {
             openSubmenus.value.add('TOEFL ITP');
+            openSubmenus.value.add('Theory Codex');
+        } else if (url.startsWith('/toefl/practice')) {
+            openSubmenus.value.add('TOEFL ITP');
+            openSubmenus.value.add('Latihan Soal');
         }
     },
     { immediate: true }
@@ -146,19 +173,63 @@ const navGroups = computed(() => [
                 children: [
                     {
                         name: 'Theory Codex',
-                        route: 'toefl.theory',
-                        active: route().current('toefl.theory'),
                         icon: '🏛️',
-                        badge: 'Section 2',
-                        badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+                        children: [
+                            {
+                                name: 'Listening',
+                                route: null,
+                                active: false,
+                                icon: '🎧',
+                                badge: 'Segera',
+                                badgeColor: 'bg-slate-800 text-slate-400 border-slate-700',
+                            },
+                            {
+                                name: 'Structure & Written',
+                                route: 'toefl.theory.structure',
+                                active: isUrlActive('toefl.theory.*', '/toefl/theory/structure'),
+                                icon: '✍️',
+                                badge: 'Section 2',
+                                badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+                            },
+                            {
+                                name: 'Reading',
+                                route: null,
+                                active: false,
+                                icon: '📖',
+                                badge: 'Segera',
+                                badgeColor: 'bg-slate-800 text-slate-400 border-slate-700',
+                            },
+                        ],
                     },
                     {
                         name: 'Latihan Soal',
-                        route: 'toefl.practice',
-                        active: route().current('toefl.practice'),
                         icon: '🎯',
-                        badge: 'Drill',
-                        badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                        children: [
+                            {
+                                name: 'Listening',
+                                route: null,
+                                active: false,
+                                icon: '🎧',
+                                badge: 'Segera',
+                                badgeColor: 'bg-slate-800 text-slate-400 border-slate-700',
+                            },
+                            {
+                                name: 'Structure & Written',
+                                route: 'toefl.practice.structure',
+                                active: isUrlActive('toefl.practice.*', '/toefl/practice/structure'),
+                                icon: '✍️',
+                                badge: 'Drill',
+                                badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                            },
+                            {
+                                name: 'Reading',
+                                route: null,
+                                active: false,
+                                icon: '📖',
+                                badge: 'Segera',
+                                badgeColor: 'bg-slate-800 text-slate-400 border-slate-700',
+                            },
+                        ],
                     },
                 ],
             },
@@ -273,8 +344,8 @@ const navGroups = computed(() => [
                                     class="w-full flex items-center rounded-xl transition-all duration-200 group relative text-left"
                                     :class="[
                                         isSidebarCollapsed ? 'justify-center p-2.5' : 'px-3 py-2 space-x-3',
-                                        item.children.some(c => c.active)
-                                            ? 'bg-slate-800/80 text-cyan-300 font-bold border-l-2 border-cyan-400'
+                                        isLevelActive(item)
+                                            ? 'bg-gradient-to-r from-cyan-600/20 via-indigo-600/15 to-transparent border-l-2 border-cyan-400 text-cyan-300 font-bold shadow-sm shadow-cyan-500/10'
                                             : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 border-l-2 border-transparent font-medium'
                                     ]"
                                     :title="isSidebarCollapsed ? `${item.name} (${item.children.length} menu)` : ''"
@@ -309,29 +380,107 @@ const navGroups = computed(() => [
                                 <!-- Level 2 Children (Indented with Guide Line) -->
                                 <div
                                     v-if="!isSidebarCollapsed && openSubmenus.has(item.name)"
-                                    class="ml-5 pl-2.5 border-l border-slate-800 space-y-1 my-1"
+                                    class="ml-4 pl-2 border-l border-slate-800/80 space-y-1 my-1"
                                 >
-                                    <Link
-                                        v-for="child in item.children"
-                                        :key="child.name"
-                                        :href="route(child.route)"
-                                        class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all duration-200 group"
-                                        :class="child.active
-                                            ? 'bg-gradient-to-r from-cyan-500/20 to-transparent border-l-2 border-cyan-400 text-cyan-200 font-bold'
-                                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent font-medium'"
-                                    >
-                                        <div class="flex items-center space-x-2 truncate">
-                                            <span class="text-sm shrink-0">{{ child.icon }}</span>
-                                            <span class="truncate text-[11px]">{{ child.name }}</span>
+                                    <template v-for="child in item.children" :key="child.name">
+                                        <!-- Level 2 dengan Submenu (Level 3) -->
+                                        <div v-if="child.children" class="space-y-0.5">
+                                            <button
+                                                type="button"
+                                                @click="toggleSubmenu(child.name)"
+                                                class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all duration-200 group text-left"
+                                                :class="isLevelActive(child)
+                                                    ? 'bg-cyan-500/15 text-cyan-300 font-bold border-l-2 border-cyan-400/80 shadow-sm'
+                                                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-l-2 border-transparent font-medium'"
+                                            >
+                                                <div class="flex items-center space-x-2 truncate">
+                                                    <span class="text-sm shrink-0">{{ child.icon }}</span>
+                                                    <span class="truncate text-xs">{{ child.name }}</span>
+                                                </div>
+                                                <svg
+                                                    class="w-3 h-3 text-slate-500 transition-transform duration-200 shrink-0"
+                                                    :class="{ 'rotate-90 text-cyan-300': openSubmenus.has(child.name) }"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                                </svg>
+                                            </button>
+
+                                            <!-- Level 3 Children Container -->
+                                            <div
+                                                v-if="openSubmenus.has(child.name)"
+                                                class="ml-3 pl-2 border-l border-slate-800/60 space-y-0.5 my-0.5"
+                                            >
+                                                <template v-for="sub in child.children" :key="sub.name">
+                                                    <Link
+                                                        v-if="sub.route"
+                                                        :href="route(sub.route)"
+                                                        class="flex items-center justify-between px-2.5 py-1.5 rounded-md text-[11px] transition-all duration-200 group"
+                                                        :class="sub.active
+                                                            ? 'bg-gradient-to-r from-cyan-500/30 via-cyan-600/20 to-transparent border-l-2 border-cyan-400 text-white font-black shadow-md shadow-cyan-500/20'
+                                                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent font-medium'"
+                                                    >
+                                                        <div class="flex items-center space-x-1.5 truncate">
+                                                            <span class="text-xs shrink-0">{{ sub.icon }}</span>
+                                                            <span class="truncate">{{ sub.name }}</span>
+                                                        </div>
+                                                        <div class="flex items-center gap-1.5 shrink-0">
+                                                            <span v-if="sub.active" class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse"></span>
+                                                            <span
+                                                                v-if="sub.badge"
+                                                                class="text-[8px] px-1 py-0.2 rounded-full border font-bold uppercase tracking-wider shrink-0"
+                                                                :class="sub.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+                                                            >
+                                                                {{ sub.badge }}
+                                                            </span>
+                                                        </div>
+                                                    </Link>
+
+                                                    <div
+                                                        v-else
+                                                        class="flex items-center justify-between px-2.5 py-1.5 rounded-md text-[11px] text-slate-500 opacity-60 cursor-not-allowed select-none"
+                                                        :title="`${sub.name} (Segera)`"
+                                                    >
+                                                        <div class="flex items-center space-x-1.5 truncate">
+                                                            <span class="text-xs shrink-0">{{ sub.icon }}</span>
+                                                            <span class="truncate">{{ sub.name }}</span>
+                                                        </div>
+                                                        <span
+                                                            v-if="sub.badge"
+                                                            class="text-[8px] px-1 py-0.2 rounded-full border font-bold uppercase tracking-wider shrink-0"
+                                                            :class="sub.badgeColor || 'bg-slate-800 text-slate-400 border-slate-700'"
+                                                        >
+                                                            {{ sub.badge }}
+                                                        </span>
+                                                    </div>
+                                                </template>
+                                            </div>
                                         </div>
-                                        <span
-                                            v-if="child.badge"
-                                            class="text-[8px] px-1.5 py-0.2 rounded-full border font-bold uppercase tracking-wider shrink-0"
-                                            :class="child.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+
+                                        <!-- Level 2 Direct Link (jika tidak ada children) -->
+                                        <Link
+                                            v-else-if="child.route"
+                                            :href="route(child.route)"
+                                            class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all duration-200 group"
+                                            :class="child.active
+                                                ? 'bg-gradient-to-r from-cyan-500/20 to-transparent border-l-2 border-cyan-400 text-cyan-200 font-bold'
+                                                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border-l-2 border-transparent font-medium'"
                                         >
-                                            {{ child.badge }}
-                                        </span>
-                                    </Link>
+                                            <div class="flex items-center space-x-2 truncate">
+                                                <span class="text-sm shrink-0">{{ child.icon }}</span>
+                                                <span class="truncate text-[11px]">{{ child.name }}</span>
+                                            </div>
+                                            <span
+                                                v-if="child.badge"
+                                                class="text-[8px] px-1.5 py-0.2 rounded-full border font-bold uppercase tracking-wider shrink-0"
+                                                :class="child.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+                                            >
+                                                {{ child.badge }}
+                                            </span>
+                                        </Link>
+                                    </template>
                                 </div>
                             </div>
 
@@ -698,8 +847,8 @@ const navGroups = computed(() => [
                                             type="button"
                                             @click="toggleSubmenu(item.name)"
                                             class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-all"
-                                            :class="item.children.some(c => c.active)
-                                                ? 'bg-slate-800/80 text-cyan-300 font-bold border-l-2 border-cyan-400'
+                                            :class="isLevelActive(item)
+                                                ? 'bg-gradient-to-r from-cyan-600/20 via-indigo-600/15 to-transparent border-l-2 border-cyan-400 text-cyan-300 font-bold'
                                                 : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-l-2 border-transparent font-medium'"
                                         >
                                             <div class="flex items-center space-x-3">
@@ -731,28 +880,106 @@ const navGroups = computed(() => [
                                             v-if="openSubmenus.has(item.name)"
                                             class="ml-5 pl-3 border-l border-slate-800 space-y-1 my-1"
                                         >
-                                            <Link
-                                                v-for="child in item.children"
-                                                :key="child.name"
-                                                :href="route(child.route)"
-                                                @click="isMobileDrawerOpen = false"
-                                                class="flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all"
-                                                :class="child.active
-                                                    ? 'bg-gradient-to-r from-cyan-500/20 to-transparent border-l-2 border-cyan-400 text-cyan-200 font-bold'
-                                                    : 'text-slate-300 hover:text-white hover:bg-slate-800/50 border-l-2 border-transparent font-medium'"
-                                            >
-                                                <div class="flex items-center space-x-2">
-                                                    <span class="text-base">{{ child.icon }}</span>
-                                                    <span>{{ child.name }}</span>
+                                            <template v-for="child in item.children" :key="child.name">
+                                                <!-- Level 2 with Children (Mobile) -->
+                                                <div v-if="child.children" class="space-y-1">
+                                                    <button
+                                                        type="button"
+                                                        @click="toggleSubmenu(child.name)"
+                                                        class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all text-left"
+                                                        :class="isLevelActive(child)
+                                                            ? 'bg-cyan-500/15 text-cyan-300 font-bold border-l-2 border-cyan-400/80'
+                                                            : 'text-slate-300 hover:text-white hover:bg-slate-800/50 border-l-2 border-transparent font-medium'"
+                                                    >
+                                                        <div class="flex items-center space-x-2">
+                                                            <span class="text-base">{{ child.icon }}</span>
+                                                            <span>{{ child.name }}</span>
+                                                        </div>
+                                                        <svg
+                                                            class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"
+                                                            :class="{ 'rotate-90 text-cyan-300': openSubmenus.has(child.name) }"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                                        </svg>
+                                                    </button>
+
+                                                    <!-- Level 3 Children (Mobile) -->
+                                                    <div
+                                                        v-if="openSubmenus.has(child.name)"
+                                                        class="ml-4 pl-2.5 border-l border-slate-800/60 space-y-1 my-1"
+                                                    >
+                                                        <template v-for="sub in child.children" :key="sub.name">
+                                                            <Link
+                                                                v-if="sub.route"
+                                                                :href="route(sub.route)"
+                                                                @click="isMobileDrawerOpen = false"
+                                                                class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all"
+                                                                :class="sub.active
+                                                                    ? 'bg-gradient-to-r from-cyan-500/30 via-cyan-600/20 to-transparent border-l-2 border-cyan-400 text-white font-black shadow-sm'
+                                                                    : 'text-slate-300 hover:text-white hover:bg-slate-800/40 border-l-2 border-transparent font-medium'"
+                                                            >
+                                                                <div class="flex items-center space-x-2">
+                                                                    <span class="text-sm">{{ sub.icon }}</span>
+                                                                    <span>{{ sub.name }}</span>
+                                                                </div>
+                                                                <div class="flex items-center gap-1.5 shrink-0">
+                                                                    <span v-if="sub.active" class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse"></span>
+                                                                    <span
+                                                                        v-if="sub.badge"
+                                                                        class="text-[8px] px-1.5 py-0.5 rounded-full border font-bold uppercase"
+                                                                        :class="sub.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+                                                                    >
+                                                                        {{ sub.badge }}
+                                                                    </span>
+                                                                </div>
+                                                            </Link>
+
+                                                            <div
+                                                                v-else
+                                                                class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-slate-500 opacity-60 cursor-not-allowed"
+                                                            >
+                                                                <div class="flex items-center space-x-2">
+                                                                    <span class="text-sm">{{ sub.icon }}</span>
+                                                                    <span>{{ sub.name }}</span>
+                                                                </div>
+                                                                <span
+                                                                    v-if="sub.badge"
+                                                                    class="text-[8px] px-1.5 py-0.5 rounded-full border font-bold uppercase"
+                                                                    :class="sub.badgeColor || 'bg-slate-800 text-slate-400 border-slate-700'"
+                                                                >
+                                                                    {{ sub.badge }}
+                                                                </span>
+                                                            </div>
+                                                        </template>
+                                                    </div>
                                                 </div>
-                                                <span
-                                                    v-if="child.badge"
-                                                    class="text-[9px] px-1.5 py-0.5 rounded-full border font-bold uppercase"
-                                                    :class="child.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+
+                                                <!-- Level 2 Direct Link (Mobile) -->
+                                                <Link
+                                                    v-else-if="child.route"
+                                                    :href="route(child.route)"
+                                                    @click="isMobileDrawerOpen = false"
+                                                    class="flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all"
+                                                    :class="child.active
+                                                        ? 'bg-gradient-to-r from-cyan-500/20 to-transparent border-l-2 border-cyan-400 text-cyan-200 font-bold'
+                                                        : 'text-slate-300 hover:text-white hover:bg-slate-800/50 border-l-2 border-transparent font-medium'"
                                                 >
-                                                    {{ child.badge }}
-                                                </span>
-                                            </Link>
+                                                    <div class="flex items-center space-x-2">
+                                                        <span class="text-base">{{ child.icon }}</span>
+                                                        <span>{{ child.name }}</span>
+                                                    </div>
+                                                    <span
+                                                        v-if="child.badge"
+                                                        class="text-[9px] px-1.5 py-0.5 rounded-full border font-bold uppercase"
+                                                        :class="child.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'"
+                                                    >
+                                                        {{ child.badge }}
+                                                    </span>
+                                                </Link>
+                                            </template>
                                         </div>
                                     </div>
 

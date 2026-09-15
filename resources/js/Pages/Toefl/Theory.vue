@@ -118,67 +118,36 @@ const filteredClusters = computed(() => {
         };
     }).filter(Boolean);
 });
-
-// Horizontal Section Navigation Tabs
-const toeflSections = [
-    {
-        id: 'structure',
-        label: 'Section 2: Structure & Written Expression',
-        shortLabel: 'Structure & Written',
-        icon: '✍️',
-        active: true,
-        badge: null,
-    },
-    {
-        id: 'listening',
-        label: 'Section 1: Listening Comprehension',
-        shortLabel: 'Listening',
-        icon: '🎧',
-        active: false,
-        badge: 'Segera',
-    },
-    {
-        id: 'reading',
-        label: 'Section 3: Reading Comprehension',
-        shortLabel: 'Reading',
-        icon: '📖',
-        active: false,
-        badge: 'Segera',
-    },
-];
 </script>
 
 <template>
     <AuthenticatedLayout>
         <Head title="TOEFL Theory Codex · Section 2 Structure" />
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
-            <!-- Horizontal Section Segmented Tab Bar -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-1.5 backdrop-blur shadow-lg flex flex-wrap gap-1">
-                <template v-for="sec in toeflSections" :key="sec.id">
-                    <div
-                        v-if="sec.active"
-                        class="flex-1 min-w-[220px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/30 via-indigo-600/20 to-transparent border border-cyan-500/40 text-cyan-200 font-bold text-xs sm:text-sm shadow-sm"
-                    >
-                        <span>{{ sec.icon }}</span>
-                        <span>{{ sec.label }}</span>
-                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse ml-1"></span>
-                    </div>
-
-                    <div
-                        v-else
-                        class="flex-1 min-w-[200px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-slate-500 font-medium text-xs sm:text-sm opacity-60 cursor-not-allowed hover:bg-slate-800/30 transition-all select-none"
-                        :title="`${sec.label} sedang dalam penyusunan silabus master.`"
-                    >
-                        <span>{{ sec.icon }}</span>
-                        <span class="truncate">{{ sec.shortLabel }}</span>
-                        <span class="text-[9px] uppercase px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700 font-bold ml-1">
-                            {{ sec.badge }}
-                        </span>
-                    </div>
-                </template>
-            </div>
+            <!-- Breadcrumbs Navigation -->
+            <nav class="flex items-center gap-2 text-xs text-slate-400 select-none overflow-x-auto pb-1 scrollbar-none" aria-label="Breadcrumb">
+                <Link :href="route('dashboard')" class="hover:text-slate-200 transition-colors shrink-0">
+                    Dashboard
+                </Link>
+                <span class="text-slate-600 shrink-0">/</span>
+                <span class="text-slate-400 shrink-0">
+                    Pilar Master
+                </span>
+                <span class="text-slate-600 shrink-0">/</span>
+                <span class="text-slate-400 shrink-0">
+                    TOEFL ITP
+                </span>
+                <span class="text-slate-600 shrink-0">/</span>
+                <Link :href="route('toefl.theory.structure')" class="hover:text-cyan-300 text-slate-300 transition-colors shrink-0">
+                    Theory Codex
+                </Link>
+                <span class="text-slate-600 shrink-0">/</span>
+                <span class="text-cyan-300 font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 shrink-0">
+                    Section 2: Structure & Written Expression
+                </span>
+            </nav>
 
             <!-- Hero Header Section -->
             <div class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950 p-6 sm:p-8 shadow-2xl">
@@ -234,7 +203,7 @@ const toeflSections = [
 
                         <div class="pt-2">
                             <Link
-                                :href="route('toefl.practice')"
+                                :href="route('toefl.practice.structure')"
                                 class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all duration-200 transform hover:-translate-y-0.5"
                             >
                                 <span>🎯</span>
@@ -523,7 +492,7 @@ const toeflSections = [
                                         Topik {{ mod.code }}: {{ mod.title }}
                                     </div>
                                     <Link
-                                        :href="route('toefl.practice', { cluster: cluster.id, module: mod.code })"
+                                        :href="route('toefl.practice.structure.play', { module: mod.code })"
                                         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition"
                                     >
                                         <span>Latihan Soal Topik Ini ➔</span>

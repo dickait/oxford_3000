@@ -37,5 +37,11 @@ class DatabaseSeeder extends Seeder
             $this->command?->info('Mengimpor kosakata Oxford 5000...');
             $this->command?->call('vocabulary:import', ['file' => 'data/oxford_5000_enriched.json']);
         }
+
+        // Seed TOEFL Skills and Questions
+        $this->call([
+            ToeflSkillSeeder::class,
+            ToeflQuestionSeeder::class,
+        ]);
     }
 }

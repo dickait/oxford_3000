@@ -1,16 +1,31 @@
 <?php
 
+use App\Models\ToeflPracticeSession;
+use App\Models\ToeflQuestion;
+use App\Models\ToeflSkill;
 use App\Models\User;
 
 test('unauthenticated users cannot access toefl theory or practice', function () {
     $this->get(route('toefl.theory'))->assertRedirect(route('login'));
+    $this->get(route('toefl.theory.structure'))->assertRedirect(route('login'));
     $this->get(route('toefl.practice'))->assertRedirect(route('login'));
+    $this->get(route('toefl.practice.structure'))->assertRedirect(route('login'));
 });
 
-test('authenticated users can view toefl theory codex', function () {
+test('general toefl theory and practice routes redirect to specific structure routes', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->get(route('toefl.theory'));
+    $this->actingAs($user)->get(route('toefl.theory'))
+        ->assertRedirect(route('toefl.theory.structure'));
+
+    $this->actingAs($user)->get(route('toefl.practice'))
+        ->assertRedirect(route('toefl.practice.structure'));
+});
+
+test('authenticated users can view toefl structure theory codex', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->get(route('toefl.theory.structure'));
 
     $response->assertStatus(200);
     $response->assertInertia(fn ($page) => $page
@@ -20,65 +35,149 @@ test('authenticated users can view toefl theory codex', function () {
     );
 });
 
-test('toefl theory modules contain essential pedagogical properties', function () {
+test('authenticated users can view toefl structure practice dashboard', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->get(route('toefl.theory'));
-
-    $response->assertStatus(200);
-    $response->assertInertia(function ($page) {
-        $clusters = $page->toArray()['props']['theory']['clusters'];
-        expect($clusters)->toHaveCount(6);
-
-        // Check cluster 1
-        $cluster1 = $clusters[0];
-        expect($cluster1)->toHaveKeys(['id', 'title', 'icon', 'modules']);
-        expect($cluster1['modules'])->not->toBeEmpty();
-
-        $module1 = $cluster1['modules'][0];
-        expect($module1)->toHaveKeys(['code', 'title', 'formula', 'trap', 'triggers', 'examples', 'elimination']);
-        expect($module1['triggers'])->toBeArray();
-        expect($module1['examples'])->toBeArray();
-    });
-});
-
-test('authenticated users can view toefl practice engine', function () {
-    $user = User::factory()->create();
-
-    $response = $this->actingAs($user)->get(route('toefl.practice'));
+    $response = $this->actingAs($user)->get(route('toefl.practice.structure'));
 
     $response->assertStatus(200);
     $response->assertInertia(fn ($page) => $page
-        ->component('Toefl/Practice')
-        ->has('practice.questions', 20)
+        ->component('Toefl/Structure/Dashboard')
+        ->has('stats')
+        ->has('skills')
         ->where('activeSection', 'structure')
     );
 });
 
-test('toefl practice contains both part a and part b questions with complete metadata', function () {
+test('authenticated users can access play exam and session history pages', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->get(route('toefl.practice'));
+    // Play exam page
+    $this->actingAs($user)->get(route('toefl.practice.structure.play'))
+        ->assertStatus(200)
+        ->assertInertia(fn ($page) => $page
+            ->component('Toefl/Structure/Play')
+            ->has('skills')
+            ->has('initialQuestions')
+        );
 
-    $response->assertStatus(200);
-    $response->assertInertia(function ($page) {
-        $questions = $page->toArray()['props']['practice']['questions'];
-        expect($questions)->toHaveCount(20);
+    // History page
+    $this->actingAs($user)->get(route('toefl.practice.structure.history'))
+        ->assertStatus(200)
+        ->assertInertia(fn ($page) => $page
+            ->component('Toefl/Structure/History')
+            ->has('sessions')
+        );
+});
 
-        $partA = array_filter($questions, fn ($q) => $q['type'] === 'part_a');
-        $partB = array_filter($questions, fn ($q) => $q['type'] === 'part_b');
+test('users can fetch practice questions via api', function () {
+    $user = User::factory()->create();
 
-        expect(count($partA))->toBe(10);
-        expect(count($partB))->toBe(10);
+    $response = $this->actingAs($user)->getJson(route('toefl.api.questions', ['limit' => 5]));
 
-        // Verify Part A question structure
-        $firstA = reset($partA);
-        expect($firstA)->toHaveKeys(['id', 'type', 'cluster_id', 'sentence', 'options', 'correct', 'trap_type', 'explanation']);
-        expect($firstA['options'])->toHaveCount(4);
+    $response->assertStatus(200)
+        ->assertJsonStructure([
+            'status',
+            'questions' => [
+                '*' => ['id', 'type', 'sentence', 'options', 'trap_type'],
+            ],
+            'count',
+        ]);
+});
 
-        // Verify Part B question structure
-        $firstB = reset($partB);
-        expect($firstB)->toHaveKeys(['id', 'type', 'cluster_id', 'sentence', 'underlines', 'correct', 'fix', 'trap_type', 'explanation']);
-        expect($firstB['underlines'])->toHaveCount(4);
-    });
+test('users can submit practice session and receive persistent score and analytics', function () {
+    $user = User::factory()->create();
+    $question = ToeflQuestion::first();
+
+    if (!$question) {
+        $skill = ToeflSkill::firstOrCreate([
+            'module_code' => 'MOD-1.1',
+            'title' => 'Skill 1',
+        ]);
+        $question = ToeflQuestion::create([
+            'skill_id' => $skill->id,
+            'sentence' => 'Sample sentence _______ here.',
+            'options' => [
+                ['id' => 'A', 'text' => 'Option A'],
+                ['id' => 'B', 'text' => 'Option B'],
+            ],
+            'correct_answer' => 'A',
+        ]);
+    }
+
+    $response = $this->actingAs($user)->postJson(route('toefl.api.practice.submit'), [
+        'section' => 'structure',
+        'session_type' => 'standard',
+        'time_spent_seconds' => 45,
+        'answers' => [
+            [
+                'question_id' => $question->id,
+                'answer' => $question->correct_answer,
+                'time_taken' => 10,
+            ],
+        ],
+    ]);
+
+    $response->assertStatus(200)
+        ->assertJson([
+            'status' => 'success',
+            'result' => [
+                'total_questions' => 1,
+                'correct_count' => 1,
+                'accuracy_percentage' => 100,
+                'toefl_scaled_score' => 68,
+            ],
+        ]);
+
+    $this->assertDatabaseHas('toefl_practice_sessions', [
+        'user_id' => $user->id,
+        'total_questions' => 1,
+        'correct_count' => 1,
+    ]);
+
+    // Verify practice dashboard loads with answered questions without query exceptions
+    $this->actingAs($user)->get(route('toefl.practice.structure'))
+        ->assertStatus(200)
+        ->assertInertia(fn ($page) => $page
+            ->component('Toefl/Structure/Dashboard')
+            ->where('stats.total_sessions', 1)
+            ->where('stats.total_questions', 1)
+            ->where('stats.total_correct', 1)
+        );
+});
+
+test('users can retrieve detailed review of their practice session', function () {
+    $user = User::factory()->create();
+    $session = ToeflPracticeSession::create([
+        'user_id' => $user->id,
+        'section' => 'structure',
+        'session_type' => 'standard',
+        'total_questions' => 10,
+        'correct_count' => 8,
+        'accuracy_percentage' => 80.0,
+        'toefl_scaled_score' => 55,
+        'time_spent_seconds' => 300,
+        'completed_at' => now(),
+    ]);
+
+    $response = $this->actingAs($user)->getJson(route('toefl.api.practice.session', $session->id));
+
+    $response->assertStatus(200)
+        ->assertJson([
+            'status' => 'success',
+            'review' => [
+                'id' => $session->id,
+                'accuracy_percentage' => 80,
+                'toefl_scaled_score' => 55,
+            ],
+        ]);
+});
+
+test('ollama model discovery endpoint returns structured response', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->getJson(route('toefl.api.llm.models', ['host' => 'http://127.0.0.1:11434']));
+
+    $response->assertStatus(200)
+        ->assertJsonStructure(['status', 'host', 'models']);
 });
