@@ -307,39 +307,172 @@ class GenerateToeflQuestionsCommand extends Command
         $batchList = [];
         $isEachModuleMode = in_array(strtolower((string) $config['module_code']), ['each', 'all-modules', 'by-module', 'every']);
 
+        // Dual Track Domain Counters: Part A begins at index 0, Part B begins at index 5 (offset by 5 to prevent domain clash)
+        $partATrackIndex = 0;
+        $partBTrackIndex = 5;
+        $mixedTrackIndex = 0;
+        $userPartType = $config['part_type'] ?? 'all';
+
         if ($isEachModuleMode) {
             foreach ($allModules as $modCode) {
                 preg_match('/^MOD-(\d+)/i', $modCode, $m);
                 $cId = isset($m[1]) ? (int) $m[1] : 1;
 
-                $rem = $totalCount;
-                while ($rem > 0) {
-                    $cur = min($rem, $batchSize);
-                    $batchList[] = [
-                        'count' => $cur,
-                        'module_code' => $modCode,
-                        'cluster_id' => $cId,
-                    ];
-                    $rem -= $cur;
+                if ($batchSize === 1) {
+                    if ($userPartType === 'part_a') {
+                        $targetPartA = $totalCount;
+                        $targetPartB = 0;
+                    } elseif ($userPartType === 'part_b') {
+                        $targetPartA = 0;
+                        $targetPartB = $totalCount;
+                    } else {
+                        $targetPartA = (int) floor($totalCount / 2);
+                        $targetPartB = $totalCount - $targetPartA;
+                    }
+
+                    $pA = $targetPartA;
+                    $pB = $targetPartB;
+                    $partsQueue = [];
+                    while ($pA > 0 || $pB > 0) {
+                        if ($pA > 0) {
+                            $partsQueue[] = 'part_a';
+                            $pA--;
+                        }
+                        if ($pB > 0) {
+                            $partsQueue[] = 'part_b';
+                            $pB--;
+                        }
+                    }
+
+                    foreach ($partsQueue as $pType) {
+                        if ($pType === 'part_a') {
+                            $dIdx = $partATrackIndex % 10;
+                            $partATrackIndex++;
+                        } else {
+                            $dIdx = $partBTrackIndex % 10;
+                            $partBTrackIndex++;
+                        }
+
+                        $batchList[] = [
+                            'count' => 1,
+                            'module_code' => $modCode,
+                            'cluster_id' => $cId,
+                            'part_type' => $pType,
+                            'domain_index' => $dIdx,
+                        ];
+                    }
+                } else {
+                    $rem = $totalCount;
+                    while ($rem > 0) {
+                        $cur = min($rem, $batchSize);
+                        if ($userPartType === 'part_a') {
+                            $pType = 'part_a';
+                            $dIdx = $partATrackIndex % 10;
+                            $partATrackIndex++;
+                        } elseif ($userPartType === 'part_b') {
+                            $pType = 'part_b';
+                            $dIdx = $partBTrackIndex % 10;
+                            $partBTrackIndex++;
+                        } else {
+                            $pType = 'all';
+                            $dIdx = $mixedTrackIndex % 10;
+                            $mixedTrackIndex++;
+                        }
+
+                        $batchList[] = [
+                            'count' => $cur,
+                            'module_code' => $modCode,
+                            'cluster_id' => $cId,
+                            'part_type' => $pType,
+                            'domain_index' => $dIdx,
+                        ];
+                        $rem -= $cur;
+                    }
                 }
             }
             $grandTotalCount = count($allModules) * $totalCount;
         } else {
             $grandTotalCount = $totalCount;
-            $remaining = $totalCount;
-            while ($remaining > 0) {
-                $currentBatch = min($remaining, $batchSize);
-                $targetCluster = $config['cluster_id'];
-                if (empty($targetCluster) && empty($config['module_code'])) {
-                    $targetCluster = (count($batchList) % 6) + 1;
+            if ($batchSize === 1) {
+                if ($userPartType === 'part_a') {
+                    $targetPartA = $totalCount;
+                    $targetPartB = 0;
+                } elseif ($userPartType === 'part_b') {
+                    $targetPartA = 0;
+                    $targetPartB = $totalCount;
+                } else {
+                    $targetPartA = (int) floor($totalCount / 2);
+                    $targetPartB = $totalCount - $targetPartA;
                 }
 
-                $batchList[] = [
-                    'count' => $currentBatch,
-                    'module_code' => $config['module_code'],
-                    'cluster_id' => $targetCluster,
-                ];
-                $remaining -= $currentBatch;
+                $pA = $targetPartA;
+                $pB = $targetPartB;
+                $partsQueue = [];
+                while ($pA > 0 || $pB > 0) {
+                    if ($pA > 0) {
+                        $partsQueue[] = 'part_a';
+                        $pA--;
+                    }
+                    if ($pB > 0) {
+                        $partsQueue[] = 'part_b';
+                        $pB--;
+                    }
+                }
+
+                foreach ($partsQueue as $pType) {
+                    $targetCluster = $config['cluster_id'];
+                    if (empty($targetCluster) && empty($config['module_code'])) {
+                        $targetCluster = (count($batchList) % 6) + 1;
+                    }
+
+                    if ($pType === 'part_a') {
+                        $dIdx = $partATrackIndex % 10;
+                        $partATrackIndex++;
+                    } else {
+                        $dIdx = $partBTrackIndex % 10;
+                        $partBTrackIndex++;
+                    }
+
+                    $batchList[] = [
+                        'count' => 1,
+                        'module_code' => $config['module_code'],
+                        'cluster_id' => $targetCluster,
+                        'part_type' => $pType,
+                        'domain_index' => $dIdx,
+                    ];
+                }
+            } else {
+                $remaining = $totalCount;
+                while ($remaining > 0) {
+                    $currentBatch = min($remaining, $batchSize);
+                    $targetCluster = $config['cluster_id'];
+                    if (empty($targetCluster) && empty($config['module_code'])) {
+                        $targetCluster = (count($batchList) % 6) + 1;
+                    }
+
+                    if ($userPartType === 'part_a') {
+                        $pType = 'part_a';
+                        $dIdx = $partATrackIndex % 10;
+                        $partATrackIndex++;
+                    } elseif ($userPartType === 'part_b') {
+                        $pType = 'part_b';
+                        $dIdx = $partBTrackIndex % 10;
+                        $partBTrackIndex++;
+                    } else {
+                        $pType = 'all';
+                        $dIdx = $mixedTrackIndex % 10;
+                        $mixedTrackIndex++;
+                    }
+
+                    $batchList[] = [
+                        'count' => $currentBatch,
+                        'module_code' => $config['module_code'],
+                        'cluster_id' => $targetCluster,
+                        'part_type' => $pType,
+                        'domain_index' => $dIdx,
+                    ];
+                    $remaining -= $currentBatch;
+                }
             }
         }
 
@@ -355,6 +488,8 @@ class GenerateToeflQuestionsCommand extends Command
             $currentBatchCount = $batchItem['count'];
             $batchModuleCode = $batchItem['module_code'];
             $batchClusterId = $batchItem['cluster_id'];
+            $batchPartType = $batchItem['part_type'] ?? $config['part_type'];
+            $batchDomainIndex = $batchItem['domain_index'] ?? $index;
 
             if (!empty($batchModuleCode)) {
                 $clusterLabel = "Target Modul: {$batchModuleCode}";
@@ -364,8 +499,12 @@ class GenerateToeflQuestionsCommand extends Command
                 $clusterLabel = "Campuran";
             }
 
+            $partLabel = ($batchPartType !== 'all') ? ' [' . strtoupper($batchPartType) . ']' : '';
+            $domainInfo = $this->aiService->getAcademicDomain($batchDomainIndex);
+            $domainLabel = " | Tema: {$domainInfo['name']}";
+
             $this->line('');
-            $this->line("<fg=cyan;options=bold>▶ [Batch {$batchNum}/{$totalBatches}]</> Meminta {$currentBatchCount} soal ({$clusterLabel}) ke model <fg=yellow>{$config['model']}</> ({$config['provider']})...");
+            $this->line("<fg=cyan;options=bold>▶ [Batch {$batchNum}/{$totalBatches}]</> Meminta {$currentBatchCount} soal ({$clusterLabel}{$partLabel}{$domainLabel}) ke model <fg=yellow>{$config['model']}</> ({$config['provider']})...");
 
             $attempts = $config['retries'];
             $success = false;
@@ -383,12 +522,13 @@ class GenerateToeflQuestionsCommand extends Command
                         'model' => $config['model'],
                         'host' => $config['host'],
                         'count' => $deficit,
-                        'part_type' => $config['part_type'],
+                        'part_type' => $batchPartType,
                         'cluster_id' => $batchClusterId,
                         'module_code' => $batchModuleCode,
                         'difficulty' => $config['difficulty'],
                         'save_to_db' => $saveToDb,
                         'batch_index' => $index,
+                        'domain_index' => $batchDomainIndex,
                         'attempt' => $attemptNumber,
                         'previous_output' => $lastRawOutput,
                         'rejection_reason' => $lastErrorMessage,

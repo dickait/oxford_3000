@@ -164,6 +164,7 @@ class ToeflAiDrillService
             'part_type' => $partType,
             'difficulty' => $difficulty,
             'batch_index' => $params['batch_index'] ?? 0,
+            'domain_index' => $params['domain_index'] ?? null,
             'attempt' => $params['attempt'] ?? 1,
             'previous_output' => $params['previous_output'] ?? null,
             'rejection_reason' => $params['rejection_reason'] ?? null,
@@ -367,9 +368,9 @@ class ToeflAiDrillService
         ],
     ];
 
-    public function getAcademicDomain(int $batchIndex): array
+    public function getAcademicDomain(int $index): array
     {
-        return $this->academicDomains[$batchIndex % count($this->academicDomains)];
+        return $this->academicDomains[$index % count($this->academicDomains)];
     }
 
     /**
@@ -386,7 +387,13 @@ class ToeflAiDrillService
         $previousOutput = $options['previous_output'] ?? null;
         $rejectionReason = $options['rejection_reason'] ?? null;
 
-        $domain = $this->getAcademicDomain($batchIndex);
+        if (isset($options['domain_index'])) {
+            $domain = $this->getAcademicDomain((int) $options['domain_index']);
+        } else {
+            $offset = ($partType === 'part_b') ? 5 : 0;
+            $domain = $this->getAcademicDomain($batchIndex + $offset);
+        }
+
         [$exemplarA, $exemplarB] = $this->getDynamicExemplars($clusterId, $moduleCode);
 
         $attemptNotice = '';
@@ -458,10 +465,17 @@ TXT;
             $partATarget = (int) floor($count / 2);
             $partBTarget = $count - $partATarget;
 
+            if ($partType === 'part_a') {
+                $partTypeDirective = "- Part Type: PART A ONLY (Sentence Completion with _______). All {$count} questions must be Part A.";
+            } elseif ($partType === 'part_b') {
+                $partTypeDirective = "- Part Type: PART B ONLY (Written Expression / Error Identification with 4 marked segments '{word} (A)', '{word} (B)', '{word} (C)', '{word} (D)'). All {$count} questions must be Part B.";
+            } else {
+                $partTypeDirective = "- Part Type: all (generate exactly {$partATarget} Part A and {$partBTarget} Part B questions)";
+            }
+
             $focusInstructions = <<<TXT
-======================================================================
-MANDATORY SINGLE-MODULE FOCUS DIRECTIVE:
-You must generate all {$count} questions STRICTLY testing ONLY this specific skill:
+CRITICAL SINGLE-MODULE DIRECTIVE:
+You are assigned to construct questions strictly testing:
 - Module Code: {$modCode}
 - Title: {$title}
 - Concept Subtitle: {$subtitle}
@@ -474,7 +488,7 @@ You must generate all {$count} questions STRICTLY testing ONLY this specific ski
 
 REFERENCE THEORY SAMPLES (Study these structural patterns):
 {$examplesText}
-- Part Type: {$partType} (if 'all', generate exactly {$partATarget} Part A and {$partBTarget} Part B questions)
+{$partTypeDirective}
 
 STRICT PROHIBITION:
 DO NOT generate questions about any other grammar topic. All questions must test {$modCode}.
@@ -514,6 +528,32 @@ TXT;
             ? "DIFFICULTY: Advanced ETS Trap Level (Target Scaled Score 550 - 677). Use sophisticated academic vocabulary, intricate sentence architecture, and subtle distractors."
             : "DIFFICULTY: Standard ETS TOEFL ITP Level (Target Scaled Score 450 - 550). Clear, distinct grammatical markers with academic contexts.";
 
+        if ($partType === 'part_a') {
+            $exemplarsBlock = <<<TXT
+FEW-SHOT GOLD STANDARD EXEMPLAR (Follow ONLY the format and structure of this benchmark):
+Example (Part A Benchmark):
+{$exemplarA}
+TXT;
+            $typeSchemaDesc = '"part_a"';
+        } elseif ($partType === 'part_b') {
+            $exemplarsBlock = <<<TXT
+FEW-SHOT GOLD STANDARD EXEMPLAR (Follow ONLY the format and structure of this benchmark):
+Example (Part B Benchmark):
+{$exemplarB}
+TXT;
+            $typeSchemaDesc = '"part_b"';
+        } else {
+            $exemplarsBlock = <<<TXT
+FEW-SHOT GOLD STANDARD EXEMPLARS (NOTE: Follow ONLY the format and structure of these benchmark examples. Your output questions MUST test the specific grammar requested in the DIRECTIVE above):
+Example 1 (Part A Benchmark):
+{$exemplarA}
+
+Example 2 (Part B Benchmark):
+{$exemplarB}
+TXT;
+            $typeSchemaDesc = '"part_a" or "part_b"';
+        }
+
         return <<<EOT
 You are an elite ETS TOEFL ITP test developer and English Linguistics Professor.
 Your task is to generate {$count} authentic, challenging, high-yield Section 2: Structure & Written Expression multiple choice questions.
@@ -529,19 +569,14 @@ ACADEMIC DOMAIN CONSTRAINTS:
 
 {$focusInstructions}
 
-FEW-SHOT GOLD STANDARD EXEMPLARS (NOTE: Follow ONLY the format and structure of these benchmark examples. Your output questions MUST test the specific grammar requested in the DIRECTIVE above):
-Example 1 (Part A Benchmark):
-{$exemplarA}
-
-Example 2 (Part B Benchmark):
-{$exemplarB}
+{$exemplarsBlock}
 
 OUTPUT FORMAT:
 Return ONLY a valid JSON object matching this exact schema without markdown wrap or conversational intro:
 {
   "questions": [
     {
-      "type": "part_a" or "part_b",
+      "type": {$typeSchemaDesc},
       "cluster_id": 1, 2, 3, 4, 5, or 6,
       "module_code": "MOD-X.Y",
       "sentence": "The complete sentence string...",
@@ -980,7 +1015,15 @@ JSON;
         });
 
         if (empty($filteredPool)) {
-            $filteredPool = $pool;
+            $filteredPool = array_filter($pool, function ($q) use ($partType) {
+                if ($partType !== 'all' && ($q['type'] ?? '') !== $partType) {
+                    return false;
+                }
+                return true;
+            });
+            if (empty($filteredPool)) {
+                $filteredPool = $pool;
+            }
         }
 
         $results = [];
