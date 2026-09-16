@@ -535,6 +535,20 @@ Example (Part A Benchmark):
 {$exemplarA}
 TXT;
             $typeSchemaDesc = '"part_a"';
+            $formatConstraints = <<<TXT
+PART A FORMAT RULES (SENTENCE COMPLETION):
+1. Sentence Blank: The "sentence" MUST contain EXACTLY ONE blank space represented as '_______' (7 underscores).
+2. Options: The "options" array MUST contain 4 distinct grammatical choices (A, B, C, D) to complete the blank.
+3. Trap Design: Distractors must include classic ETS traps (Double Subject, Double Verb without connector, Wrong Participle Voice, Preposition used where Conjunction needed).
+4. Correct Answer: EXACTLY ONE option is grammatically correct.
+TXT;
+            $sentenceSchema = '"Astronomers have observed that the cosmic microwave background _______ crucial insights into early galaxy formation."';
+            $optionsSchema = <<<TXT
+        {"id": "A", "text": "provide"},
+        {"id": "B", "text": "provides"},
+        {"id": "C", "text": "providing"},
+        {"id": "D", "text": "to provide"}
+TXT;
         } elseif ($partType === 'part_b') {
             $exemplarsBlock = <<<TXT
 FEW-SHOT GOLD STANDARD EXEMPLAR (Follow ONLY the format and structure of this benchmark):
@@ -542,6 +556,29 @@ Example (Part B Benchmark):
 {$exemplarB}
 TXT;
             $typeSchemaDesc = '"part_b"';
+            $formatConstraints = <<<TXT
+CRITICAL PART B FORMAT RULES (WRITTEN EXPRESSION - ERROR IDENTIFICATION):
+1. MANDATORY MARKED SEGMENTS: The "sentence" string MUST contain EXACTLY FOUR marked segments formatted strictly as:
+   {segment1} (A) ... {segment2} (B) ... {segment3} (C) ... {segment4} (D)
+2. ABSOLUTE PROHIBITION: DO NOT omit curly braces '{ }'! Every option letter (A), (B), (C), (D) MUST be immediately preceded by a curly-braced word or phrase:
+   - VALID: "The {first segment} (A) in the sentence {has} (B) several marked {segments} (C) that follow standard {rules} (D)."
+   - INVALID: "The first segment (A) in the sentence has (B)..."
+   - INVALID: "The [first segment] (A)..."
+3. Options Synchronization: The "options" array MUST contain EXACTLY the 4 phrases from inside the curly braces:
+   - "A": exact text inside {segment1}
+   - "B": exact text inside {segment2}
+   - "C": exact text inside {segment3}
+   - "D": exact text inside {segment4}
+4. Grammatical Flaw: EXACTLY ONE of the 4 segments MUST contain an intentional grammatical flaw testing the target grammar. The other 3 segments MUST be 100% correct.
+5. In "explanation", analyze all 4 choices, explicitly marking the flawed choice as "(X) SALAH ──► [Koreksi yang benar] ...".
+TXT;
+            $sentenceSchema = '"The theoretical {physicists} (A) in the laboratory {was conducted} (B) extensive simulations on {quantum} (C) entanglement under {extreme} (D) conditions."';
+            $optionsSchema = <<<TXT
+        {"id": "A", "text": "physicists"},
+        {"id": "B", "text": "was conducted"},
+        {"id": "C", "text": "quantum"},
+        {"id": "D", "text": "extreme"}
+TXT;
         } else {
             $exemplarsBlock = <<<TXT
 FEW-SHOT GOLD STANDARD EXEMPLARS (NOTE: Follow ONLY the format and structure of these benchmark examples. Your output questions MUST test the specific grammar requested in the DIRECTIVE above):
@@ -552,6 +589,18 @@ Example 2 (Part B Benchmark):
 {$exemplarB}
 TXT;
             $typeSchemaDesc = '"part_a" or "part_b"';
+            $formatConstraints = <<<TXT
+PART A & PART B FORMAT RULES:
+- Part A: Exactly ONE blank '_______'.
+- Part B: Exactly 4 marked segments '{word} (A) ... {word} (B) ... {word} (C) ... {word} (D)' with exactly 1 grammatical error.
+TXT;
+            $sentenceSchema = '"The complete sentence string..."';
+            $optionsSchema = <<<TXT
+        {"id": "A", "text": "Option text A"},
+        {"id": "B", "text": "Option text B"},
+        {"id": "C", "text": "Option text C"},
+        {"id": "D", "text": "Option text D"}
+TXT;
         }
 
         return <<<EOT
@@ -562,10 +611,10 @@ Your task is to generate {$count} authentic, challenging, high-yield Section 2: 
 
 ACADEMIC DOMAIN CONSTRAINTS:
 1. Sentence Contexts: Strictly set in the assigned Academic Discipline ({$domain['name']}). NEVER use casual everyday conversation or repeat past generic subjects.
-2. Sentence Length & Complexity: 18 - 32 words per sentence with compound-complex syntax.
-3. Part A Format: Exactly ONE blank `_______`. Distractors must include classic ETS traps (Double Subject, Double Verb without connector, Wrong Participle Voice, Preposition used where Conjunction needed).
-4. Part B Format: The sentence MUST contain EXACTLY 4 marked segments formatted as `{word or phrase} (A)`, `{word or phrase} (B)`, `{word or phrase} (C)`, `{word or phrase} (D)`. The options array must match those 4 exact segments. EXACTLY ONE segment MUST contain an unambiguous grammatical flaw according to standard TOEFL rules. In the explanation, explicitly mark that flawed segment as `(X) SALAH ──► ...` and explain the correction.
-5. Explanation Language: Comprehensive, professional Indonesian explaining: (1) The specific grammar rule, and (2) An "Eliminasi / Analisis" breakdown for each distractor.
+2. Sentence Length & Complexity: 18 - 32 words per sentence with compound-complex academic syntax.
+3. Explanation Language: Comprehensive, professional Indonesian explaining: (1) The specific grammar rule, and (2) An "Eliminasi / Analisis" breakdown for each choice.
+
+{$formatConstraints}
 
 {$focusInstructions}
 
@@ -579,12 +628,9 @@ Return ONLY a valid JSON object matching this exact schema without markdown wrap
       "type": {$typeSchemaDesc},
       "cluster_id": 1, 2, 3, 4, 5, or 6,
       "module_code": "MOD-X.Y",
-      "sentence": "The complete sentence string...",
+      "sentence": {$sentenceSchema},
       "options": [
-        {"id": "A", "text": "Option text A"},
-        {"id": "B", "text": "Option text B"},
-        {"id": "C", "text": "Option text C"},
-        {"id": "D", "text": "Option text D"}
+{$optionsSchema}
       ],
       "correct_answer": "A" or "B" or "C" or "D",
       "trap_type": "Name of the grammar trap",
@@ -698,11 +744,11 @@ JSON;
   "type": "part_b",
   "cluster_id": 1,
   "module_code": "MOD-1.3",
-  "sentence": "Graduate {students} (A) in the chemistry laboratory {must} (B) to {wear} (C) protective goggles during all chemical {experiments} (D).",
+  "sentence": "Graduate {students} (A) in the chemistry laboratory {must} (B) {to wear} (C) protective goggles during all chemical {experiments} (D).",
   "options": [
     {"id": "A", "text": "students"},
     {"id": "B", "text": "must"},
-    {"id": "C", "text": "wear"},
+    {"id": "C", "text": "to wear"},
     {"id": "D", "text": "experiments"}
   ],
   "correct_answer": "C",
@@ -1139,24 +1185,80 @@ JSON;
                 }
             }
 
-            // Part B Validation & Auto-Repair: Must have 4 marked segments {word} (A) ... {word} (D)
+            // Part B Validation & Multi-Stage Auto-Repair: Must have 4 marked segments {word} (A) ... {word} (D)
             if ($type === 'part_b') {
                 preg_match_all('/\{[^}]+\}\s*\([A-D]\)/', $sentence, $segmentMatches);
                 if (count($segmentMatches[0]) !== 4) {
-                    // Auto-repair unbraced segments like: word (A) ... word (D)
+                    $repairedSentence = $sentence;
+
+                    // Stage 1: Normalize markdown / square brackets: [word] (A) -> {word} (A)
+                    $repairedSentence = preg_replace('/\[([^\]]+)\]\s*\(([A-D])\)/', '{$1} ($2)', $repairedSentence);
+                    $repairedSentence = preg_replace('/\*\*([^*]+)\*\*\s*\(([A-D])\)/', '{$1} ($2)', $repairedSentence);
+                    $repairedSentence = preg_replace('/_([^_]+)_\s*\(([A-D])\)/', '{$1} ($2)', $repairedSentence);
+
+                    // Stage 2: Prefix format (A) {word} or (A) word -> {word} (A)
+                    $repairedSentence = preg_replace('/\(([A-D])\)\s*\{([^}]+)\}/', '{$2} ($1)', $repairedSentence);
+
+                    // Stage 3: Auto-repair unbraced segments like: word (A) ... word (D)
                     $repairedSentence = preg_replace_callback(
                         '/(?<!\{)\b([A-Za-z0-9_\-\'\s]+?)\b(?!\})\s*\(([A-D])\)/',
                         function ($m) {
                             return '{' . trim($m[1]) . '} (' . $m[2] . ')';
                         },
-                        $sentence
+                        $repairedSentence
                     );
+
                     preg_match_all('/\{[^}]+\}\s*\([A-D]\)/', $repairedSentence, $repairedMatches);
                     if (count($repairedMatches[0]) === 4) {
                         $sentence = $repairedSentence;
                     } else {
-                        $discardedReasons[] = "Item #{$itemIdx}: Part B sentence does not contain 4 marked '{word} (A)..(D)' segments.";
-                        continue;
+                        // Stage 4 (Smart Option-Based Injection): If model provided 4 options A, B, C, D,
+                        // locate their texts within the sentence and inject the curly-braced markers!
+                        $optMap = [];
+                        if (is_array($options) && count($options) >= 4) {
+                            foreach ($options as $opt) {
+                                if (isset($opt['id'], $opt['text']) && in_array(strtoupper($opt['id']), ['A', 'B', 'C', 'D'])) {
+                                    $optMap[strtoupper($opt['id'])] = trim($opt['text']);
+                                }
+                            }
+                        }
+
+                        if (count($optMap) === 4 && !empty($optMap['A']) && !empty($optMap['B']) && !empty($optMap['C']) && !empty($optMap['D'])) {
+                            // Strip any existing stray marker annotations first
+                            $cleanSentence = preg_replace('/\s*\([A-D]\)/', '', $sentence);
+                            $cleanSentence = str_replace(['{', '}'], '', $cleanSentence);
+
+                            $posA = stripos($cleanSentence, $optMap['A']);
+                            $posB = ($posA !== false) ? stripos($cleanSentence, $optMap['B'], $posA + strlen($optMap['A'])) : false;
+                            $posC = ($posB !== false) ? stripos($cleanSentence, $optMap['C'], $posB + strlen($optMap['B'])) : false;
+                            $posD = ($posC !== false) ? stripos($cleanSentence, $optMap['D'], $posC + strlen($optMap['C'])) : false;
+
+                            if ($posA !== false && $posB !== false && $posC !== false && $posD !== false) {
+                                // Reconstruct sentence by replacing in reverse order (D -> C -> B -> A) to preserve offsets
+                                $injections = [
+                                    ['pos' => $posD, 'len' => strlen($optMap['D']), 'text' => $optMap['D'], 'id' => 'D'],
+                                    ['pos' => $posC, 'len' => strlen($optMap['C']), 'text' => $optMap['C'], 'id' => 'C'],
+                                    ['pos' => $posB, 'len' => strlen($optMap['B']), 'text' => $optMap['B'], 'id' => 'B'],
+                                    ['pos' => $posA, 'len' => strlen($optMap['A']), 'text' => $optMap['A'], 'id' => 'A'],
+                                ];
+                                $injected = $cleanSentence;
+                                foreach ($injections as $inj) {
+                                    $injected = substr_replace($injected, "{" . $inj['text'] . "} (" . $inj['id'] . ")", $inj['pos'], $inj['len']);
+                                }
+
+                                preg_match_all('/\{[^}]+\}\s*\([A-D]\)/', $injected, $injMatches);
+                                if (count($injMatches[0]) === 4) {
+                                    $sentence = $injected;
+                                }
+                            }
+                        }
+
+                        // Final check after all stages
+                        preg_match_all('/\{[^}]+\}\s*\([A-D]\)/', $sentence, $finalMatches);
+                        if (count($finalMatches[0]) !== 4) {
+                            $discardedReasons[] = "Item #{$itemIdx}: Part B sentence does not contain 4 marked '{word} (A)..(D)' segments.";
+                            continue;
+                        }
                     }
                 }
 
