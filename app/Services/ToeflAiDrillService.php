@@ -227,7 +227,8 @@ class ToeflAiDrillService
             $saveToDb,
             $clusterId,
             $moduleCode,
-            $partType
+            $partType,
+            $count
         );
     }
 
@@ -1007,7 +1008,8 @@ JSON;
         bool $saveToDb,
         ?int $targetClusterId = null,
         ?string $targetModuleCode = null,
-        ?string $targetPartType = null
+        ?string $targetPartType = null,
+        int $targetCount = 1
     ): array {
         $skillsByModule = ToeflSkill::pluck('id', 'module_code')->toArray();
         $processed = [];
@@ -1148,6 +1150,11 @@ JSON;
         if (empty($processed)) {
             $reasonDetail = !empty($discardedReasons) ? "\nAlasan Penolakan: " . implode(' | ', $discardedReasons) : '';
             throw new Exception('Tidak ada butir soal valid yang dapat diproses dari output model.' . $reasonDetail);
+        }
+
+        if ($provider !== 'mock' && count($processed) < $targetCount) {
+            $reasonDetail = !empty($discardedReasons) ? "\nAlasan Penolakan: " . implode(' | ', $discardedReasons) : '';
+            throw new Exception(sprintf('Hanya %d dari %d soal valid yang berhasil diproses dari output model.%s', count($processed), $targetCount, $reasonDetail));
         }
 
         return $processed;
