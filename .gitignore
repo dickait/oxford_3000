@@ -51,10 +51,15 @@ data/* copy.*
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
-/storage/*.key
 /storage/pail
 /vendor
 _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Generated TOEFL JSON files
+data/generated/
+!data/generated/.gitkeep
+
+
