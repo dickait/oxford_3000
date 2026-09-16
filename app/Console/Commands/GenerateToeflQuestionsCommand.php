@@ -369,19 +369,20 @@ class GenerateToeflQuestionsCommand extends Command
 
             $attempts = $config['retries'];
             $success = false;
-            $batchResult = [];
-            $lastPartialResult = [];
+            $batchAccumulated = [];
             $lastRawOutput = null;
             $lastErrorMessage = null;
 
             while ($attempts > 0 && !$success) {
                 try {
                     $attemptNumber = $config['retries'] - $attempts + 1;
+                    $deficit = $currentBatchCount - count($batchAccumulated);
+
                     $batchResult = $this->aiService->generateQuestions([
                         'provider' => $config['provider'],
                         'model' => $config['model'],
                         'host' => $config['host'],
-                        'count' => $currentBatchCount,
+                        'count' => $deficit,
                         'part_type' => $config['part_type'],
                         'cluster_id' => $batchClusterId,
                         'module_code' => $batchModuleCode,
@@ -393,13 +394,16 @@ class GenerateToeflQuestionsCommand extends Command
                         'rejection_reason' => $lastErrorMessage,
                     ]);
 
-                    if (count($batchResult) >= $currentBatchCount) {
+                    foreach ($batchResult as $q) {
+                        $batchAccumulated[] = $q;
+                    }
+
+                    if (count($batchAccumulated) >= $currentBatchCount) {
                         $success = true;
                     } else {
-                        if (count($batchResult) > count($lastPartialResult)) {
-                            $lastPartialResult = $batchResult;
-                        }
-                        throw new Exception(sprintf('Hanya %d dari %d soal valid yang berhasil diproses dari output model.', count($batchResult), $currentBatchCount));
+                        $discardedReasons = $this->aiService->getLastDiscardedReasons();
+                        $reasonDetail = !empty($discardedReasons) ? "\nAlasan Penolakan: " . implode(' | ', $discardedReasons) : '';
+                        throw new Exception(sprintf('Hanya %d dari %d soal valid yang berhasil diproses dari output model.%s', count($batchAccumulated), $currentBatchCount, $reasonDetail));
                     }
                 } catch (Exception $e) {
                     $attempts--;
@@ -412,18 +416,16 @@ class GenerateToeflQuestionsCommand extends Command
                 }
             }
 
-            // Fallback: Use best partial result if all retries were exhausted
-            if (!$success && !empty($lastPartialResult)) {
-                $batchResult = $lastPartialResult;
+            if (!$success && !empty($batchAccumulated)) {
                 $success = true;
             }
 
             if ($success) {
-                $actualGeneratedCount = count($batchResult);
+                $actualGeneratedCount = count($batchAccumulated);
                 $this->info("  <fg=green>✔ BERHASIL</>: {$actualGeneratedCount} soal berhasil digenerate!");
-                $this->displayBatchTable($batchResult);
+                $this->displayBatchTable($batchAccumulated);
 
-                foreach ($batchResult as $q) {
+                foreach ($batchAccumulated as $q) {
                     $allGeneratedQuestions[] = $q;
                 }
 

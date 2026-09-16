@@ -312,10 +312,16 @@ class ToeflAiDrillService
 
     protected static array $seenSentences = [];
     protected string $lastRawOutput = '';
+    protected array $lastDiscardedReasons = [];
 
     public function getLastRawOutput(): string
     {
         return $this->lastRawOutput;
+    }
+
+    public function getLastDiscardedReasons(): array
+    {
+        return $this->lastDiscardedReasons;
     }
 
     protected array $academicDomains = [
@@ -1149,13 +1155,11 @@ JSON;
 
         if (empty($processed)) {
             $reasonDetail = !empty($discardedReasons) ? "\nAlasan Penolakan: " . implode(' | ', $discardedReasons) : '';
+            $this->lastDiscardedReasons = $discardedReasons;
             throw new Exception('Tidak ada butir soal valid yang dapat diproses dari output model.' . $reasonDetail);
         }
 
-        if ($provider !== 'mock' && count($processed) < $targetCount) {
-            $reasonDetail = !empty($discardedReasons) ? "\nAlasan Penolakan: " . implode(' | ', $discardedReasons) : '';
-            throw new Exception(sprintf('Hanya %d dari %d soal valid yang berhasil diproses dari output model.%s', count($processed), $targetCount, $reasonDetail));
-        }
+        $this->lastDiscardedReasons = $discardedReasons;
 
         return $processed;
     }
