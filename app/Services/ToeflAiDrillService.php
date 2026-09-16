@@ -455,6 +455,9 @@ TXT;
                 }
             }
 
+            $partATarget = (int) floor($count / 2);
+            $partBTarget = $count - $partATarget;
+
             $focusInstructions = <<<TXT
 ======================================================================
 MANDATORY SINGLE-MODULE FOCUS DIRECTIVE:
@@ -471,7 +474,7 @@ You must generate all {$count} questions STRICTLY testing ONLY this specific ski
 
 REFERENCE THEORY SAMPLES (Study these structural patterns):
 {$examplesText}
-- Part Type: {$partType} (if 'all', mix Part A & Part B appropriately for this skill)
+- Part Type: {$partType} (if 'all', generate exactly {$partATarget} Part A and {$partBTarget} Part B questions)
 
 STRICT PROHIBITION:
 DO NOT generate questions about any other grammar topic. All questions must test {$modCode}.
@@ -485,9 +488,9 @@ TXT;
             } elseif ($partType === 'part_b') {
                 $partADir = "All {$count} questions must be Part B (Written Expression / Error Identification with {segment} (A)..(D)).";
             } else {
-                $partACount = (int) ceil($count * 0.6);
+                $partACount = (int) floor($count / 2);
                 $partBCount = $count - $partACount;
-                $partADir = "Generate {$partACount} Part A questions and {$partBCount} Part B questions.";
+                $partADir = "Generate exactly {$partACount} Part A questions and {$partBCount} Part B questions.";
             }
 
             $focusInstructions = <<<TXT
