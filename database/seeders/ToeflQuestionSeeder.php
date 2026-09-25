@@ -22,6 +22,8 @@ class ToeflQuestionSeeder extends Seeder
             base_path('data/toefl_written_expression_export_20260924_072209.json'),
         ];
 
+        $importedIds = [];
+
         foreach ($files as $filePath) {
             if (!File::exists($filePath)) {
                 continue;
@@ -31,15 +33,20 @@ class ToeflQuestionSeeder extends Seeder
             $questions = $data['questions'] ?? [];
 
             foreach ($questions as $q) {
+                $qId = $q['id'] ?? null;
                 $moduleCode = $q['module_code'] ?? null;
                 $skillId = $moduleCode ? ($skillMap[$moduleCode] ?? null) : ($q['skill_id'] ?? null);
 
-                ToeflQuestion::updateOrCreate(
+                $matchAttributes = $qId ? ['id' => $qId] : [
+                    'sentence' => $q['sentence'],
+                    'type' => $q['type'] ?? 'part_a',
+                ];
+
+                $question = ToeflQuestion::updateOrCreate(
+                    $matchAttributes,
                     [
                         'sentence' => $q['sentence'],
                         'type' => $q['type'] ?? 'part_a',
-                    ],
-                    [
                         'skill_id' => $skillId,
                         'section' => $q['section'] ?? 'structure',
                         'cluster_id' => $q['cluster_id'] ?? null,
@@ -53,7 +60,14 @@ class ToeflQuestionSeeder extends Seeder
                         'ai_model' => $q['ai_model'] ?? null,
                     ]
                 );
+
+                $importedIds[] = $question->id;
             }
+        }
+
+        // Hapus soal duplikat/lama yang tidak terdaftar lagi di file JSON
+        if (!empty($importedIds)) {
+            ToeflQuestion::whereNotIn('id', $importedIds)->delete();
         }
     }
 }
