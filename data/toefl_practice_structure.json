@@ -281,7 +281,7 @@
       ],
       "correct": "A",
       "trap_type": "Parallel Structure",
-      "explanation": "Unsur yang dihubungkan dengan 'and' harus sejajar: 'creative innovation' (Adjective + Noun), 'technical precision' (Adjective + Noun), dan 'environmental sustainability' (Adjective + Noun).\n\nEliminasi:\n- (A) sejajar membentuk Adjective + Noun.\n- (C) adalah to-infinitive (tidak sejajar).\n- (D) adalah adverb tunggal (tidak sejajar)."
+      "explanation": "Unsur yang dihubungkan dengan 'and' harus sejajar dalam kelas kata dan makna (parallel structure): 'creative innovation' (Adjective + Noun abstrak), 'technical precision' (Adjective + Noun abstrak), dan 'environmental sustainability' (Adjective + Noun abstrak).\n\nEliminasi:\n- (A) TEPAT: Memiliki head noun 'sustainability' (konsep abstrak) yang sejajar dengan 'innovation' dan 'precision'.\n- (B) 'sustainable environment' SALAH secara semantik karena head noun-nya adalah 'environment' (lingkungan fisik), bukan kualitas/prinsip desain.\n- (C) 'to sustain the environment' adalah to-infinitive (tidak sejajar secara gramatikal).\n- (D) 'sustainably' adalah adverb tunggal (tidak sejajar)."
     },
     {
       "id": 11,
