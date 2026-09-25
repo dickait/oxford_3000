@@ -609,20 +609,8 @@ const navGroups = computed(() => [
         >
             <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
                 <div class="flex h-14 sm:h-16 justify-between items-center">
-                    <!-- Left Side: Mobile Hamburger & Desktop Toggle Indicator -->
+                    <!-- Left Side: Mobile Brand Logo & Desktop Toggle Indicator -->
                     <div class="flex items-center space-x-2 sm:space-x-3">
-                        <!-- Mobile Hamburger Button (< md) -->
-                        <button
-                            type="button"
-                            @click="isMobileDrawerOpen = true"
-                            class="md:hidden flex items-center justify-center h-9 w-9 rounded-xl bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-700 active:scale-95 transition-all cursor-pointer"
-                            aria-label="Buka Menu Samping"
-                        >
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        </button>
-
                         <!-- Mobile Brand Logo (Hanya di layar sempit < md) -->
                         <Link :href="route('dashboard')" class="md:hidden flex items-center space-x-2">
                             <img src="/assets/images/logo.webp" alt="VOCAB Logo" class="w-7 h-7 object-contain drop-shadow" />
@@ -793,18 +781,18 @@ const navGroups = computed(() => [
                 />
             </transition>
 
-            <!-- Drawer Container -->
+            <!-- Drawer Container (Slide in dari kanan) -->
             <transition
                 enter-active-class="transition-transform ease-out duration-300"
-                enter-from-class="-translate-x-full"
+                enter-from-class="translate-x-full"
                 enter-to-class="translate-x-0"
                 leave-active-class="transition-transform ease-in duration-200"
                 leave-from-class="translate-x-0"
-                leave-to-class="-translate-x-full"
+                leave-to-class="translate-x-full"
             >
                 <aside
                     v-if="!hideNavigation && isMobileDrawerOpen"
-                    class="md:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-slate-900 border-r border-slate-800/90 flex flex-col shadow-2xl"
+                    class="md:hidden fixed inset-y-0 right-0 z-50 w-72 max-w-[85vw] bg-slate-900 border-l border-slate-800/90 flex flex-col shadow-2xl"
                 >
                     <!-- Drawer Header -->
                     <div class="h-16 flex items-center justify-between px-4 border-b border-slate-800 shrink-0">

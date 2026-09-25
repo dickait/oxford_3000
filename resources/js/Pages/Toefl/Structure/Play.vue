@@ -210,6 +210,7 @@ const startPracticeFromLobby = async () => {
 
             viewMode.value = 'playing';
             startTimers();
+            saveActiveSession();
         } else {
             alert('Tidak dapat memuat soal untuk konfigurasi ini. Silakan coba lagi.');
         }
@@ -219,6 +220,94 @@ const startPracticeFromLobby = async () => {
     } finally {
         isLoadingQuestions.value = false;
     }
+};
+
+// ==========================================
+// SESSION PERSISTENCE (Page Refresh Resilient)
+// ==========================================
+const ACTIVE_SESSION_STORAGE_KEY = 'vocab_toefl_active_session';
+
+const saveActiveSession = () => {
+    if (viewMode.value !== 'playing' || sessionQuestions.value.length === 0 || showResultModal.value) {
+        return;
+    }
+    try {
+        const payload = {
+            viewMode: viewMode.value,
+            practiceMode: practiceMode.value,
+            sessionType: sessionType.value,
+            activeSkillId: activeSkillId.value,
+            activeSkillTitle: activeSkillTitle.value,
+            activeModelName: activeModelName.value,
+            sessionQuestions: sessionQuestions.value,
+            currentIndex: currentIndex.value,
+            userAnswers: userAnswers.value,
+            sessionTimer: sessionTimer.value,
+            countdownTimer: countdownTimer.value,
+            isCountdown: isCountdown.value,
+            questionTimer: questionTimer.value,
+            showTrapBadge: showTrapBadge.value,
+            showFormulaHint: showFormulaHint.value,
+            showPartLabel: showPartLabel.value,
+            showSkillLabel: showSkillLabel.value,
+            savedAt: Date.now(),
+        };
+        sessionStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, JSON.stringify(payload));
+    } catch (e) {
+        console.error('Gagal menyimpan sesi aktif:', e);
+    }
+};
+
+const clearActiveSession = () => {
+    try {
+        sessionStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+    } catch (e) {}
+};
+
+const restoreActiveSession = () => {
+    try {
+        const raw = sessionStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+        if (!raw) return false;
+
+        const data = JSON.parse(raw);
+        if (data && data.viewMode === 'playing' && Array.isArray(data.sessionQuestions) && data.sessionQuestions.length > 0) {
+            // Hitung selisih waktu detik saat halaman direfresh
+            const elapsed = Math.max(0, Math.floor((Date.now() - (data.savedAt || Date.now())) / 1000));
+            
+            practiceMode.value = data.practiceMode || 'learning';
+            sessionType.value = data.sessionType || 'standard';
+            activeSkillId.value = data.activeSkillId || null;
+            activeSkillTitle.value = data.activeSkillTitle || '';
+            activeModelName.value = data.activeModelName || null;
+            sessionQuestions.value = data.sessionQuestions;
+            currentIndex.value = Math.min(data.currentIndex || 0, data.sessionQuestions.length - 1);
+            userAnswers.value = data.userAnswers || {};
+            isCountdown.value = data.isCountdown ?? true;
+            
+            if (isCountdown.value) {
+                countdownTimer.value = Math.max(0, (data.countdownTimer || 0) - elapsed);
+            } else {
+                countdownTimer.value = 0;
+            }
+            sessionTimer.value = (data.sessionTimer || 0) + elapsed;
+            questionTimer.value = (data.questionTimer || 0) + elapsed;
+            
+            showTrapBadge.value = data.showTrapBadge ?? true;
+            showFormulaHint.value = data.showFormulaHint ?? true;
+            showPartLabel.value = data.showPartLabel ?? true;
+            showSkillLabel.value = data.showSkillLabel ?? true;
+
+            showResultModal.value = false;
+            sessionResult.value = null;
+            viewMode.value = 'playing';
+
+            startTimers();
+            return true;
+        }
+    } catch (e) {
+        console.error('Gagal memulihkan sesi aktif:', e);
+    }
+    return false;
 };
 
 // ==========================================
@@ -237,6 +326,9 @@ const startTimers = () => {
                 alert('⏱️ Waktu pengerjaan telah habis! Sesi latihan akan otomatis dikumpulkan.');
                 submitSession(true);
             }
+        }
+        if (sessionTimer.value % 5 === 0) {
+            saveActiveSession();
         }
     }, 1000);
 
@@ -263,12 +355,14 @@ const selectAnswer = (optionId) => {
         answer: optionId,
         time_taken: questionTimer.value,
     };
+    saveActiveSession();
 };
 
 const goToQuestion = (index) => {
     if (index >= 0 && index < sessionQuestions.value.length) {
         currentIndex.value = index;
         questionTimer.value = 0;
+        saveActiveSession();
     }
 };
 
@@ -290,6 +384,7 @@ const returnToLobby = () => {
         if (!confirmLeave) return;
     }
     stopTimers();
+    clearActiveSession();
     viewMode.value = 'lobby';
     sessionStorage.removeItem('vocab_toefl_custom_drill');
 };
@@ -333,6 +428,7 @@ const submitSession = async (force = false) => {
         if (res.data.status === 'success') {
             sessionResult.value = res.data.result;
             showResultModal.value = true;
+            clearActiveSession();
             sessionStorage.removeItem('vocab_toefl_custom_drill');
         }
     } catch (e) {
@@ -372,6 +468,7 @@ const checkInitialCustomDrill = () => {
 
                 viewMode.value = 'playing';
                 startTimers();
+                saveActiveSession();
                 return true;
             }
         } catch (e) {
@@ -380,6 +477,56 @@ const checkInitialCustomDrill = () => {
     }
     return false;
 };
+
+// ==========================================
+// MOBILE FLOATING HUD OBSERVER (< lg)
+// ==========================================
+const timerCardRef = ref(null);
+const isTimerCardVisible = ref(true);
+let timerCardObserver = null;
+
+const initTimerObserver = () => {
+    if (timerCardObserver) {
+        timerCardObserver.disconnect();
+        timerCardObserver = null;
+    }
+
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+
+    timerCardObserver = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (entry) {
+            isTimerCardVisible.value = entry.isIntersecting;
+        }
+    }, {
+        rootMargin: '0px 0px -75px 0px',
+        threshold: 0,
+    });
+
+    if (timerCardRef.value) {
+        timerCardObserver.observe(timerCardRef.value);
+    }
+};
+
+const scrollToNavigation = () => {
+    if (timerCardRef.value) {
+        timerCardRef.value.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+};
+
+watch(viewMode, (mode) => {
+    if (mode === 'playing') {
+        setTimeout(() => {
+            initTimerObserver();
+        }, 150);
+    } else {
+        if (timerCardObserver) {
+            timerCardObserver.disconnect();
+            timerCardObserver = null;
+        }
+        isTimerCardVisible.value = true;
+    }
+});
 
 // Keyboard Shortcuts Listener
 const handleKeydown = (e) => {
@@ -396,16 +543,31 @@ const handleKeydown = (e) => {
 };
 
 onMounted(() => {
-    const loadedAi = checkInitialCustomDrill();
-    if (!loadedAi && props.selectedSkillId) {
-        formSkillId.value = String(props.selectedSkillId);
+    const restored = restoreActiveSession();
+    if (!restored) {
+        const loadedAi = checkInitialCustomDrill();
+        if (!loadedAi && props.selectedSkillId) {
+            formSkillId.value = String(props.selectedSkillId);
+        }
     }
+
     window.addEventListener('keydown', handleKeydown);
+    window.addEventListener('beforeunload', saveActiveSession);
+
+    if (viewMode.value === 'playing') {
+        setTimeout(initTimerObserver, 150);
+    }
 });
 
 onUnmounted(() => {
+    saveActiveSession();
     stopTimers();
+    if (timerCardObserver) {
+        timerCardObserver.disconnect();
+        timerCardObserver = null;
+    }
     window.removeEventListener('keydown', handleKeydown);
+    window.removeEventListener('beforeunload', saveActiveSession);
 });
 </script>
 
@@ -1006,7 +1168,7 @@ onUnmounted(() => {
                 <!-- RIGHT SIDEBAR: COMPACT STICKY PANEL (col-span-4)              -->
                 <!-- ============================================================= -->
                 <div class="lg:col-span-4">
-                    <div class="lg:sticky lg:top-6 rounded-2xl border border-slate-800 bg-slate-900 shadow-xl overflow-hidden">
+                    <div ref="timerCardRef" class="lg:sticky lg:top-6 rounded-2xl border border-slate-800 bg-slate-900 shadow-xl overflow-hidden">
 
                         <!-- Timer Row -->
                         <div class="flex items-center justify-between p-4 border-b border-slate-800/80 bg-slate-950/30">
@@ -1165,9 +1327,64 @@ onUnmounted(() => {
                             </Link>
                         </div>
                     </div>
-
                 </div>
             </div>
+
+            <!-- ================================================================= -->
+            <!-- 4. MOBILE FLOATING MICRO HUD (< lg)                               -->
+            <!-- Tampil melayang di top-center saat timer card keluar viewport     -->
+            <!-- ================================================================= -->
+            <Teleport to="body">
+                <transition
+                    enter-active-class="transition-all duration-300 ease-out"
+                    enter-from-class="opacity-0 -translate-y-4 scale-95"
+                    enter-to-class="opacity-100 translate-y-0 scale-100"
+                    leave-active-class="transition-all duration-200 ease-in"
+                    leave-from-class="opacity-100 translate-y-0 scale-100"
+                    leave-to-class="opacity-0 -translate-y-4 scale-95"
+                >
+                    <div
+                        v-if="viewMode === 'playing' && !isTimerCardVisible"
+                        class="lg:hidden fixed top-16 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 shadow-2xl shadow-black/60 backdrop-blur-md select-none max-w-[92vw]"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        <!-- Sisa Waktu / Elapsed Time -->
+                        <div class="flex items-center gap-1.5 font-mono text-xs font-bold shrink-0">
+                            <span class="text-sm leading-none">⏱️</span>
+                            <span
+                                :class="[
+                                    isCountdown && countdownTimer < 120 ? 'text-rose-400 font-black animate-pulse' : 'text-cyan-400'
+                                ]"
+                            >
+                                {{ isCountdown ? formatTime(countdownTimer) : formatTime(sessionTimer) }}
+                            </span>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="h-3.5 w-px bg-slate-700/80 shrink-0"></div>
+
+                        <!-- Indikator Nomor Soal & Terjawab -->
+                        <div class="text-[11px] font-semibold text-slate-300 truncate">
+                            Soal <span class="text-white font-bold">{{ currentIndex + 1 }}</span>/{{ totalQuestionsCount }}
+                            <span class="text-slate-400 text-[10px] ml-1">({{ answeredQuestionsCount }} terjawab)</span>
+                        </div>
+
+                        <!-- Quick Button to scroll to Palette -->
+                        <button
+                            type="button"
+                            @click="scrollToNavigation"
+                            class="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition text-[10px] font-bold shrink-0 cursor-pointer"
+                            title="Scroll ke Navigasi Soal"
+                            aria-label="Scroll ke navigasi soal"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                    </div>
+                </transition>
+            </Teleport>
 
         </div>
     </AuthenticatedLayout>
