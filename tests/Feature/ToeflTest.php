@@ -181,3 +181,27 @@ test('ollama model discovery endpoint returns structured response', function () 
     $response->assertStatus(200)
         ->assertJsonStructure(['status', 'host', 'models']);
 });
+
+test('questions are served sequentially with Part A first and Part B second matching the ratio', function () {
+    $this->seed(\Database\Seeders\ToeflSkillSeeder::class);
+    $this->seed(\Database\Seeders\ToeflQuestionSeeder::class);
+
+    $service = app(\App\Services\ToeflPracticeService::class);
+
+    // Test with 5 questions: 2 Part A, 3 Part B
+    $questions5 = $service->getQuestions('structure', null, null, 5);
+    expect($questions5)->toHaveCount(5);
+    expect($questions5[0]['type'])->toBe('part_a');
+    expect($questions5[1]['type'])->toBe('part_a');
+    expect($questions5[2]['type'])->toBe('part_b');
+    expect($questions5[3]['type'])->toBe('part_b');
+    expect($questions5[4]['type'])->toBe('part_b');
+
+    // Test with 15 questions: 6 Part A, 9 Part B
+    $questions15 = $service->getQuestions('structure', null, null, 15);
+    expect($questions15)->toHaveCount(15);
+    $types = array_column($questions15, 'type');
+    expect(array_slice($types, 0, 6))->toBe(array_fill(0, 6, 'part_a'));
+    expect(array_slice($types, 6, 9))->toBe(array_fill(0, 9, 'part_b'));
+});
+

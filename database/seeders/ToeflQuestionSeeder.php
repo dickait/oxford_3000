@@ -14,39 +14,47 @@ class ToeflQuestionSeeder extends Seeder
      */
     public function run(): void
     {
-        $practicePath = base_path('data/toefl_practice_structure.json');
-
-        if (!File::exists($practicePath)) {
-            return;
-        }
-
-        $practiceData = json_decode(File::get($practicePath), true);
-        $questions = $practiceData['questions'] ?? [];
-
         // Map module_code to skill_id
         $skillMap = ToeflSkill::pluck('id', 'module_code')->toArray();
 
-        foreach ($questions as $q) {
-            $moduleCode = $q['module_code'] ?? null;
-            $skillId = $moduleCode ? ($skillMap[$moduleCode] ?? null) : null;
+        $files = [
+            base_path('data/toefl_practice_structure.json'),
+            base_path('data/toefl_written_expression_export_20260924_072209.json'),
+        ];
 
-            ToeflQuestion::updateOrCreate(
-                [
-                    'sentence' => $q['sentence'],
-                    'type' => $q['type'] ?? 'part_a',
-                ],
-                [
-                    'skill_id' => $skillId,
-                    'section' => 'structure',
-                    'cluster_id' => $q['cluster_id'] ?? null,
-                    'module_code' => $moduleCode,
-                    'options' => $q['options'] ?? $q['underlines'] ?? [],
-                    'correct_answer' => $q['correct'] ?? 'A',
-                    'trap_type' => $q['trap_type'] ?? null,
-                    'explanation' => $q['explanation'] ?? null,
-                    'is_ai_generated' => false,
-                ]
-            );
+        foreach ($files as $filePath) {
+            if (!File::exists($filePath)) {
+                continue;
+            }
+
+            $data = json_decode(File::get($filePath), true);
+            $questions = $data['questions'] ?? [];
+
+            foreach ($questions as $q) {
+                $moduleCode = $q['module_code'] ?? null;
+                $skillId = $moduleCode ? ($skillMap[$moduleCode] ?? null) : ($q['skill_id'] ?? null);
+
+                ToeflQuestion::updateOrCreate(
+                    [
+                        'sentence' => $q['sentence'],
+                        'type' => $q['type'] ?? 'part_a',
+                    ],
+                    [
+                        'skill_id' => $skillId,
+                        'section' => $q['section'] ?? 'structure',
+                        'cluster_id' => $q['cluster_id'] ?? null,
+                        'module_code' => $moduleCode,
+                        'options' => $q['options'] ?? $q['underlines'] ?? [],
+                        'correct_answer' => $q['correct_answer'] ?? $q['correct'] ?? 'A',
+                        'trap_type' => $q['trap_type'] ?? null,
+                        'explanation' => $q['explanation'] ?? null,
+                        'is_ai_generated' => $q['is_ai_generated'] ?? false,
+                        'ai_provider' => $q['ai_provider'] ?? null,
+                        'ai_model' => $q['ai_model'] ?? null,
+                    ]
+                );
+            }
         }
     }
 }
+

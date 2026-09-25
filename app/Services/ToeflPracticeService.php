@@ -129,27 +129,81 @@ class ToeflPracticeService
 
     /**
      * Get practice questions based on mode, skill, or part filter.
+     * When type is null/'all', enforces the official TOEFL Section 2 sequential distribution:
+     * Part A (Sentence Completion) is served first, followed by Part B (Written Expression),
+     * matching the official 15:25 (37.5% : 62.5%) ratio scaled to $limit.
      */
     public function getQuestions(string $section = 'structure', ?int $skillId = null, ?string $type = null, int $limit = 15): array
     {
-        $query = ToeflQuestion::with('skill')->where('section', $section);
+        $limit = max(1, $limit);
 
-        if ($skillId) {
-            $query->where('skill_id', $skillId);
-        }
-
+        // Kasus 1: Pengguna secara spesifik memilih hanya 'part_a' atau hanya 'part_b'
         if ($type && in_array($type, ['part_a', 'part_b'])) {
-            $query->where('type', $type);
+            $query = ToeflQuestion::with('skill')->where('section', $section)->where('type', $type);
+
+            if ($skillId) {
+                $query->where('skill_id', $skillId);
+            }
+
+            $questions = $query->inRandomOrder()->take($limit)->get();
+
+            if ($questions->isEmpty()) {
+                $questions = ToeflQuestion::with('skill')->where('section', $section)->where('type', $type)->inRandomOrder()->take($limit)->get();
+            }
+        } else {
+            // Kasus 2: Mode Campuran (Part A & Part B) berdasarkan Rasio Resmi TOEFL Section 2 (15 : 25)
+            $targetCountA = (int) round($limit * (15.0 / 40.0));
+            if ($limit >= 2) {
+                $targetCountA = min(max($targetCountA, 1), $limit - 1);
+            }
+
+            // 1. Ambil Part A (Sentence Completion)
+            $queryA = ToeflQuestion::with('skill')->where('section', $section)->where('type', 'part_a');
+            if ($skillId) {
+                $queryA->where('skill_id', $skillId);
+            }
+            $partAQuestions = $queryA->inRandomOrder()->take($targetCountA)->get();
+
+            // Fallback Part A jika filter skill tidak memiliki Part A
+            if ($partAQuestions->isEmpty()) {
+                $partAQuestions = ToeflQuestion::with('skill')->where('section', $section)->where('type', 'part_a')->inRandomOrder()->take($targetCountA)->get();
+            }
+
+            $actualCountA = $partAQuestions->count();
+            // Jika stok Part A di DB kurang dari target, alokasikan sisa kuota ke Part B
+            $neededCountB = $limit - $actualCountA;
+
+            // 2. Ambil Part B (Written Expression)
+            $queryB = ToeflQuestion::with('skill')->where('section', $section)->where('type', 'part_b');
+            if ($skillId) {
+                $queryB->where('skill_id', $skillId);
+            }
+            $partBQuestions = $queryB->inRandomOrder()->take($neededCountB)->get();
+
+            if ($partBQuestions->isEmpty()) {
+                $partBQuestions = ToeflQuestion::with('skill')->where('section', $section)->where('type', 'part_b')->inRandomOrder()->take($neededCountB)->get();
+            }
+
+            // Jika stok Part B juga terbatas, ambil kembali dari Part A yang belum terpakai
+            $actualCountB = $partBQuestions->count();
+            $totalFound = $actualCountA + $actualCountB;
+            if ($totalFound < $limit) {
+                $usedIds = $partAQuestions->pluck('id')->merge($partBQuestions->pluck('id'));
+                $extraA = ToeflQuestion::with('skill')
+                    ->where('section', $section)
+                    ->where('type', 'part_a')
+                    ->whereNotIn('id', $usedIds)
+                    ->inRandomOrder()
+                    ->take($limit - $totalFound)
+                    ->get();
+                $partAQuestions = $partAQuestions->merge($extraA);
+            }
+
+            // Gabungkan secara SEKUENSIAL: Part A SELALU di awal, diikuti Part B di akhir
+            $questions = $partAQuestions->concat($partBQuestions);
         }
 
-        $questions = $query->inRandomOrder()->take($limit)->get();
-
-        // If no questions found for specific filter, fallback to any available
-        if ($questions->isEmpty()) {
-            $questions = ToeflQuestion::with('skill')->where('section', $section)->inRandomOrder()->take($limit)->get();
-        }
-
-        return $questions->map(function ($q, $index) {
+        return $questions->values()->map(function ($q, $index) {
             return [
                 'id' => $q->id,
                 'index' => $index + 1,

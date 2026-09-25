@@ -319,8 +319,8 @@ const navGroups = computed(() => [
                 </button>
             </div>
 
-            <!-- Sidebar Navigation Body (Scrollable) -->
-            <div class="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-5 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
+            <!-- Sidebar Navigation Body (Scrollable, scrollbar disembunyikan) -->
+            <div class="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-5 no-scrollbar">
                 <div v-for="group in navGroups" :key="group.id" class="space-y-1">
                     <!-- Group Header Label -->
                     <div
@@ -832,8 +832,8 @@ const navGroups = computed(() => [
                         </button>
                     </div>
 
-                    <!-- Drawer Nav Items (Scrollable) -->
-                    <div class="flex-1 overflow-y-auto p-3 space-y-4">
+                    <!-- Drawer Nav Items (Scrollable, scrollbar disembunyikan) -->
+                    <div class="flex-1 overflow-y-auto p-3 space-y-4 no-scrollbar">
                         <div v-for="group in navGroups" :key="group.id" class="space-y-1">
                             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-3 pt-1">
                                 {{ group.label }}

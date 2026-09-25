@@ -15,13 +15,32 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
+        User::updateOrCreate(
+            ['email' => 'dickaariptian@gmail.com'],
+            [
+                'name' => 'Dicka Ariptian',
+                'role' => User::ROLE_SUPER_ADMIN,
+                'password' => bcrypt('password'),
+                'security_question' => 'Di kota mana kamu dilahirkan?',
+                'security_answer' => bcrypt('jakarta'),
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        User::updateOrCreate(
             ['email' => 'test@example.com'],
             [
                 'name' => 'Test User',
+                'role' => User::ROLE_USER,
                 'password' => bcrypt('password'),
+                'security_question' => 'Apa nama hewan peliharaan pertamamu?',
+                'security_answer' => bcrypt('kucing'),
+                'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
+
 
         // Import Oxford 3000
         if (file_exists(base_path('data/oxford_3000_enriched.json'))) {

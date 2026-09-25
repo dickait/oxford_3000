@@ -39,6 +39,7 @@ const showFormulaHint = ref(true);
 const showPartLabel = ref(true);
 const showSkillLabel = ref(true);
 const isLoadingQuestions = ref(false);
+const showSectionGuide = ref(true);
 
 // Active Session Engine State
 const sessionType = ref('standard');
@@ -88,6 +89,15 @@ const progressPercentage = computed(() => {
 
 const calculatedStandardTimeSeconds = computed(() => {
     return Math.max(questionCount.value * 37, 60);
+});
+
+const partACount = computed(() => {
+    if (questionCount.value < 2) return questionCount.value;
+    return Math.min(Math.max(Math.round(questionCount.value * (15 / 40)), 1), questionCount.value - 1);
+});
+
+const partBCount = computed(() => {
+    return Math.max(0, questionCount.value - partACount.value);
 });
 
 // Format MM:SS
@@ -476,369 +486,338 @@ onUnmounted(() => {
             <!-- ================================================================= -->
             <!-- 1. LOBBY / PRE-FLIGHT SETUP VIEW                                  -->
             <!-- ================================================================= -->
-            <div v-if="viewMode === 'lobby'" class="space-y-6 animate-fade-in">
+            <!-- ================================================================= -->
+            <!-- 1. LOBBY / PRE-FLIGHT SETUP VIEW (Optimized 2-Column Desktop Grid)-->
+            <!-- ================================================================= -->
+            <div v-if="viewMode === 'lobby'" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start animate-fade-in">
 
-                <!-- Preset Latihan Cepat: 1 Stacked Segmented Radio Control [quickdrill, standard, full section] -->
-                <div class="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Preset Latihan Cepat</span>
-                        <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold border border-slate-700">
-                            {{ selectedPreset === 'quick' ? '5 Soal' : selectedPreset === 'standard' ? '15 Soal' : selectedPreset === 'full' ? '40 Soal' : 'Kustom' }}
-                        </span>
-                    </div>
+                <!-- LEFT COLUMN: MAIN CONFIGURATION PANEL (lg:col-span-7 xl:col-span-8) -->
+                <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900 shadow-xl overflow-hidden">
 
-                    <!-- 1 Stacked Segmented Control: [ Quick Drill | Standard | Full Section ] -->
-                    <div class="grid grid-cols-3 p-1.5 rounded-xl bg-slate-950 border border-slate-800 gap-1.5 select-none">
-                        <!-- Quick Drill -->
-                        <button
-                            type="button"
-                            @click="applyPreset('quick')"
-                            :class="[
-                                'py-2.5 px-2 rounded-lg text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center min-h-[46px]',
-                                selectedPreset === 'quick'
-                                    ? 'bg-cyan-500 text-slate-950 shadow-md font-black'
-                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
-                            ]"
-                        >
-                            <span
-                                :class="[
-                                    'w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 hidden sm:flex',
-                                    selectedPreset === 'quick' ? 'border-slate-950 bg-slate-950' : 'border-slate-600'
-                                ]"
-                            >
-                                <span v-if="selectedPreset === 'quick'" class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                            </span>
-                            <span class="truncate">Quick Drill</span>
-                            <span :class="['text-[10px] px-1.5 py-0.2 rounded font-semibold', selectedPreset === 'quick' ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400']">
-                                5
-                            </span>
-                        </button>
+                        <!-- Top Header Row: Preset Cepat & Mode Latihan (Integrated in 1 sleek section) -->
+                        <div class="p-4 sm:p-5 border-b border-slate-800/80 bg-slate-950/40 space-y-3.5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
+                                <!-- Preset Selector -->
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between h-6">
+                                        <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Preset Latihan</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold border border-slate-700">
+                                            {{ selectedPreset === 'quick' ? '5 Soal' : selectedPreset === 'standard' ? '15 Soal' : selectedPreset === 'full' ? '40 Soal' : 'Kustom' }}
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-3 p-1 rounded-xl bg-slate-950 border border-slate-800 gap-1 select-none h-11 items-center">
+                                        <button
+                                            type="button"
+                                            @click="applyPreset('quick')"
+                                            :class="[
+                                                'h-full py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-center',
+                                                selectedPreset === 'quick'
+                                                    ? 'bg-cyan-500 text-slate-950 shadow font-black'
+                                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                                            ]"
+                                        >
+                                            <span>Quick</span>
+                                            <span :class="['text-[10px] px-1 py-0.2 rounded font-semibold', selectedPreset === 'quick' ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400']">5</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            @click="applyPreset('standard')"
+                                            :class="[
+                                                'h-full py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-center',
+                                                selectedPreset === 'standard'
+                                                    ? 'bg-cyan-500 text-slate-950 shadow font-black'
+                                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                                            ]"
+                                        >
+                                            <span>Standard</span>
+                                            <span :class="['text-[10px] px-1 py-0.2 rounded font-semibold', selectedPreset === 'standard' ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400']">15</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            @click="applyPreset('full')"
+                                            :class="[
+                                                'h-full py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-center',
+                                                selectedPreset === 'full'
+                                                    ? 'bg-cyan-500 text-slate-950 shadow font-black'
+                                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                                            ]"
+                                        >
+                                            <span>Full</span>
+                                            <span :class="['text-[10px] px-1 py-0.2 rounded font-semibold', selectedPreset === 'full' ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400']">40</span>
+                                        </button>
+                                    </div>
+                                </div>
 
-                        <!-- Standard Practice -->
-                        <button
-                            type="button"
-                            @click="applyPreset('standard')"
-                            :class="[
-                                'py-2.5 px-2 rounded-lg text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center min-h-[46px]',
-                                selectedPreset === 'standard'
-                                    ? 'bg-cyan-500 text-slate-950 shadow-md font-black'
-                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
-                            ]"
-                        >
-                            <span
-                                :class="[
-                                    'w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 hidden sm:flex',
-                                    selectedPreset === 'standard' ? 'border-slate-950 bg-slate-950' : 'border-slate-600'
-                                ]"
-                            >
-                                <span v-if="selectedPreset === 'standard'" class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                            </span>
-                            <span class="truncate">Standard</span>
-                            <span :class="['text-[10px] px-1.5 py-0.2 rounded font-semibold', selectedPreset === 'standard' ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400']">
-                                15
-                            </span>
-                        </button>
+                                <!-- Mode Selector (Learning vs Exam) -->
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between h-6">
+                                        <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Metode Pengerjaan</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold border border-slate-700">
+                                            {{ practiceMode === 'learning' ? 'Review Instan' : 'Simulasi Ujian' }}
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-950 border border-slate-800 gap-1 select-none h-11 items-center">
+                                        <button
+                                            type="button"
+                                            @click="practiceMode = 'learning'"
+                                            :class="[
+                                                'h-full py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-center',
+                                                practiceMode === 'learning'
+                                                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm font-black'
+                                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                                            ]"
+                                        >
+                                            <span>💡</span>
+                                            <span>Mode Belajar</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            @click="practiceMode = 'exam'"
+                                            :class="[
+                                                'h-full py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-center',
+                                                practiceMode === 'exam'
+                                                    ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 shadow-sm font-black'
+                                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                                            ]"
+                                        >
+                                            <span>⏱️</span>
+                                            <span>Mode Ujian</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
 
-                        <!-- Full Section -->
-                        <button
-                            type="button"
-                            @click="applyPreset('full')"
-                            :class="[
-                                'py-2.5 px-2 rounded-lg text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center min-h-[46px]',
-                                selectedPreset === 'full'
-                                    ? 'bg-cyan-500 text-slate-950 shadow-md font-black'
-                                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
-                            ]"
-                        >
-                            <span
-                                :class="[
-                                    'w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 hidden sm:flex',
-                                    selectedPreset === 'full' ? 'border-slate-950 bg-slate-950' : 'border-slate-600'
-                                ]"
-                            >
-                                <span v-if="selectedPreset === 'full'" class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                            </span>
-                            <span class="truncate">Full Section</span>
-                            <span :class="['text-[10px] px-1.5 py-0.2 rounded font-semibold', selectedPreset === 'full' ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400']">
-                                40
-                            </span>
-                        </button>
-                    </div>
+                            <!-- Single-line dynamic hint banner (No em dash, clean contrast) -->
+                            <div class="text-[11px] text-slate-300 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800 flex items-center justify-between">
+                                <span v-if="practiceMode === 'learning'">
+                                    <strong class="text-cyan-400 font-semibold">Mode Belajar:</strong> Kunci jawaban dan pembahasan instan tampil langsung setelah menjawab.
+                                </span>
+                                <span v-else>
+                                    <strong class="text-indigo-400 font-semibold">Mode Ujian:</strong> Simulasi resmi CBT tanpa pembahasan di tengah tes. Estimasi skor ETS (31–68).
+                                </span>
+                                <span class="text-slate-400 font-mono text-[10px] shrink-0 ml-2">
+                                    {{ timerMode === 'stopwatch' ? 'Timer Bebas' : timerMode === 'custom' ? '15:00 Menit' : formatTime(calculatedStandardTimeSeconds) }}
+                                </span>
+                            </div>
+                        </div>
 
-                    <!-- Preset Details Badge -->
-                    <div class="text-[11px] text-slate-400 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80 flex items-center justify-between">
-                        <span v-if="selectedPreset === 'quick'">
-                            <strong class="text-cyan-400">Quick Drill:</strong> 5 butir soal · Mode Belajar (review instan per soal).
-                        </span>
-                        <span v-else-if="selectedPreset === 'standard'">
-                            <strong class="text-cyan-400">Standard Practice:</strong> 15 butir soal · Mode Ujian dengan timer TOEFL (~9 menit).
-                        </span>
-                        <span v-else-if="selectedPreset === 'full'">
-                            <strong class="text-cyan-400">Full Section 2:</strong> 40 butir soal · Simulasi resmi CBT Section 2 (25 menit).
-                        </span>
-                        <span v-else>
-                            <strong class="text-amber-400">Kustom:</strong> Parameter latihan telah dikonfigurasi secara manual.
-                        </span>
-                        <span class="text-slate-500 font-mono text-[10px] shrink-0 ml-2">
-                            {{ selectedPreset === 'quick' ? '3:05 m' : selectedPreset === 'standard' ? '9:15 m' : selectedPreset === 'full' ? '25:00 m' : '' }}
-                        </span>
+                        <!-- Main Parameters Grid -->
+                        <div class="p-4 sm:p-5 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Tipe Bagian Soal -->
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Tipe Soal</span>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <button
+                                            v-for="opt in [{val: 'all', label: 'Semua'}, {val: 'part_a', label: 'Part A'}, {val: 'part_b', label: 'Part B'}]"
+                                            :key="opt.val"
+                                            type="button"
+                                            @click="partType = opt.val; selectedPreset = 'custom'"
+                                            :class="[
+                                                'py-2 px-1 rounded-lg text-xs font-bold border transition-all text-center',
+                                                partType === opt.val
+                                                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                                                    : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                                            ]"
+                                        >
+                                            {{ opt.label }}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Jumlah Butir Soal -->
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Jumlah Soal</span>
+                                    <div class="grid grid-cols-6 gap-1.5">
+                                        <button
+                                            v-for="count in [5, 10, 15, 20, 25, 40]"
+                                            :key="count"
+                                            type="button"
+                                            @click="questionCount = count; selectedPreset = 'custom'"
+                                            :class="[
+                                                'py-2 rounded-lg text-xs font-bold border transition-all text-center',
+                                                questionCount === count
+                                                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm font-black'
+                                                    : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                                            ]"
+                                        >
+                                            {{ count }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                                <!-- Cakupan Skill / Modul -->
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Cakupan Skill</span>
+                                    <select
+                                        v-model="formSkillId"
+                                        class="w-full rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-white px-3 py-2 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition"
+                                    >
+                                        <option value="">Semua Modul (12 Skill)</option>
+                                        <option v-for="s in props.skills" :key="s.id" :value="String(s.id)">
+                                            {{ s.module_code }}: {{ s.title }}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <!-- Waktu Pengerjaan -->
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Batas Waktu</span>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <button
+                                            type="button"
+                                            @click="timerMode = 'standard'; selectedPreset = 'custom'"
+                                            :class="[
+                                                'py-2 rounded-lg text-[11px] font-bold border transition-all text-center',
+                                                timerMode === 'standard'
+                                                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                                                    : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                                            ]"
+                                        >
+                                            {{ formatTime(calculatedStandardTimeSeconds) }}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            @click="timerMode = 'stopwatch'; selectedPreset = 'custom'"
+                                            :class="[
+                                                'py-2 rounded-lg text-[11px] font-bold border transition-all text-center',
+                                                timerMode === 'stopwatch'
+                                                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                                                    : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                                            ]"
+                                        >
+                                            Bebas
+                                        </button>
+                                        <button
+                                            type="button"
+                                            @click="timerMode = 'custom'; selectedPreset = 'custom'"
+                                            :class="[
+                                                'py-2 rounded-lg text-[11px] font-bold border transition-all text-center',
+                                                timerMode === 'custom'
+                                                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                                                    : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                                            ]"
+                                        >
+                                            15 Menit
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bantuan & Label Badges (Horizontal Compact Chips) -->
+                            <div class="pt-2 border-t border-slate-800/80">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2">Bantuan & Label Saat Mengerjakan</span>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-950/60 border border-slate-800 hover:border-slate-700 cursor-pointer select-none transition">
+                                        <input type="checkbox" v-model="showPartLabel" class="rounded-sm bg-slate-900 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
+                                        <span class="text-xs text-slate-300">Label Part</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-950/60 border border-slate-800 hover:border-slate-700 cursor-pointer select-none transition">
+                                        <input type="checkbox" v-model="showSkillLabel" class="rounded-sm bg-slate-900 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
+                                        <span class="text-xs text-slate-300">Label Skill</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-950/60 border border-slate-800 hover:border-slate-700 cursor-pointer select-none transition">
+                                        <input type="checkbox" v-model="showTrapBadge" class="rounded-sm bg-slate-900 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
+                                        <span class="text-xs text-slate-300">Badge Jebakan</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-950/60 border border-slate-800 hover:border-slate-700 cursor-pointer select-none transition">
+                                        <input type="checkbox" v-model="showFormulaHint" class="rounded-sm bg-slate-900 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
+                                        <span class="text-xs text-slate-300">Petunjuk Rumus</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
-                <!-- Main Setup Form -->
-                <div class="rounded-2xl border border-slate-800 bg-slate-900 shadow-xl overflow-hidden">
+                <!-- RIGHT COLUMN: SESSION SUMMARY & LAUNCH CTA (lg:col-span-5 xl:col-span-4) -->
+                <div class="lg:col-span-5 xl:col-span-4">
+                    <div class="lg:sticky lg:top-6 rounded-2xl border border-slate-800 bg-slate-900 shadow-xl overflow-hidden p-4 sm:p-5 space-y-4">
 
-                    <!-- Mode Selector Header: 1 Card with 2 Radio Buttons -->
-                    <div class="p-4 sm:p-6 border-b border-slate-800/80">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Mode Latihan</span>
-                            <span class="text-[11px] text-slate-500">Pilih metode pengerjaan</span>
+                        <!-- Header Ringkasan -->
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base">📋</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-white">Ringkasan Sesi</span>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                                Siap Dimulai
+                            </span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <label
-                                @click="practiceMode = 'learning'"
-                                :class="[
-                                    'flex items-start gap-3 p-3.5 sm:p-4 rounded-xl cursor-pointer border transition-colors select-none min-h-[54px]',
-                                    practiceMode === 'learning'
-                                        ? 'bg-cyan-500/10 border-cyan-500/50 shadow-sm'
-                                        : 'bg-slate-950/50 border-slate-800 hover:border-slate-700'
-                                ]"
-                            >
-                                <span
-                                    :class="[
-                                        'mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors',
-                                        practiceMode === 'learning' ? 'border-cyan-400' : 'border-slate-600'
-                                    ]"
-                                >
-                                    <span v-if="practiceMode === 'learning'" class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+
+                        <!-- Data List -->
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Mode:</span>
+                                <span class="text-slate-200 font-medium">
+                                    {{ practiceMode === 'learning' ? 'Mode Belajar (Review Instan)' : 'Mode Ujian (Simulasi CBT)' }}
                                 </span>
-                                <div class="min-w-0">
-                                    <span class="text-sm font-bold block" :class="practiceMode === 'learning' ? 'text-cyan-300' : 'text-slate-200'">
-                                        Mode Belajar
-                                    </span>
-                                    <span class="text-xs text-slate-400 mt-1 block leading-relaxed">
-                                        Pembahasan instan, kunci jawaban, dan tips eliminasi langsung tampil setelah menjawab.
-                                    </span>
-                                </div>
-                            </label>
-
-                            <label
-                                @click="practiceMode = 'exam'"
-                                :class="[
-                                    'flex items-start gap-3 p-3.5 sm:p-4 rounded-xl cursor-pointer border transition-colors select-none min-h-[54px]',
-                                    practiceMode === 'exam'
-                                        ? 'bg-indigo-500/10 border-indigo-500/50 shadow-sm'
-                                        : 'bg-slate-950/50 border-slate-800 hover:border-slate-700'
-                                ]"
-                            >
-                                <span
-                                    :class="[
-                                        'mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors',
-                                        practiceMode === 'exam' ? 'border-indigo-400' : 'border-slate-600'
-                                    ]"
-                                >
-                                    <span v-if="practiceMode === 'exam'" class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Jumlah Soal:</span>
+                                <span class="text-slate-200 font-bold">{{ questionCount }} butir</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Batas Waktu:</span>
+                                <span class="text-slate-200 font-medium">
+                                    {{ timerMode === 'stopwatch' ? 'Tanpa Batas Waktu' : timerMode === 'custom' ? '15:00 Menit' : formatTime(calculatedStandardTimeSeconds) }}
                                 </span>
-                                <div class="min-w-0">
-                                    <span class="text-sm font-bold block" :class="practiceMode === 'exam' ? 'text-indigo-300' : 'text-slate-200'">
-                                        Mode Ujian
-                                    </span>
-                                    <span class="text-xs text-slate-400 mt-1 block leading-relaxed">
-                                        Simulasi CBT resmi tanpa pembahasan di tengah tes. Estimasi skor ETS (31–68) dihitung di akhir sesi.
-                                    </span>
-                                </div>
-                            </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Tipe Bagian:</span>
+                                <span class="text-cyan-300 font-semibold text-right">
+                                    {{ partType === 'all' ? `Part A (${partACount}) & Part B (${partBCount})` : partType === 'part_a' ? `Hanya Part A (${questionCount})` : `Hanya Part B (${questionCount})` }}
+                                </span>
+                            </div>
+                            <div v-if="formSkillId" class="flex items-center justify-between">
+                                <span class="text-slate-400">Materi Skill:</span>
+                                <span class="text-slate-200 font-medium text-right truncate max-w-[170px]" :title="props.skills.find(s => String(s.id) === String(formSkillId))?.title">
+                                    {{ props.skills.find(s => String(s.id) === String(formSkillId))?.title || 'Skill Terpilih' }}
+                                </span>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Settings Grid -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800/80">
+                        <!-- Panduan Tipe Soal (Section 2) Accordion / Info Box -->
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3 space-y-2">
+                            <button
+                                type="button"
+                                @click="showSectionGuide = !showSectionGuide"
+                                class="w-full flex items-center justify-between text-[11px] font-bold text-slate-300 hover:text-white transition cursor-pointer select-none"
+                            >
+                                <span class="flex items-center gap-1.5">
+                                    <span>ℹ️</span>
+                                    <span>Panduan & Urutan Soal</span>
+                                </span>
+                                <span class="text-[10px] text-slate-400 font-mono">
+                                    {{ showSectionGuide ? 'Tutup ▲' : 'Buka ▼' }}
+                                </span>
+                            </button>
 
-                        <!-- Left Column -->
-                        <div class="p-5 sm:p-6 space-y-5">
-                            <!-- Tipe Soal -->
-                            <div class="space-y-2.5">
-                                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Tipe Soal</span>
-                                <div class="grid grid-cols-3 gap-2">
-                                    <button
-                                        v-for="opt in [{val: 'all', label: 'Semua'}, {val: 'part_a', label: 'Part A'}, {val: 'part_b', label: 'Part B'}]"
-                                        :key="opt.val"
-                                        type="button"
-                                        @click="partType = opt.val"
-                                        :class="[
-                                            'py-2 rounded-lg text-xs font-bold border transition-all text-center',
-                                            partType === opt.val
-                                                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                                                : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
-                                        ]"
-                                    >
-                                        {{ opt.label }}
-                                    </button>
+                            <div v-show="showSectionGuide" class="pt-2 border-t border-slate-800/70 space-y-2 text-[11px] leading-relaxed text-slate-300 animate-fade-in">
+                                <div class="text-[10px] text-cyan-300 font-medium bg-cyan-500/10 px-2 py-1 rounded border border-cyan-500/20">
+                                    Urutan pengerjaan: Part A (No. 1–{{ partType === 'all' ? partACount : questionCount }}) dikerjakan di awal, kemudian dilanjutkan Part B.
                                 </div>
-                            </div>
-
-                            <!-- Cakupan Skill -->
-                            <div class="space-y-2.5">
-                                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Cakupan Skill</span>
-                                <select
-                                    v-model="formSkillId"
-                                    class="w-full rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-white px-3 py-2.5 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition"
-                                >
-                                    <option value="">Semua Modul (12 Skill)</option>
-                                    <option v-for="s in props.skills" :key="s.id" :value="String(s.id)">
-                                        {{ s.module_code }}: {{ s.title }}
-                                    </option>
-                                </select>
-                            </div>
-
-                            <!-- Bantuan & Label -->
-                            <div class="space-y-2.5">
-                                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Bantuan & Label</span>
-                                <div class="space-y-2">
-                                    <label class="flex items-center gap-2.5 cursor-pointer group">
-                                        <input type="checkbox" v-model="showPartLabel" class="rounded-sm bg-slate-950 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
-                                        <span class="text-xs text-slate-400 group-hover:text-slate-200 transition-colors">Label tipe soal (Part A/B)</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 cursor-pointer group">
-                                        <input type="checkbox" v-model="showSkillLabel" class="rounded-sm bg-slate-950 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
-                                        <span class="text-xs text-slate-400 group-hover:text-slate-200 transition-colors">Label skill/materi</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 cursor-pointer group">
-                                        <input type="checkbox" v-model="showTrapBadge" class="rounded-sm bg-slate-950 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
-                                        <span class="text-xs text-slate-400 group-hover:text-slate-200 transition-colors">Label jebakan penguji</span>
-                                    </label>
-                                    <label class="flex items-center gap-2.5 cursor-pointer group">
-                                        <input type="checkbox" v-model="showFormulaHint" class="rounded-sm bg-slate-950 border-slate-700 text-cyan-500 focus:ring-cyan-500 w-3.5 h-3.5">
-                                        <span class="text-xs text-slate-400 group-hover:text-slate-200 transition-colors">Petunjuk rumus singkat</span>
-                                    </label>
+                                <div class="flex items-start gap-1.5">
+                                    <span class="px-1 py-0.2 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 shrink-0 mt-0.5">Part A</span>
+                                    <span><strong>Sentence Completion:</strong> Lengkapi kalimat rumpang dengan tata bahasa yang tepat.</span>
+                                </div>
+                                <div class="flex items-start gap-1.5">
+                                    <span class="px-1 py-0.2 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shrink-0 mt-0.5">Part B</span>
+                                    <span><strong>Written Expression:</strong> Identifikasi opsi kata bergaris bawah yang keliru.</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Right Column -->
-                        <div class="p-5 sm:p-6 space-y-5">
-                            <!-- Jumlah Soal -->
-                            <div class="space-y-2.5">
-                                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Jumlah Soal</span>
-                                <div class="flex flex-wrap gap-2">
-                                    <button
-                                        v-for="count in [5, 10, 15, 20, 25, 40]"
-                                        :key="count"
-                                        type="button"
-                                        @click="questionCount = count"
-                                        :class="[
-                                            'py-2 px-3 rounded-lg text-xs font-bold border transition-all',
-                                            questionCount === count
-                                                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                                                : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
-                                        ]"
-                                    >
-                                        {{ count }}
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Waktu -->
-                            <div class="space-y-2.5">
-                                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Waktu Pengerjaan</span>
-                                <div class="grid grid-cols-3 gap-2">
-                                    <button
-                                        type="button"
-                                        @click="timerMode = 'standard'"
-                                        :class="[
-                                            'py-2 rounded-lg text-[11px] font-bold border transition-all text-center',
-                                            timerMode === 'standard'
-                                                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                                                : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
-                                        ]"
-                                    >
-                                        {{ formatTime(calculatedStandardTimeSeconds) }}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        @click="timerMode = 'stopwatch'"
-                                        :class="[
-                                            'py-2 rounded-lg text-[11px] font-bold border transition-all text-center',
-                                            timerMode === 'stopwatch'
-                                                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                                                : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
-                                        ]"
-                                    >
-                                        Bebas
-                                    </button>
-                                    <button
-                                        type="button"
-                                        @click="timerMode = 'custom'"
-                                        :class="[
-                                            'py-2 rounded-lg text-[11px] font-bold border transition-all text-center',
-                                            timerMode === 'custom'
-                                                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
-                                                : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
-                                        ]"
-                                    >
-                                        15 Menit
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Summary Preview Card with Part A & Part B Explanations -->
-                            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-3">
-                                <div class="flex items-center justify-between pb-2 border-b border-slate-800/80">
-                                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Ringkasan Sesi</span>
-                                    <span class="text-[11px] text-cyan-400 font-semibold">Siap Dimulai</span>
-                                </div>
-
-                                <div class="space-y-2 text-xs">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-slate-400">Mode:</span>
-                                        <span class="text-slate-200 font-medium">{{ practiceMode === 'learning' ? 'Mode Belajar (Review Instan)' : 'Mode Ujian (Simulasi CBT)' }}</span>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-slate-400">Jumlah Soal:</span>
-                                        <span class="text-slate-200 font-medium">{{ questionCount }} butir</span>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-slate-400">Batas Waktu:</span>
-                                        <span class="text-slate-200 font-medium">{{ timerMode === 'stopwatch' ? 'Tanpa Batas Waktu' : timerMode === 'custom' ? '15:00 Menit' : formatTime(calculatedStandardTimeSeconds) }}</span>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-slate-400">Tipe Bagian:</span>
-                                        <span class="text-cyan-300 font-semibold text-right">
-                                            {{ partType === 'all' ? 'Part A & Part B' : partType === 'part_a' ? 'Hanya Part A' : 'Hanya Part B' }}
-                                        </span>
-                                    </div>
-                                    <div v-if="formSkillId" class="flex items-center justify-between">
-                                        <span class="text-slate-400">Materi Skill:</span>
-                                        <span class="text-slate-200 font-medium text-right truncate max-w-[180px]">
-                                            {{ props.skills.find(s => String(s.id) === String(formSkillId))?.title || 'Skill Terpilih' }}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <!-- Panduan Tipe Soal: Part A Completion & Part B Written Expression -->
-                                <div class="pt-3 border-t border-slate-800/80 space-y-2 bg-slate-900/50 -mx-4 -mb-4 p-3.5 rounded-b-xl">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Panduan Bagian Soal Section 2:</span>
-                                    <div class="text-[11px] text-slate-300 flex items-start gap-2 leading-relaxed">
-                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 shrink-0 mt-0.5">Part A</span>
-                                        <span><strong>Sentence Completion (No. 1–15):</strong> Melengkapi kalimat rumpang dengan pilihan struktur tata bahasa yang tepat.</span>
-                                    </div>
-                                    <div class="text-[11px] text-slate-300 flex items-start gap-2 leading-relaxed">
-                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shrink-0 mt-0.5">Part B</span>
-                                        <span><strong>Written Expression (No. 16–40):</strong> Mengidentifikasi satu dari 4 opsi kata/frasa bergaris bawah (A, B, C, D) yang keliru secara gramatikal.</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- CTA Footer -->
-                    <div class="p-4 sm:p-6 border-t border-slate-800/80 bg-slate-950/30">
+                        <!-- CTA Button: Mulai Latihan (Right inside the summary card!) -->
                         <button
                             type="button"
                             @click="startPracticeFromLobby"
                             :disabled="isLoadingQuestions"
-                            class="w-full py-3.5 rounded-xl bg-cyan-500 text-slate-950 text-sm font-black shadow-md shadow-cyan-500/20 hover:bg-cyan-400 active:scale-[0.99] transition-all flex items-center justify-center gap-2 min-h-[48px]"
+                            class="w-full py-3.5 rounded-xl bg-cyan-500 text-slate-950 text-sm font-black shadow-md shadow-cyan-500/20 hover:bg-cyan-400 active:scale-[0.99] transition-all flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
                         >
                             <svg v-if="isLoadingQuestions" class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -852,8 +831,8 @@ onUnmounted(() => {
                                 </svg>
                             </span>
                         </button>
-                    </div>
 
+                    </div>
                 </div>
 
             </div>
