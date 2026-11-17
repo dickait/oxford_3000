@@ -86,6 +86,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/games/spell-blaster', [GameController::class, 'spellBlaster'])->name('games.spell-blaster');
     Route::get('/games/spell-blaster/words', [GameController::class, 'fetchWords'])->name('games.spell-blaster.words');
     Route::post('/games/spell-blaster/complete', [GameController::class, 'completeSession'])->name('games.spell-blaster.complete');
+    Route::get('/games/sentence-scramble', [GameController::class, 'sentenceScramble'])->name('games.sentence-scramble');
+    Route::post('/games/sentence-scramble/complete', [GameController::class, 'completeSentenceScramble'])->name('games.sentence-scramble.complete');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\GameSession;
+use App\Models\ToeflQuestion;
+use App\Models\ToeflSkill;
 use App\Models\WordSense;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -181,5 +183,148 @@ class GameController extends Controller
             'is_new_high_score' => $isNewHighScore,
             'previous_best' => (int) $previousBest,
         ]);
+    }
+
+    /**
+     * Tampilkan halaman game Sentence Scramble (TOEFL Structure).
+     */
+    public function sentenceScramble(Request $request): Response
+    {
+        $user = $request->user();
+
+        $personalBest = GameSession::where('user_id', $user->id)
+            ->where('game_type', 'sentence_scramble')
+            ->max('score') ?? 0;
+
+        $skills = ToeflSkill::where('section', 'structure')
+            ->orderBy('sort_order', 'asc')
+            ->get(['id', 'cluster_id', 'module_code', 'title']);
+
+        $puzzles = ToeflQuestion::where('section', 'structure')
+            ->where('type', 'part_a')
+            ->inRandomOrder()
+            ->limit(440)
+            ->get(['id', 'skill_id', 'cluster_id', 'module_code', 'sentence', 'options', 'correct_answer', 'trap_type', 'explanation'])
+            ->map(function (ToeflQuestion $q) {
+                $options = is_array($q->options) ? $q->options : [];
+                $correctText = null;
+                $decoyText = null;
+
+                foreach ($options as $opt) {
+                    if (($opt['id'] ?? '') === $q->correct_answer) {
+                        $correctText = trim((string) ($opt['text'] ?? ''));
+                    } elseif ($decoyText === null && !empty($opt['text'])) {
+                        $decoyText = trim((string) $opt['text']);
+                    }
+                }
+
+                if (!$correctText || !str_contains($q->sentence, '_______')) {
+                    return null;
+                }
+
+                $fullSentence = preg_replace('/_+/', $correctText, $q->sentence, 1);
+                $chunks = $this->buildPhraseChunks($fullSentence);
+
+                if (count($chunks) < 4) {
+                    return null;
+                }
+
+                return [
+                    'id' => $q->id,
+                    'skill_id' => (int) $q->skill_id,
+                    'cluster_id' => (int) $q->cluster_id,
+                    'module_code' => $q->module_code,
+                    'full_sentence' => $fullSentence,
+                    'chunks' => $chunks,
+                    'decoy' => $decoyText,
+                    'trap_type' => $q->trap_type,
+                    'explanation' => $q->explanation,
+                ];
+            })
+            ->filter()
+            ->values()
+            ->all();
+
+        return Inertia::render('Games/SentenceScramble', [
+            'puzzles' => $puzzles,
+            'skills' => $skills,
+            'personalBest' => (int) $personalBest,
+        ]);
+    }
+
+    /**
+     * Simpan hasil sesi permainan Sentence Scramble & berikan XP.
+     */
+    public function completeSentenceScramble(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'score' => 'required|integer|min:0',
+            'correct_count' => 'required|integer|min:0',
+            'total_questions' => 'required|integer|min:0',
+            'accuracy' => 'required|numeric|min:0|max:100',
+            'max_combo' => 'required|integer|min:0',
+            'duration_seconds' => 'required|integer|min:0',
+            'mode' => 'required|string|in:time,survival',
+        ]);
+
+        $user = $request->user();
+
+        $previousBest = GameSession::where('user_id', $user->id)
+            ->where('game_type', 'sentence_scramble')
+            ->max('score') ?? 0;
+
+        $isNewHighScore = $validated['score'] > $previousBest && $validated['score'] > 0;
+        $xpEarned = min(350, (int) round($validated['score'] / 15));
+
+        $session = GameSession::create([
+            'user_id' => $user->id,
+            'game_type' => 'sentence_scramble',
+            'mode' => $validated['mode'],
+            'score' => $validated['score'],
+            'correct_count' => $validated['correct_count'],
+            'total_questions' => $validated['total_questions'],
+            'accuracy' => $validated['accuracy'],
+            'max_combo' => $validated['max_combo'],
+            'duration_seconds' => $validated['duration_seconds'],
+            'xp_earned' => $xpEarned,
+        ]);
+
+        $user->addXp($xpEarned);
+        $user->recordStudySession();
+
+        return response()->json([
+            'success' => true,
+            'session_id' => $session->id,
+            'xp_earned' => $xpEarned,
+            'new_xp' => $user->xp,
+            'new_level' => $user->level,
+            'is_new_high_score' => $isNewHighScore,
+            'previous_best' => (int) $previousBest,
+        ]);
+    }
+
+    /**
+     * Pecah kalimat TOEFL utuh menjadi 4-7 blok frasa yang alami.
+     *
+     * @return array<int, string>
+     */
+    private function buildPhraseChunks(string $sentence): array
+    {
+        $words = preg_split('/\s+/', trim($sentence)) ?: [];
+        $count = count($words);
+        if ($count < 6) {
+            return $words;
+        }
+
+        $targetChunks = $count >= 18 ? 6 : ($count >= 12 ? 5 : 4);
+        $chunkSize = (int) ceil($count / $targetChunks);
+        $chunks = [];
+
+        for ($i = 0; $i < $count; $i += $chunkSize) {
+            $slice = array_slice($words, $i, $chunkSize);
+            $chunks[] = implode(' ', $slice);
+        }
+
+        return $chunks;
     }
 }
