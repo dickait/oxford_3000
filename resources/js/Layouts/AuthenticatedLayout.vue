@@ -252,11 +252,18 @@ const navGroups = computed(() => [
                 {
                     name: 'Kelola Pengguna',
                     route: 'admin.users.index',
-                    active: route().current('admin.*'),
+                    active: route().current('admin.users.*'),
                     icon: '👥',
                     description: 'Access control & akun',
                     badge: user.value.role === 'super_admin' ? 'Super' : 'Admin',
                     badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+                },
+                {
+                    name: 'Bank Soal TOEFL',
+                    route: 'admin.toefl-questions.index',
+                    active: route().current('admin.toefl-questions.*'),
+                    icon: '📊',
+                    description: 'Distribusi soal per section & MOD',
                 },
             ],
         }

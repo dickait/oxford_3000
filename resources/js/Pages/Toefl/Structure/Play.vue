@@ -119,6 +119,57 @@ const formatSentence = (sentence, type) => {
     return sentence.replace(/_{3,}/g, '<span class="inline-block min-w-[80px] text-center border-b-2 border-cyan-400 font-mono text-cyan-300 font-bold bg-cyan-500/10 px-2 py-0.5 rounded-sm">_______</span>');
 };
 
+// Explanation structured parser (Anti-slop: clean data parsing without fragile HTML string injection)
+const parseExplanation = (text) => {
+    if (!text) return { paragraphs: [], items: [], header: null };
+    
+    // Normalize newlines
+    const clean = text.replace(/\\r\\n|\\r|\\n/g, '\n').trim();
+    const lines = clean.split('\n');
+    
+    const paragraphs = [];
+    const items = [];
+    let header = null;
+    let inList = false;
+    let currentParagraph = '';
+
+    for (let rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+            if (currentParagraph) {
+                paragraphs.push(currentParagraph);
+                currentParagraph = '';
+            }
+            continue;
+        }
+
+        if (line.startsWith('Eliminasi:') || line.startsWith('Analisis:')) {
+            if (currentParagraph) {
+                paragraphs.push(currentParagraph);
+                currentParagraph = '';
+            }
+            header = line.replace(/:$/, '').trim();
+            inList = true;
+            continue;
+        }
+
+        if (inList || line.startsWith('- ') || line.startsWith('• ') || line.startsWith('* ')) {
+            const content = line.replace(/^[-•*]\s*/, '').trim();
+            if (content) {
+                items.push(content);
+            }
+        } else {
+            currentParagraph = currentParagraph ? `${currentParagraph} ${line}` : line;
+        }
+    }
+
+    if (currentParagraph) {
+        paragraphs.push(currentParagraph);
+    }
+
+    return { paragraphs, items, header };
+};
+
 // ==========================================
 // PRESET SHORTCUTS
 // ==========================================
@@ -1110,19 +1161,57 @@ onUnmounted(() => {
                         <!-- Instant Review Box (Only in Learning Mode & Answered) -->
                         <div
                             v-if="practiceMode === 'learning' && currentSelectedAnswer && currentQuestion.explanation"
-                            class="p-5 rounded-2xl border bg-slate-950 text-xs space-y-3 animate-fade-in"
-                            :class="currentSelectedAnswer === currentQuestion.correct_answer ? 'border-emerald-500/30' : 'border-rose-500/30'"
+                            class="p-5 rounded-2xl border bg-slate-950 text-slate-200 shadow-xl space-y-4 animate-fade-in"
+                            :class="currentSelectedAnswer === currentQuestion.correct_answer ? 'border-emerald-500/40' : 'border-rose-500/40'"
                         >
-                            <div class="flex items-center justify-between">
-                                <span class="font-black text-sm flex items-center gap-2" :class="currentSelectedAnswer === currentQuestion.correct_answer ? 'text-emerald-400' : 'text-rose-400'">
-                                    <span>{{ currentSelectedAnswer === currentQuestion.correct_answer ? '✓ Jawaban Anda Benar!' : '✗ Jawaban Anda Kurang Tepat' }}</span>
-                                </span>
-                                <span class="text-slate-400 font-bold">
-                                    Kunci Jawaban: <span class="text-emerald-400 font-black">({{ currentQuestion.correct_answer }})</span>
-                                </span>
+                            <!-- Header Status -->
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span
+                                        class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-black shrink-0"
+                                        :class="currentSelectedAnswer === currentQuestion.correct_answer ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500 text-white'"
+                                    >
+                                        {{ currentSelectedAnswer === currentQuestion.correct_answer ? '✓' : '✗' }}
+                                    </span>
+                                    <span class="font-bold text-sm" :class="currentSelectedAnswer === currentQuestion.correct_answer ? 'text-emerald-400' : 'text-rose-400'">
+                                        {{ currentSelectedAnswer === currentQuestion.correct_answer ? 'Jawaban Anda Benar!' : 'Jawaban Anda Kurang Tepat' }}
+                                    </span>
+                                </div>
+                                <div class="text-xs text-slate-400">
+                                    Kunci Jawaban: <strong class="text-emerald-400 font-mono text-sm">({{ currentQuestion.correct_answer }})</strong>
+                                </div>
                             </div>
-                            <div class="p-3.5 rounded-xl bg-slate-900 text-slate-300 leading-relaxed font-sans whitespace-pre-line border border-slate-800">
-                                {{ currentQuestion.explanation }}
+
+                            <!-- Structured Explanation Body -->
+                            <div class="space-y-3 text-xs leading-relaxed font-sans">
+                                <!-- Main Rule / Context Paragraphs -->
+                                <p
+                                    v-for="(para, pIdx) in parseExplanation(currentQuestion.explanation).paragraphs"
+                                    :key="'para-' + pIdx"
+                                    class="text-slate-300 leading-relaxed"
+                                >
+                                    {{ para }}
+                                </p>
+
+                                <!-- Elimination / Analysis Section -->
+                                <div
+                                    v-if="parseExplanation(currentQuestion.explanation).items.length > 0"
+                                    class="p-3.5 rounded-xl bg-slate-900 border border-slate-800/90 space-y-2 mt-2"
+                                >
+                                    <div class="font-semibold text-slate-200 text-xs">
+                                        {{ parseExplanation(currentQuestion.explanation).header || 'Analisis Pilihan' }}:
+                                    </div>
+                                    <ul class="space-y-1.5 pl-1">
+                                        <li
+                                            v-for="(item, iIdx) in parseExplanation(currentQuestion.explanation).items"
+                                            :key="'item-' + iIdx"
+                                            class="text-slate-300 flex items-start gap-2 leading-relaxed"
+                                        >
+                                            <span class="text-slate-500 shrink-0 select-none">•</span>
+                                            <span>{{ item }}</span>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
 

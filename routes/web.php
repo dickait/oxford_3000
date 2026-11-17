@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ToeflQuestionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AudioProxyController;
 use App\Http\Controllers\DashboardController;
@@ -107,6 +108,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('/users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
         Route::post('/users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('users.reset-password');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+        Route::get('/toefl-questions', [ToeflQuestionController::class, 'index'])->name('toefl-questions.index');
     });
 });
 

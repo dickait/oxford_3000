@@ -428,7 +428,7 @@
           "code": "MOD-5.1",
           "title": "Reduced Adjective Clauses",
           "subtitle": "Penghilangan connector dan To Be pada relative clause",
-          "formula": "The man who is speaking ──► The man speaking | The bridge which was built ──► The bridge built",
+          "formula": "Aktif: Noun + [who/which + V] ──► Noun + V-ing | Pasif: Noun + [who/which + be + V3] ──► Noun + V3",
           "trap": "Menyisakan kata hubung tanpa To Be, atau menyisakan To Be tanpa kata hubung.",
           "triggers": [
             "Pilihan antara V-ing (aktif) atau V3 (pasif) tepat setelah kata benda"
@@ -446,7 +446,7 @@
           "code": "MOD-5.2",
           "title": "Dangling Modifiers Trap",
           "subtitle": "Pelaku pada frasa pembuka harus tepat sama dengan subjek utama",
-          "formula": "[ Having finished the lab report ], DR. SMITH submitted it immediately.",
+          "formula": "[ Modifier Phrase (-ing / -ed / Preposisi) ], [ PELAKU UTAMA (Subject) + Verb ... ]",
           "trap": "Subjek setelah tanda koma bukan pelaku dari aksi pada frasa pembuka.",
           "triggers": [
             "Walking down the street,...",

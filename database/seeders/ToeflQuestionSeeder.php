@@ -17,9 +17,15 @@ class ToeflQuestionSeeder extends Seeder
         // Map module_code to skill_id
         $skillMap = ToeflSkill::pluck('id', 'module_code')->toArray();
 
+        // 1. Bersihkan soal lama hasil generasi Ollama / AI legacy
+        ToeflQuestion::where('ai_provider', 'ollama')
+            ->orWhere(function ($query) {
+                $query->where('is_ai_generated', true)
+                      ->whereNull('ai_provider');
+            })->delete();
+
         $files = [
-            base_path('data/toefl_practice_structure.json'),
-            base_path('data/toefl_written_expression_export_20260924_072209.json'),
+            base_path('data/toefl_all_questions_export.json'),
         ];
 
         $importedIds = [];

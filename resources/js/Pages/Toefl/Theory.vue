@@ -348,45 +348,63 @@ const filteredClusters = computed(() => {
                             <!-- Module Accordion Header -->
                             <div
                                 @click="toggleExpand(mod.code)"
-                                class="p-4 sm:p-5 flex items-start sm:items-center justify-between gap-4 cursor-pointer select-none transition-colors"
+                                class="p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer select-none transition-colors"
                                 :class="expandedModules.has(mod.code) ? 'bg-slate-800/40' : 'hover:bg-slate-800/30'"
                             >
-                                <div class="flex items-start sm:items-center gap-3 min-w-0">
-                                    <span class="px-2.5 py-1 rounded-lg bg-cyan-950/80 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold shrink-0">
+                                <div class="flex items-start gap-3 min-w-0 flex-1">
+                                    <span class="px-2.5 py-1 rounded-lg bg-cyan-950/90 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold shrink-0 mt-0.5">
                                         {{ mod.code }}
                                     </span>
-                                    <div class="min-w-0">
-                                        <h3 class="text-sm sm:text-base font-bold text-white truncate flex items-center gap-2">
-                                            {{ mod.title }}
+                                    <div class="min-w-0 flex-1 space-y-1">
+                                        <h3 class="text-sm sm:text-base font-bold text-slate-100 break-words leading-snug flex items-center flex-wrap gap-2">
+                                            <span>{{ mod.title }}</span>
                                             <span
                                                 v-if="isMastered(mod.code)"
-                                                class="text-emerald-400 text-xs font-normal"
-                                                title="Sudah ditandai paham"
+                                                class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30"
                                             >
                                                 ✓ Paham
                                             </span>
                                         </h3>
-                                        <p class="text-xs text-slate-400 truncate">
+                                        <p v-if="mod.subtitle" class="text-xs text-slate-400 break-words leading-relaxed">
                                             {{ mod.subtitle }}
                                         </p>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center gap-3 shrink-0">
-                                    <button
-                                        type="button"
-                                        @click.stop="toggleMastered(mod.code)"
-                                        class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border"
+                                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                                    <!-- Checkbox: Tandai Paham -->
+                                    <label
+                                        @click.stop
+                                        class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer select-none transition-all border"
                                         :class="isMastered(mod.code)
-                                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                            : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'"
+                                            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                                            : 'bg-slate-800/80 border-slate-700/80 text-slate-400 hover:text-slate-200 hover:border-slate-600'"
                                         :title="isMastered(mod.code) ? 'Klik untuk batal tanda paham' : 'Tandai sudah paham materi ini'"
                                     >
-                                        {{ isMastered(mod.code) ? '✓ Dipahami' : '+ Tandai Paham' }}
-                                    </button>
+                                        <input
+                                            type="checkbox"
+                                            :checked="isMastered(mod.code)"
+                                            @change="toggleMastered(mod.code)"
+                                            class="sr-only"
+                                        />
+                                        <span
+                                            class="w-4 h-4 rounded-md flex items-center justify-center border transition-all shrink-0"
+                                            :class="isMastered(mod.code)
+                                                ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold shadow-sm shadow-emerald-500/30'
+                                                : 'border-slate-600 bg-slate-900/90 text-transparent'"
+                                        >
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span class="hidden sm:inline text-xs font-medium">
+                                            {{ isMastered(mod.code) ? 'Dipahami' : 'Paham' }}
+                                        </span>
+                                    </label>
 
+                                    <!-- Accordion Expand/Collapse Chevron -->
                                     <div
-                                        class="w-7 h-7 rounded-lg bg-slate-800/80 flex items-center justify-center text-slate-400 transition-transform duration-200"
+                                        class="w-8 h-8 rounded-xl bg-slate-800/80 flex items-center justify-center text-slate-400 hover:text-slate-200 transition-transform duration-200"
                                         :class="{ 'rotate-180 text-cyan-400': expandedModules.has(mod.code) }"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -407,7 +425,7 @@ const filteredClusters = computed(() => {
                                         <span>📐</span>
                                         <span>Pola Rumus Intuitif</span>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-gradient-to-r from-slate-900 to-slate-950 border border-cyan-500/30 text-cyan-200 font-mono text-xs sm:text-sm font-semibold shadow-inner">
+                                    <div class="p-3.5 rounded-xl bg-gradient-to-r from-slate-900 to-slate-950 border border-cyan-500/30 text-cyan-200 font-mono text-xs sm:text-sm font-semibold shadow-inner break-words whitespace-pre-wrap">
                                         {{ mod.formula }}
                                     </div>
                                 </div>
@@ -418,7 +436,7 @@ const filteredClusters = computed(() => {
                                         <span>⚠️</span>
                                         <span>The TOEFL Trap (Jebakan Penguji)</span>
                                     </div>
-                                    <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs sm:text-sm leading-relaxed">
+                                    <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs sm:text-sm leading-relaxed break-words">
                                         {{ mod.trap }}
                                     </div>
                                 </div>
